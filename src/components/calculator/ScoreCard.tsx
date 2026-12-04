@@ -172,9 +172,12 @@ interface ScoreCardProps {
   inputs: CrsInputs;
   /** Optional engine config / cutoff override (defaults to DEFAULT_CONFIG). */
   config?: CrsEngineConfig;
+  /** Action triggered by the "Reset score" button; owned by the page so URL
+   *  state can be reset deterministically. */
+  onReset?: () => void;
 }
 
-export function ScoreCard({ inputs, config }: ScoreCardProps) {
+export function ScoreCard({ inputs, config, onReset }: ScoreCardProps) {
   const engineConfig = config ?? DEFAULT_CONFIG;
 
   // Pure, deterministic computations (fast enough to run inline each render).
@@ -200,8 +203,8 @@ export function ScoreCard({ inputs, config }: ScoreCardProps) {
   })();
 
   const handleReset = useCallback(() => {
-    // No-op placeholder for future reset action; keeps the component stateless.
-  }, []);
+    onReset?.();
+  }, [onReset]);
 
   return (
     <section

@@ -21,7 +21,7 @@ import type {
   NocTeer,
 } from '@/lib/calculator/types';
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -84,7 +84,7 @@ const EMPTY_LANGUAGE: LanguageAbility = {
   writing: CLB_MIN,
 };
 
-const DEFAULT_INPUTS: CrsInputs = {
+export const DEFAULT_INPUTS: CrsInputs = {
   age: 30,
   educationLevel: 'post-secondary',
   yearsOfEducation: 2,
@@ -420,6 +420,9 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+  /** Tracks the id of the field the user is actively editing, so a URL sync
+   *  (back/forward nav) never clobbers mid-typing input. */
+  const [focusedFieldId, setFocusedFieldId] = useState<string | null>(null);
 
   const age47Plus = inputs.age >= AGE_NOTE_THRESHOLD;
 
@@ -444,6 +447,46 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
     setInputs((prev) => ({ ...prev, jobOfferNocTeer: value }));
     setTouched((prev) => ({ ...prev, jobOfferNocTeer: true }));
   }, []);
+
+  const formRef = useRef<HTMLFormElement>(null);
+
+  // Native focusin/focusout bubble, so the form can track which field id has
+  // focus without attaching handlers to every input.
+  useEffect(() => {
+    const form = formRef.current;
+    if (!form) return;
+    const onFocusIn = (e: FocusEvent) => {
+      setFocusedFieldId((e.target as HTMLElement).id || null);
+    };
+    const onFocusOut = () => {
+      setFocusedFieldId(null);
+    };
+    form.addEventListener('focusin', onFocusIn);
+    form.addEventListener('focusout', onFocusOut);
+    return () => {
+      form.removeEventListener('focusin', onFocusIn);
+      form.removeEventListener('focusout', onFocusOut);
+    };
+  }, []);
+
+  // ---- Sync local state when URL/initialInputs change (back/forward nav) ----
+  // Preserve any field the user is actively editing so typing isn't clobbered.
+  useEffect(() => {
+    // Sync external URL/prop state into local form state. Intentionally
+    // updates state in an effect so back/forward navigation re-hydrates the
+    // form without clobbering a field the user is actively editing.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setInputs((prev) => {
+      const merged = { ...DEFAULT_INPUTS, ...initialInputs } as CrsInputs;
+      if (focusedFieldId) {
+        const current = (prev as unknown as Record<string, unknown>)[focusedFieldId];
+        if (current !== undefined) {
+          (merged as unknown as Record<string, unknown>)[focusedFieldId] = current;
+        }
+      }
+      return merged;
+    });
+  }, [initialInputs, focusedFieldId]);
 
   // ---- Validation on blur / submit ----
   const validateOnBlur = useCallback(() => {
@@ -498,6 +541,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
 
   return (
     <form
+      ref={formRef}
       onSubmit={handleSubmit}
       className="max-w-lg mx-auto space-y-6 px-4 sm:px-6"
       noValidate
@@ -708,6 +752,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
               </div>
             </div>
           )}
+        </Section>
 
         {/* Certificate of qualification */}
         <Section title="Certificate of qualification" description="Trade qualification issued by a Canadian province/territory.">
@@ -742,7 +787,6 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             onChange={(v) => setField('hasSiblingInCanada', v)}
             hint="Adds 15 CRS additional points (adaptability factor)."
           />
-        </Section>
         </Section>
 
         {/* Submit */}

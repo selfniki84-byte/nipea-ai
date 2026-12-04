@@ -18,11 +18,11 @@
 'use client';
 
 import type { CrsInputs } from '@/lib/calculator/types';
-import { InputForm } from '@/components/calculator/InputForm';
+import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 
 import React, { Suspense, useCallback, useMemo, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -51,25 +51,6 @@ const QUERY_KEYS = {
   frenchLanguageBonus: 'frenchBonus',
   maritalStatus: 'marital',
 } as const;
-
-// Local default inputs mirroring InputForm's DEFAULT_INPUTS (not exported,
-// so we duplicate here to avoid modifying InputForm.tsx).
-const LOCAL_DEFAULT_INPUTS: CrsInputs = {
-  age: 30,
-  educationLevel: 'post-secondary',
-  yearsOfEducation: 2,
-  firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
-  secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
-  canadianWorkExperienceYears: 0,
-  foreignWorkExperienceYears: 0,
-  certificateOfQualification: 'none',
-  hasValidJobOffer: false,
-  jobOfferNocTeer: undefined,
-  hasProvincialNomination: false,
-  hasSiblingInCanada: false,
-  frenchLanguageBonus: false,
-  maritalStatus: 'single',
-};
 
 // ---------------------------------------------------------------------------
 // Safe parsing helpers (never throw, never cause hydration mismatch)
@@ -144,80 +125,80 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
   return {
     age: safeNumber(
       searchParams.get(QUERY_KEYS.age),
-      LOCAL_DEFAULT_INPUTS.age,
+      DEFAULT_INPUTS.age,
       18,
       60,
     ),
     educationLevel: safeEducation(
       searchParams.get(QUERY_KEYS.educationLevel),
-      LOCAL_DEFAULT_INPUTS.educationLevel,
+      DEFAULT_INPUTS.educationLevel,
     ),
     yearsOfEducation: safeNumber(
       searchParams.get(QUERY_KEYS.yearsOfEducation),
-      LOCAL_DEFAULT_INPUTS.yearsOfEducation,
+      DEFAULT_INPUTS.yearsOfEducation,
       0,
       30,
     ),
     firstLanguage: safeLanguageAbility(
       searchParams,
       QUERY_KEYS.firstLanguageSpeaking.replace('Speaking', ''),
-      LOCAL_DEFAULT_INPUTS.firstLanguage.speaking,
+      DEFAULT_INPUTS.firstLanguage.speaking,
     ),
     secondLanguage: safeLanguageAbility(
       searchParams,
       QUERY_KEYS.secondLanguageSpeaking.replace('Speaking', ''),
-      LOCAL_DEFAULT_INPUTS.secondLanguage.speaking,
+      DEFAULT_INPUTS.secondLanguage.speaking,
     ),
     canadianWorkExperienceYears: safeNumber(
       searchParams.get(QUERY_KEYS.canadianWorkExperienceYears),
-      LOCAL_DEFAULT_INPUTS.canadianWorkExperienceYears,
+      DEFAULT_INPUTS.canadianWorkExperienceYears,
       0,
       40,
     ),
     foreignWorkExperienceYears: safeNumber(
       searchParams.get(QUERY_KEYS.foreignWorkExperienceYears),
-      LOCAL_DEFAULT_INPUTS.foreignWorkExperienceYears,
+      DEFAULT_INPUTS.foreignWorkExperienceYears,
       0,
       40,
     ),
     certificateOfQualification: safeBoolean(
       searchParams.get(QUERY_KEYS.certificateOfQualification),
-      LOCAL_DEFAULT_INPUTS.certificateOfQualification === 'provincial',
+      DEFAULT_INPUTS.certificateOfQualification === 'provincial',
     )
       ? ('provincial' as const)
       : ('none' as const),
     hasValidJobOffer: safeBoolean(
       searchParams.get(QUERY_KEYS.hasValidJobOffer),
-      LOCAL_DEFAULT_INPUTS.hasValidJobOffer,
+      DEFAULT_INPUTS.hasValidJobOffer,
     ),
     jobOfferNocTeer: safeNocTeer(searchParams.get(QUERY_KEYS.jobOfferNocTeer)),
     hasProvincialNomination: safeBoolean(
       searchParams.get(QUERY_KEYS.hasProvincialNomination),
-      LOCAL_DEFAULT_INPUTS.hasProvincialNomination,
+      DEFAULT_INPUTS.hasProvincialNomination,
     ),
     hasSiblingInCanada: safeBoolean(
       searchParams.get(QUERY_KEYS.hasSiblingInCanada),
-      LOCAL_DEFAULT_INPUTS.hasSiblingInCanada,
+      DEFAULT_INPUTS.hasSiblingInCanada,
     ),
     frenchLanguageBonus: safeBoolean(
       searchParams.get(QUERY_KEYS.frenchLanguageBonus),
-      LOCAL_DEFAULT_INPUTS.frenchLanguageBonus,
+      DEFAULT_INPUTS.frenchLanguageBonus,
     ),
     maritalStatus: safeMarital(
       searchParams.get(QUERY_KEYS.maritalStatus),
-      LOCAL_DEFAULT_INPUTS.maritalStatus,
+      DEFAULT_INPUTS.maritalStatus,
     ),
     spouse:
       searchParams.get(QUERY_KEYS.maritalStatus) === 'spouse-common-law'
         ? {
-            educationLevel: LOCAL_DEFAULT_INPUTS.spouse?.educationLevel ?? 'post-secondary',
-            firstLanguage: LOCAL_DEFAULT_INPUTS.spouse?.firstLanguage ?? {
+            educationLevel: DEFAULT_INPUTS.spouse?.educationLevel ?? 'post-secondary',
+            firstLanguage: DEFAULT_INPUTS.spouse?.firstLanguage ?? {
               speaking: 7,
               listening: 7,
               reading: 7,
               writing: 7,
             },
-            canadianWorkExperienceYears: LOCAL_DEFAULT_INPUTS.spouse?.canadianWorkExperienceYears ?? 0,
+            canadianWorkExperienceYears: DEFAULT_INPUTS.spouse?.canadianWorkExperienceYears ?? 0,
           }
         : undefined,
   };
@@ -255,25 +236,44 @@ function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
 
 function CalculatorBody() {
   const searchParams = useSearchParams();
+  const router = useRouter();
+  const pathname = usePathname();
+
+  // Stable key derived from the current URL query state; used to reset the
+  // "synced to URL" banner whenever a new URL loads (incl. back/forward nav).
+  const urlKey = useMemo(() => searchParams.toString(), [searchParams]);
 
   // Inputs derived directly from the URL (safe parsing; defaults when missing /
   // malformed). Memoized so InputForm/ScoreCard get a stable reference.
   const urlInputs = useMemo(() => parseInputsFromUrl(searchParams), [searchParams]);
 
-  const [submitted, setSubmitted] = useState(false);
+  // Tracks the URL query key at the last submit. The banner only shows while
+  // the current URL still matches that key, so navigating (incl. back/forward)
+  // to a different query state hides it automatically — no effect needed and it
+  // can never stay stuck across navigations.
+  const [submittedKey, setSubmittedKey] = useState<string | null>(null);
+  const showBanner = submittedKey !== null && submittedKey === urlKey;
 
   const handleSubmit = useCallback(
     (nextInputs: CrsInputs) => {
-      setSubmitted(true);
       const params = serializeInputsToUrl(nextInputs);
       const query = params.toString();
-      const target = query ? `${window.location.pathname}?${query}` : window.location.pathname;
-      if (typeof window !== 'undefined') {
-        window.history.pushState(null, '', target);
-      }
+      // Remember the post-submit query key so the banner shows after navigation
+      // applies the new URL, then clears on any subsequent navigation.
+      setSubmittedKey(query || null);
+      const target = query ? `${pathname}?${query}` : pathname;
+      router.replace(target, { scroll: false });
     },
-    [],
+    [pathname, router],
   );
+
+  // Deterministically reset inputs/state to defaults and clear URL query state
+  // instead of being a no-op. Replaces the URL with the bare pathname so the
+  // form/scorecard re-derive defaults on the next render.
+  const resetCalculator = useCallback(() => {
+    setSubmittedKey(null);
+    router.replace(pathname, { scroll: false });
+  }, [pathname, router]);
 
   return (
     <>
@@ -311,7 +311,7 @@ function CalculatorBody() {
             aria-label="Calculator inputs"
           >
             <InputForm initialInputs={urlInputs} onSubmit={handleSubmit} />
-            {submitted && (
+            {showBanner && (
               <div className="rounded-lg border border-green-200 dark:border-green-800/50 bg-green-50 dark:bg-green-900/10 p-3 text-sm text-green-800 dark:text-green-200">
                 Results calculated and synced to the URL. Share this link to reproduce your score.
               </div>
@@ -320,7 +320,7 @@ function CalculatorBody() {
 
           {/* Scorecard (right / bottom on mobile) */}
           <div className="lg:col-span-7">
-            <ScoreCard inputs={urlInputs} />
+            <ScoreCard inputs={urlInputs} onReset={resetCalculator} />
           </div>
         </div>
       </main>
