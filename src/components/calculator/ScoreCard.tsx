@@ -517,12 +517,12 @@ export function ScoreCard({
       className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
       aria-labelledby="scorecard-heading"
     >
-      <h2 id="scorecard-heading" className="text-xl font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
-        Your CRS Score & Eligibility
+      <h2 id="scorecard-heading" className="text-heading-lg font-bold text-foreground tracking-tight mb-1">
+        Your CRS Score &amp; Eligibility
       </h2>
 
       {/* Rule-set badge + disclaimer (page-level visibility) */}
-      <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-4">
+      <div className="mt-1 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-6">
         <span className="inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
           Rules last reviewed: {RULE_SET_LAST_REVIEWED}
         </span>
@@ -532,19 +532,19 @@ export function ScoreCard({
       </div>
 
       {/* ---- Copy / Print action (100% client-side; no server persistence) ---- */}
-      <div className="mb-4 flex flex-wrap gap-2 print:hidden">
+      <div className="mb-6 flex flex-wrap gap-3 print:hidden">
         <button
           type="button"
           onClick={handleCopy}
-          className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 shadow-sm hover:bg-zinc-100 dark:hover:bg-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
+          className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
           aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
         >
-          {copied ? 'Copied!' : 'Copy score & checklist'}
+          {copied ? 'Copied!' : 'Copy score &amp; checklist'}
         </button>
         <button
           type="button"
           onClick={handlePrint}
-          className="rounded-lg bg-blue-600 dark:bg-blue-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
+          className="rounded-lg bg-blue-600 dark:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
           aria-label="Print your CRS score, eligibility, country context, and next steps"
         >
           Print checklist
@@ -552,13 +552,13 @@ export function ScoreCard({
       </div>
 
       {/* ---- Total score ---- */}
-      <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
+      <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
-            <p className="text-xs text-zinc-500 dark:text-zinc-400 uppercase tracking-wider font-semibold">
+            <p className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
               Estimated CRS score
             </p>
-            <p className="text-5xl font-extrabold text-zinc-900 dark:text-zinc-100 tracking-tight">
+            <p className="mt-0.5 text-6xl font-black text-foreground tracking-tight">
               {total}
             </p>
           </div>
@@ -577,14 +577,14 @@ export function ScoreCard({
           <BreakdownRow label="Spouse / Common-law" value={breakdown.spouseCommonLaw} />
           <BreakdownRow label="Skill Transferability" value={breakdown.skillTransferability} max={100} />
           <BreakdownRow label="Additional Points" value={breakdown.additionalPoints} />
-          <div className="col-span-2 border-t border-zinc-200 dark:border-zinc-800 pt-2">
+          <div className="col-span-2 border-t border-zinc-200 dark:border-zinc-800 pt-2.5">
             <BreakdownRow label="Total" value={breakdown.total} />
           </div>
         </div>
       </div>
 
       {/* ---- Competitive / reference-cutoff status ---- */}
-      <div className="mb-6 rounded-lg border p-4 shadow-sm">
+      <div className="mb-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6">
         <div className="flex items-start gap-3 mb-2">
           <span
             className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold border ${scoreBand.border.replace('dark:', '')} ${scoreBand.bg} ${scoreBand.color}`}
@@ -592,10 +592,10 @@ export function ScoreCard({
             !
           </span>
           <div>
-            <p className="font-semibold text-zinc-800 dark:text-zinc-100">
+            <p className="text-sm font-bold text-foreground">
               Competitiveness vs. reference cutoff
             </p>
-            <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
               {total >= (referenceCutoff ?? 500)
                 ? `Your score of ${total} is at or above the reference cutoff (~${referenceCutoff ?? 500}), indicating a competitive profile. Draw cutoffs change every draw — verify the latest on Canada.ca.`
                 : total >= (referenceCutoff ?? 500) - 50
@@ -621,9 +621,9 @@ export function ScoreCard({
       </div>
 
       {/* ---- Eligibility flags & notes ---- */}
-      <section className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
-        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
-          Express Entry Eligibility & Notes
+      <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+        <h3 className="text-sm font-bold text-foreground mb-3 tracking-tight">
+          Express Entry Eligibility &amp; Notes
         </h3>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
@@ -685,9 +685,10 @@ export function ScoreCard({
 
       {/* ---- Country context note (non-CRS, guidance only) ---- */}
       {originCode || residenceCode ? (
-        <section className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3 flex items-center gap-1">
-            🌍 Country context (guidance only — never CRS points)
+        <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+          <h3 className="text-sm font-bold text-foreground mb-3 tracking-tight flex items-center gap-1.5">
+            <span className="text-[12px]">&#127757;</span>
+            Country context (guidance only — never CRS points)
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -728,9 +729,9 @@ export function ScoreCard({
       ) : null}
 
       {/* ---- Next Steps ---- */}
-      <section className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+      <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-sm font-bold text-foreground tracking-tight">
             Prioritized Next Steps
           </h3>
           <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
@@ -755,7 +756,7 @@ export function ScoreCard({
       </section>
 
       {/* ---- Disclaimer + badge (repeated for visibility) ---- */}
-      <div className="mt-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
+      <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
         <p className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
           {DISCLAIMER}
         </p>
@@ -771,11 +772,11 @@ export function ScoreCard({
       </div>
 
       {/* Reset action (kept separate from calculate button, far from AdSense slots) */}
-      <div className="mt-6 print:hidden">
+      <div className="mt-8 mb-4 print:hidden">
         <button
           type="button"
           onClick={handleReset}
-          className="text-xs text-zinc-500 dark:text-zinc-400 underline decoration-zinc-400/30 hover:decoration-zinc-600/60 hover:text-zinc-700 dark:hover:text-zinc-300"
+          className="text-xs font-medium text-zinc-500 dark:text-zinc-400 underline decoration-zinc-400/30 hover:decoration-zinc-600/60 hover:text-zinc-700 dark:hover:text-zinc-300"
         >
           Reset score
         </button>

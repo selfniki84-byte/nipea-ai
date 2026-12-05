@@ -80,7 +80,7 @@ export default function PrDocumentChecklistPage() {
 
         {/* Pre-ITA readiness */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Pre-ITA readiness: build your document foundation
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -89,8 +89,8 @@ export default function PrDocumentChecklistPage() {
             starts.
           </p>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               IRCC account, GCKey & portal readiness
             </h3>
             <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -121,8 +121,8 @@ export default function PrDocumentChecklistPage() {
             </p>
           </div>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Educational Credential Assessment (ECA)
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
@@ -155,8 +155,8 @@ export default function PrDocumentChecklistPage() {
             </p>
           </div>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Designated language test results (English CLB / French NCLC)
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
@@ -195,8 +195,8 @@ export default function PrDocumentChecklistPage() {
             </p>
           </div>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Work experience reference letters & proof of work
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
@@ -230,8 +230,8 @@ export default function PrDocumentChecklistPage() {
             </p>
           </div>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Spouse / common-law & PNP / LMIA supporting items
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
@@ -274,7 +274,7 @@ export default function PrDocumentChecklistPage() {
 
         {/* Post-ITA readiness */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Post-ITA readiness: finalize within 60 days
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -320,7 +320,7 @@ export default function PrDocumentChecklistPage() {
 
         {/* Preparation timeline */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Practical preparation timeline
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -390,7 +390,7 @@ export default function PrDocumentChecklistPage() {
 
         {/* Common pitfalls */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Common document pitfalls to double-check against Canada.ca
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -450,7 +450,7 @@ export default function PrDocumentChecklistPage() {
 
         {/* 2027-2029 levels plan */}
         <section className="mb-8 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-amber-900 dark:text-amber-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-amber-900 dark:text-amber-100 uppercase tracking-wider mb-3 tracking-tight">
             2027–2029 Immigration Levels Plan context
           </h2>
           <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed mb-3">
@@ -476,7 +476,7 @@ export default function PrDocumentChecklistPage() {
 
         {/* Verify section */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             Verify before you rely on these figures
           </h2>
           <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -514,7 +514,7 @@ export default function PrDocumentChecklistPage() {
 
         {/* Cross-links */}
         <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
+          <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-2 tracking-tight">
             Related guides
           </h3>
           <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">

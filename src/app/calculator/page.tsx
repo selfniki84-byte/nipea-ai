@@ -38,7 +38,7 @@ export default function CalculatorPage() {
       <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900 font-sans">
         <header className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+            <h1 className="text-heading-lg font-bold text-foreground tracking-tight">
               Canada PR Points Calculator
             </h1>
             <span className="mt-2 inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">

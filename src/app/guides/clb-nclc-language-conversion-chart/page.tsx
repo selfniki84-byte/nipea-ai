@@ -59,9 +59,9 @@ function testTable({
   note: string;
 }) {
   return (
-    <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
+    <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
-        <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+        <h3 className="text-sm font-bold text-foreground tracking-tight">
           {test}
         </h3>
         <span className="ml-auto inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2 py-0.5 text-[10px] font-semibold text-zinc-600 dark:text-zinc-400">
@@ -155,7 +155,7 @@ export default function ClbNclcConversionChartPage() {
 
         {/* Conversion tables */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Test score to CLB / NCLC conversion (CLB 4 – CLB 10+)
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
@@ -241,12 +241,12 @@ export default function ClbNclcConversionChartPage() {
 
         {/* CLB 7 / 9 / 10 unlocks */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             How CLB 7 / 9 / 10 unlock CRS points
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+              <h4 className="text-sm font-bold text-foreground tracking-tight mb-2">
                 CLB 7
               </h4>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3 leading-relaxed">
@@ -259,8 +259,8 @@ export default function ClbNclcConversionChartPage() {
                 Unlocks: FSW minimum &amp; transferability combos
               </p>
             </div>
-            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+              <h4 className="text-sm font-bold text-foreground tracking-tight mb-2">
                 CLB 9
               </h4>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3 leading-relaxed">
@@ -273,8 +273,8 @@ export default function ClbNclcConversionChartPage() {
                 Unlocks: max first-language points + transferability
               </p>
             </div>
-            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-              <h4 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+              <h4 className="text-sm font-bold text-foreground tracking-tight mb-2">
                 CLB 10+
               </h4>
               <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3 leading-relaxed">
@@ -288,8 +288,8 @@ export default function ClbNclcConversionChartPage() {
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-amber-900 dark:text-amber-100 mb-3">
+          <div className="mt-6 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-amber-900 dark:text-amber-100 mb-3 tracking-tight">
               French / Francophone bonus (CLB/NCLC 7+)
             </h3>
             <p className="text-xs text-amber-700 dark:text-amber-400 leading-relaxed mb-3">
@@ -318,7 +318,7 @@ export default function ClbNclcConversionChartPage() {
 
         {/* Related links + CTA */}
         <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-3">
+          <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-3 tracking-tight">
             Next steps &amp; related guides
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

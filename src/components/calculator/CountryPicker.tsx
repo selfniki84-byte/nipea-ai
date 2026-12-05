@@ -104,12 +104,12 @@ function GuidancePanel({
 
   return (
     <section
-      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 shadow-sm mb-4"
+      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 mb-6"
       aria-labelledby={`country-guidance-${isOrigin ? 'origin' : 'residence'}`}
     >
       <h3
         id={`country-guidance-${isOrigin ? 'origin' : 'residence'}`}
-        className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2 flex items-center gap-1"
+        className="text-sm font-bold text-foreground mb-2 tracking-tight flex items-center gap-1"
       >
         {title}
       </h3>
@@ -195,7 +195,7 @@ function GuidancePanel({
       </div>
 
       {/* Guardrail reminder — country context never awards CRS points */}
-      <div className="mt-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3 text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+      <div className="mt-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3 text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
         <span className="font-semibold text-zinc-700 dark:text-zinc-300 block mb-1">
           Country context never awards CRS points
         </span>
@@ -247,20 +247,21 @@ export function CountryPicker({
 
   return (
     <section
-      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 shadow-sm mb-6"
+      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 mb-8"
       aria-labelledby="country-picker-heading"
     >
-      <h2 id="country-picker-heading" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3 flex items-center gap-1">
-        🌍 Country of Origin & Residence Context
+      <h2 id="country-picker-heading" className="text-sm font-bold text-foreground mb-3 tracking-tight flex items-center gap-1.5">
+        <span className="text-[12px]">&#127757;</span>
+        Country of Origin &amp; Residence Context
       </h2>
 
-      <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-6 leading-relaxed">
         Your country of origin (where you studied) and country of residence
         (where you live now) shape your ECA, language-test, police-certificate,
         and inland/outland guidance. <strong>They never award CRS points.</strong>
       </p>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
         <CountrySelect
           label="Country of origin"
           value={originCode}

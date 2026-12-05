@@ -30,11 +30,12 @@ export function CountryContextBanner({
 
   return (
     <section
-      className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/50 rounded-lg p-3 sm:p-4 mb-6"
+      className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/50 rounded-lg p-3 sm:p-4 mb-8"
       aria-labelledby="country-context-banner-heading"
     >
-      <h3 id="country-context-banner-heading" className="text-xs font-semibold text-amber-900 dark:text-amber-100 mb-2 flex items-center gap-1">
-        🌍 Country context: {origin.label} → {residence.label}
+      <h3 id="country-context-banner-heading" className="text-xs font-bold text-amber-900 dark:text-amber-100 mb-2 tracking-tight flex items-center gap-1.5">
+        <span className="text-[10px]">&#127757;</span>
+        Country context: {origin.label} &rarr; {residence.label}
       </h3>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[10px] text-amber-700 dark:text-amber-300 leading-relaxed">
         <div>
@@ -46,7 +47,7 @@ export function CountryContextBanner({
           <p>{residence.inlandOutland}</p>
         </div>
       </div>
-      <div className="mt-3 flex flex-wrap gap-2">
+      <div className="mt-4 flex flex-wrap gap-2">
         <Link
           href="/guides/country-context"
           className="text-[10px] font-semibold text-amber-600 dark:text-amber-400 underline hover:text-amber-700 dark:hover:text-amber-300"

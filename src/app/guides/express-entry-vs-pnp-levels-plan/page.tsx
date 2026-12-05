@@ -83,7 +83,7 @@ export default function ExpressEntryVsPnpPage() {
 
         {/* CEC vs FSW vs FST vs PNP */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             CEC vs FSW vs FST vs PNP at a glance
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
@@ -92,8 +92,8 @@ export default function ExpressEntryVsPnpPage() {
             nomination layer on top.
           </p>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Canadian Experience Class (CEC)
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-2">
@@ -115,8 +115,8 @@ export default function ExpressEntryVsPnpPage() {
             </p>
           </div>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Federal Skilled Worker (FSW)
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-2">
@@ -136,8 +136,8 @@ export default function ExpressEntryVsPnpPage() {
             </p>
           </div>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Federal Skilled Trades (FST)
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-2">
@@ -156,8 +156,8 @@ export default function ExpressEntryVsPnpPage() {
             </p>
           </div>
 
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Provincial Nominee Programs (PNP)
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-2">
@@ -180,10 +180,10 @@ export default function ExpressEntryVsPnpPage() {
 
         {/* PNP nomination +600 CRS */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             How PNP nomination = +600 CRS points works
           </h2>
-          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm mb-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 mb-4">
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
               When a province nominates you through an Express Entry-aligned
               stream, IRCC adds a nomination bonus to your Express Entry profile:
@@ -242,10 +242,10 @@ export default function ExpressEntryVsPnpPage() {
 
         {/* 2027-2029 levels plan */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             2027–2029 Immigration Levels Plan context
           </h2>
-          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm mb-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 mb-4">
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
               Canada&apos;s 2027–2029 Immigration Levels Plan targets roughly{' '}
               <span className="font-semibold text-zinc-900 dark:text-zinc-100">
@@ -272,10 +272,10 @@ export default function ExpressEntryVsPnpPage() {
 
         {/* Express Entry category-based selection */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Express Entry category-based selection draws
           </h2>
-          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm mb-4">
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 mb-4">
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
               IRCC runs category-based Express Entry draws that target candidates
               in specific occupations or with specific language proficiency,
@@ -314,7 +314,7 @@ export default function ExpressEntryVsPnpPage() {
 
         {/* Practical scenarios */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Practical scenarios: match your profile to a pathway
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -381,7 +381,7 @@ export default function ExpressEntryVsPnpPage() {
 
         {/* Related guides + calculator — scannable cross-links, spaced away from ad slots */}
         <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-3">
+          <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-3 tracking-tight">
             Explore related guides
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -466,7 +466,7 @@ export default function ExpressEntryVsPnpPage() {
         {/* CTA */}
         <section className="mb-8">
           <div className="rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-            <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-1">
+            <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-1 tracking-tight">
               Try the calculator
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">

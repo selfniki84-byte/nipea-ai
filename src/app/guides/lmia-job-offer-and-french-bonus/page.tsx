@@ -86,7 +86,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         {/* Late-2026 job-offer / LMIA validation nuances */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Late-2026 job-offer / LMIA validation nuances
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -98,8 +98,8 @@ export default function LmiaJobOfferFrenchBonusPage() {
             reinforces that IRCC scrutinizes whether an offer is real, ongoing,
             and in a skilled NOC TEER before awarding points.
           </p>
-          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               What an offer typically needs to count
             </h3>
             <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -130,7 +130,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         {/* NOC TEER point structure */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             NOC TEER point structure (Additional Points)
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -198,7 +198,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         {/* French-language bonus mechanics */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Francophone / French-language bonus mechanics
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -211,8 +211,8 @@ export default function LmiaJobOfferFrenchBonusPage() {
             </span>
             .
           </p>
-          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm mb-4">
-            <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3">
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 mb-4">
+            <h3 className="text-sm font-bold text-foreground tracking-tight mb-3">
               Simplified French bonus thresholds
             </h3>
             <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800 mb-3">
@@ -262,7 +262,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
             </p>
           </div>
           <div className="rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 p-4 sm:p-6">
-            <h3 className="text-sm font-semibold text-amber-900 dark:text-amber-100 mb-2">
+            <h3 className="text-sm font-bold text-amber-900 dark:text-amber-100 mb-2 tracking-tight">
               Francophone draws and pathway context
             </h3>
             <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed mb-3">
@@ -282,7 +282,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         {/* Practical comparison & examples */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Practical comparison: job offer + French proficiency together
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -376,7 +376,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         {/* Cross-links */}
         <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
+          <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-2 tracking-tight">
             Related guides
           </h3>
           <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
@@ -447,7 +447,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         {/* 2027-2029 levels plan */}
         <section className="mb-8 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-amber-900 dark:text-amber-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-amber-900 dark:text-amber-100 uppercase tracking-wider mb-3 tracking-tight">
             2027–2029 Immigration Levels Plan context
           </h2>
           <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed mb-3">
@@ -470,7 +470,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         {/* Canada.ca reminders */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             Verify before you rely on these figures
           </h2>
           <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
@@ -505,7 +505,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
         {/* CTA */}
         <section className="mb-8">
           <div className="rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-            <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-1">
+            <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-1 tracking-tight">
               Try the calculator
             </h3>
             <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">

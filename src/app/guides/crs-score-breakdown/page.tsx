@@ -89,14 +89,14 @@ export default function CrsScoreBreakdownPage() {
 
         {/* Four blocks */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             The four CRS point blocks
           </h2>
 
           {/* Core / Human Capital */}
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
             <div className="flex items-center gap-2 mb-3">
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h3 className="text-sm font-bold text-foreground tracking-tight">
                 Core / Human Capital
               </h3>
               <span className="ml-auto inline-flex items-center gap-1 rounded-lg border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 px-2 py-0.5 text-[10px] font-semibold text-blue-700 dark:text-blue-400">
@@ -189,9 +189,9 @@ export default function CrsScoreBreakdownPage() {
           </div>
 
           {/* Spouse / Common-law */}
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
             <div className="flex items-center gap-2 mb-3">
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h3 className="text-sm font-bold text-foreground tracking-tight">
                 Spouse / Common-law
               </h3>
             </div>
@@ -257,9 +257,9 @@ export default function CrsScoreBreakdownPage() {
           </div>
 
           {/* Skill Transferability */}
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
             <div className="flex items-center gap-2 mb-3">
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h3 className="text-sm font-bold text-foreground tracking-tight">
                 Skill Transferability
               </h3>
             </div>
@@ -330,9 +330,9 @@ export default function CrsScoreBreakdownPage() {
           </div>
 
           {/* Additional Points */}
-          <div className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
+          <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
             <div className="flex items-center gap-2 mb-3">
-              <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+              <h3 className="text-sm font-bold text-foreground tracking-tight">
                 Additional Points
               </h3>
             </div>
@@ -412,7 +412,7 @@ export default function CrsScoreBreakdownPage() {
 
         {/* How to boost */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Practical ways to boost your CRS score
           </h2>
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
@@ -478,7 +478,7 @@ export default function CrsScoreBreakdownPage() {
 
         {/* Related guides + calculator — scannable cross-links, spaced away from ad slots */}
         <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-3">
+          <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-3 tracking-tight">
             Explore related guides
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -557,7 +557,7 @@ export default function CrsScoreBreakdownPage() {
 
         {/* 2027-2029 levels plan */}
         <section className="mb-8 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 p-4 sm:p-6">
-          <h2 className="text-sm font-semibold text-amber-900 dark:text-amber-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-amber-900 dark:text-amber-100 uppercase tracking-wider mb-3 tracking-tight">
             2027–2029 Immigration Levels Plan context
           </h2>
           <p className="text-xs text-amber-700 dark:text-amber-300 leading-relaxed mb-3">
@@ -580,7 +580,7 @@ export default function CrsScoreBreakdownPage() {
 
         {/* Canada.ca reminders */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             Verify before you rely on these figures
           </h2>
           <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">

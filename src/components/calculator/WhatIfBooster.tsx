@@ -126,37 +126,38 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
 
   return (
     <section
-      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 shadow-sm mb-6"
+      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 mb-8"
       aria-labelledby="whatif-heading"
     >
-      <h2 id="whatif-heading" className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3 flex items-center gap-1">
-        🔮 What-If Score Boosters
+      <h2 id="whatif-heading" className="text-sm font-bold text-foreground mb-3 tracking-tight flex items-center gap-1.5">
+        <span className="text-[12px]">&#128640;</span>
+        What-If Score Boosters
       </h2>
 
-      <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+      <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-6 leading-relaxed">
         Toggle hypothetical changes to see how they move your estimated CRS
         total. <strong>This is a read-only view — your real inputs and URL-synced
         score are not changed.</strong>
       </p>
 
       {/* Base vs projected score */}
-      <div className="mb-4 grid grid-cols-1 sm:grid-cols-2 gap-3">
-        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
+      <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
             Current score (real inputs)
           </p>
-          <p className="text-2xl font-extrabold text-zinc-900 dark:text-zinc-100">
+          <p className="text-3xl font-black text-foreground tracking-tight">
             {baseResult.total}
           </p>
         </div>
-        <div className="rounded-lg border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
+        <div className="rounded-lg border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4">
+          <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
             Projected score (with boosters)
           </p>
-          <p className="text-2xl font-extrabold text-blue-700 dark:text-blue-300">
+          <p className="text-3xl font-black text-blue-700 dark:text-blue-300 tracking-tight">
             {boostedResult.total}
           </p>
-          <p className="text-[10px] font-semibold mt-1">
+          <p className="mt-1.5 text-[10px] font-bold">
             {delta > 0 ? `+${delta}` : delta === 0 ? '±0' : delta}
           </p>
         </div>
@@ -174,14 +175,14 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
               type="button"
               onClick={() => toggleBooster(def.id)}
               aria-pressed={active}
-              className={`w-full flex items-start gap-3 rounded-lg border p-3 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1
+              className={`w-full flex items-start gap-3.5 rounded-lg border p-3 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1
                 ${active
                   ? 'border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20'
                   : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
             >
               <div className="flex-1">
-                <div className="flex items-center justify-between mb-1">
-                  <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-xs font-bold text-foreground">
                     {def.label}
                   </span>
                   <span className="text-[10px] font-bold">
@@ -211,14 +212,14 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
         <button
           type="button"
           onClick={resetAll}
-          className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 underline decoration-zinc-400/30 hover:decoration-zinc-600/60 hover:text-zinc-700 dark:hover:text-zinc-300"
+          className="mt-4 text-xs text-zinc-500 dark:text-zinc-400 underline decoration-zinc-400/30 hover:decoration-zinc-600/60 hover:text-zinc-700 dark:hover:text-zinc-300"
         >
           Clear all boosters
         </button>
       )}
 
       {/* Guardrail + estimate note */}
-      <div className="mt-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3 text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+      <div className="mt-6 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3 text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
         <span className="font-semibold text-zinc-700 dark:text-zinc-300 block mb-1">
           What-If boosters are estimates only
         </span>

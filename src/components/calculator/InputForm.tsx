@@ -223,12 +223,14 @@ interface SectionProps {
 
 function Section({ title, description, children }: SectionProps) {
   return (
-    <section className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
+    <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
       <div className="flex items-center gap-2 mb-3">
-        <h2 className="text-sm font-semibold text-zinc-800 dark:text-zinc-100">{title}</h2>
+        <h2 className="text-sm font-bold text-foreground tracking-tight">{title}</h2>
       </div>
       {description && (
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">{description}</p>
+        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 mb-3 leading-relaxed">
+          {description}
+        </p>
       )}
       <div className="space-y-3">{children}</div>
     </section>
@@ -246,7 +248,7 @@ function FieldLabel({ htmlFor, label, hint, required }: FieldLabelProps) {
   return (
     <label
       htmlFor={htmlFor}
-      className="block text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1"
+      className="block text-xs font-medium text-foreground mb-1"
     >
       {label}
       {required && <span className="ml-1 text-red-600 dark:text-red-400">*</span>}
@@ -627,11 +629,11 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
     <form
       ref={formRef}
       onSubmit={handleSubmit}
-      className="max-w-lg mx-auto space-y-6 px-4 sm:px-6"
+      className="max-w-lg mx-auto space-y-8 px-4 sm:px-6"
       noValidate
     >
       {/* Header / disclaimer (kept away from inputs & buttons for AdSense safety) */}
-      <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3 text-xs text-amber-800 dark:text-amber-200">
+      <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3 text-xs text-amber-800 dark:text-amber-200 mb-2">
         {DISCLAIMER}
       </div>
 
@@ -925,7 +927,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
         </p>
 
         {/* Submit */}
-        <div className="pt-2">
+        <div className="pt-4">
           <button
             type="submit"
             disabled={submitting || hasAnyError(errors)}
@@ -934,14 +936,14 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             {submitting ? 'Calculating…' : 'Calculate CRS Score'}
           </button>
           {hasAnyError(errors) && (
-            <p className="mt-2 text-xs text-red-600 dark:text-red-400">
+            <p className="mt-3 text-xs text-red-600 dark:text-red-400 font-medium">
               Please fix the highlighted fields before calculating.
             </p>
           )}
         </div>
 
         {/* Footer disclaimer (kept away from inputs & buttons for AdSense safety) */}
-        <div className="mt-4 bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-xs text-zinc-500 dark:text-zinc-400">
+        <div className="mt-6 bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
           Rule set last reviewed: {RULE_SET_LAST_REVIEWED}. Dynamic draw cutoffs, occupation lists,
           LMIA validity, and provincial rules are estimates — verify on Canada.ca.
         </div>

@@ -83,23 +83,23 @@ export function GuideHeader({ title, subtitle, className }: GuideHeaderProps) {
     <header className={`bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 ${className ?? ''}`}>
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
         {subtitle ? (
-          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-            <div>
-              <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+          <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+            <div className="flex-1">
+              <h1 className="text-heading-xl font-bold text-foreground tracking-tight sm:text-heading-base">
                 {title}
               </h1>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
+              <p className="mt-1.5 text-body-sm text-muted-foreground leading-relaxed">
                 {subtitle}
               </p>
             </div>
-            <div className="flex flex-col sm:flex-row gap-2">
+            <div className="flex flex-col sm:flex-row gap-2 mt-2 sm:mt-0">
               <GuideBadge />
               <GuideDisclaimer />
             </div>
           </div>
         ) : (
           <>
-            <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
+            <h1 className="text-heading-xl font-bold text-foreground tracking-tight sm:text-heading-base">
               {title}
             </h1>
             <div className="mt-2 flex flex-col sm:flex-row gap-2">
@@ -146,19 +146,26 @@ export function CanadaCaReminder({ topic }: CanadaCaReminderProps) {
 export function CalculatorCta() {
   return (
     <div className="rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-      <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-1">
-        Estimate your CRS score
-      </h3>
-      <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
-        Plug your details into the calculator for an instant Core / Spouse /
-        Transferability / Additional breakdown and prioritized next steps.
-      </p>
-      <Link
-        href="/calculator"
-        className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 dark:bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
-      >
-        Open calculator <span aria-hidden="true">&#8594;</span>
-      </Link>
+      <div className="flex items-start gap-3">
+        <span className="flex-shrink-0 w-7 h-7 rounded-lg bg-blue-600 dark:bg-blue-500 flex items-center justify-center text-[10px] font-bold text-white">
+          &#8594;
+        </span>
+        <div className="flex-1">
+          <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-1 tracking-tight">
+            Estimate your CRS score
+          </h3>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3 leading-relaxed">
+            Plug your details into the calculator for an instant Core / Spouse /
+            Transferability / Additional breakdown and prioritized next steps.
+          </p>
+          <Link
+            href="/calculator"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 dark:bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+          >
+            Open calculator <span aria-hidden="true">&#8594;</span>
+          </Link>
+        </div>
+      </div>
     </div>
   );
 }
@@ -244,18 +251,20 @@ export function SiteNav({ activeHref, className }: SiteNavProps) {
       className={`bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 ${className ?? ''}`}
     >
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 px-3 py-2">
-          Explore the site
-        </p>
-        <div className="flex flex-wrap gap-1 px-3 pb-3">
-          {SITE_LINKS.map(({ href, label }) => (
-            <SiteNavItem
-              key={href}
-              href={href}
-              label={label}
-              active={activeHref === href}
-            />
-          ))}
+        <div className="flex items-center gap-3 px-3 py-3">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 shrink-0">
+            Explore the site
+          </p>
+          <div className="flex flex-wrap gap-1 flex-1 min-w-0">
+            {SITE_LINKS.map(({ href, label }) => (
+              <SiteNavItem
+                key={href}
+                href={href}
+                label={label}
+                active={activeHref === href}
+              />
+            ))}
+          </div>
         </div>
       </div>
     </nav>

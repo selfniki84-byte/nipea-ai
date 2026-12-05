@@ -153,7 +153,7 @@ export default function CountryContextPage() {
 
         {/* Country cards */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
             Country-specific guidance
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
@@ -165,9 +165,9 @@ export default function CountryContextPage() {
             {TOP_COUNTRIES.map((country) => (
               <div
                 key={country.code}
-                className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 shadow-sm flex flex-col"
+                className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 flex flex-col"
               >
-                <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-1">
+                <h3 className="text-sm font-bold text-foreground mb-1 tracking-tight">
                   {country.label}
                 </h3>
                 <div className="mb-3 flex-1">
@@ -212,8 +212,8 @@ export default function CountryContextPage() {
         </section>
 
         {/* Origin vs residence distinction */}
-        <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+        <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             Origin vs. residence: what each one affects
           </h2>
           <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800 mb-4">
@@ -304,7 +304,7 @@ export default function CountryContextPage() {
 
         {/* India CGPA / percentage vs ECA credential tier */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             India: CGPA / percentage vs ECA credential tier (illustrative)
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3 leading-relaxed">
@@ -400,7 +400,7 @@ export default function CountryContextPage() {
 
         {/* Quick country checklists */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             Quick checklists by country
           </h2>
           <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
@@ -439,9 +439,9 @@ export default function CountryContextPage() {
               return (
                 <div
                   key={country.code}
-                  className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 shadow-sm flex flex-col"
+                  className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 flex flex-col"
                 >
-                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+                  <h3 className="text-sm font-bold text-foreground mb-2 tracking-tight">
                     {country.label}
                   </h3>
                   <ul className="flex-1 list-disc list-inside space-y-1.5 text-[10px] text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3">
@@ -460,7 +460,7 @@ export default function CountryContextPage() {
 
         {/* Common pitfalls */}
         <section className="mb-8">
-          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
             Common country-context pitfalls to verify on Canada.ca
           </h2>
           <ul className="list-disc list-inside space-y-1.5 text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">

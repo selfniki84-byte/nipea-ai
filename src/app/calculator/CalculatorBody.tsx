@@ -444,23 +444,25 @@ function CalculatorBody() {
         />
 
         {/* Quick presets: apply a sample profile via the existing URL state. */}
-        <section className="mb-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
-          <h2 className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 mb-3">
-            Quick presets
-          </h2>
-          <div className="flex flex-wrap gap-2">
+        <section className="mb-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6">
+          <div className="flex items-center gap-2 mb-4">
+            <h2 className="text-xs font-bold text-foreground uppercase tracking-wider">
+              Quick presets
+            </h2>
+          </div>
+          <div className="flex flex-wrap gap-3">
             {QUICK_PRESETS.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
                 onClick={() => applyPreset(preset.inputs)}
-                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800/50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+                className="px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800/50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
               >
                 {preset.label}
               </button>
             ))}
           </div>
-          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+          <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
             Applies a sample profile and syncs it to the URL (shareable link).
             Country of origin/residence stay client-side only and are never
             written to the URL.
@@ -471,7 +473,7 @@ function CalculatorBody() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Input form (left / top on mobile) */}
           <div
-            className="lg:col-span-5 space-y-6"
+            className="lg:col-span-5 space-y-8"
             aria-label="Calculator inputs"
           >
             <InputForm initialInputs={urlInputs} onSubmit={handleSubmit} />
@@ -483,7 +485,7 @@ function CalculatorBody() {
           </div>
 
           {/* Scorecard + What-If boosters (right / bottom on mobile) */}
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-8">
             <ScoreCard
               inputs={urlInputs}
               onReset={resetCalculator}
