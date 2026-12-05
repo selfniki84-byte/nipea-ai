@@ -1,0 +1,17 @@
+# Google AdSense ads.txt — Canada PR Points & Pathways Calculator
+#
+# PLACEHOLDER TEMPLATE. No live AdSense publisher ID is configured yet.
+#
+# Before launch, replace the example publisher ID below with your REAL AdSense
+# publisher ID from your Google AdSense account (Sites > Ads.txt).
+#
+# NEVER invent a fake publisher ID. NEVER read or hard-code values from .env*.
+#
+# Ads.txt format (one line per authorized seller):
+#   <advertising_domain>, <publisher_id>, <relationship>, <certification_authority_id>
+#
+# Example (COMMENTED OUT — do not use pub-0000000000000000; it is not real):
+# google.com, pub-0000000000000000, DIRECT, f08c47fec0942fa0
+#
+# Until a real publisher ID is set, this file intentionally contains no active
+# entries so it does not misrepresent authorization for any seller.

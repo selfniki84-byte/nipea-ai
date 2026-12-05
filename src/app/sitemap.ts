@@ -1,24 +1,26 @@
 /**
  * @fileoverview Sitemap route for the Canada PR Points & Pathways Calculator.
  *
- * Generated at build time (force-static) so it works with static export /
- * prerendering. Lists /calculator and all four /guides/... SEO routes.
+ * Generated at build time (static by default in Next.js 15+) so it works with
+ * static export / prerendering. Lists /calculator and all six /guides/... SEO
+ * routes (seven URLs in total).
  *
- * Base URL: NEXT_PUBLIC_SITE_URL env var with a safe placeholder fallback.
- * No secrets, no personal data.
+ * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) with a safe
+ * example.com placeholder fallback. No secrets, no personal data.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
 import type { MetadataRoute } from 'next';
 
+import { getSiteUrl } from '@/lib/site-url';
+
 // Metadata routes (sitemap/robots) are static by default in Next.js 15+ when
 // they don't read request APIs, so they prerender at build time without
 // `export const dynamic = 'force-static'`. That config is incompatible with
 // `nextConfig.cacheComponents: true` in this project.
 
-const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://canadapr-calculator.example.com';
+const SITE_URL = getSiteUrl();
 
 const ROUTES = [
   { path: '/calculator', priority: 1 },

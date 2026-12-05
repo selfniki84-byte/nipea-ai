@@ -18,6 +18,7 @@
 
 import type { Metadata } from 'next';
 
+import { getSiteUrl } from '@/lib/site-url';
 import {
   AdSlot,
   CalculatorCta,
@@ -28,6 +29,8 @@ import {
   SiteNav,
 } from '@/components/guides/GuideShell';
 
+const SITE_URL = getSiteUrl();
+
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
@@ -37,6 +40,17 @@ export const metadata: Metadata = {
     'LMIA / Job Offer and French-Language Bonus — CRS Points for Canada PR',
   description:
     'Learn how a valid LMIA-backed job offer and French-language proficiency add CRS points under Express Entry. Covers NOC TEER point structure (TEER 0 = 200 pts, other eligible TEER = 50 pts), French bonus up to 50 points, CLB/NCLC thresholds, and 2027–2029 Immigration Levels Plan context. Verify official rules on Canada.ca. Not legal advice.',
+  alternates: {
+    canonical: `${SITE_URL}/guides/lmia-job-offer-and-french-bonus`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/guides/lmia-job-offer-and-french-bonus`,
+    title:
+      'LMIA / Job Offer and French-Language Bonus — CRS Points for Canada PR',
+    description:
+      'Learn how a valid LMIA-backed job offer and French-language proficiency add CRS points under Express Entry. Covers NOC TEER point structure (TEER 0 = 200 pts, other eligible TEER = 50 pts), French bonus up to 50 points, CLB/NCLC thresholds, and 2027–2029 Immigration Levels Plan context. Verify official rules on Canada.ca. Not legal advice.',
+  },
 };
 
 // ---------------------------------------------------------------------------

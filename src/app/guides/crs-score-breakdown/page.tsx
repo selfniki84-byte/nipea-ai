@@ -17,6 +17,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { getSiteUrl } from '@/lib/site-url';
 import {
   AdSlot,
   CalculatorCta,
@@ -28,6 +29,8 @@ import {
   SiteNav,
 } from '@/components/guides/GuideShell';
 
+const SITE_URL = getSiteUrl();
+
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
@@ -37,6 +40,17 @@ export const metadata: Metadata = {
     'Canada CRS Score Breakdown — Core, Spouse, Transferability & Additional Points',
   description:
     'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes practical ways to boost your score and 2027–2029 Immigration Levels Plan context (~380,000 annual PR target). Verify official rules on Canada.ca. Not legal advice.',
+  alternates: {
+    canonical: `${SITE_URL}/guides/crs-score-breakdown`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/guides/crs-score-breakdown`,
+    title:
+      'Canada CRS Score Breakdown — Core, Spouse, Transferability & Additional Points',
+    description:
+      'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes practical ways to boost your score and 2027–2029 Immigration Levels Plan context (~380,000 annual PR target). Verify official rules on Canada.ca. Not legal advice.',
+  },
 };
 
 // ---------------------------------------------------------------------------

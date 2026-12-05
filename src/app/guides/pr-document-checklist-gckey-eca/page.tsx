@@ -19,6 +19,7 @@
 
 import type { Metadata } from 'next';
 
+import { getSiteUrl } from '@/lib/site-url';
 import {
   AdSlot,
   CalculatorCta,
@@ -29,6 +30,8 @@ import {
   SiteNav,
 } from '@/components/guides/GuideShell';
 
+const SITE_URL = getSiteUrl();
+
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
@@ -38,6 +41,17 @@ export const metadata: Metadata = {
     'Canada PR Document Checklist — GCKey, IRCC Portal, ECA & Language Tests',
   description:
     'Prepare your Canada PR document checklist before and after an ITA: IRCC account / GCKey setup, Educational Credential Assessment (ECA), designated language test results (CLB/NCLC), work experience reference letters, and spouse / PNP / LMIA supporting items. Includes practical timeline, common pitfalls, and 2027–2029 Immigration Levels Plan context. Verify official rules on Canada.ca. Not legal advice.',
+  alternates: {
+    canonical: `${SITE_URL}/guides/pr-document-checklist-gckey-eca`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/guides/pr-document-checklist-gckey-eca`,
+    title:
+      'Canada PR Document Checklist — GCKey, IRCC Portal, ECA & Language Tests',
+    description:
+      'Prepare your Canada PR document checklist before and after an ITA: IRCC account / GCKey setup, Educational Credential Assessment (ECA), designated language test results (CLB/NCLC), work experience reference letters, and spouse / PNP / LMIA supporting items. Includes practical timeline, common pitfalls, and 2027–2029 Immigration Levels Plan context. Verify official rules on Canada.ca. Not legal advice.',
+  },
 };
 
 // ---------------------------------------------------------------------------

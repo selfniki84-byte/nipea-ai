@@ -17,6 +17,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { getSiteUrl } from '@/lib/site-url';
 import {
   AdSlot,
   CalculatorCta,
@@ -28,6 +29,8 @@ import {
   SiteNav,
 } from '@/components/guides/GuideShell';
 
+const SITE_URL = getSiteUrl();
+
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
@@ -37,6 +40,17 @@ export const metadata: Metadata = {
     'Express Entry vs PNP vs 2027–2029 Immigration Levels Plan — Canada PR Pathways',
   description:
     'Compare CEC, FSW, FST, and Provincial Nominee Programs for Canada PR. Learn how PNP nomination = +600 CRS points, how provincial stream checks work, and how the 2027–2029 Immigration Levels Plan (~380,000 annual PR target, regional/PNP/Francophone emphasis) affects your pathway. Not legal advice — verify on Canada.ca.',
+  alternates: {
+    canonical: `${SITE_URL}/guides/express-entry-vs-pnp-levels-plan`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/guides/express-entry-vs-pnp-levels-plan`,
+    title:
+      'Express Entry vs PNP vs 2027–2029 Immigration Levels Plan — Canada PR Pathways',
+    description:
+      'Compare CEC, FSW, FST, and Provincial Nominee Programs for Canada PR. Learn how PNP nomination = +600 CRS points, how provincial stream checks work, and how the 2027–2029 Immigration Levels Plan (~380,000 annual PR target, regional/PNP/Francophone emphasis) affects your pathway. Not legal advice — verify on Canada.ca.',
+  },
 };
 
 // ---------------------------------------------------------------------------

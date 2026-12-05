@@ -21,6 +21,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { getSiteUrl } from '@/lib/site-url';
 import {
   AdSlot,
   CalculatorCta,
@@ -32,6 +33,8 @@ import {
   SiteNav,
 } from '@/components/guides/GuideShell';
 import { TOP_COUNTRIES } from '@/data/country-context';
+
+const SITE_URL = getSiteUrl();
 
 // Quick scannable pre-application checks per top origin country.
 // Document / pathway reminders only — country context never awards CRS points.
@@ -101,6 +104,17 @@ export const metadata: Metadata = {
     'Country of Origin & Residence Context — Canada PR Credential & Document Guidance',
   description:
     'Understand how your country of origin and country of residence affect Educational Credential Assessment (ECA), language-test options, police certificates, and inland vs. outland Canada PR applications. Country context guides pathways and documents — it never awards CRS points. Verify official rules on Canada.ca. Not legal advice.',
+  alternates: {
+    canonical: `${SITE_URL}/guides/country-context`,
+  },
+  openGraph: {
+    type: 'website',
+    url: `${SITE_URL}/guides/country-context`,
+    title:
+      'Country of Origin & Residence Context — Canada PR Credential & Document Guidance',
+    description:
+      'Understand how your country of origin and country of residence affect Educational Credential Assessment (ECA), language-test options, police certificates, and inland vs. outland Canada PR applications. Country context guides pathways and documents — it never awards CRS points. Verify official rules on Canada.ca. Not legal advice.',
+  },
 };
 
 // ---------------------------------------------------------------------------
