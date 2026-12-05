@@ -20,7 +20,9 @@ import type { CrsEngineConfig, CrsInputs } from '@/lib/calculator/types';
 import { computeCrs, DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
 import { evaluateExpressEntryEligibility } from '@/lib/calculator/eligibility';
 import { generateNextSteps, type NextStep } from '@/lib/calculator/next-steps';
+import { getOriginContext, getResidenceContext } from '@/data/country-context';
 
+import Link from 'next/link';
 import React, { useCallback } from 'react';
 
 // ---------------------------------------------------------------------------
@@ -133,11 +135,49 @@ function Note({ title, body, variant = 'info' }: NoteProps) {
   );
 }
 
+// Map next-step categories to contextual guide links (directional internal links).
+const NEXT_STEP_GUIDE_LINKS: Record<string, { label: string; href: string }> = {
+  eligibility: {
+    label: 'Express Entry vs PNP pathways',
+    href: '/guides/express-entry-vs-pnp-levels-plan',
+  },
+  'crs-score': {
+    label: 'CRS score breakdown',
+    href: '/guides/crs-score-breakdown',
+  },
+  language: {
+    label: 'LMIA / job offer & French bonus',
+    href: '/guides/lmia-job-offer-and-french-bonus',
+  },
+  'job-offer': {
+    label: 'LMIA / job offer & French bonus',
+    href: '/guides/lmia-job-offer-and-french-bonus',
+  },
+  pathways: {
+    label: 'Express Entry vs PNP pathways',
+    href: '/guides/express-entry-vs-pnp-levels-plan',
+  },
+  documents: {
+    label: 'PR document checklist (GCKey, ECA)',
+    href: '/guides/pr-document-checklist-gckey-eca',
+  },
+  'edge-case': {
+    label: 'Country context guide',
+    href: '/guides/country-context',
+  },
+  general: {
+    label: 'CRS score breakdown',
+    href: '/guides/crs-score-breakdown',
+  },
+} as const;
+
 interface NextStepItemProps {
   step: NextStep;
 }
 
 function NextStepItem({ step }: NextStepItemProps) {
+  const guideLink = NEXT_STEP_GUIDE_LINKS[step.category];
+
   return (
     <div
       key={step.title}
@@ -158,6 +198,14 @@ function NextStepItem({ step }: NextStepItemProps) {
         <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mt-0.5 block">
           {step.category}
         </span>
+        {guideLink && (
+          <Link
+            href={guideLink.href}
+            className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 underline decoration-blue-400/30 hover:decoration-blue-600/60 mt-0.5 block"
+          >
+            Learn more: {guideLink.label} →
+          </Link>
+        )}
       </div>
     </div>
   );
@@ -175,9 +223,19 @@ interface ScoreCardProps {
   /** Action triggered by the "Reset score" button; owned by the page so URL
    *  state can be reset deterministically. */
   onReset?: () => void;
+  /** Optional country of origin code (client-side only; context/guidance never CRS points). */
+  originCode?: string;
+  /** Optional country of residence code (client-side only; context/guidance never CRS points). */
+  residenceCode?: string;
 }
 
-export function ScoreCard({ inputs, config, onReset }: ScoreCardProps) {
+export function ScoreCard({
+  inputs,
+  config,
+  onReset,
+  originCode,
+  residenceCode,
+}: ScoreCardProps) {
   const engineConfig = config ?? DEFAULT_CONFIG;
 
   // Pure, deterministic computations (fast enough to run inline each render).
@@ -356,6 +414,50 @@ export function ScoreCard({ inputs, config, onReset }: ScoreCardProps) {
           )}
         </div>
       </section>
+
+      {/* ---- Country context note (non-CRS, guidance only) ---- */}
+      {originCode || residenceCode ? (
+        <section className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">
+          <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-3 flex items-center gap-1">
+            🌍 Country context (guidance only — never CRS points)
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
+                Country of origin
+              </p>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-2">
+                {getOriginContext(originCode ?? 'OTHER').credentialContext}
+              </p>
+              <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                {getOriginContext(originCode ?? 'OTHER').usesCgpaOrPercentage
+                  ? 'Uses CGPA/percentage grading — IRCC uses ECA-verified credential level, not CGPA conversion.'
+                  : 'Uses non-CGPA grading — IRCC uses ECA-verified credential level.'}
+              </p>
+            </div>
+            <div>
+              <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
+                Country of residence
+              </p>
+              <p className="text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed mb-2">
+                {getResidenceContext(residenceCode ?? 'OTHER').inlandOutland}
+              </p>
+              <p className="text-[10px] text-zinc-500 dark:text-zinc-400 font-medium">
+                {getResidenceContext(residenceCode ?? 'OTHER').languageTests.join('; ')}
+              </p>
+            </div>
+          </div>
+          <div className="mt-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-3 text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            <span className="font-semibold text-zinc-700 dark:text-zinc-300 block mb-1">
+              Country context never awards CRS points
+            </span>
+            Origin and residence context shape document, language-test,
+            police-certificate, and inland/outland guidance only. IRCC awards
+            CRS education points for the ECA-verified credential level — never
+            for country of origin or residence.
+          </div>
+        </section>
+      ) : null}
 
       {/* ---- Next Steps ---- */}
       <section className="mb-6 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6 shadow-sm">

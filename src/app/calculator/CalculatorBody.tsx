@@ -14,6 +14,9 @@ import type { CrsInputs } from '@/lib/calculator/types';
 import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 import { SiteNav } from '@/components/guides/GuideShell';
+import { CountryPicker } from '@/components/calculator/CountryPicker';
+import { WhatIfBooster } from '@/components/calculator/WhatIfBooster';
+import { CountryContextBanner } from './CountryContextBanner';
 
 import { useCallback, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -286,6 +289,11 @@ function CalculatorBody() {
   const [submittedKey, setSubmittedKey] = useState<string | null>(null);
   const showBanner = submittedKey !== null && submittedKey === urlKey;
 
+  // Country of origin / residence are client-side only (never URL-synced,
+  // never logged or stored server-side). Default to OTHER fallback.
+  const [originCode, setOriginCode] = useState<string>('OTHER');
+  const [residenceCode, setResidenceCode] = useState<string>('OTHER');
+
   const handleSubmit = useCallback(
     (nextInputs: CrsInputs) => {
       const params = serializeInputsToUrl(nextInputs);
@@ -336,6 +344,17 @@ function CalculatorBody() {
       <SiteNav activeHref="/calculator" />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {/* Lightweight country-context callout (client-side only; never URL-synced). */}
+        <CountryContextBanner originCode={originCode} residenceCode={residenceCode} />
+
+        {/* Country picker: origin + residence dropdowns + context guidance panels. */}
+        <CountryPicker
+          originCode={originCode}
+          onOriginChange={setOriginCode}
+          residenceCode={residenceCode}
+          onResidenceChange={setResidenceCode}
+        />
+
         {/* Mobile-first: stack form on top, scorecard below. On sm+ they sit side-by-side. */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
           {/* Input form (left / top on mobile) */}
@@ -351,9 +370,15 @@ function CalculatorBody() {
             )}
           </div>
 
-          {/* Scorecard (right / bottom on mobile) */}
-          <div className="lg:col-span-7">
-            <ScoreCard inputs={urlInputs} onReset={resetCalculator} />
+          {/* Scorecard + What-If boosters (right / bottom on mobile) */}
+          <div className="lg:col-span-7 space-y-6">
+            <ScoreCard
+              inputs={urlInputs}
+              onReset={resetCalculator}
+              originCode={originCode}
+              residenceCode={residenceCode}
+            />
+            <WhatIfBooster inputs={urlInputs} />
           </div>
         </div>
       </main>

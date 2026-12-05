@@ -469,6 +469,7 @@ export const TOP_COUNTRIES: CountryContextBlock[] = [
 
 /** Lookup country context block by ISO-3166 alpha-2 code (defaults to OTHER). */
 export function getCountryContext(code: string): CountryContextBlock {
+  if (!code) return COUNTRY_CONTEXT.OTHER;
   return COUNTRY_CONTEXT[code.toUpperCase()] ?? COUNTRY_CONTEXT.OTHER;
 }
 
