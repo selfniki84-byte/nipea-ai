@@ -162,3 +162,94 @@ export function CalculatorCta() {
     </div>
   );
 }
+
+// ---------------------------------------------------------------------------
+// Site-wide navigation: unobtrusive cross-links between the calculator and
+// all four SEO guide pages. Kept away from ad slots (min-h-[90px]) and form
+// controls. Pure server component — no hooks, no client state.
+// ---------------------------------------------------------------------------
+
+interface SiteNavItemProps {
+  /** Link destination. */
+  href: string;
+  /** Visible link text. */
+  label: string;
+  /** When true, visually marks this link as the current page. */
+  active?: boolean;
+}
+
+function SiteNavItem({ href, label, active = false }: SiteNavItemProps) {
+  return (
+    <Link
+      href={href}
+      aria-current={active ? 'page' : undefined}
+      className={`
+        text-xs font-medium rounded-lg px-3 py-1.5 transition-colors
+        ${active
+          ? 'bg-blue-600 dark:bg-blue-500 text-white shadow-sm'
+          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
+        }
+      `}
+    >
+      {label}
+    </Link>
+  );
+}
+
+/** Registered site routes exposed through SiteNav. */
+const SITE_LINKS = [
+  { href: '/calculator', label: 'CRS Calculator' },
+  {
+    href: '/guides/crs-score-breakdown',
+    label: 'CRS Score Breakdown',
+  },
+  {
+    href: '/guides/express-entry-vs-pnp-levels-plan',
+    label: 'Express Entry vs PNP',
+  },
+  {
+    href: '/guides/lmia-job-offer-and-french-bonus',
+    label: 'LMIA / Job Offer & French Bonus',
+  },
+  {
+    href: '/guides/pr-document-checklist-gckey-eca',
+    label: 'PR Document Checklist',
+  },
+] as const;
+
+interface SiteNavProps {
+  /** href of the current page, used to highlight the active link. */
+  activeHref?: string;
+  /** Extra Tailwind classes for the wrapper. */
+  className?: string;
+}
+
+/**
+ * Secondary site navigation rendered on guide pages (and the calculator).
+ * CLS-safe: fixed-height container is not used here, and the link list is
+ * placed away from AdSlot placeholders so it never competes with ads.
+ */
+export function SiteNav({ activeHref, className }: SiteNavProps) {
+  return (
+    <nav
+      aria-label="Site navigation"
+      className={`bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 ${className ?? ''}`}
+    >
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 px-3 py-2">
+          Explore the site
+        </p>
+        <div className="flex flex-wrap gap-1 px-3 pb-3">
+          {SITE_LINKS.map(({ href, label }) => (
+            <SiteNavItem
+              key={href}
+              href={href}
+              label={label}
+              active={activeHref === href}
+            />
+          ))}
+        </div>
+      </div>
+    </nav>
+  );
+}

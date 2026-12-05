@@ -26,6 +26,7 @@ import {
   GuideHeader,
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
+  SiteNav,
 } from '@/components/guides/GuideShell';
 
 // ---------------------------------------------------------------------------
@@ -50,6 +51,7 @@ export default function PrDocumentChecklistPage() {
         title="Canada PR Document Checklist: GCKey, IRCC Portal, ECA & Language Tests"
         subtitle="Gather and organize your Express Entry documents before and after an ITA — IRCC account / GCKey readiness, ECA, designated language test results, work-experience proof, and supporting items for spouse, PNP, and LMIA."
       />
+      <SiteNav activeHref="/guides/pr-document-checklist-gckey-eca" />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Intro */}

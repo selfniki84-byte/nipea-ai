@@ -15,14 +15,17 @@
  */
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import {
   AdSlot,
   CalculatorCta,
+  CanadaCaLink,
   CanadaCaReminder,
   GuideHeader,
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
+  SiteNav,
 } from '@/components/guides/GuideShell';
 
 // ---------------------------------------------------------------------------
@@ -47,6 +50,7 @@ export default function CrsScoreBreakdownPage() {
         title="Canada CRS Score Breakdown: How Express Entry Points Are Calculated"
         subtitle="Understand the four CRS point blocks, how spouse factors and skill transferability work, and practical ways to boost your score before you enter the pool."
       />
+      <SiteNav activeHref="/guides/crs-score-breakdown" />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Intro */}
@@ -470,6 +474,63 @@ export default function CrsScoreBreakdownPage() {
               Canada adds 15 points.
             </li>
           </ul>
+        </section>
+
+        {/* Related guides + calculator — scannable cross-links, spaced away from ad slots */}
+        <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
+          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-3">
+            Explore related guides
+          </h3>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Link
+              href="/calculator"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                CRS Calculator
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                Estimate your CRS score → /calculator
+              </span>
+            </Link>
+            <Link
+              href="/guides/express-entry-vs-pnp-levels-plan"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                Express Entry vs PNP
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                CEC, FSW, FST, PNP &amp; 2027–2029 Levels Plan
+              </span>
+            </Link>
+            <Link
+              href="/guides/lmia-job-offer-and-french-bonus"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                LMIA / Job Offer &amp; French Bonus
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                Additional points for offers &amp; French
+              </span>
+            </Link>
+            <Link
+              href="/guides/pr-document-checklist-gckey-eca"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                PR Document Checklist
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                GCKey, ECA, language tests &amp; 60-day ITA
+              </span>
+            </Link>
+          </div>
+          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            All figures are simplified estimates — verify current rules on{' '}
+            <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on them.
+          </p>
         </section>
 
         {/* 2027-2029 levels plan */}

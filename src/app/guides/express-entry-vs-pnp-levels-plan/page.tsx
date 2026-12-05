@@ -15,14 +15,17 @@
  */
 
 import type { Metadata } from 'next';
+import Link from 'next/link';
 
 import {
   AdSlot,
   CalculatorCta,
+  CanadaCaLink,
   CanadaCaReminder,
   GuideHeader,
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
+  SiteNav,
 } from '@/components/guides/GuideShell';
 
 // ---------------------------------------------------------------------------
@@ -47,6 +50,7 @@ export default function ExpressEntryVsPnpPage() {
         title="Express Entry vs PNP: Choosing Your Canada PR Pathway"
         subtitle="Compare CEC, FSW, FST, and Provincial Nominee Programs, understand how PNP nomination adds +600 CRS points, and map your profile to a pathway using the calculator."
       />
+      <SiteNav activeHref="/guides/express-entry-vs-pnp-levels-plan" />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Intro */}
@@ -333,22 +337,60 @@ export default function ExpressEntryVsPnpPage() {
           </p>
         </section>
 
-        {/* Cross-link to CRS guide */}
+        {/* Related guides + calculator — scannable cross-links, spaced away from ad slots */}
         <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-2">
-            Want to understand how points are built up?
+          <h3 className="text-sm font-semibold text-blue-900 dark:text-blue-100 mb-3">
+            Explore related guides
           </h3>
-          <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3">
-            Read the{' '}
-            <a
-              href="/guides/crs-score-breakdown"
-              className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <Link
+              href="/calculator"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
             >
-              CRS score breakdown guide
-            </a>
-            {' '}
-            for the Core / Spouse / Transferability / Additional point blocks and
-            ways to boost your score before entering the pool.
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                CRS Calculator
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                Estimate your CRS score → /calculator
+              </span>
+            </Link>
+            <Link
+              href="/guides/crs-score-breakdown"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                CRS Score Breakdown
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                Core, Spouse, Transferability &amp; Additional points
+              </span>
+            </Link>
+            <Link
+              href="/guides/lmia-job-offer-and-french-bonus"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                LMIA / Job Offer &amp; French Bonus
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                Additional points for offers &amp; French
+              </span>
+            </Link>
+            <Link
+              href="/guides/pr-document-checklist-gckey-eca"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                PR Document Checklist
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                GCKey, ECA, language tests &amp; 60-day ITA
+              </span>
+            </Link>
+          </div>
+          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            All figures are simplified estimates — verify current rules on{' '}
+            <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on them.
           </p>
         </section>
 

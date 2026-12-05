@@ -20,6 +20,7 @@
 import type { CrsInputs } from '@/lib/calculator/types';
 import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
+import { SiteNav } from '@/components/guides/GuideShell';
 
 import React, { Suspense, useCallback, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -301,6 +302,7 @@ function CalculatorBody() {
           </div>
         </div>
       </header>
+      <SiteNav activeHref="/calculator" />
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Mobile-first: stack form on top, scorecard below. On sm+ they sit side-by-side. */}

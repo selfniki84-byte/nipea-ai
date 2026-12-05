@@ -25,6 +25,7 @@ import {
   GuideHeader,
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
+  SiteNav,
 } from '@/components/guides/GuideShell';
 
 // ---------------------------------------------------------------------------
@@ -49,6 +50,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
         title="LMIA / Job Offer and French-Language Bonus: CRS Points Explained"
         subtitle="How a valid LMIA-backed job offer and French proficiency add CRS points under Express Entry, plus NOC TEER values, CLB/NCLC thresholds, and Francophone pathway context."
       />
+      <SiteNav activeHref="/guides/lmia-job-offer-and-french-bonus" />
 
       <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Intro */}
@@ -395,6 +397,17 @@ export default function LmiaJobOfferFrenchBonusPage() {
                 className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
               >
                 Express Entry vs PNP &amp; 2027–2029 Levels Plan guide
+              </a>
+              .
+            </li>
+            <li>
+              Documents to gather before and after an ITA (GCKey, ECA, language
+              tests, work proof, spouse / PNP / LMIA items):
+              <a
+                href="/guides/pr-document-checklist-gckey-eca"
+                className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+              >
+                PR Document Checklist guide
               </a>
               .
             </li>
