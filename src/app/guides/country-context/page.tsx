@@ -33,6 +33,65 @@ import {
 } from '@/components/guides/GuideShell';
 import { TOP_COUNTRIES } from '@/data/country-context';
 
+// Quick scannable pre-application checks per top origin country.
+// Document / pathway reminders only — country context never awards CRS points.
+const COUNTRY_CHECKLISTS: Record<string, string[]> = {
+  IN: [
+    'ECA from an IRCC-designated organization (degree + transcripts)',
+    'CGPA/percentage noted — ECA credential tier decides CRS points, not conversion',
+    'Indian police certificate (order early; can take weeks)',
+    'IELTS CELPIP General or TEF/TCF; results valid 2 years',
+  ],
+  PH: [
+    'ECA: transcript + diploma from a designated organization',
+    'Professional license (e.g. PRC) if claiming skilled work',
+    'NBI clearance / police certificate',
+    'Confirm a designated language test is available near you',
+  ],
+  NG: [
+    'ECA + transcript verification',
+    'Police certificate',
+    'Proof of funds meeting IRCC thresholds by family size',
+    'Language test results valid through submission',
+  ],
+  GB: [
+    'ECA usually straightforward for UK degrees; keep degree certificate',
+    'DBS / police certificate',
+    'IELTS CELPIP General or TEF/TCF',
+    'No ECA needed for credentials earned in Canada',
+  ],
+  AE: [
+    'Good conduct / police clearance certificate',
+    'Degree attestation + ECA from designated organization',
+    'Confirm designated language-test availability',
+    'Residence-status documents',
+  ],
+  US: [
+    'US-earned credentials may not need an ECA; foreign credentials do',
+    'FBI background check / police certificate',
+    'Language test only if claiming CRS language points',
+    'Proof of funds where required',
+  ],
+  CN: [
+    'ECA: degree certificate + transcript (English translation where needed)',
+    'Police certificate',
+    'Confirm designated language-test availability',
+    'Keep final degree certificate for post-ITA',
+  ],
+  BR: [
+    'ECA: diploma + transcript',
+    'Certificate of good conduct (antecedentes)',
+    'Designated language test',
+    'Proof of funds where required',
+  ],
+  OTHER: [
+    'Check the designated ECA organization for your country',
+    'Confirm local police-certificate requirements and timing',
+    'Verify accepted language tests near you',
+    'Review inland vs. outland application context',
+  ],
+};
+
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
@@ -243,6 +302,162 @@ export default function CountryContextPage() {
           </p>
         </section>
 
+        {/* India CGPA / percentage vs ECA credential tier */}
+        <section className="mb-8">
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+            India: CGPA / percentage vs ECA credential tier (illustrative)
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3 leading-relaxed">
+            Indian applicants commonly ask how CGPA or percentage maps to CRS
+            education points. It doesn&rsquo;t directly — IRCC awards CRS
+            education points for the{' '}
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+              ECA-verified credential level
+            </span>{' '
+            }, not for a CGPA-to-percentage conversion or local grade translation.
+            The table below is illustrative only; the designated ECA
+            organization determines the actual tier.
+          </p>
+          <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800 mb-4">
+            <thead>
+              <tr>
+                <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  Indian credential / grading indicator
+                </th>
+                <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  Approximate ECA credential tier (indicative)
+                </th>
+                <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  What counts for CRS
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
+              <tr>
+                <td className="text-zinc-700 dark:text-zinc-300 p-3">
+                  10+2 / diploma below bachelor&rsquo;s degree
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  Secondary school diploma (indicative)
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  ECA-verified credential level only
+                </td>
+              </tr>
+              <tr>
+                <td className="text-zinc-700 dark:text-zinc-300 p-3">
+                  3-year bachelor&rsquo;s (B.A. / B.Sc. / B.Com)
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  One-year post-secondary credential (indicative)
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  ECA-verified credential level, not CGPA/percentage
+                </td>
+              </tr>
+              <tr>
+                <td className="text-zinc-700 dark:text-zinc-300 p-3">
+                  4-year bachelor&rsquo;s / BE / B.Tech / MBBS
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  Two-year+ post-secondary credential / bachelor&rsquo;s
+                  (indicative)
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  ECA-verified credential level
+                </td>
+              </tr>
+              <tr>
+                <td className="text-zinc-700 dark:text-zinc-300 p-3">
+                  Master&rsquo;s (M.A. / M.Sc. / MBA / M.Tech, 1–2 years)
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  One- or two-year post-graduate credential (indicative)
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  ECA-verified credential level
+                </td>
+              </tr>
+              <tr>
+                <td className="text-zinc-700 dark:text-zinc-300 p-3">
+                  M.Phil. / Ph.D.
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  Doctoral / post-graduate credential (indicative)
+                </td>
+                <td className="text-zinc-600 dark:text-zinc-400 p-3">
+                  ECA-verified credential level
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Get your ECA from an IRCC-designated organization and confirm the
+            tier before relying on any points estimate —{' '}
+            <CanadaCaReminder topic="ECA requirements and designated organizations" />
+          </p>
+        </section>
+
+        {/* Quick country checklists */}
+        <section className="mb-8">
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
+            Quick checklists by country
+          </h2>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+            Scannable pre-application checks for the top origin countries. These
+            are document/pathway reminders only — country context never awards
+            CRS points. Run your numbers in{' '}
+            <a
+              href="/calculator"
+              className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+            >
+              /calculator
+            </a>
+            , gather documents per the{' '}
+            <a
+              href="/guides/pr-document-checklist-gckey-eca"
+              className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+            >
+              PR document checklist
+            </a>
+            , and compare English CLB vs French NCLC levels in the{' '}
+            <a
+              href="/guides/clb-nclc-language-conversion-chart"
+              className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+            >
+              CLB/NCLC conversion chart
+            </a>
+            .
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {TOP_COUNTRIES.map((country) => {
+              const items = COUNTRY_CHECKLISTS[country.code] ?? [
+                'Check designated ECA organization for your country',
+                'Confirm local police-certificate requirements',
+                'Verify accepted language tests near you',
+              ];
+              return (
+                <div
+                  key={country.code}
+                  className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 shadow-sm flex flex-col"
+                >
+                  <h3 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mb-2">
+                    {country.label}
+                  </h3>
+                  <ul className="flex-1 list-disc list-inside space-y-1.5 text-[10px] text-zinc-600 dark:text-zinc-400 leading-relaxed mb-3">
+                    {items.map((item, i) => (
+                      <li key={i}>{item}</li>
+                    ))}
+                  </ul>
+                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                    Verify on Canada.ca — never a CRS-points factor.
+                  </p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         {/* Common pitfalls */}
         <section className="mb-8">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-3">
@@ -344,6 +559,17 @@ export default function CountryContextPage() {
               </span>
               <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 GCKey, ECA, language tests &amp; 60-day ITA
+              </span>
+            </Link>
+            <Link
+              href="/guides/clb-nclc-language-conversion-chart"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                CLB / NCLC Conversion Chart
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                English CLB vs French NCLC levels
               </span>
             </Link>
           </div>

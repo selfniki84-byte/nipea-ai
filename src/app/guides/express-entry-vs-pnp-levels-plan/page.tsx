@@ -270,6 +270,48 @@ export default function ExpressEntryVsPnpPage() {
           </div>
         </section>
 
+        {/* Express Entry category-based selection */}
+        <section className="mb-8">
+          <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
+            Express Entry category-based selection draws
+          </h2>
+          <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6 shadow-sm mb-4">
+            <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-3">
+              IRCC runs category-based Express Entry draws that target candidates
+              in specific occupations or with specific language proficiency,
+              rather than ranking the whole pool by CRS score alone. Recent
+              categories have included:
+            </p>
+            <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
+              <li>
+                Science, Technology, Engineering, and Math (STEM) occupations.
+              </li>
+              <li>Healthcare occupations.</li>
+              <li>Skilled trades occupations.</li>
+              <li>Transport occupations.</li>
+              <li>Agriculture and agri-food occupations.</li>
+              <li>
+                French-language proficiency (strong French across all four
+                abilities).
+              </li>
+            </ul>
+            <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+              Category-based draws run alongside general and PNP draws — meeting
+              a category does not guarantee an ITA, and draw frequency, cutoffs,
+              and eligible occupation lists change regularly. Strong French is
+              measured in NCLC; see the{' '}
+              <a
+                href="/guides/clb-nclc-language-conversion-chart"
+                className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+              >
+                CLB/NCLC language conversion chart
+              </a>
+              for how English CLB and French NCLC levels compare.{' '}
+              <CanadaCaReminder topic="category-based Express Entry draw eligibility" />
+            </p>
+          </div>
+        </section>
+
         {/* Practical scenarios */}
         <section className="mb-8">
           <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100 uppercase tracking-wider mb-4">
@@ -396,6 +438,17 @@ export default function ExpressEntryVsPnpPage() {
               </span>
               <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
                 GCKey, ECA, language tests &amp; 60-day ITA
+              </span>
+            </Link>
+            <Link
+              href="/guides/clb-nclc-language-conversion-chart"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                CLB / NCLC Conversion Chart
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                English CLB vs French NCLC levels
               </span>
             </Link>
           </div>

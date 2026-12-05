@@ -561,6 +561,16 @@ export default function PrDocumentChecklistPage() {
               </a>
               .
             </li>
+            <li>
+              How English CLB and French NCLC test levels compare:
+              <a
+                href="/guides/clb-nclc-language-conversion-chart"
+                className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+              >
+                CLB / NCLC language conversion chart
+              </a>
+              .
+            </li>
           </ul>
           <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
             Test any profile in{' '}

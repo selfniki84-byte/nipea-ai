@@ -917,6 +917,13 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
           />
         </Section>
 
+        {/* Client-side privacy note adjacent to the calculate action. */}
+        <p className="mt-2 text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          Calculations run locally in your browser. Your personal inputs are
+          never stored on a server — results exist only on your screen until
+          you copy or print them.
+        </p>
+
         {/* Submit */}
         <div className="pt-2">
           <button

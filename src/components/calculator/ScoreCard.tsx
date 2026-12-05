@@ -16,14 +16,25 @@
 
 'use client';
 
-import type { CrsEngineConfig, CrsInputs } from '@/lib/calculator/types';
+import type {
+  CrsBreakdown,
+  CrsEngineConfig,
+  CrsInputs,
+} from '@/lib/calculator/types';
 import { computeCrs, DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
-import { evaluateExpressEntryEligibility } from '@/lib/calculator/eligibility';
-import { generateNextSteps, type NextStep } from '@/lib/calculator/next-steps';
+import {
+  evaluateExpressEntryEligibility,
+  type ExpressEntryFlags,
+} from '@/lib/calculator/eligibility';
+import {
+  generateNextSteps,
+  type NextStep,
+  type NextStepsMetadata,
+} from '@/lib/calculator/next-steps';
 import { getOriginContext, getResidenceContext } from '@/data/country-context';
 
 import Link from 'next/link';
-import React, { useCallback } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -40,7 +51,7 @@ export const DISCLAIMER =
 function AdSensePlaceholder({ label }: { label: string }) {
   return (
     <div
-      className="min-h-[90px] w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/50 flex items-center justify-center text-xs text-zinc-400 dark:text-zinc-500"
+      className="min-h-[90px] w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/50 flex items-center justify-center text-xs text-zinc-400 dark:text-zinc-500 print:hidden"
       role="region"
       aria-label={label}
     >
@@ -171,6 +182,180 @@ const NEXT_STEP_GUIDE_LINKS: Record<string, { label: string; href: string }> = {
   },
 } as const;
 
+// ---------------------------------------------------------------------------
+// Client-side copy/print report (pure, deterministic, zero server persistence)
+// ---------------------------------------------------------------------------
+
+interface ScoreChecklistData {
+  total: number;
+  breakdown: CrsBreakdown;
+  referenceCutoff?: number;
+  assumptions: string[];
+  flags: ExpressEntryFlags;
+  steps: NextStep[];
+  metadata: NextStepsMetadata;
+  inputs: CrsInputs;
+  originCode?: string;
+  residenceCode?: string;
+  lastReviewed: string;
+  disclaimer: string;
+}
+
+/** Build a plain-text "Score & Checklist" report for clipboard copy / print.
+ *  Includes the CRS breakdown, eligibility flags & notes, non-CRS country
+ *  context guidance, prioritized next steps, and the non-legal disclaimer. */
+function buildScoreChecklistText(data: ScoreChecklistData): string {
+  const lines: string[] = [];
+  const push = (s: string) => lines.push(s);
+  const ok = (b: boolean) => (b ? 'Yes' : 'No');
+
+  const cutoff = data.referenceCutoff ?? 500;
+  const band =
+    data.total >= cutoff
+      ? 'Strong'
+      : data.total >= cutoff - 50
+        ? 'Competitive'
+        : data.total >= cutoff - 100
+          ? 'Moderate'
+          : 'Low / Not competitive';
+
+  push('CANADA PR / EXPRESS ENTRY — SCORE & CHECKLIST');
+  push('==============================================');
+  push('');
+  push(`Generated: ${new Date().toISOString().slice(0, 10)}`);
+  push(`Rules last reviewed: ${data.lastReviewed}`);
+  push(
+    'Calculated 100% client-side in your browser — no personal inputs are stored on a server.',
+  );
+  push('');
+  push(data.disclaimer);
+  push('');
+
+  // ---- 1. Estimated CRS score ----
+  push('----------------------------------------------');
+  push('1. ESTIMATED CRS SCORE');
+  push('----------------------------------------------');
+  push(`Estimated CRS score: ${data.total}`);
+  push(`Competitiveness: ${band} vs reference cutoff ~${cutoff}`);
+  push('');
+
+  push('CRS BREAKDOWN');
+  push(`- Core / Human Capital: ${data.breakdown.coreHumanCapital}`);
+  push(`- Spouse / Common-law: ${data.breakdown.spouseCommonLaw}`);
+  push(`- Skill Transferability: ${data.breakdown.skillTransferability} / 100`);
+  push(`- Additional Points: ${data.breakdown.additionalPoints}`);
+  push(`Total: ${data.breakdown.total}`);
+  push('');
+
+  // ---- 2. Eligibility flags & notes ----
+  push('----------------------------------------------');
+  push('2. EXPRESS ENTRY ELIGIBILITY & NOTES');
+  push('----------------------------------------------');
+  push(`Express Entry (any pathway): ${ok(data.flags.eligible)}`);
+  push(
+    `FSW (67-pt grid): ${ok(data.flags.programs.fsw)} (${
+      data.flags.programs.fswPoints
+    } pts)`,
+  );
+  push(`CEC: ${ok(data.flags.programs.cec)}`);
+  push(`FST: ${ok(data.flags.programs.fst)}`);
+  push(`PNP stream check: ${ok(data.flags.pathways.pnpCheck)}`);
+  push(`PNP = 600 pts: ${ok(data.flags.pathways.pnpNomination600)}`);
+  push(`Summary: ${data.flags.summary}`);
+  push('');
+
+  const notes: string[] = [];
+  if (data.flags.language.belowMinFirstLanguage) {
+    notes.push(
+      'Language warning: First language shows CLB < 4 in at least one ability, below the common Express Entry minimum threshold. Retake your language test.',
+    );
+  }
+  if (data.flags.pathways.francophoneBonus) {
+    notes.push(
+      'Francophone bonus context: Strong French (CLB/NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca.',
+    );
+  }
+  if (data.flags.edgeCases.age47Plus) {
+    notes.push(
+      'Age 47+ warning: At age 47 or older, FSW age points are 0 under the 67-point grid. Consider CEC with strong Canadian experience, PNP, or a valid job offer.',
+    );
+  }
+  if (data.flags.edgeCases.marriedVsSingle) {
+    notes.push(
+      'Married vs. single context: Applying with a spouse changes the CRS grid (lower maximums in some blocks, but spouse points can be added). Model both scenarios if your situation may change.',
+    );
+  }
+  if (data.flags.edgeCases.jobOfferLmia) {
+    if (data.inputs.hasValidJobOffer && !data.inputs.jobOfferNocTeer) {
+      notes.push(
+        'Job offer / LMIA validation: You indicated a valid job offer but did not specify the NOC TEER. CRS additional points depend on TEER (TEER 0 = 200 pts; other eligible TEER = 50 pts) and a valid LMIA-backed offer.',
+      );
+    } else {
+      notes.push(
+        `Job offer / LMIA validation: A valid LMIA-backed job offer (NOC TEER ${
+          data.inputs.jobOfferNocTeer ?? 'unspecified'
+        }) can add CRS additional points. Keep your offer letter, LMIA, and NOC TEER documentation ready.`,
+      );
+    }
+  }
+  if (notes.length > 0) {
+    push('NOTES:');
+    notes.forEach((n) => push(`- ${n}`));
+    push('');
+  }
+  if (data.assumptions.length > 0) {
+    push('ASSUMPTIONS & VERIFICATION NOTES:');
+    data.assumptions.forEach((a) => push(`- ${a}`));
+    push('');
+  }
+
+  // ---- 3. Country context (guidance only — never CRS points) ----
+  if (data.originCode || data.residenceCode) {
+    const origin = getOriginContext(data.originCode ?? 'OTHER');
+    const residence = getResidenceContext(data.residenceCode ?? 'OTHER');
+    push('----------------------------------------------');
+    push('3. COUNTRY CONTEXT (guidance only — never CRS points)');
+    push('----------------------------------------------');
+    push(`Country of origin (${origin.label}): ${origin.credentialContext}`);
+    push(
+      `  Grading: ${
+        origin.usesCgpaOrPercentage
+          ? 'Uses CGPA/percentage grading — IRCC uses ECA-verified credential level, not CGPA conversion.'
+          : 'Uses non-CGPA grading — IRCC uses ECA-verified credential level.'
+      }`,
+    );
+    push(`Country of residence (${residence.label}): ${residence.inlandOutland}`);
+    push(`  Language tests: ${residence.languageTests.join('; ')}`);
+    push(
+      'Country context never awards CRS points. Origin and residence context shape document, language-test, police-certificate, and inland/outland guidance only.',
+    );
+    push('');
+  }
+
+  // ---- 4. Prioritized next steps ----
+  push('----------------------------------------------');
+  push(`4. PRIORITIZED NEXT STEPS (${data.steps.length})`);
+  push('----------------------------------------------');
+  data.steps.forEach((step, i) => {
+    push(`${i + 1}. P${step.priority} — ${step.title}`);
+    push(`   ${step.description}`);
+    push(`   Category: ${step.category}`);
+    const guideLink = NEXT_STEP_GUIDE_LINKS[step.category];
+    if (guideLink) {
+      push(`   Learn more: ${guideLink.label} (${guideLink.href})`);
+    }
+    push('');
+  });
+
+  push(data.disclaimer);
+  push(`Rules last reviewed: ${data.lastReviewed}`);
+  push(
+    'Verify current draw cutoffs, occupation lists, LMIA validity, and provincial rules on Canada.ca before any immigration decision.',
+  );
+
+  return lines.join('\n');
+}
+
 interface NextStepItemProps {
   step: NextStep;
 }
@@ -201,7 +386,7 @@ function NextStepItem({ step }: NextStepItemProps) {
         {guideLink && (
           <Link
             href={guideLink.href}
-            className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 underline decoration-blue-400/30 hover:decoration-blue-600/60 mt-0.5 block"
+            className="text-[10px] font-semibold text-blue-600 dark:text-blue-400 underline decoration-blue-400/30 hover:decoration-blue-600/60 mt-0.5 block print:hidden"
           >
             Learn more: {guideLink.label} →
           </Link>
@@ -264,6 +449,69 @@ export function ScoreCard({
     onReset?.();
   }, [onReset]);
 
+  // Client-side copy/print state + handlers (zero server persistence).
+  const [copied, setCopied] = useState(false);
+
+  // Re-computed every render; mirrored into a ref so the memoized copy handler
+  // can read the latest report without listing render-local values as deps
+  // (keeps the React Compiler's preserve-manual-memoization rule satisfied).
+  const scoreChecklistText = buildScoreChecklistText({
+    total,
+    breakdown,
+    referenceCutoff,
+    assumptions: crsResult.assumptions,
+    flags,
+    steps,
+    metadata,
+    inputs,
+    originCode,
+    residenceCode,
+    lastReviewed: RULE_SET_LAST_REVIEWED,
+    disclaimer: DISCLAIMER,
+  });
+  const textRef = useRef(scoreChecklistText);
+  useEffect(() => {
+    textRef.current = scoreChecklistText;
+  });
+
+  const handleCopy = useCallback(async () => {
+    const text = textRef.current;
+    if (!text) return;
+    try {
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.clipboard?.writeText === 'function'
+      ) {
+        await navigator.clipboard.writeText(text);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+        return;
+      }
+      // Fallback for older / non-secure contexts.
+      if (typeof document !== 'undefined') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }
+    } catch {
+      // Clipboard unavailable (e.g., non-secure context); user can still print.
+    }
+  }, []);
+
+  const handlePrint = useCallback(() => {
+    if (typeof window !== 'undefined') {
+      window.print();
+    }
+  }, []);
+
   return (
     <section
       className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
@@ -281,6 +529,26 @@ export function ScoreCard({
         <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
           {DISCLAIMER}
         </p>
+      </div>
+
+      {/* ---- Copy / Print action (100% client-side; no server persistence) ---- */}
+      <div className="mb-4 flex flex-wrap gap-2 print:hidden">
+        <button
+          type="button"
+          onClick={handleCopy}
+          className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3 py-1.5 text-xs font-medium text-zinc-700 dark:text-zinc-200 shadow-sm hover:bg-zinc-100 dark:hover:bg-zinc-700 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
+          aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
+        >
+          {copied ? 'Copied!' : 'Copy score & checklist'}
+        </button>
+        <button
+          type="button"
+          onClick={handlePrint}
+          className="rounded-lg bg-blue-600 dark:bg-blue-500 px-3 py-1.5 text-xs font-medium text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
+          aria-label="Print your CRS score, eligibility, country context, and next steps"
+        >
+          Print checklist
+        </button>
       </div>
 
       {/* ---- Total score ---- */}
@@ -503,7 +771,7 @@ export function ScoreCard({
       </div>
 
       {/* Reset action (kept separate from calculate button, far from AdSense slots) */}
-      <div className="mt-6">
+      <div className="mt-6 print:hidden">
         <button
           type="button"
           onClick={handleReset}

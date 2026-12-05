@@ -208,6 +208,10 @@ const SITE_LINKS = [
     label: 'CRS Score Breakdown',
   },
   {
+    href: '/guides/clb-nclc-language-conversion-chart',
+    label: 'CLB / NCLC Chart',
+  },
+  {
     href: '/guides/express-entry-vs-pnp-levels-plan',
     label: 'Express Entry vs PNP',
   },

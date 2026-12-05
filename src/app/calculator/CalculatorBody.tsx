@@ -56,6 +56,85 @@ const QUERY_KEYS = {
 } as const;
 
 // ---------------------------------------------------------------------------
+// Quick presets (sample profiles applied through the existing URL state)
+// ---------------------------------------------------------------------------
+
+/** Pre-built input profiles for common applicant situations. Each preset only
+ *  touches CrsInputs fields (never country codes) and is synced to the URL via
+ *  the existing handleSubmit/serializeInputsToUrl flow, so the resulting link
+ *  is shareable and country of origin/residence stay client-side only. */
+const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
+  {
+    label: 'PGWP Graduate',
+    inputs: {
+      age: 27,
+      educationLevel: 'post-secondary',
+      yearsOfEducation: 2,
+      firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
+      secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
+      canadianWorkExperienceYears: 1,
+      foreignWorkExperienceYears: 0,
+      hasValidJobOffer: false,
+      hasProvincialNomination: false,
+      hasSiblingInCanada: false,
+      frenchLanguageBonus: false,
+      maritalStatus: 'single',
+    },
+  },
+  {
+    label: 'Skilled Worker Abroad',
+    inputs: {
+      age: 32,
+      educationLevel: 'post-secondary',
+      yearsOfEducation: 3,
+      firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
+      secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
+      canadianWorkExperienceYears: 0,
+      foreignWorkExperienceYears: 3,
+      hasValidJobOffer: false,
+      hasProvincialNomination: false,
+      hasSiblingInCanada: false,
+      frenchLanguageBonus: false,
+      maritalStatus: 'single',
+    },
+  },
+  {
+    label: 'Francophone CLB 7+',
+    inputs: {
+      age: 30,
+      educationLevel: 'post-secondary',
+      yearsOfEducation: 2,
+      firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
+      secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
+      canadianWorkExperienceYears: 0,
+      foreignWorkExperienceYears: 2,
+      hasValidJobOffer: false,
+      hasProvincialNomination: false,
+      hasSiblingInCanada: false,
+      frenchLanguageBonus: true,
+      maritalStatus: 'single',
+    },
+  },
+  {
+    label: 'PNP +600',
+    inputs: {
+      age: 30,
+      educationLevel: 'post-secondary',
+      yearsOfEducation: 2,
+      firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
+      secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
+      canadianWorkExperienceYears: 1,
+      foreignWorkExperienceYears: 1,
+      hasValidJobOffer: false,
+      hasProvincialNomination: true,
+      hasSiblingInCanada: false,
+      frenchLanguageBonus: false,
+      maritalStatus: 'single',
+    },
+  },
+];
+
+// ---------------------------------------------------------------------------
 // Safe parsing helpers (never throw, never cause hydration mismatch)
 // ---------------------------------------------------------------------------
 
@@ -315,6 +394,15 @@ function CalculatorBody() {
     router.replace(pathname, { scroll: false });
   }, [pathname, router]);
 
+  // Apply a quick-preset profile through the existing URL-sync flow.
+  const applyPreset = useCallback(
+    (preset: Partial<CrsInputs>) => {
+      const full: CrsInputs = { ...DEFAULT_INPUTS, ...preset };
+      handleSubmit(full);
+    },
+    [handleSubmit],
+  );
+
   return (
     <>
       {/* Page header with disclaimer + badge */}
@@ -354,6 +442,30 @@ function CalculatorBody() {
           residenceCode={residenceCode}
           onResidenceChange={setResidenceCode}
         />
+
+        {/* Quick presets: apply a sample profile via the existing URL state. */}
+        <section className="mb-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-4">
+          <h2 className="text-xs font-semibold text-zinc-800 dark:text-zinc-100 mb-3">
+            Quick presets
+          </h2>
+          <div className="flex flex-wrap gap-2">
+            {QUICK_PRESETS.map((preset) => (
+              <button
+                key={preset.label}
+                type="button"
+                onClick={() => applyPreset(preset.inputs)}
+                className="px-3 py-1.5 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800/50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+              >
+                {preset.label}
+              </button>
+            ))}
+          </div>
+          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
+            Applies a sample profile and syncs it to the URL (shareable link).
+            Country of origin/residence stay client-side only and are never
+            written to the URL.
+          </p>
+        </section>
 
         {/* Mobile-first: stack form on top, scorecard below. On sm+ they sit side-by-side. */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">

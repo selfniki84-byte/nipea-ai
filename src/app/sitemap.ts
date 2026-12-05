@@ -24,6 +24,7 @@ const ROUTES = [
   { path: '/calculator', priority: 1 },
   { path: '/guides/country-context', priority: 0.8 },
   { path: '/guides/crs-score-breakdown', priority: 0.8 },
+  { path: '/guides/clb-nclc-language-conversion-chart', priority: 0.8 },
   { path: '/guides/express-entry-vs-pnp-levels-plan', priority: 0.8 },
   { path: '/guides/lmia-job-offer-and-french-bonus', priority: 0.8 },
   { path: '/guides/pr-document-checklist-gckey-eca', priority: 0.8 },
