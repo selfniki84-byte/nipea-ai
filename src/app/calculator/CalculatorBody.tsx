@@ -44,6 +44,12 @@ const QUERY_KEYS = {
   hasSiblingInCanada: 'sibling',
   frenchLanguageBonus: 'frenchBonus',
   maritalStatus: 'marital',
+  spouseEducation: 'spouseEdu',
+  spouseLanguageSpeaking: 'spouseLangSpeaking',
+  spouseLanguageListening: 'spouseLangListening',
+  spouseLanguageReading: 'spouseLangReading',
+  spouseLanguageWriting: 'spouseLangWriting',
+  spouseCanadianWorkExperienceYears: 'spouseCanExp',
 } as const;
 
 // ---------------------------------------------------------------------------
@@ -185,14 +191,21 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
     spouse:
       searchParams.get(QUERY_KEYS.maritalStatus) === 'spouse-common-law'
         ? {
-            educationLevel: DEFAULT_INPUTS.spouse?.educationLevel ?? 'post-secondary',
-            firstLanguage: DEFAULT_INPUTS.spouse?.firstLanguage ?? {
-              speaking: 7,
-              listening: 7,
-              reading: 7,
-              writing: 7,
-            },
-            canadianWorkExperienceYears: DEFAULT_INPUTS.spouse?.canadianWorkExperienceYears ?? 0,
+            educationLevel: safeEducation(
+              searchParams.get(QUERY_KEYS.spouseEducation),
+              'post-secondary',
+            ),
+            firstLanguage: safeLanguageAbility(
+              searchParams,
+              QUERY_KEYS.spouseLanguageSpeaking.replace('Speaking', ''),
+              7,
+            ),
+            canadianWorkExperienceYears: safeNumber(
+              searchParams.get(QUERY_KEYS.spouseCanadianWorkExperienceYears),
+              0,
+              0,
+              40,
+            ),
           }
         : undefined,
   };
@@ -221,6 +234,31 @@ function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   params.set(QUERY_KEYS.hasSiblingInCanada, inputs.hasSiblingInCanada ? '1' : '0');
   params.set(QUERY_KEYS.frenchLanguageBonus, inputs.frenchLanguageBonus ? '1' : '0');
   params.set(QUERY_KEYS.maritalStatus, inputs.maritalStatus);
+  // Serialize spouse factors when married so the URL round-trips the spouse
+  // block back into `parseInputsFromUrl` on back/forward navigation.
+  if (inputs.maritalStatus === 'spouse-common-law' && inputs.spouse) {
+    params.set(QUERY_KEYS.spouseEducation, inputs.spouse.educationLevel);
+    params.set(
+      QUERY_KEYS.spouseLanguageSpeaking,
+      String(inputs.spouse.firstLanguage.speaking),
+    );
+    params.set(
+      QUERY_KEYS.spouseLanguageListening,
+      String(inputs.spouse.firstLanguage.listening),
+    );
+    params.set(
+      QUERY_KEYS.spouseLanguageReading,
+      String(inputs.spouse.firstLanguage.reading),
+    );
+    params.set(
+      QUERY_KEYS.spouseLanguageWriting,
+      String(inputs.spouse.firstLanguage.writing),
+    );
+    params.set(
+      QUERY_KEYS.spouseCanadianWorkExperienceYears,
+      String(inputs.spouse.canadianWorkExperienceYears),
+    );
+  }
   return params;
 }
 

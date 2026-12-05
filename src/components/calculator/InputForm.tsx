@@ -19,6 +19,7 @@ import type {
   LanguageAbility,
   MaritalStatus,
   NocTeer,
+  SpouseFactors,
 } from '@/lib/calculator/types';
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
@@ -84,11 +85,28 @@ const EMPTY_LANGUAGE: LanguageAbility = {
   writing: CLB_MIN,
 };
 
+/** Realistic default first-language levels so new visitors do not immediately
+ *  hit the "CLB < 4" ineligible warning on arrival. CLB 7 across all four
+ *  abilities is a common Express Entry minimum. */
+const DEFAULT_FIRST_LANGUAGE: LanguageAbility = {
+  speaking: 7,
+  listening: 7,
+  reading: 7,
+  writing: 7,
+};
+
+/** Default spouse/common-law partner factors (shown only when married). */
+const DEFAULT_SPOUSE: SpouseFactors = {
+  educationLevel: 'post-secondary',
+  firstLanguage: { ...DEFAULT_FIRST_LANGUAGE },
+  canadianWorkExperienceYears: 0,
+};
+
 export const DEFAULT_INPUTS: CrsInputs = {
   age: 30,
   educationLevel: 'post-secondary',
   yearsOfEducation: 2,
-  firstLanguage: { ...EMPTY_LANGUAGE },
+  firstLanguage: { ...DEFAULT_FIRST_LANGUAGE },
   secondLanguage: { ...EMPTY_LANGUAGE },
   canadianWorkExperienceYears: 0,
   foreignWorkExperienceYears: 0,
@@ -417,6 +435,15 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
     ...DEFAULT_INPUTS,
     ...initialInputs,
   }));
+  const [spouse, setSpouse] = useState<SpouseFactors | undefined>(() => {
+    if (
+      initialInputs?.maritalStatus === 'spouse-common-law' &&
+      initialInputs?.spouse
+    ) {
+      return initialInputs.spouse;
+    }
+    return undefined;
+  });
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
@@ -430,6 +457,14 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
   const setField = useCallback((key: string, value: string | number | boolean) => {
     setInputs((prev) => ({ ...prev, [key]: value }));
     setTouched((prev) => ({ ...prev, [key]: true }));
+    // Initialize or clear spouse factors when marital status changes.
+    if (key === 'maritalStatus') {
+      if (value === 'spouse-common-law') {
+        setSpouse((prev) => prev ?? { ...DEFAULT_SPOUSE });
+      } else {
+        setSpouse(undefined);
+      }
+    }
   }, []);
 
   const setLanguage = useCallback(
@@ -446,6 +481,25 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
   const setJobOfferTeer = useCallback((value: NocTeer | undefined) => {
     setInputs((prev) => ({ ...prev, jobOfferNocTeer: value }));
     setTouched((prev) => ({ ...prev, jobOfferNocTeer: true }));
+  }, []);
+
+  const setSpouseField = useCallback((key: keyof SpouseFactors, value: string | number) => {
+    setSpouse((prev) => {
+      if (!prev) return prev;
+      return { ...prev, [key]: value };
+    });
+    setTouched((prev) => ({ ...prev, spouse: true }));
+  }, []);
+
+  const setSpouseLanguage = useCallback((skill: string, value: string) => {
+    setSpouse((prev) => {
+      if (!prev) return prev;
+      return {
+        ...prev,
+        firstLanguage: { ...prev.firstLanguage, [skill]: safeNumber(value) },
+      };
+    });
+    setTouched((prev) => ({ ...prev, spouse: true }));
   }, []);
 
   const formRef = useRef<HTMLFormElement>(null);
@@ -486,6 +540,19 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
       }
       return merged;
     });
+    // Sync spouse from initial inputs when married (preserve actively-edited spouse fields).
+    const marital = initialInputs?.maritalStatus ?? DEFAULT_INPUTS.maritalStatus;
+    if (marital === 'spouse-common-law' && initialInputs?.spouse) {
+      const activelyEditingSpouse =
+        focusedFieldId === 'spouse-educationLevel' ||
+        focusedFieldId === 'spouse-canadianWorkExperienceYears' ||
+        (focusedFieldId ?? '').startsWith('spouse-firstLanguage-');
+      if (!activelyEditingSpouse) {
+        setSpouse(initialInputs.spouse);
+      }
+    } else if (marital !== 'spouse-common-law') {
+      setSpouse(undefined);
+    }
   }, [initialInputs, focusedFieldId]);
 
   // ---- Validation on blur / submit ----
@@ -504,6 +571,23 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
       // Normalize inputs (clamp to valid ranges so engine never receives out-of-range).
       const normalized: CrsInputs = {
         ...inputs,
+        spouse:
+          inputs.maritalStatus === 'spouse-common-law' && spouse
+            ? {
+                educationLevel: spouse.educationLevel,
+                firstLanguage: {
+                  speaking: clampNumber(safeNumber(spouse.firstLanguage.speaking), CLB_MIN, CLB_MAX),
+                  listening: clampNumber(safeNumber(spouse.firstLanguage.listening), CLB_MIN, CLB_MAX),
+                  reading: clampNumber(safeNumber(spouse.firstLanguage.reading), CLB_MIN, CLB_MAX),
+                  writing: clampNumber(safeNumber(spouse.firstLanguage.writing), CLB_MIN, CLB_MAX),
+                },
+                canadianWorkExperienceYears: clampNumber(
+                  safeNumber(spouse.canadianWorkExperienceYears),
+                  WORK_EXP_MIN,
+                  WORK_EXP_MAX,
+                ),
+              }
+            : undefined,
         age: clampNumber(safeNumber(inputs.age), AGE_MIN, AGE_MAX),
         yearsOfEducation: clampNumber(safeNumber(inputs.yearsOfEducation), EDU_YEARS_MIN, EDU_YEARS_MAX),
         canadianWorkExperienceYears: clampNumber(safeNumber(inputs.canadianWorkExperienceYears), WORK_EXP_MIN, WORK_EXP_MAX),
@@ -524,7 +608,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
       onSubmit(normalized);
       setSubmitting(false);
     },
-    [inputs, onSubmit, validateOnBlur],
+    [inputs, onSubmit, validateOnBlur, spouse],
   );
 
   // ---- Derived consistency checks (job offer / LMIA) ----
@@ -581,6 +665,50 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             options={MARITAL_OPTIONS}
           />
         </Section>
+
+        {/* Conditional spouse / common-law inputs — revealed when married */}
+        {inputs.maritalStatus === 'spouse-common-law' && (
+          <Section
+            title="Spouse / common-law partner"
+            description="Your partner's factors feed the CRS spouse block (capped at 40 points)."
+          >
+            <SelectInput
+              id="spouse-educationLevel"
+              label="Spouse education level"
+              value={spouse?.educationLevel ?? DEFAULT_SPOUSE.educationLevel}
+              onChange={(v) => setSpouseField('educationLevel', v as CanadianEducation)}
+              options={EDUCATION_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
+              hint="Select your spouse's highest completed education level."
+            />
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {LANGUAGE_ABILITIES.map((skill) => (
+                <NumberInput
+                  key={skill}
+                  id={`spouse-firstLanguage-${skill}`}
+                  label={`Spouse ${skill.charAt(0).toUpperCase() + skill.slice(1)}`}
+                  value={String(
+                    spouse?.firstLanguage[skill] ?? DEFAULT_SPOUSE.firstLanguage[skill],
+                  )}
+                  onChange={(v) => setSpouseLanguage(skill, v)}
+                  min={CLB_MIN}
+                  max={CLB_MAX}
+                  hint={`CLB ${CLB_MIN}–${CLB_MAX}`}
+                />
+              ))}
+            </div>
+            <NumberInput
+              id="spouse-canadianWorkExperienceYears"
+              label="Spouse Canadian work experience (years)"
+              value={String(
+                spouse?.canadianWorkExperienceYears ?? DEFAULT_SPOUSE.canadianWorkExperienceYears,
+              )}
+              onChange={(v) => setSpouseField('canadianWorkExperienceYears', v)}
+              min={WORK_EXP_MIN}
+              max={WORK_EXP_MAX}
+              hint="Full-time (or equivalent part-time) skilled work in Canada."
+            />
+          </Section>
+        )}
 
         {/* Education */}
         <Section title="Education" description="Highest level of education completed.">

@@ -271,12 +271,12 @@ export function ScoreCard({ inputs, config, onReset }: ScoreCardProps) {
             </p>
             <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {total >= (referenceCutoff ?? 500)
-                ? `Your score of {total} is at or above the reference cutoff (~{referenceCutoff ?? 500}), indicating a competitive profile. Draw cutoffs change every draw — verify the latest on Canada.ca.`
+                ? `Your score of ${total} is at or above the reference cutoff (~${referenceCutoff ?? 500}), indicating a competitive profile. Draw cutoffs change every draw — verify the latest on Canada.ca.`
                 : total >= (referenceCutoff ?? 500) - 50
-                ? `Your score of {total} is close to the reference cutoff (~{referenceCutoff ?? 500}). You are in the competitive band but not yet clearly above it — small improvements can help.`
+                ? `Your score of ${total} is close to the reference cutoff (~${referenceCutoff ?? 500}). You are in the competitive band but not yet clearly above it — small improvements can help.`
                 : total >= (referenceCutoff ?? 500) - 100
-                ? `Your score of {total} is below the competitive band (reference cutoff ~{referenceCutoff ?? 500}). Focus on high-impact gains (language, job offer, provincial nomination).`
-                : `Your score of {total} is well below the reference cutoff (~{referenceCutoff ?? 500}) — not currently competitive. Prioritize eligibility and score-building steps before entering the pool.`}
+                ? `Your score of ${total} is below the competitive band (reference cutoff ~${referenceCutoff ?? 500}). Focus on high-impact gains (language, job offer, provincial nomination).`
+                : `Your score of ${total} is well below the reference cutoff (~${referenceCutoff ?? 500}) — not currently competitive. Prioritize eligibility and score-building steps before entering the pool.`}
             </p>
           </div>
         </div>
