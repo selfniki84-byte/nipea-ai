@@ -519,6 +519,17 @@ export default function PrDocumentChecklistPage() {
           </h3>
           <ul className="list-disc list-inside space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400 leading-relaxed">
             <li>
+              Country of origin &amp; residence context (ECA, language tests,
+              police certificates, inland vs. outland):
+              <a
+                href="/guides/country-context"
+                className="font-medium text-blue-600 dark:text-blue-400 underline hover:text-blue-500 dark:hover:text-blue-300"
+              >
+                Country Context guide
+              </a>
+              .
+            </li>
+            <li>
               How Express Entry CRS points are built up (Core / Spouse /
               Transferability / Additional):
               <a

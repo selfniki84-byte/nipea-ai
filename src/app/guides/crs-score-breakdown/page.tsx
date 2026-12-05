@@ -483,6 +483,17 @@ export default function CrsScoreBreakdownPage() {
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
+              href="/guides/country-context"
+              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+            >
+              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+                Country Context
+              </span>
+              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                Origin &amp; residence guidance → /guides/country-context
+              </span>
+            </Link>
+            <Link
               href="/calculator"
               className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
             >

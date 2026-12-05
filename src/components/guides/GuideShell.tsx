@@ -200,6 +200,10 @@ function SiteNavItem({ href, label, active = false }: SiteNavItemProps) {
 const SITE_LINKS = [
   { href: '/calculator', label: 'CRS Calculator' },
   {
+    href: '/guides/country-context',
+    label: 'Country Context',
+  },
+  {
     href: '/guides/crs-score-breakdown',
     label: 'CRS Score Breakdown',
   },
