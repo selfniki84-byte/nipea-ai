@@ -71,19 +71,19 @@ function testTable({
       <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800">
         <thead>
           <tr>
-            <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
               CLB / NCLC
             </th>
-            <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
               Listening
             </th>
-            <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
               Reading
             </th>
-            <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
               Writing
             </th>
-            <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
               Speaking
             </th>
           </tr>

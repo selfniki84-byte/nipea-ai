@@ -33,10 +33,10 @@ export function CountryContextBanner({
       className="bg-amber-50 dark:bg-amber-900/10 border border-amber-200 dark:border-amber-800/50 rounded-lg p-3 sm:p-4 mb-8"
       aria-labelledby="country-context-banner-heading"
     >
-      <h3 id="country-context-banner-heading" className="text-xs font-bold text-amber-900 dark:text-amber-100 mb-2 tracking-tight flex items-center gap-1.5">
-        <span className="text-[10px]">&#127757;</span>
+      <h2 id="country-context-banner-heading" className="text-xs font-bold text-amber-900 dark:text-amber-100 mb-2 tracking-tight flex items-center gap-1.5">
+        <span className="text-[10px]" aria-hidden="true">&#127757;</span>
         Country context: {origin.label} &rarr; {residence.label}
-      </h3>
+      </h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-[10px] text-amber-700 dark:text-amber-300 leading-relaxed">
         <div>
           <p className="font-semibold mb-1">Origin (credential/ECA):</p>

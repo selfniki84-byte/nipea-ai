@@ -405,6 +405,13 @@ function CalculatorBody() {
 
   return (
     <>
+      {/* Skip-to-content link for keyboard users (bypasses header + nav). */}
+      <a
+        href="#main-content"
+        className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:bg-white focus-visible:dark:bg-zinc-900 focus-visible:text-blue-900 focus-visible:dark:text-zinc-100 focus-visible:border-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2"
+      >
+        Skip to main content
+      </a>
       {/* Page header with disclaimer + badge */}
       <header className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
@@ -431,7 +438,7 @@ function CalculatorBody() {
       </header>
       <SiteNav activeHref="/calculator" />
 
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Lightweight country-context callout (client-side only; never URL-synced). */}
         <CountryContextBanner originCode={originCode} residenceCode={residenceCode} />
 
@@ -456,7 +463,7 @@ function CalculatorBody() {
                 key={preset.label}
                 type="button"
                 onClick={() => applyPreset(preset.inputs)}
-                className="px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800/50 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+                className="px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
               >
                 {preset.label}
               </button>
@@ -475,6 +482,7 @@ function CalculatorBody() {
           <div
             className="lg:col-span-5 space-y-8"
             aria-label="Calculator inputs"
+            role="region"
           >
             <InputForm initialInputs={urlInputs} onSubmit={handleSubmit} />
             {showBanner && (

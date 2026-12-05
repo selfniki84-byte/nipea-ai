@@ -69,7 +69,7 @@ function CountrySelect({
         id={`country-${label.toLowerCase().replace(/\s+/g, '-')}`}
         value={selected.code}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:text-zinc-100"
+        className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 dark:text-zinc-100"
       >
         {options.map((opt) => (
           <option key={opt.code} value={opt.code}>
@@ -251,7 +251,7 @@ export function CountryPicker({
       aria-labelledby="country-picker-heading"
     >
       <h2 id="country-picker-heading" className="text-sm font-bold text-foreground mb-3 tracking-tight flex items-center gap-1.5">
-        <span className="text-[12px]">&#127757;</span>
+        <span className="text-[12px]" aria-hidden="true">&#127757;</span>
         Country of Origin &amp; Residence Context
       </h2>
 

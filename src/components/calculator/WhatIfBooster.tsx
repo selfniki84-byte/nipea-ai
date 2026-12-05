@@ -130,7 +130,7 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
       aria-labelledby="whatif-heading"
     >
       <h2 id="whatif-heading" className="text-sm font-bold text-foreground mb-3 tracking-tight flex items-center gap-1.5">
-        <span className="text-[12px]">&#128640;</span>
+        <span className="text-[12px]" aria-hidden="true">&#128640;</span>
         What-If Score Boosters
       </h2>
 
@@ -175,7 +175,7 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
               type="button"
               onClick={() => toggleBooster(def.id)}
               aria-pressed={active}
-              className={`w-full flex items-start gap-3.5 rounded-lg border p-3 text-left transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1
+              className={`w-full flex items-start gap-3.5 rounded-lg border p-3 text-left transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1
                 ${active
                   ? 'border-blue-500 dark:border-blue-400 bg-blue-50 dark:bg-blue-900/20'
                   : 'border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-zinc-50 dark:hover:bg-zinc-800/50'}`}
@@ -200,7 +200,7 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
               </div>
               {active && (
                 <span className="w-5 h-5 rounded-full border border-blue-500 dark:border-blue-400 flex items-center justify-center">
-                  <span className="[0.4rem] text-blue-600 dark:text-blue-400 block">✓</span>
+                  <span className="[0.4rem] text-blue-600 dark:text-blue-400 block" aria-hidden="true">✓</span>
                 </span>
               )}
             </button>

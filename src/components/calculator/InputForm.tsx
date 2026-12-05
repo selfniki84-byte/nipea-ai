@@ -251,7 +251,7 @@ function FieldLabel({ htmlFor, label, hint, required }: FieldLabelProps) {
       className="block text-xs font-medium text-foreground mb-1"
     >
       {label}
-      {required && <span className="ml-1 text-red-600 dark:text-red-400">*</span>}
+      {required && <span className="ml-1 text-red-600 dark:text-red-400" aria-hidden="true">*</span>}
       {hint && (
         <span className="ml-2 text-xs font-normal text-zinc-500 dark:text-zinc-400">
           {hint}
@@ -263,11 +263,15 @@ function FieldLabel({ htmlFor, label, hint, required }: FieldLabelProps) {
 
 interface ErrorMessageProps {
   message: string;
+  /** Id wired to the input's aria-describedby so screen readers announce errors. */
+  id?: string;
 }
 
-function ErrorMessage({ message }: ErrorMessageProps) {
+function ErrorMessage({ message, id }: ErrorMessageProps) {
   return (
-    <p className="text-xs text-red-600 dark:text-red-400 font-medium">{message}</p>
+    <p id={id} className="text-xs text-red-600 dark:text-red-400 font-medium">
+      {message}
+    </p>
   );
 }
 
@@ -307,12 +311,13 @@ function NumberInput({
         step={step}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className={`w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors
+        aria-describedby={error ? `${id}-error` : undefined}
+        className={`w-full rounded-lg border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-colors
           ${error
-            ? 'border-red-500 focus:ring-red-500 focus:border-red-500'
+            ? 'border-red-500 focus-visible:ring-red-500 focus-visible:border-red-500'
             : 'border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'}`}
       />
-      {error && <ErrorMessage message={error} />}
+      {error && <ErrorMessage message={error} id={`${id}-error`} />}
       {note && <p className="text-xs text-zinc-500 dark:text-zinc-400">{note}</p>}
     </div>
   );
@@ -342,7 +347,7 @@ function SelectInput({
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 dark:text-zinc-100"
+        className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 dark:text-zinc-100"
       >
         {options.map((opt) => (
           <option key={opt.value} value={opt.value}>
@@ -378,7 +383,7 @@ function ToggleInput({
         type="checkbox"
         checked={checked}
         onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 w-5 h-5 rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus:ring-blue-500 dark:bg-zinc-800"
+        className="mt-0.5 w-5 h-5 rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus-visible:ring-blue-500 dark:bg-zinc-800"
       />
       <div className="space-y-0.5">
         <FieldLabel htmlFor={id} label={label} hint={hint} required />
@@ -411,7 +416,7 @@ function RadioGroup({ id, label, value, onChange, options }: RadioGroupProps) {
               value={opt.value}
               checked={value === opt.value}
               onChange={() => onChange(opt.value)}
-              className="w-4 h-4 text-blue-600 border-zinc-300 dark:border-zinc-700 focus:ring-blue-500"
+              className="w-4 h-4 text-blue-600 border-zinc-300 dark:border-zinc-700 focus-visible:ring-blue-500"
             />
             <span className="text-sm text-zinc-700 dark:text-zinc-200">{opt.label}</span>
           </label>
@@ -851,9 +856,9 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
                 id="jobOfferNocTeer"
                 value={inputs.jobOfferNocTeer ?? ''}
                 onChange={(e) => setJobOfferTeer((e.target.value as NocTeer) || undefined)}
-                className="w-full rounded-lg border px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                className="w-full rounded-lg border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500
                   ${jobOfferLmiaInconsistent
-                    ? 'border-red-500 focus:ring-red-500 focus:border-red-500'
+                    ? 'border-red-500 focus-visible:ring-red-500 focus-visible:border-red-500'
                     : 'border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'}"
               >
                 <option value="">Select a NOC TEER</option>
@@ -931,7 +936,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
           <button
             type="submit"
             disabled={submitting || hasAnyError(errors)}
-            className="w-full sm:w-auto rounded-lg bg-blue-600 dark:bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
+            className="w-full sm:w-auto rounded-lg bg-blue-600 dark:bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
           >
             {submitting ? 'Calculating…' : 'Calculate CRS Score'}
           </button>

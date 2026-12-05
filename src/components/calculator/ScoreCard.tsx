@@ -536,7 +536,7 @@ export function ScoreCard({
         <button
           type="button"
           onClick={handleCopy}
-          className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 hover:border-zinc-400 dark:hover:border-zinc-600 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
+          className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 transition-colors"
           aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
         >
           {copied ? 'Copied!' : 'Copy score &amp; checklist'}
@@ -544,7 +544,7 @@ export function ScoreCard({
         <button
           type="button"
           onClick={handlePrint}
-          className="rounded-lg bg-blue-600 dark:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 transition-colors"
+          className="rounded-lg bg-blue-600 dark:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 transition-colors"
           aria-label="Print your CRS score, eligibility, country context, and next steps"
         >
           Print checklist
@@ -767,8 +767,8 @@ export function ScoreCard({
 
       {/* ---- AdSense placeholder slots (CLS-safe, fixed height, away from controls) ---- */}
       <div className="mt-8 mb-8 flex flex-col gap-6">
-        <AdSensePlaceholder label="Ad placeholder" />
-        <AdSensePlaceholder label="Ad placeholder" />
+        <AdSensePlaceholder label="Advertisement" />
+        <AdSensePlaceholder label="Advertisement" />
       </div>
 
       {/* Reset action (kept separate from calculate button, far from AdSense slots) */}

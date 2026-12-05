@@ -112,13 +112,13 @@ export default function CrsScoreBreakdownPage() {
             <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800">
               <thead>
                 <tr>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Factor
                   </th>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     What counts
                   </th>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-right text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-right text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Simplified max*
                   </th>
                 </tr>
@@ -203,13 +203,13 @@ export default function CrsScoreBreakdownPage() {
             <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800">
               <thead>
                 <tr>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Factor
                   </th>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     What counts
                   </th>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-right text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-right text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Simplified max*
                   </th>
                 </tr>
@@ -271,10 +271,10 @@ export default function CrsScoreBreakdownPage() {
             <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800">
               <thead>
                 <tr>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Combination
                   </th>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Simplified max each*
                   </th>
                 </tr>
@@ -343,13 +343,13 @@ export default function CrsScoreBreakdownPage() {
             <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800">
               <thead>
                 <tr>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Factor
                   </th>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     What counts
                   </th>
-                  <th className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-right text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
+                  <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-right text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
                     Simplified points*
                   </th>
                 </tr>

@@ -120,9 +120,10 @@ export function CanadaCaLink({ children }: { children: React.ReactNode }) {
       href={CANADA_CA_URL}
       target="_blank"
       rel="noopener noreferrer"
-      className="font-medium text-blue-600 dark:text-blue-400 underline decoration-blue-400/30 hover:decoration-blue-600/60 hover:text-blue-700 dark:hover:text-blue-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1 rounded"
+      className="font-medium text-blue-600 dark:text-blue-400 underline decoration-blue-400/30 hover:decoration-blue-600/60 hover:text-blue-700 dark:hover:text-blue-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 rounded"
     >
       {children}
+      <span className="sr-only">(opens in a new tab)</span>
     </Link>
   );
 }
@@ -160,7 +161,7 @@ export function CalculatorCta() {
           </p>
           <Link
             href="/calculator"
-            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 dark:bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-1"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-blue-600 dark:bg-blue-500 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
           >
             Open calculator <span aria-hidden="true">&#8594;</span>
           </Link>
