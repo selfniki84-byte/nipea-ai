@@ -25,28 +25,12 @@ export const CANADA_CA_URL =
   'https://www.canada.ca/en/immigration-refugees-citizenship.html';
 
 /**
- * CLS-safe ad slot placeholder. Fixed min-height ([90px]) so the slot never
- * collapses or shifts surrounding content. Spaced away from links/buttons by
- * the parent page to avoid accidental clicks.
+ * CLS-safe ad slot placeholder, re-exported from the shared component system.
+ * Fixed min-height (90px by default) so the slot never collapses or shifts
+ * surrounding content. Spaced away from links/buttons by the parent page to
+ * avoid accidental clicks.
  */
-interface AdSlotProps {
-  /** Accessible label for the slot. */
-  label?: string;
-  /** Extra Tailwind classes. */
-  className?: string;
-}
-
-export function AdSlot({ label = 'Advertisement', className }: AdSlotProps) {
-  return (
-    <div
-      className={`min-h-[90px] w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/50 flex items-center justify-center text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 ${className ?? ''}`}
-      role="region"
-      aria-label={label}
-    >
-      {label}
-    </div>
-  );
-}
+export { AdSlot } from '@/components/ui/AdSlot';
 
 /** Visible "Rules last reviewed: YYYY-MM-DD" badge. */
 export function GuideBadge() {
