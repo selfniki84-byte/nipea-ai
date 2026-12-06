@@ -5,6 +5,82 @@
   --foreground: #0f172a;
   --muted: #64748b;
   --accent: #2563eb;
+
+  /*
+   * MapleEntry design tokens (M01.1) — additive, namespaced foundation.
+   * Nothing below is consumed by existing components; existing tokens above
+   * remain the active theme and must not be renamed or repurposed.
+   */
+
+  /* Colour roles */
+  --me-color-brand-navy: #0f172a;
+  --me-color-bg: #ffffff;
+  --me-color-fg: #0f172a;
+  --me-color-surface: #f8fafc;
+  --me-color-surface-elevated: #ffffff;
+  --me-color-border: #e2e8f0;
+  --me-color-border-strong: #94a3b8;
+  --me-color-border-interactive: #64748b;
+  --me-color-fg-secondary: #475569;
+  --me-color-fg-muted: #64748b;
+  --me-color-primary: #2563eb;
+  --me-color-primary-hover: #1d4ed8;
+  --me-color-primary-fg: #ffffff;
+  --me-color-primary-soft: #eff6ff;
+  --me-color-focus: #2563eb;
+
+  /* Semantic status roles (always paired with text or an icon, never colour alone) */
+  --me-color-success-fg: #15803d;
+  --me-color-success-bg: #f0fdf4;
+  --me-color-success-border: #86efac;
+  --me-color-warning-fg: #b45309;
+  --me-color-warning-bg: #fffbeb;
+  --me-color-warning-border: #fcd34d;
+  --me-color-error-fg: #b91c1c;
+  --me-color-error-bg: #fef2f2;
+  --me-color-error-border: #fca5a5;
+  --me-color-info-fg: #1e40af;
+  --me-color-info-bg: #eff6ff;
+  --me-color-info-border: #bfdbfe;
+
+  /* Typography families (existing Geist configuration, re-exposed) */
+  --me-font-sans: var(--font-geist-sans);
+  --me-font-mono: var(--font-geist-mono);
+
+  /* Spacing roles (Tailwind 4px grid remains the source scale) */
+  --me-space-compact: 0.5rem;
+  --me-space-standard: 1rem;
+  --me-space-card: 1.5rem;
+  --me-space-gutter: clamp(1rem, 4vw, 2rem);
+  --me-space-section: clamp(2.5rem, 6vw, 4rem);
+
+  /* Radius roles */
+  --me-radius-sm: 0.375rem;
+  --me-radius: 0.5rem;
+  --me-radius-lg: 0.75rem;
+  --me-radius-xl: 1rem;
+  --me-radius-pill: 9999px;
+
+  /* Elevation roles */
+  --me-shadow-none: none;
+  --me-shadow-subtle: 0 1px 2px 0 rgb(15 23 42 / 0.06),
+    0 1px 3px 0 rgb(15 23 42 / 0.1);
+  --me-shadow-raised: 0 8px 24px -8px rgb(15 23 42 / 0.18),
+    0 2px 6px -2px rgb(15 23 42 / 0.1);
+
+  /* Layout widths — intentionally unused in M01.1 */
+  --me-width-guide: 56rem;
+  --me-width-marketing: 80rem;
+  --me-width-app: 90rem;
+
+  /* Interaction and motion */
+  --me-focus-ring-width: 2px;
+  --me-focus-ring-offset: 2px;
+  --me-focus-ring-color: var(--me-color-focus);
+  --me-duration-standard: 150ms;
+  --me-duration-reduced: 0.01ms;
+  --me-easing-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --me-target-min: 2.75rem;
 }
 
 @theme inline {
@@ -32,6 +108,101 @@
   --text-body-sm--line-height: 1.25rem;
   --text-body-base: 1rem;
   --text-body-base--line-height: 1.5rem;
+
+  /*
+   * MapleEntry namespaced mappings (M01.1). Every identifier is `me`-prefixed
+   * so no existing Tailwind utility class can be overridden.
+   */
+
+  /* Colour utilities: bg-me-*, text-me-*, border-me-* */
+  --color-me-bg: var(--me-color-bg);
+  --color-me-fg: var(--me-color-fg);
+  --color-me-surface: var(--me-color-surface);
+  --color-me-surface-elevated: var(--me-color-surface-elevated);
+  --color-me-border: var(--me-color-border);
+  --color-me-border-strong: var(--me-color-border-strong);
+  --color-me-border-interactive: var(--me-color-border-interactive);
+  --color-me-fg-secondary: var(--me-color-fg-secondary);
+  --color-me-fg-muted: var(--me-color-fg-muted);
+  --color-me-primary: var(--me-color-primary);
+  --color-me-primary-hover: var(--me-color-primary-hover);
+  --color-me-primary-fg: var(--me-color-primary-fg);
+  --color-me-primary-soft: var(--me-color-primary-soft);
+  --color-me-focus: var(--me-color-focus);
+  --color-me-brand-navy: var(--me-color-brand-navy);
+  --color-me-success-fg: var(--me-color-success-fg);
+  --color-me-success-bg: var(--me-color-success-bg);
+  --color-me-success-border: var(--me-color-success-border);
+  --color-me-warning-fg: var(--me-color-warning-fg);
+  --color-me-warning-bg: var(--me-color-warning-bg);
+  --color-me-warning-border: var(--me-color-warning-border);
+  --color-me-error-fg: var(--me-color-error-fg);
+  --color-me-error-bg: var(--me-color-error-bg);
+  --color-me-error-border: var(--me-color-error-border);
+  --color-me-info-fg: var(--me-color-info-fg);
+  --color-me-info-bg: var(--me-color-info-bg);
+  --color-me-info-border: var(--me-color-info-border);
+
+  /* Typography role utilities: text-me-* */
+  --text-me-display: clamp(2.25rem, 1.5rem + 2.5vw, 3.5rem);
+  --text-me-display--line-height: 1.08;
+  --text-me-display--letter-spacing: -0.02em;
+  --text-me-display--font-weight: 700;
+
+  --text-me-page-title: clamp(1.75rem, 1.35rem + 1.3vw, 2.25rem);
+  --text-me-page-title--line-height: 1.15;
+  --text-me-page-title--letter-spacing: -0.015em;
+  --text-me-page-title--font-weight: 700;
+
+  --text-me-section-title: clamp(1.5rem, 1.4rem + 0.5vw, 1.75rem);
+  --text-me-section-title--line-height: 1.25;
+  --text-me-section-title--letter-spacing: -0.01em;
+  --text-me-section-title--font-weight: 600;
+
+  --text-me-card-title: clamp(1.125rem, 1.1rem + 0.15vw, 1.25rem);
+  --text-me-card-title--line-height: 1.35;
+  --text-me-card-title--font-weight: 600;
+
+  --text-me-body: 1rem;
+  --text-me-body--line-height: 1.6;
+  --text-me-body--font-weight: 400;
+
+  --text-me-secondary: 0.875rem;
+  --text-me-secondary--line-height: 1.55;
+  --text-me-secondary--font-weight: 400;
+
+  --text-me-caption: 0.75rem;
+  --text-me-caption--line-height: 1.4;
+  --text-me-caption--font-weight: 500;
+
+  --text-me-stat: clamp(2.5rem, 2rem + 2.5vw, 3.5rem);
+  --text-me-stat--line-height: 1;
+  --text-me-stat--letter-spacing: -0.02em;
+  --text-me-stat--font-weight: 700;
+
+  /* Spacing utilities: p-me-*, gap-me-*, m-me-* */
+  --spacing-me-compact: var(--me-space-compact);
+  --spacing-me-standard: var(--me-space-standard);
+  --spacing-me-card: var(--me-space-card);
+  --spacing-me-gutter: var(--me-space-gutter);
+  --spacing-me-section: var(--me-space-section);
+
+  /* Radius utilities: rounded-me, rounded-me-sm, rounded-me-lg, ... */
+  --radius-me-sm: var(--me-radius-sm);
+  --radius-me: var(--me-radius);
+  --radius-me-lg: var(--me-radius-lg);
+  --radius-me-xl: var(--me-radius-xl);
+  --radius-me-pill: var(--me-radius-pill);
+
+  /* Elevation utilities: shadow-me-none, shadow-me-subtle, shadow-me-raised */
+  --shadow-me-none: var(--me-shadow-none);
+  --shadow-me-subtle: var(--me-shadow-subtle);
+  --shadow-me-raised: var(--me-shadow-raised);
+
+  /* Layout width utilities: max-w-me-guide, max-w-me-marketing, max-w-me-app */
+  --container-me-guide: var(--me-width-guide);
+  --container-me-marketing: var(--me-width-marketing);
+  --container-me-app: var(--me-width-app);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -40,6 +211,44 @@
     --foreground: #f8fafc;
     --muted: #94a3b8;
     --accent: #3b82f6;
+  }
+}
+
+/* MapleEntry dark-mode token overrides (M01.1) — additive; existing tokens above are unchanged. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --me-color-bg: #020617;
+    --me-color-fg: #f8fafc;
+    --me-color-surface: #0f172a;
+    --me-color-surface-elevated: #1e293b;
+    --me-color-border: #334155;
+    --me-color-border-strong: #94a3b8;
+    --me-color-border-interactive: #94a3b8;
+    --me-color-fg-secondary: #cbd5e1;
+    --me-color-fg-muted: #94a3b8;
+    --me-color-primary: #60a5fa;
+    --me-color-primary-hover: #93c5fd;
+    --me-color-primary-fg: #0f172a;
+    --me-color-primary-soft: #172554;
+    --me-color-focus: #60a5fa;
+
+    --me-color-success-fg: #4ade80;
+    --me-color-success-bg: #052e16;
+    --me-color-success-border: #166534;
+    --me-color-warning-fg: #fbbf24;
+    --me-color-warning-bg: #451a03;
+    --me-color-warning-border: #92400e;
+    --me-color-error-fg: #f87171;
+    --me-color-error-bg: #450a0a;
+    --me-color-error-border: #991b1b;
+    --me-color-info-fg: #93c5fd;
+    --me-color-info-bg: #172554;
+    --me-color-info-border: #1e40af;
+
+    --me-shadow-subtle: 0 1px 2px 0 rgb(0 0 0 / 0.5),
+      0 1px 3px 0 rgb(0 0 0 / 0.4);
+    --me-shadow-raised: 0 8px 24px -8px rgb(0 0 0 / 0.7),
+      0 2px 6px -2px rgb(0 0 0 / 0.5);
   }
 }
 
