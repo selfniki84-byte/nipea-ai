@@ -25,6 +25,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import React, { useEffect, useReducer, useRef } from 'react';
+import { flushSync } from 'react-dom';
 
 import {
   DESKTOP_NAV_MEDIA_QUERY,
@@ -90,7 +91,8 @@ export function MobileNavigation() {
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== 'Escape') return;
-      dispatch('escape');
+      // Commit the collapsed accessibility state before announcing the trigger through focus.
+      flushSync(() => dispatch('escape'));
       toggleRef.current?.focus();
     }
 

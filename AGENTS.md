@@ -30,4 +30,8 @@ Load selectively, not auto-loaded every turn. Exactly nine: `engineering`, `immi
 - Dev: `pnpm dev` · Typecheck: `pnpm tsc --noEmit` · Lint: `pnpm lint` · Test: `pnpm test` · Build: `pnpm build`
 
 ## Permanent workflow
-ChatGPT specifies → OpenCode implements locally → OpenCode tests → ChatGPT reviews → user commits approved changes → user pushes when authorised → ChatGPT verifies remote changes. OpenCode never stages, commits, pushes, deploys, resets, stashes, or discards changes. Leave changes local and unstaged.
+- ChatGPT owns architecture, milestone specifications, and independent review.
+- Codex Cloud is the primary implementation agent. OpenCode is the fallback implementation agent and leaves its changes local and unstaged. Both load the same nine skills selectively from `.opencode/skills/`.
+- OpenCode may implement and validate changes locally. Staging, commits, pushes, deployments, resets, stashes, and discards remain outside its fallback role.
+- GitHub is the permanent source of truth. Deliver changes through feature branches and pull requests. Codex Cloud may create milestone-specific commits, push feature branches, and open pull requests when authorised.
+- GitHub Actions is the mandatory automated quality gate. A pull request requires passing CI and independent approval before merging. Never push directly to `master`.

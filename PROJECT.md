@@ -14,9 +14,10 @@ Google AdSense only. Target $0 development cost. Prioritise fast page loads, low
 - Calculator logic protected unless explicitly authorised by a future milestone (Milestone 3 treated as historical).
 
 ## Milestones
-- M00 — Engineering Foundation (this task): skills consolidation, AGENTS.md/PROJECT.md/STATUS.md rewrite, verification.
-- M01+ — future milestones define scope; calculator logic protected.
+- M00 — Engineering Foundation: skills consolidation, AGENTS.md/PROJECT.md/STATUS.md rewrite, verification.
+- M01.3-P — Application Shell Polish & Codex Migration. Covers mobile navigation Escape focus and the development workflow. Calculator logic remains protected.
 
 ## Permanent development workflow
-ChatGPT specifies → OpenCode implements locally → OpenCode tests → ChatGPT reviews → user commits approved changes → user pushes when authorised → ChatGPT verifies remote changes.
-OpenCode never stages, commits, pushes, deploys, resets, stashes, or discards changes.
+ChatGPT defines the architecture and milestone specifications and independently reviews changes. Codex Cloud is the primary implementation agent, with OpenCode as the fallback. The agents use the shared skills and safeguards in [AGENTS.md](AGENTS.md).
+
+GitHub is the permanent source of truth. Codex Cloud delivers authorised milestone changes via feature-branch commits and pull requests. Passing GitHub Actions CI and independent approval are required before merging.
