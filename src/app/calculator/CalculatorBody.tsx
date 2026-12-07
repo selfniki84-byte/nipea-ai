@@ -206,13 +206,13 @@ function safeLanguageAbility(
 // ---------------------------------------------------------------------------
 
 /** Parse inputs from URL search params, safely clamping every field. */
-function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
+export function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
   return {
     age: safeNumber(
       searchParams.get(QUERY_KEYS.age),
       DEFAULT_INPUTS.age,
-      18,
-      60,
+      17,
+      120,
     ),
     educationLevel: safeEducation(
       searchParams.get(QUERY_KEYS.educationLevel),
@@ -256,7 +256,7 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
       searchParams.get(QUERY_KEYS.hasValidJobOffer),
       DEFAULT_INPUTS.hasValidJobOffer,
     ),
-    offerBand: safeBand(searchParams.get('offerBand')),
+    offerBand: searchParams.has('offerBand') ? safeBand(searchParams.get('offerBand')) : undefined,
     experienceBand: safeBand(searchParams.get('experienceBand')),
     firstLanguageName: searchParams.get('firstLang') === 'french' ? 'french' : 'english',
     canadianStudy: searchParams.get('study') === 'long' ? 'long' : searchParams.get('study') === 'short' ? 'short' : 'none',
@@ -282,12 +282,12 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
         ? {
             educationLevel: safeEducation(
               searchParams.get(QUERY_KEYS.spouseEducation),
-              'post-secondary',
+              'none',
             ),
             firstLanguage: safeLanguageAbility(
               searchParams,
               QUERY_KEYS.spouseLanguageSpeaking.replace('Speaking', ''),
-              7,
+              1,
             ),
             canadianWorkExperienceYears: safeNumber(
               searchParams.get(QUERY_KEYS.spouseCanadianWorkExperienceYears),
@@ -301,7 +301,7 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
 }
 
 /** Serialize inputs to a URL search params string (client-side only). */
-function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
+export function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   const params = new URLSearchParams();
   params.set(QUERY_KEYS.age, String(inputs.age));
   params.set(QUERY_KEYS.educationLevel, inputs.educationLevel);

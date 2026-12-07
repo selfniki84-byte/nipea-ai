@@ -546,7 +546,8 @@ export function ScoreCard({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
           <div>
             <p className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-              Estimated CRS score
+              {inputs.educationLevel === 'post-secondary' || inputs.spouse?.educationLevel === 'post-secondary'
+                ? 'Partial CRS score — select the exact credential to include education points' : 'Estimated CRS score'}
             </p>
             <p className="mt-0.5 text-6xl font-black text-foreground tracking-tight">
               {total}

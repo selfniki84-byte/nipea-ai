@@ -86,13 +86,11 @@ function fswGridEstimate(inputs: CrsInputs): number {
   // 17 and under, or 47+: 0 points (age 47+ flagged separately).
 
   // Education (FSW grid: max 25 points).
-  if (inputs.educationLevel === 'post-secondary') {
-    points += inputs.yearsOfEducation >= 2 ? 25 : 21;
-  } else {
-    const credentialPoints = { none: 0, secondary: 5, 'one-year': 15, 'two-year': 19,
-      bachelors: 21, multiple: 22, masters: 23, doctorate: 25 };
-    points += credentialPoints[inputs.educationLevel];
-  }
+  const credentialPoints = {
+    none: 0, 'post-secondary': 0, secondary: 5, 'one-year': 15, 'two-year': 19,
+    bachelors: 21, multiple: 22, masters: 23, doctorate: 25,
+  };
+  points += credentialPoints[inputs.educationLevel];
 
   // First official language (FSW grid: max 24 points; CLB 7+ per ability).
   const firstLang = effectiveClb(inputs.firstLanguage);

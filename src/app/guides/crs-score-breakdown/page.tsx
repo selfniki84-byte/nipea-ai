@@ -27,6 +27,7 @@ import {
   GuideFooterNotice,
   GuideMain,
   GuideTableScroll,
+  guideLinkClass,
 } from '@/components/guides/GuideShell';
 
 const SITE_URL = getSiteUrl();

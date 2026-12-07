@@ -37,8 +37,8 @@ export const DISCLAIMER =
   'Not legal or immigration advice — verify official rules on Canada.ca before any immigration decision.';
 
 /** Age bounds. */
-const AGE_MIN = 18;
-const AGE_MAX = 60; // UI ceiling; CRS grid caps at 42/47+ edge cases noted inline.
+const AGE_MIN = 17;
+const AGE_MAX = 120;
 const AGE_NOTE_THRESHOLD = 47;
 
 /** CLB/NCLC bounds used by the CRS grid (engine reads 4-12; form allows 1-12 with guidance). */
@@ -57,7 +57,7 @@ const LANGUAGE_ABILITIES = ['speaking', 'listening', 'reading', 'writing'] as co
 
 const EDUCATION_OPTIONS = Object.entries(educationLabels).map(([value, label]) => ({ value, label }));
 const BAND_OPTIONS = wageBands.map((value) => ({
-  value, label: value === 'none' ? 'No qualifying tier / unknown' : value + ' × median occupation wage',
+  value, label: value === 'none' ? 'No qualifying tier / unknown' : value + '× tier on IRCC’s occupation list',
 }));
 
 const MARITAL_OPTIONS: { value: MaritalStatus; label: string }[] = [
@@ -89,7 +89,7 @@ const DEFAULT_FIRST_LANGUAGE: LanguageAbility = {
 /** Default spouse/common-law partner factors (shown only when married). */
 const DEFAULT_SPOUSE: SpouseFactors = {
   educationLevel: 'none',
-  firstLanguage: { ...DEFAULT_FIRST_LANGUAGE },
+  firstLanguage: { ...EMPTY_LANGUAGE },
   canadianWorkExperienceYears: 0,
 };
 
@@ -569,7 +569,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             error={touched.age ? errors.age : undefined}
             min={AGE_MIN}
             max={AGE_MAX}
-            hint="Enter your current age."
+            hint="Age 17 or younger and age 45 or older earn zero CRS age points. Enter 17 for ages below 17."
             note={
               age47Plus
                 ? 'Note: at age 47+, FSW age points are 0 under the 67-point grid.'
@@ -641,7 +641,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             value={inputs.educationLevel}
             onChange={(v) => setField('educationLevel', v as CanadianEducation)}
             options={EDUCATION_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
-            hint="Select your highest completed education level."
+            hint="Use your Canadian credential or assessed Canadian equivalency for foreign study."
           />
           <SelectInput id="canadianStudy" label="Highest eligible Canadian study credential"
             value={inputs.canadianStudy ?? 'none'} onChange={(value) => setField('canadianStudy', value)}
