@@ -41,6 +41,7 @@ const QUERY_KEYS = {
   foreignWorkExperienceYears: 'forExp',
   certificateOfQualification: 'cert',
   hasValidJobOffer: 'jobOffer',
+  hasFswArrangedEmployment: 'fswArrangedEmployment',
   jobOfferNocTeer: 'jobTeer',
   hasProvincialNomination: 'pnp',
   hasSiblingInCanada: 'sibling',
@@ -256,6 +257,7 @@ export function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
       searchParams.get(QUERY_KEYS.hasValidJobOffer),
       DEFAULT_INPUTS.hasValidJobOffer,
     ),
+    hasFswArrangedEmployment: searchParams.get(QUERY_KEYS.hasFswArrangedEmployment) === '1',
     offerBand: searchParams.has('offerBand') ? safeBand(searchParams.get('offerBand')) : undefined,
     experienceBand: safeBand(searchParams.get('experienceBand')),
     firstLanguageName: searchParams.get('firstLang') === 'french' ? 'french' : 'english',
@@ -318,6 +320,9 @@ export function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   params.set(QUERY_KEYS.foreignWorkExperienceYears, String(inputs.foreignWorkExperienceYears));
   params.set(QUERY_KEYS.certificateOfQualification, inputs.certificateOfQualification === 'provincial' ? '1' : '0');
   params.set(QUERY_KEYS.hasValidJobOffer, inputs.hasValidJobOffer ? '1' : '0');
+  if (inputs.hasFswArrangedEmployment === true) {
+    params.set(QUERY_KEYS.hasFswArrangedEmployment, '1');
+  }
   params.set('offerBand', inputs.offerBand ?? 'none');
   params.set('experienceBand', inputs.experienceBand ?? 'none');
   params.set('firstLang', inputs.firstLanguageName ?? 'english');

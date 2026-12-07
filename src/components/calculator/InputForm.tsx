@@ -1,8 +1,7 @@
 /**
  * @fileoverview Mobile-first, accessible input form for the Canada PR / Express Entry CRS calculator.
  *
- * Collects all CrsInputs required by src/lib/calculator/types.ts without modifying
- * types.ts, crs-engine.ts, eligibility.ts, or next-steps.ts.
+ * Collects calculator inputs and submits a normalized CrsInputs profile.
  *
  * Validation is client-side only and never crashes: out-of-range numbers, NaN,
  * CLB bounds, and job-offer/LMIA consistency are handled gracefully with inline
@@ -103,6 +102,7 @@ export const DEFAULT_INPUTS: CrsInputs = {
   foreignWorkExperienceYears: 0,
   certificateOfQualification: 'none',
   hasValidJobOffer: false,
+  hasFswArrangedEmployment: false,
   jobOfferNocTeer: undefined,
   hasProvincialNomination: false,
   hasSiblingInCanada: false,
@@ -357,6 +357,7 @@ interface ToggleInputProps {
   onChange: (checked: boolean) => void;
   hint?: string;
   note?: string;
+  required?: boolean;
 }
 
 function ToggleInput({
@@ -366,6 +367,7 @@ function ToggleInput({
   onChange,
   hint,
   note,
+  required = true,
 }: ToggleInputProps) {
   return (
     <div className="flex items-start gap-3">
@@ -377,7 +379,7 @@ function ToggleInput({
         className="mt-0.5 w-5 h-5 rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus-visible:ring-blue-500 dark:bg-zinc-800"
       />
       <div className="space-y-0.5">
-        <FieldLabel htmlFor={id} label={label} hint={hint} required />
+        <FieldLabel htmlFor={id} label={label} hint={hint} required={required} />
         {note && <p className="text-xs text-zinc-500 dark:text-zinc-400">{note}</p>}
       </div>
     </div>
@@ -732,12 +734,26 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             value={inputs.experienceBand ?? 'none'} options={BAND_OPTIONS}
             onChange={(value) => setField('experienceBand', value as WageBand)}
             hint="Use the listed occupation tier for which you have at least 12 qualifying months combined at that tier or higher. Your personal salary does not determine the tier." />
-          <ToggleInput id="hasValidJobOffer" label="I have a qualifying Express Entry job offer"
+          <ToggleInput id="hasValidJobOffer" label="I have a qualifying CRS job offer"
             checked={inputs.hasValidJobOffer} onChange={(value) => setField('hasValidJobOffer', value)}
-            hint="Confirm that the offer meets IRCC requirements. An LMIA is no longer required." />
+            hint="Confirm that your offer meets IRCC requirements for CRS labour market integration." />
           {inputs.hasValidJobOffer && <SelectInput id="offerBand" label="Job offer occupation tier"
             value={inputs.offerBand ?? 'none'} options={BAND_OPTIONS} onChange={(value) => setField('offerBand', value)}
             hint="Use the occupation’s current IRCC listing. TEER and personal salary alone cannot establish this tier." />}
+        </Section>
+
+        <Section title="Federal Skilled Worker arranged employment">
+          <ToggleInput
+            id="hasFswArrangedEmployment"
+            required={false}
+            label="I confirm that I meet the Federal Skilled Worker arranged-employment requirements"
+            checked={inputs.hasFswArrangedEmployment === true}
+            onChange={(value) => setField('hasFswArrangedEmployment', value)}
+            hint="This confirmation adds 10 points to the Federal Skilled Worker eligibility estimate."
+          />
+          <a className="underline" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/eligibility/federal-skilled-workers/six-selection-factors-federal-skilled-workers.html">
+            Check the IRCC Federal Skilled Worker selection factors
+          </a>
         </Section>
 
         {/* Certificate of qualification */}

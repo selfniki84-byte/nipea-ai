@@ -41,8 +41,10 @@ export interface CrsInputs {
   foreignWorkExperienceYears: number;
   /** Whether the applicant has a certificate of qualification in a trade issued by a Canadian province/territory. */
   certificateOfQualification: CertificateOfQualification;
-  /** Whether the applicant has a qualifying Express Entry job offer. */
+  /** Whether the applicant has a qualifying job offer for CRS labour market integration. */
   hasValidJobOffer: boolean;
+  /** Explicit confirmation that the applicant meets FSW arranged-employment requirements. Defaults to false. */
+  hasFswArrangedEmployment?: boolean;
   /** Legacy shared-link field. TEER alone does not determine points. */
   jobOfferNocTeer?: NocTeer;
   offerBand?: WageBand;

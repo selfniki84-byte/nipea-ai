@@ -117,7 +117,7 @@ function fswGridEstimate(inputs: CrsInputs): number {
   else if (totalExperience === 1) points += 6;
 
   // Arranged employment (qualifying job offer) (FSW grid: max 10 points).
-  if (inputs.hasValidJobOffer) points += 10;
+  if (inputs.hasFswArrangedEmployment === true) points += 10;
 
   // Adaptability (simplified: sibling in Canada = 5 points; spouse language/education not modeled here).
   if (inputs.hasSiblingInCanada) points += 5;
