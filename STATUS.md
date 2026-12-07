@@ -1,16 +1,19 @@
 # STATUS.md — Canada PR Points & Pathways Platform
 
-## Current state (M00 complete)
-- Baseline verified: branch `master`, HEAD `efda2c8`, working tree clean.
-- 12 legacy skills + 1 reference consolidated into 9 active skills; legacy files archived to `.opencode/archive/`.
-- AGENTS.md, PROJECT.md, STATUS.md rewritten.
+## M01.3-P — Application Shell Polish & Codex Migration
+
+- The application shell baseline is `6b5dad5` on `master`.
+- Escape closes the mobile disclosure before returning keyboard focus to its trigger. The focus regression test checks the panel's visibility and the trigger's expanded state at the moment focus returns.
+- Delivery requires passing GitHub Actions CI and independent approval before merging.
+
+## Workflow
+
+ChatGPT owns architecture, milestone specifications, and independent review. Codex Cloud is the primary implementation agent, and OpenCode is the fallback. GitHub is the permanent source of truth. Deliver changes through feature branches and pull requests as described in [AGENTS.md](AGENTS.md).
 
 ## Active skills
-`ai-engineering`, `content-growth`, `engineering`, `immigration-rules`, `monetisation`, `qa`, `release`, `security`, `ui-ux`.
 
-## Pending
-- Run `pnpm tsc --noEmit`, `pnpm lint`, `pnpm test`, `pnpm build` and record exit codes.
-- Await external review before any further milestone work.
+The nine shared skills remain in `.opencode/skills/` and are loaded selectively. See [AGENTS.md](AGENTS.md) for the inventory.
 
-## Workflow gate
-No staging, committing, pushing, or deploying by OpenCode. User commits approved changes and pushes when authorised.
+## M00 — Engineering Foundation
+
+M00 consolidated the active skills, archived legacy material, and established the project guidance. Its starting baseline was `efda2c8` on `master`.
