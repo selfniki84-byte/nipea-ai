@@ -1,8 +1,14 @@
 # STATUS.md — Canada PR Points & Pathways Platform
 
+## M02.2 — Immigration guide reading experience
+
+- Awaiting independent review.
+- All six guides use the MapleEntry reading layout, with keyboard- and touch-accessible scrolling for wide tables.
+- Starting point on `master` was `3b4213ff7b653aa454d56859bb22e9bdf58ebd4a` with 120 tests.
+
 ## M02.1 — Homepage
 
-- Awaiting independent approval on the feature pull request.
+- Merged in [PR #2](https://github.com/selfniki84-byte/nipea-ai/pull/2) at `3b4213f`.
 - The root renders the MapleEntry homepage with calculator entry points, pathway guidance, and featured guide links.
 - The remaining page-level UI stages previously planned under M01.4–M01.7 are consolidated into M02.
 
