@@ -13,7 +13,6 @@
 'use client';
 
 import type {
-  CanadianEducation,
   CrsInputs,
   LanguageAbility,
   MaritalStatus,
@@ -22,7 +21,9 @@ import type {
 } from '@/lib/calculator/types';
 
 import { educationLabels, wageBands } from '@/lib/calculator/types';
-import React, { useCallback, useState } from 'react';
+import { Button, Card, Input, Select } from '@/components/ui';
+import { useEffect, useId, useRef, useState } from 'react';
+import type { FormEvent, ReactNode } from 'react';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -209,62 +210,32 @@ function hasAnyError(errors: FormErrors): boolean {
 interface SectionProps {
   title: string;
   description?: string;
-  children: React.ReactNode;
+  children: ReactNode;
 }
 
 function Section({ title, description, children }: SectionProps) {
+  const titleId = useId();
+
   return (
-    <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
-      <div className="flex items-center gap-2 mb-3">
-        <h2 className="text-sm font-bold text-foreground tracking-tight">{title}</h2>
-      </div>
-      {description && (
-        <p className="mt-0.5 text-xs text-zinc-500 dark:text-zinc-400 mb-3 leading-relaxed">
-          {description}
-        </p>
-      )}
-      <div className="space-y-3">{children}</div>
+    <section aria-labelledby={titleId}>
+      <Card padding="standard" className="space-y-me-standard sm:p-me-card">
+        <div className="space-y-1">
+          <h2 id={titleId} className="text-me-section-title">{title}</h2>
+          {description && <p className="text-me-secondary text-me-fg-muted">{description}</p>}
+        </div>
+        {children}
+      </Card>
     </section>
   );
 }
 
-interface FieldLabelProps {
-  htmlFor: string;
-  label: string;
-  hint?: string;
-  required?: boolean;
-}
-
-function FieldLabel({ htmlFor, label, hint, required }: FieldLabelProps) {
-  return (
-    <label
-      htmlFor={htmlFor}
-      className="block text-xs font-medium text-foreground mb-1"
-    >
-      {label}
-      {required && <span className="ml-1 text-red-600 dark:text-red-400" aria-hidden="true">*</span>}
-      {hint && (
-        <span className="ml-2 text-xs font-normal text-zinc-500 dark:text-zinc-400">
-          {hint}
-        </span>
-      )}
-    </label>
-  );
-}
-
-interface ErrorMessageProps {
-  message: string;
-  /** Id wired to the input's aria-describedby so screen readers announce errors. */
-  id?: string;
-}
-
-function ErrorMessage({ message, id }: ErrorMessageProps) {
-  return (
-    <p id={id} className="text-xs text-red-600 dark:text-red-400 font-medium">
-      {message}
-    </p>
-  );
-}
+const FIELD_GRID = 'grid grid-cols-1 gap-me-standard sm:grid-cols-2 [&>*]:min-w-0';
+const CHOICE_CONTROL =
+  'size-5 shrink-0 accent-me-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-me-focus';
+const CHOICE_LABEL =
+  'flex min-h-[var(--me-target-min)] cursor-pointer items-start gap-me-compact rounded-me border border-me-border-interactive p-me-compact text-me-secondary text-me-fg hover:bg-me-surface has-[:checked]:border-me-primary has-[:checked]:bg-me-primary-soft';
+const REFERENCE_LINK =
+  'inline-block rounded-sm text-me-secondary font-medium text-me-primary underline underline-offset-2 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-me-focus';
 
 interface NumberInputProps {
   id: string;
@@ -272,46 +243,13 @@ interface NumberInputProps {
   value: string;
   onChange: (value: string) => void;
   error?: FieldError;
-  min?: number;
-  max?: number;
-  step?: number;
+  min: number;
+  max: number;
   hint?: string;
-  note?: string;
 }
 
-function NumberInput({
-  id,
-  label,
-  value,
-  onChange,
-  error,
-  min,
-  max,
-  step = 1,
-  hint,
-  note,
-}: NumberInputProps) {
-  return (
-    <div className="space-y-1">
-      <FieldLabel htmlFor={id} label={label} hint={hint} />
-      <input
-        id={id}
-        type="number"
-        min={min}
-        max={max}
-        step={step}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        aria-describedby={error ? `${id}-error` : undefined}
-        className={`w-full rounded-lg border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 transition-colors
-          ${error
-            ? 'border-red-500 focus-visible:ring-red-500 focus-visible:border-red-500'
-            : 'border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'}`}
-      />
-      {error && <ErrorMessage message={error} id={`${id}-error`} />}
-      {note && <p className="text-xs text-zinc-500 dark:text-zinc-400">{note}</p>}
-    </div>
-  );
+function NumberInput({ onChange, ...props }: NumberInputProps) {
+  return <Input {...props} type="number" onChange={(event) => onChange(event.target.value)} />;
 }
 
 interface SelectInputProps {
@@ -323,30 +261,11 @@ interface SelectInputProps {
   hint?: string;
 }
 
-function SelectInput({
-  id,
-  label,
-  value,
-  onChange,
-  options,
-  hint,
-}: SelectInputProps) {
+function SelectInput({ onChange, options, ...props }: SelectInputProps) {
   return (
-    <div className="space-y-1">
-      <FieldLabel htmlFor={id} label={label} hint={hint} />
-      <select
-        id={id}
-        value={value}
-        onChange={(e) => onChange(e.target.value)}
-        className="w-full rounded-lg border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 dark:text-zinc-100"
-      >
-        {options.map((opt) => (
-          <option key={opt.value} value={opt.value}>
-            {opt.label}
-          </option>
-        ))}
-      </select>
-    </div>
+    <Select {...props} onChange={(event) => onChange(event.target.value)}>
+      {options.map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
+    </Select>
   );
 }
 
@@ -356,32 +275,23 @@ interface ToggleInputProps {
   checked: boolean;
   onChange: (checked: boolean) => void;
   hint?: string;
-  note?: string;
-  required?: boolean;
 }
 
-function ToggleInput({
-  id,
-  label,
-  checked,
-  onChange,
-  hint,
-  note,
-  required = true,
-}: ToggleInputProps) {
+function ToggleInput({ id, label, checked, onChange, hint }: ToggleInputProps) {
   return (
-    <div className="flex items-start gap-3">
-      <input
-        id={id}
-        type="checkbox"
-        checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
-        className="mt-0.5 w-5 h-5 rounded border-zinc-300 dark:border-zinc-700 text-blue-600 focus-visible:ring-blue-500 dark:bg-zinc-800"
-      />
-      <div className="space-y-0.5">
-        <FieldLabel htmlFor={id} label={label} hint={hint} required={required} />
-        {note && <p className="text-xs text-zinc-500 dark:text-zinc-400">{note}</p>}
-      </div>
+    <div className="space-y-2">
+      <label htmlFor={id} className={CHOICE_LABEL}>
+        <input
+          id={id}
+          type="checkbox"
+          checked={checked}
+          onChange={(event) => onChange(event.target.checked)}
+          aria-describedby={hint ? `${id}-hint` : undefined}
+          className={CHOICE_CONTROL}
+        />
+        <span className="font-medium">{label}</span>
+      </label>
+      {hint && <p id={`${id}-hint`} className="text-me-caption text-me-fg-muted">{hint}</p>}
     </div>
   );
 }
@@ -396,22 +306,20 @@ interface RadioGroupProps {
 
 function RadioGroup({ id, label, value, onChange, options }: RadioGroupProps) {
   return (
-    <fieldset className="border-0 p-0 m-0 flex flex-col gap-2">
-      <legend className="text-xs font-medium text-zinc-700 dark:text-zinc-300 mb-1">
-        {label}
-      </legend>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-        {options.map((opt) => (
-          <label key={opt.value} className="flex items-center gap-2 rounded-lg border border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800/50 p-3 cursor-pointer select-none hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+    <fieldset className="min-w-0">
+      <legend className="mb-me-compact text-me-secondary font-medium">{label}</legend>
+      <div className="grid gap-me-compact">
+        {options.map((option) => (
+          <label key={option.value} className={CHOICE_LABEL}>
             <input
               type="radio"
               name={id}
-              value={opt.value}
-              checked={value === opt.value}
-              onChange={() => onChange(opt.value)}
-              className="w-4 h-4 text-blue-600 border-zinc-300 dark:border-zinc-700 focus-visible:ring-blue-500"
+              value={option.value}
+              checked={value === option.value}
+              onChange={() => onChange(option.value)}
+              className={CHOICE_CONTROL}
             />
-            <span className="text-sm text-zinc-700 dark:text-zinc-200">{opt.label}</span>
+            <span>{option.label}</span>
           </label>
         ))}
       </div>
@@ -435,391 +343,314 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
     ...DEFAULT_INPUTS,
     ...initialInputs,
   }));
-  const [spouse, setSpouse] = useState<SpouseFactors | undefined>(() => {
-    if (
-      initialInputs?.maritalStatus === 'spouse-common-law' &&
-      initialInputs?.spouse
-    ) {
-      return initialInputs.spouse;
+  const [spouse, setSpouse] = useState<SpouseFactors>(() => initialInputs?.spouse ?? DEFAULT_SPOUSE);
+  const [failedSubmissions, setFailedSubmissions] = useState(0);
+  const formRef = useRef<HTMLFormElement>(null);
+  const errors = failedSubmissions ? validateForm(inputs) : {};
+  const ageHint = inputs.age >= AGE_NOTE_THRESHOLD
+    ? 'At age 47 and older, you earn zero CRS and FSW age points.'
+    : 'Use your age at profile submission. Enter 17 if you are younger. Age 17 or younger and age 45 or older earn zero CRS age points.';
+
+  useEffect(() => {
+    if (failedSubmissions) {
+      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
     }
-    return undefined;
-  });
-  const [errors, setErrors] = useState<FormErrors>({});
-  const [submitting, setSubmitting] = useState(false);
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const age47Plus = inputs.age >= AGE_NOTE_THRESHOLD;
+  }, [failedSubmissions]);
 
-  // ---- Field setters ----
-  const setField = useCallback((key: string, value: string | number | boolean) => {
-    setInputs((prev) => ({ ...prev, [key]: value }));
-    setTouched((prev) => ({ ...prev, [key]: true }));
-    // Initialize or clear spouse factors when marital status changes.
-    if (key === 'maritalStatus') {
-      if (value === 'spouse-common-law') {
-        setSpouse((prev) => prev ?? { ...DEFAULT_SPOUSE });
-      } else {
-        setSpouse(undefined);
-      }
+  function setField(key: string, value: string | number | boolean) {
+    setInputs((previous) => ({ ...previous, [key]: value }));
+  }
+
+  function setLanguage(lang: 'firstLanguage' | 'secondLanguage', skill: keyof LanguageAbility, value: string) {
+    setInputs((previous) => ({
+      ...previous,
+      [lang]: { ...previous[lang], [skill]: value === '' ? NaN : safeNumber(value) },
+    }));
+  }
+
+  function setSpouseField(key: keyof SpouseFactors, value: string) {
+    setSpouse((previous) => ({ ...previous, [key]: value }));
+  }
+
+  function setSpouseLanguage(skill: keyof LanguageAbility, value: string) {
+    setSpouse((previous) => ({
+      ...previous,
+      firstLanguage: { ...previous.firstLanguage, [skill]: safeNumber(value) },
+    }));
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (hasAnyError(failedSubmissions ? errors : validateForm(inputs))) {
+      setFailedSubmissions((count) => count + 1);
+      return;
     }
-  }, []);
 
-  const setLanguage = useCallback(
-    (lang: 'firstLanguage' | 'secondLanguage', skill: string, value: string) => {
-      setInputs((prev) => ({
-        ...prev,
-        [lang]: { ...prev[lang], [skill]: safeNumber(value) },
-      }));
-      setTouched((prev) => ({ ...prev, [lang]: true }));
-    },
-    [],
-  );
-
-  const setSpouseField = useCallback((key: keyof SpouseFactors, value: string | number) => {
-    setSpouse((prev) => {
-      if (!prev) return prev;
-      return { ...prev, [key]: value };
-    });
-    setTouched((prev) => ({ ...prev, spouse: true }));
-  }, []);
-
-  const setSpouseLanguage = useCallback((skill: string, value: string) => {
-    setSpouse((prev) => {
-      if (!prev) return prev;
-      return {
-        ...prev,
-        firstLanguage: { ...prev.firstLanguage, [skill]: safeNumber(value) },
-      };
-    });
-    setTouched((prev) => ({ ...prev, spouse: true }));
-  }, []);
-
-  // ---- Validation on blur / submit ----
-  const validateOnBlur = useCallback(() => {
-    const next = validateForm(inputs);
-    setErrors(next);
-    return !hasAnyError(next);
-  }, [inputs]);
-
-  const handleSubmit = useCallback(
-    (e: React.FormEvent) => {
-      e.preventDefault();
-      const isValid = validateOnBlur();
-      if (!isValid) return;
-      setSubmitting(true);
-      // Normalize inputs (clamp to valid ranges so engine never receives out-of-range).
-      const normalized: CrsInputs = {
-        ...inputs,
-        spouse:
-          inputs.maritalStatus === 'spouse-common-law' && spouse
-            ? {
-                educationLevel: spouse.educationLevel,
-                firstLanguage: {
-                  speaking: clampNumber(safeNumber(spouse.firstLanguage.speaking), CLB_MIN, CLB_MAX),
-                  listening: clampNumber(safeNumber(spouse.firstLanguage.listening), CLB_MIN, CLB_MAX),
-                  reading: clampNumber(safeNumber(spouse.firstLanguage.reading), CLB_MIN, CLB_MAX),
-                  writing: clampNumber(safeNumber(spouse.firstLanguage.writing), CLB_MIN, CLB_MAX),
-                },
-                canadianWorkExperienceYears: clampNumber(
-                  safeNumber(spouse.canadianWorkExperienceYears),
-                  WORK_EXP_MIN,
-                  WORK_EXP_MAX,
-                ),
-              }
-            : undefined,
-        age: clampNumber(safeNumber(inputs.age), AGE_MIN, AGE_MAX),
-        yearsOfEducation: clampNumber(safeNumber(inputs.yearsOfEducation), EDU_YEARS_MIN, EDU_YEARS_MAX),
-        canadianWorkExperienceYears: clampNumber(safeNumber(inputs.canadianWorkExperienceYears), WORK_EXP_MIN, WORK_EXP_MAX),
-        foreignWorkExperienceYears: clampNumber(safeNumber(inputs.foreignWorkExperienceYears), WORK_EXP_MIN, WORK_EXP_MAX),
-        firstLanguage: {
-          speaking: clampNumber(safeNumber(inputs.firstLanguage.speaking), CLB_MIN, CLB_MAX),
-          listening: clampNumber(safeNumber(inputs.firstLanguage.listening), CLB_MIN, CLB_MAX),
-          reading: clampNumber(safeNumber(inputs.firstLanguage.reading), CLB_MIN, CLB_MAX),
-          writing: clampNumber(safeNumber(inputs.firstLanguage.writing), CLB_MIN, CLB_MAX),
-        },
-        secondLanguage: {
-          speaking: clampNumber(safeNumber(inputs.secondLanguage.speaking), CLB_MIN, CLB_MAX),
-          listening: clampNumber(safeNumber(inputs.secondLanguage.listening), CLB_MIN, CLB_MAX),
-          reading: clampNumber(safeNumber(inputs.secondLanguage.reading), CLB_MIN, CLB_MAX),
-          writing: clampNumber(safeNumber(inputs.secondLanguage.writing), CLB_MIN, CLB_MAX),
-        },
-      };
-      onSubmit(normalized);
-      setSubmitting(false);
-    },
-    [inputs, onSubmit, validateOnBlur, spouse],
-  );
+    // Normalize inputs (clamp to valid ranges so engine never receives out-of-range).
+    const normalized: CrsInputs = {
+      ...inputs,
+      spouse:
+        inputs.maritalStatus === 'spouse-common-law'
+          ? {
+              educationLevel: spouse.educationLevel,
+              firstLanguage: {
+                speaking: clampNumber(safeNumber(spouse.firstLanguage.speaking), CLB_MIN, CLB_MAX),
+                listening: clampNumber(safeNumber(spouse.firstLanguage.listening), CLB_MIN, CLB_MAX),
+                reading: clampNumber(safeNumber(spouse.firstLanguage.reading), CLB_MIN, CLB_MAX),
+                writing: clampNumber(safeNumber(spouse.firstLanguage.writing), CLB_MIN, CLB_MAX),
+              },
+              canadianWorkExperienceYears: clampNumber(
+                safeNumber(spouse.canadianWorkExperienceYears),
+                WORK_EXP_MIN,
+                WORK_EXP_MAX,
+              ),
+            }
+          : undefined,
+      age: clampNumber(safeNumber(inputs.age), AGE_MIN, AGE_MAX),
+      yearsOfEducation: clampNumber(safeNumber(inputs.yearsOfEducation), EDU_YEARS_MIN, EDU_YEARS_MAX),
+      canadianWorkExperienceYears: clampNumber(safeNumber(inputs.canadianWorkExperienceYears), WORK_EXP_MIN, WORK_EXP_MAX),
+      foreignWorkExperienceYears: clampNumber(safeNumber(inputs.foreignWorkExperienceYears), WORK_EXP_MIN, WORK_EXP_MAX),
+      firstLanguage: {
+        speaking: clampNumber(safeNumber(inputs.firstLanguage.speaking), CLB_MIN, CLB_MAX),
+        listening: clampNumber(safeNumber(inputs.firstLanguage.listening), CLB_MIN, CLB_MAX),
+        reading: clampNumber(safeNumber(inputs.firstLanguage.reading), CLB_MIN, CLB_MAX),
+        writing: clampNumber(safeNumber(inputs.firstLanguage.writing), CLB_MIN, CLB_MAX),
+      },
+      secondLanguage: {
+        speaking: clampNumber(safeNumber(inputs.secondLanguage.speaking), CLB_MIN, CLB_MAX),
+        listening: clampNumber(safeNumber(inputs.secondLanguage.listening), CLB_MIN, CLB_MAX),
+        reading: clampNumber(safeNumber(inputs.secondLanguage.reading), CLB_MIN, CLB_MAX),
+        writing: clampNumber(safeNumber(inputs.secondLanguage.writing), CLB_MIN, CLB_MAX),
+      },
+    };
+    onSubmit(normalized);
+  }
 
   return (
-    <form
-      onSubmit={handleSubmit}
-      className="max-w-lg mx-auto space-y-8 px-4 sm:px-6"
-      noValidate
-    >
-      {/* Header / disclaimer (kept away from inputs & buttons for AdSense safety) */}
-      <div className="bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800 rounded-lg p-3 text-xs text-amber-800 dark:text-amber-200 mb-2">
+    <form ref={formRef} onSubmit={handleSubmit} className="space-y-me-standard text-me-fg" noValidate>
+      <p className="rounded-me border border-me-warning-border bg-me-warning-bg p-me-compact text-me-secondary text-me-warning-fg">
         {DISCLAIMER}
-      </div>
+      </p>
 
-      <div className="grid grid-cols-1 gap-4">
-        {/* Age */}
-        <Section title="Age" description="Your age in years at the time of profile submission.">
-          <NumberInput
-            id="age"
-            label="Age"
-            value={String(inputs.age ?? '')}
-            onChange={(v) => setField('age', v)}
-            error={touched.age ? errors.age : undefined}
-            min={AGE_MIN}
-            max={AGE_MAX}
-            hint="Age 17 or younger and age 45 or older earn zero CRS age points. Enter 17 for ages below 17."
-            note={
-              age47Plus
-                ? 'Note: at age 47+, FSW age points are 0 under the 67-point grid.'
-                : ''
-            }
-          />
-        </Section>
+      <Section title="About you">
+        <NumberInput
+          id="age"
+          label="Age in years"
+          value={String(inputs.age ?? '')}
+          onChange={(value) => setField('age', value)}
+          error={errors.age}
+          min={AGE_MIN}
+          max={AGE_MAX}
+          hint={ageHint}
+        />
+        <RadioGroup
+          id="maritalStatus"
+          label="Accompanying spouse or partner"
+          value={inputs.maritalStatus}
+          onChange={(value) => setField('maritalStatus', value)}
+          options={MARITAL_OPTIONS}
+        />
 
-        {/* Marital status */}
-        <Section title="Marital status" description="Affects which CRS grid applies.">
-          <RadioGroup
-            id="maritalStatus"
-            label="Marital status"
-            value={inputs.maritalStatus}
-            onChange={(v) => setField('maritalStatus', v)}
-            options={MARITAL_OPTIONS}
-          />
-        </Section>
-
-        {/* Conditional spouse / common-law inputs — revealed when married */}
         {inputs.maritalStatus === 'spouse-common-law' && (
-          <Section
-            title="Spouse / common-law partner"
-            description="Your partner's factors feed the CRS spouse block (capped at 40 points)."
-          >
+          <fieldset className="min-w-0 space-y-me-standard rounded-me border border-me-border p-me-compact sm:p-me-standard">
+            <legend className="px-2 text-me-body font-semibold">Spouse or partner details</legend>
             <SelectInput
               id="spouse-educationLevel"
-              label="Spouse education level"
-              value={spouse?.educationLevel ?? DEFAULT_SPOUSE.educationLevel}
-              onChange={(v) => setSpouseField('educationLevel', v as CanadianEducation)}
-              options={EDUCATION_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
-              hint="Select your spouse's highest completed education level."
+              label="Highest completed education"
+              value={spouse.educationLevel}
+              onChange={(value) => setSpouseField('educationLevel', value)}
+              options={EDUCATION_OPTIONS}
             />
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <fieldset className="min-w-0">
+              <legend className="mb-me-compact text-me-secondary font-semibold">First official language (CLB or NCLC)</legend>
+              <div className={FIELD_GRID}>
+                {LANGUAGE_ABILITIES.map((skill) => (
+                  <NumberInput
+                    key={skill}
+                    id={`spouse-firstLanguage-${skill}`}
+                    label={skill.charAt(0).toUpperCase() + skill.slice(1)}
+                    value={String(spouse.firstLanguage[skill])}
+                    onChange={(value) => setSpouseLanguage(skill, value)}
+                    min={CLB_MIN}
+                    max={CLB_MAX}
+                  />
+                ))}
+              </div>
+            </fieldset>
+            <NumberInput
+              id="spouse-canadianWorkExperienceYears"
+              label="Years of skilled work in Canada"
+              value={String(spouse.canadianWorkExperienceYears)}
+              onChange={(value) => setSpouseField('canadianWorkExperienceYears', value)}
+              min={WORK_EXP_MIN}
+              max={WORK_EXP_MAX}
+              hint="Count full-time work or the part-time equivalent."
+            />
+          </fieldset>
+        )}
+      </Section>
+
+      <Section title="Education">
+        <SelectInput
+          id="educationLevel"
+          label="Highest completed education"
+          value={inputs.educationLevel}
+          onChange={(value) => setField('educationLevel', value)}
+          options={EDUCATION_OPTIONS}
+          hint="For education completed abroad, use the Canadian equivalency on your credential assessment."
+        />
+        <SelectInput
+          id="canadianStudy"
+          label="Highest eligible Canadian study credential"
+          value={inputs.canadianStudy ?? 'none'}
+          onChange={(value) => setField('canadianStudy', value)}
+          options={[
+            { value: 'none', label: 'None or ineligible' },
+            { value: 'short', label: 'One- or two-year eligible program' },
+            { value: 'long', label: '3+ years, professional degree, master’s or doctorate' },
+          ]}
+          hint="Count only a credential that meets IRCC’s Canadian study requirements."
+        />
+      </Section>
+
+      <Section title="Official languages" description="Enter a benchmark from 1 to 12 for each skill. Use CLB for English and NCLC for French.">
+        <SelectInput
+          id="firstLanguageName"
+          label="First official language"
+          value={inputs.firstLanguageName ?? 'english'}
+          options={[{ value: 'english', label: 'English' }, { value: 'french', label: 'French' }]}
+          onChange={(value) => setField('firstLanguageName', value)}
+        />
+        {(['firstLanguage', 'secondLanguage'] as const).map((language) => (
+          <fieldset key={language} className="min-w-0 space-y-me-compact border-t border-me-border pt-me-compact">
+            <legend className="pr-2 text-me-secondary font-semibold">
+              {language === 'firstLanguage' ? 'First-language benchmarks' : 'Second-language benchmarks'}
+            </legend>
+            {language === 'secondLanguage' && (
+              <p className="text-me-caption text-me-fg-muted">
+                Leave these at 1 if you have no results for your other official language.
+              </p>
+            )}
+            <div className={FIELD_GRID}>
               {LANGUAGE_ABILITIES.map((skill) => (
                 <NumberInput
                   key={skill}
-                  id={`spouse-firstLanguage-${skill}`}
-                  label={`Spouse ${skill.charAt(0).toUpperCase() + skill.slice(1)}`}
-                  value={String(
-                    spouse?.firstLanguage[skill] ?? DEFAULT_SPOUSE.firstLanguage[skill],
-                  )}
-                  onChange={(v) => setSpouseLanguage(skill, v)}
+                  id={`${language}-${skill}`}
+                  label={skill.charAt(0).toUpperCase() + skill.slice(1)}
+                  value={Number.isNaN(inputs[language][skill]) ? '' : String(inputs[language][skill])}
+                  onChange={(value) => setLanguage(language, skill, value)}
+                  error={errors[language]?.[skill]}
                   min={CLB_MIN}
                   max={CLB_MAX}
-                  hint={`CLB ${CLB_MIN}–${CLB_MAX}`}
                 />
               ))}
             </div>
-            <NumberInput
-              id="spouse-canadianWorkExperienceYears"
-              label="Spouse Canadian work experience (years)"
-              value={String(
-                spouse?.canadianWorkExperienceYears ?? DEFAULT_SPOUSE.canadianWorkExperienceYears,
-              )}
-              onChange={(v) => setSpouseField('canadianWorkExperienceYears', v)}
-              min={WORK_EXP_MIN}
-              max={WORK_EXP_MAX}
-              hint="Full-time (or equivalent part-time) skilled work in Canada."
-            />
-          </Section>
-        )}
+          </fieldset>
+        ))}
+      </Section>
 
-        {/* Education */}
-        <Section title="Education" description="Highest level of education completed.">
-          <SelectInput
-            id="educationLevel"
-            label="Education level"
-            value={inputs.educationLevel}
-            onChange={(v) => setField('educationLevel', v as CanadianEducation)}
-            options={EDUCATION_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
-            hint="Use your Canadian credential or assessed Canadian equivalency for foreign study."
-          />
-          <SelectInput id="canadianStudy" label="Highest eligible Canadian study credential"
-            value={inputs.canadianStudy ?? 'none'} onChange={(value) => setField('canadianStudy', value)}
-            options={[{value:'none',label:'None / ineligible'}, {value:'short',label:'One- or two-year eligible program'}, {value:'long',label:'Three years or longer, qualifying professional degree, master’s or doctorate'}]}
-            hint="Count only a credential meeting IRCC’s Canadian study requirements." />
-        </Section>
-
-        {/* First official language */}
-        <Section title="First official language" description="English or French — CLB/NCLC level per ability.">
-          <SelectInput id="firstLanguageName" label="First official language" value={inputs.firstLanguageName ?? 'english'}
-            options={[{value:'english',label:'English'}, {value:'french',label:'French'}]}
-            onChange={(value) => setField('firstLanguageName', value)} />
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {LANGUAGE_ABILITIES.map((skill) => (
-              <NumberInput
-                key={skill}
-                id={`firstLanguage-${skill}`}
-                label={skill.charAt(0).toUpperCase() + skill.slice(1)}
-                value={String(inputs.firstLanguage[skill] ?? '')}
-                onChange={(v) => setLanguage('firstLanguage', skill, v)}
-                error={
-                  touched.firstLanguage && errors.firstLanguage
-                    ? errors.firstLanguage[skill]
-                    : undefined
-                }
-                min={CLB_MIN}
-                max={CLB_MAX}
-                hint={`CLB ${CLB_MIN}–${CLB_MAX}`}
-              />
-            ))}
-          </div>
-        </Section>
-
-        {/* Second official language */}
-        <Section title="Second official language" description="Your other official language — CLB/NCLC level per ability.">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {LANGUAGE_ABILITIES.map((skill) => (
-              <NumberInput
-                key={skill}
-                id={`secondLanguage-${skill}`}
-                label={skill.charAt(0).toUpperCase() + skill.slice(1)}
-                value={String(inputs.secondLanguage[skill] ?? '')}
-                onChange={(v) => setLanguage('secondLanguage', skill, v)}
-                error={
-                  touched.secondLanguage && errors.secondLanguage
-                    ? errors.secondLanguage[skill]
-                    : undefined
-                }
-                min={CLB_MIN}
-                max={CLB_MAX}
-                hint={`CLB ${CLB_MIN}–${CLB_MAX}`}
-              />
-            ))}
-          </div>
-        </Section>
-
-        {/* Canadian work experience */}
-        <Section title="Canadian work experience" description="Skilled work experience in Canada (NOC TEER 0–3).">
+      <Section title="Work experience" description="Count full-time skilled work or the part-time equivalent in NOC TEER 0–3.">
+        <div className={FIELD_GRID}>
           <NumberInput
             id="canadianWorkExperienceYears"
-            label="Years of Canadian work experience"
+            label="Years in Canada"
             value={String(inputs.canadianWorkExperienceYears ?? '')}
-            onChange={(v) => setField('canadianWorkExperienceYears', v)}
-            error={touched.canadianWorkExperienceYears ? errors.canadianWorkExperienceYears : undefined}
+            onChange={(value) => setField('canadianWorkExperienceYears', value)}
+            error={errors.canadianWorkExperienceYears}
             min={WORK_EXP_MIN}
             max={WORK_EXP_MAX}
-            hint="Full-time (or equivalent part-time) skilled work in Canada."
           />
-        </Section>
-
-        {/* Foreign work experience */}
-        <Section title="Foreign work experience" description="Skilled work experience outside Canada (NOC TEER 0–3).">
           <NumberInput
             id="foreignWorkExperienceYears"
-            label="Years of foreign work experience"
+            label="Years outside Canada"
             value={String(inputs.foreignWorkExperienceYears ?? '')}
-            onChange={(v) => setField('foreignWorkExperienceYears', v)}
-            error={touched.foreignWorkExperienceYears ? errors.foreignWorkExperienceYears : undefined}
+            onChange={(value) => setField('foreignWorkExperienceYears', value)}
+            error={errors.foreignWorkExperienceYears}
             min={WORK_EXP_MIN}
             max={WORK_EXP_MAX}
-            hint="Full-time (or equivalent part-time) skilled work outside Canada."
           />
-        </Section>
+        </div>
+        <ToggleInput
+          id="certificateOfQualification"
+          label="I have a Canadian certificate of qualification in a trade"
+          checked={inputs.certificateOfQualification === 'provincial'}
+          onChange={(value) => setField('certificateOfQualification', value ? 'provincial' : 'none')}
+          hint="A certificate issued by a province or territory can affect Federal Skilled Trades eligibility and CRS skill-transferability points."
+        />
+      </Section>
 
-        <Section title="Labour market integration" description="IRCC uses the higher of your Canadian experience points and qualifying offer points.">
-          <a className="underline" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">Check the IRCC high-wage occupation list</a>
-          <SelectInput id="experienceBand" label="Highest qualifying Canadian experience tier"
-            value={inputs.experienceBand ?? 'none'} options={BAND_OPTIONS}
-            onChange={(value) => setField('experienceBand', value as WageBand)}
-            hint="Use the listed occupation tier for which you have at least 12 qualifying months combined at that tier or higher. Your personal salary does not determine the tier." />
-          <ToggleInput id="hasValidJobOffer" label="I have a qualifying CRS job offer"
-            checked={inputs.hasValidJobOffer} onChange={(value) => setField('hasValidJobOffer', value)}
-            hint="Confirm that your offer meets IRCC requirements for CRS labour market integration." />
-          {inputs.hasValidJobOffer && <SelectInput id="offerBand" label="Job offer occupation tier"
-            value={inputs.offerBand ?? 'none'} options={BAND_OPTIONS} onChange={(value) => setField('offerBand', value)}
-            hint="Use the occupation’s current IRCC listing. TEER and personal salary alone cannot establish this tier." />}
-        </Section>
-
-        <Section title="Federal Skilled Worker arranged employment">
-          <ToggleInput
-            id="hasFswArrangedEmployment"
-            required={false}
-            label="I confirm that I meet the Federal Skilled Worker arranged-employment requirements"
-            checked={inputs.hasFswArrangedEmployment === true}
-            onChange={(value) => setField('hasFswArrangedEmployment', value)}
-            hint="This confirmation adds 10 points to the Federal Skilled Worker eligibility estimate."
+      <Section title="Labour market integration" description="For CRS, IRCC uses the higher of your Canadian experience points and qualifying offer points.">
+        <a className={REFERENCE_LINK} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">
+          Check the IRCC high-wage occupation list
+        </a>
+        <SelectInput
+          id="experienceBand"
+          label="Highest qualifying Canadian experience tier"
+          value={inputs.experienceBand ?? 'none'}
+          options={BAND_OPTIONS}
+          onChange={(value) => setField('experienceBand', value as WageBand)}
+          hint="Choose the highest listed tier at which you have at least 12 qualifying months combined at that tier or higher. Use the occupation list even if your personal pay differs."
+        />
+        <ToggleInput
+          id="hasValidJobOffer"
+          label="I have a qualifying CRS job offer"
+          checked={inputs.hasValidJobOffer}
+          onChange={(value) => setField('hasValidJobOffer', value)}
+          hint="Confirm that your offer meets IRCC’s CRS labour market integration requirements."
+        />
+        {inputs.hasValidJobOffer && (
+          <SelectInput
+            id="offerBand"
+            label="Job offer occupation tier"
+            value={inputs.offerBand ?? 'none'}
+            options={BAND_OPTIONS}
+            onChange={(value) => setField('offerBand', value)}
+            hint="Use the tier in the current IRCC occupation listing. TEER and personal pay alone cannot determine the tier."
           />
-          <a className="underline" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/eligibility/federal-skilled-workers/six-selection-factors-federal-skilled-workers.html">
-            Check the IRCC Federal Skilled Worker selection factors
-          </a>
-        </Section>
+        )}
+      </Section>
 
-        {/* Certificate of qualification */}
-        <Section title="Certificate of qualification" description="Trade qualification issued by a Canadian province/territory.">
-          <ToggleInput
-            id="certificateOfQualification"
-            label="I have a provincial certificate of qualification in a trade"
-            checked={inputs.certificateOfQualification === 'provincial'}
-            onChange={(v) =>
-              setField('certificateOfQualification', v ? 'provincial' : 'none')
-            }
-            hint="Relevant for Federal Skilled Trades and skill-transferability points."
-          />
-        </Section>
+      <Section title="Federal Skilled Worker arranged employment">
+        <ToggleInput
+          id="hasFswArrangedEmployment"
+          label="I confirm that I meet the Federal Skilled Worker arranged-employment requirements"
+          checked={inputs.hasFswArrangedEmployment === true}
+          onChange={(value) => setField('hasFswArrangedEmployment', value)}
+          hint="This separate confirmation adds 10 points to the Federal Skilled Worker eligibility estimate. Your CRS score stays the same."
+        />
+        <a className={REFERENCE_LINK} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/eligibility/federal-skilled-workers/six-selection-factors-federal-skilled-workers.html">
+          Check the IRCC Federal Skilled Worker selection factors
+        </a>
+      </Section>
 
-        {/* Provincial nomination */}
-        <Section title="Provincial nomination (PNP)" description="A provincial nomination adds 600 CRS points.">
-          <ToggleInput
-            id="hasProvincialNomination"
-            label="I have a provincial nomination certificate"
-            checked={inputs.hasProvincialNomination}
-            onChange={(v) => setField('hasProvincialNomination', v)}
-            hint="Nomination through a Provincial Nominee Program (PNP) stream."
-          />
-        </Section>
+      <Section title="Additional CRS points">
+        <ToggleInput
+          id="hasProvincialNomination"
+          label="I have a provincial nomination certificate"
+          checked={inputs.hasProvincialNomination}
+          onChange={(value) => setField('hasProvincialNomination', value)}
+          hint="A Provincial Nominee Program nomination adds 600 CRS points."
+        />
+        <ToggleInput
+          id="hasSiblingInCanada"
+          label="I have a sibling in Canada who is a citizen or permanent resident"
+          checked={inputs.hasSiblingInCanada}
+          onChange={(value) => setField('hasSiblingInCanada', value)}
+          hint="A qualifying sibling adds 15 CRS points."
+        />
+      </Section>
 
-        {/* Sibling in Canada */}
-        <Section title="Sibling in Canada" description="A sibling who is a Canadian citizen or permanent resident.">
-          <ToggleInput
-            id="hasSiblingInCanada"
-            label="I have a sibling in Canada who is a citizen or PR"
-            checked={inputs.hasSiblingInCanada}
-            onChange={(v) => setField('hasSiblingInCanada', v)}
-            hint="Adds 15 CRS additional points (adaptability factor)."
-          />
-        </Section>
-
-        {/* Client-side privacy note adjacent to the calculate action. */}
-        <p className="mt-2 text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
-          Calculations run locally in your browser. Your personal inputs are
-          never stored on a server — results exist only on your screen until
-          you copy or print them.
+      <div className="space-y-me-compact">
+        <p className="text-me-secondary text-me-fg-muted">
+          Calculations run in your browser. Calculating updates the URL with your profile so you can share it.
         </p>
-
-        {/* Submit */}
-        <div className="pt-4">
-          <button
-            type="submit"
-            disabled={submitting || hasAnyError(errors)}
-            className="w-full sm:w-auto rounded-lg bg-blue-600 dark:bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 disabled:opacity-60 disabled:cursor-not-allowed transition-colors"
-          >
-            {submitting ? 'Calculating…' : 'Calculate CRS Score'}
-          </button>
-          {hasAnyError(errors) && (
-            <p className="mt-3 text-xs text-red-600 dark:text-red-400 font-medium">
-              Please fix the highlighted fields before calculating.
-            </p>
-          )}
-        </div>
-
-        {/* Footer disclaimer (kept away from inputs & buttons for AdSense safety) */}
-        <div className="mt-6 bg-zinc-100 dark:bg-zinc-900/50 border border-zinc-200 dark:border-zinc-800 rounded-lg p-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-          Rule set last reviewed: {RULE_SET_LAST_REVIEWED}. Dynamic draw cutoffs, occupation lists,
-          LMIA validity, and provincial rules are estimates — verify on Canada.ca.
-        </div>
+        <Button type="submit" className="w-full sm:w-auto">Calculate CRS Score</Button>
       </div>
+
+      <p className="rounded-me border border-me-border bg-me-surface p-me-compact text-me-caption text-me-fg-muted">
+        Rules last reviewed: {RULE_SET_LAST_REVIEWED}. Verify current draw cutoffs, occupation lists,
+        LMIA validity, and provincial rules on Canada.ca.
+      </p>
     </form>
   );
 }

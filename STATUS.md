@@ -2,7 +2,7 @@
 
 ## CRS accuracy review before M02.3
 
-- The calculator scoring corrections are awaiting independent review. Source review: 7 December 2026. The separate program eligibility estimator was not audited in full.
+- The calculator scoring corrections merged in [PR #4](https://github.com/selfniki84-byte/nipea-ai/pull/4) at `d16e5ae`. The 7 December 2026 source review covered the scoring corrections. A full audit of the separate program eligibility estimator remains outstanding.
 
 ## M02.2 — Immigration guide reading experience
 
