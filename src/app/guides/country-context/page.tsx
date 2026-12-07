@@ -30,7 +30,6 @@ import {
   GuideHeader,
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
-  SiteNav,
 } from '@/components/guides/GuideShell';
 import { TOP_COUNTRIES } from '@/data/country-context';
 
@@ -124,13 +123,15 @@ export const metadata: Metadata = {
 export default function CountryContextPage() {
   return (
     <div className="flex flex-col flex-1 bg-zinc-50 dark:bg-zinc-900 font-sans">
-      <GuideHeader
-        title="Country of Origin & Residence: Canada PR Context"
-        subtitle="How your country of origin and country of residence shape ECA, language-test, police-certificate, and inland/outland guidance — plus why country context never awards CRS points."
-      />
-      <SiteNav activeHref="/guides/country-context" />
-
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none"
+      >
+        <GuideHeader
+          title="Country of Origin & Residence: Canada PR Context"
+          subtitle="How your country of origin and country of residence shape ECA, language-test, police-certificate, and inland/outland guidance — plus why country context never awards CRS points."
+        />
         {/* Intro */}
         <section className="mb-8">
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">

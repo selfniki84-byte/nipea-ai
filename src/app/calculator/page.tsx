@@ -4,6 +4,10 @@
  * Server page: exports route metadata and renders the client calculator body
  * under a Suspense boundary so `useSearchParams` can hydrate on the client.
  *
+ * A stable `<main id="main-content">` wraps the Suspense boundary so the skip
+ * link target exists in the initial streamed HTML (loading state) and in the
+ * hydrated DOM, with exactly one `main-content` ID at all times (F-05).
+ *
  * Stateless URL query parameter synchronization. Safe parsing/clamping ensures
  * malformed or missing query params never crash or cause hydration mismatch.
  *
@@ -47,26 +51,32 @@ export const metadata: Metadata = {
 
 export default function CalculatorPage() {
   return (
-    <Suspense fallback={
-      <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900 font-sans">
-        <header className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-            <h1 className="text-heading-lg font-bold text-foreground tracking-tight">
-              Canada PR Points Calculator
-            </h1>
-            <span className="mt-2 inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
-              Rules last reviewed: {RULE_SET_LAST_REVIEWED}
-            </span>
+    <main
+      id="main-content"
+      tabIndex={-1}
+      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none"
+    >
+      <Suspense fallback={
+        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900 font-sans">
+          <div className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <h1 className="text-heading-lg font-bold text-foreground tracking-tight">
+                Canada PR Points Calculator
+              </h1>
+              <span className="mt-2 inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
+                Rules last reviewed: {RULE_SET_LAST_REVIEWED}
+              </span>
+            </div>
           </div>
-        </header>
-        <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-          <div className="animate-pulse text-zinc-500 dark:text-zinc-400">
-            Loading calculator…
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div className="animate-pulse text-zinc-500 dark:text-zinc-400">
+              Loading calculator…
+            </div>
           </div>
-        </main>
-      </div>
-    }>
-      <CalculatorBody />
-    </Suspense>
+        </div>
+      }>
+        <CalculatorBody />
+      </Suspense>
+    </main>
   );
 }

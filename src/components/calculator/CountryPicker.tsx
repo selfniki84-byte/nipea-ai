@@ -101,6 +101,12 @@ function GuidancePanel({
 }: GuidancePanelProps) {
   const isOrigin = !!origin;
   const context = isOrigin ? origin : residence;
+  // Callers can supply a link that is already in SHARED_LINKS; dedupe by href
+  // so React keys stay unique and no destination is listed twice.
+  const guidanceLinks = [...(extraLinks ?? []), ...SHARED_LINKS].filter(
+    (link, index, all) =>
+      all.findIndex((candidate) => candidate.href === link.href) === index,
+  );
 
   return (
     <section
@@ -179,10 +185,7 @@ function GuidancePanel({
           Related guidance
         </h4>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-          {[
-            ...(extraLinks ?? []),
-            ...SHARED_LINKS,
-          ].map((link: { label: string; href: string }) => (
+          {guidanceLinks.map((link: { label: string; href: string }) => (
             <a
               key={link.href}
               href={link.href}
@@ -281,7 +284,7 @@ export function CountryPicker({
       <GuidancePanel
         title="Origin guidance (credential / ECA)"
         origin={originBlock().origin}
-        extraLinks={[{ label: 'ECA designated organizations', href: '/guides/pr-document-checklist-gckey-eca' }]}
+        extraLinks={[{ label: 'PR document checklist (GCKey, ECA)', href: '/guides/pr-document-checklist-gckey-eca' }]}
       />
       <GuidancePanel
         title="Residence guidance (language / police / inland-outland)"

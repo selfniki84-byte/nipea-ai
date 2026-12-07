@@ -26,7 +26,6 @@ import {
   GuideHeader,
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
-  SiteNav,
 } from '@/components/guides/GuideShell';
 
 const SITE_URL = getSiteUrl();
@@ -60,13 +59,15 @@ export const metadata: Metadata = {
 export default function ExpressEntryVsPnpPage() {
   return (
     <div className="flex flex-col flex-1 bg-zinc-50 dark:bg-zinc-900 font-sans">
-      <GuideHeader
-        title="Express Entry vs PNP: Choosing Your Canada PR Pathway"
-        subtitle="Compare CEC, FSW, FST, and Provincial Nominee Programs, understand how PNP nomination adds +600 CRS points, and map your profile to a pathway using the calculator."
-      />
-      <SiteNav activeHref="/guides/express-entry-vs-pnp-levels-plan" />
-
-      <main className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none"
+      >
+        <GuideHeader
+          title="Express Entry vs PNP: Choosing Your Canada PR Pathway"
+          subtitle="Compare CEC, FSW, FST, and Provincial Nominee Programs, understand how PNP nomination adds +600 CRS points, and map your profile to a pathway using the calculator."
+        />
         {/* Intro */}
         <section className="mb-8">
           <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">

@@ -13,16 +13,15 @@
 
 import Link from 'next/link';
 
-/** Non-legal disclaimer shown on every guide page. */
-export const GUIDE_DISCLAIMER =
-  'Not legal or immigration advice — verify official rules on Canada.ca before any immigration decision.';
+import {
+  CANADA_CA_URL,
+  GUIDE_DISCLAIMER,
+  RULE_SET_LAST_REVIEWED,
+} from '@/lib/site-constants';
 
-/** Rule-set last-reviewed date, kept in sync with the calculator lib modules. */
-export const RULE_SET_LAST_REVIEWED = '2026-12-03';
-
-/** Official IRCC hub used for all verification reminders. */
-export const CANADA_CA_URL =
-  'https://www.canada.ca/en/immigration-refugees-citizenship.html';
+// Re-exported for backwards compatibility with existing guide-page imports.
+// The neutral shared module is the single source of truth.
+export { CANADA_CA_URL, GUIDE_DISCLAIMER, RULE_SET_LAST_REVIEWED };
 
 /**
  * CLS-safe ad slot placeholder, re-exported from the shared component system.
@@ -119,11 +118,13 @@ interface CanadaCaReminderProps {
 }
 
 export function CanadaCaReminder({ topic }: CanadaCaReminderProps) {
+  // Inline by design: callers embed this inside <p>, <li>, and table notes, so
+  // a block-level <p> here would create invalid nested paragraphs.
   return (
-    <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+    <span className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
       Verify <span className="font-semibold text-zinc-700 dark:text-zinc-200">{topic}</span>{' '}
       on <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on these figures.
-    </p>
+    </span>
   );
 }
 
@@ -152,106 +153,5 @@ export function CalculatorCta() {
         </div>
       </div>
     </div>
-  );
-}
-
-// ---------------------------------------------------------------------------
-// Site-wide navigation: unobtrusive cross-links between the calculator and
-// all four SEO guide pages. Kept away from ad slots (min-h-[90px]) and form
-// controls. Pure server component — no hooks, no client state.
-// ---------------------------------------------------------------------------
-
-interface SiteNavItemProps {
-  /** Link destination. */
-  href: string;
-  /** Visible link text. */
-  label: string;
-  /** When true, visually marks this link as the current page. */
-  active?: boolean;
-}
-
-function SiteNavItem({ href, label, active = false }: SiteNavItemProps) {
-  return (
-    <Link
-      href={href}
-      aria-current={active ? 'page' : undefined}
-      className={`
-        text-xs font-medium rounded-lg px-3 py-1.5 transition-colors
-        ${active
-          ? 'bg-blue-600 dark:bg-blue-500 text-white shadow-sm'
-          : 'text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800/50'
-        }
-      `}
-    >
-      {label}
-    </Link>
-  );
-}
-
-/** Registered site routes exposed through SiteNav. */
-const SITE_LINKS = [
-  { href: '/calculator', label: 'CRS Calculator' },
-  {
-    href: '/guides/country-context',
-    label: 'Country Context',
-  },
-  {
-    href: '/guides/crs-score-breakdown',
-    label: 'CRS Score Breakdown',
-  },
-  {
-    href: '/guides/clb-nclc-language-conversion-chart',
-    label: 'CLB / NCLC Chart',
-  },
-  {
-    href: '/guides/express-entry-vs-pnp-levels-plan',
-    label: 'Express Entry vs PNP',
-  },
-  {
-    href: '/guides/lmia-job-offer-and-french-bonus',
-    label: 'LMIA / Job Offer & French Bonus',
-  },
-  {
-    href: '/guides/pr-document-checklist-gckey-eca',
-    label: 'PR Document Checklist',
-  },
-] as const;
-
-interface SiteNavProps {
-  /** href of the current page, used to highlight the active link. */
-  activeHref?: string;
-  /** Extra Tailwind classes for the wrapper. */
-  className?: string;
-}
-
-/**
- * Secondary site navigation rendered on guide pages (and the calculator).
- * CLS-safe: fixed-height container is not used here, and the link list is
- * placed away from AdSlot placeholders so it never competes with ads.
- */
-export function SiteNav({ activeHref, className }: SiteNavProps) {
-  return (
-    <nav
-      aria-label="Site navigation"
-      className={`bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 ${className ?? ''}`}
-    >
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3 px-3 py-3">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 shrink-0">
-            Explore the site
-          </p>
-          <div className="flex flex-wrap gap-1 flex-1 min-w-0">
-            {SITE_LINKS.map(({ href, label }) => (
-              <SiteNavItem
-                key={href}
-                href={href}
-                label={label}
-                active={activeHref === href}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </nav>
   );
 }

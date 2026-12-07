@@ -13,7 +13,6 @@
 import type { CrsInputs } from '@/lib/calculator/types';
 import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
-import { SiteNav } from '@/components/guides/GuideShell';
 import { CountryPicker } from '@/components/calculator/CountryPicker';
 import { WhatIfBooster } from '@/components/calculator/WhatIfBooster';
 import { CountryContextBanner } from './CountryContextBanner';
@@ -404,16 +403,9 @@ function CalculatorBody() {
   );
 
   return (
-    <>
-      {/* Skip-to-content link for keyboard users (bypasses header + nav). */}
-      <a
-        href="#main-content"
-        className="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:top-4 focus-visible:left-4 focus-visible:z-50 focus-visible:px-4 focus-visible:py-2 focus-visible:text-sm focus-visible:font-semibold focus-visible:bg-white focus-visible:dark:bg-zinc-900 focus-visible:text-blue-900 focus-visible:dark:text-zinc-100 focus-visible:border-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2"
-      >
-        Skip to main content
-      </a>
+    <div className="flex flex-1 flex-col bg-zinc-50 dark:bg-zinc-900 font-sans">
       {/* Page header with disclaimer + badge */}
-      <header className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
+      <div className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -435,10 +427,9 @@ function CalculatorBody() {
             </div>
           </div>
         </div>
-      </header>
-      <SiteNav activeHref="/calculator" />
+      </div>
 
-      <main id="main-content" className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <div>
         {/* Lightweight country-context callout (client-side only; never URL-synced). */}
         <CountryContextBanner originCode={originCode} residenceCode={residenceCode} />
 
@@ -503,8 +494,8 @@ function CalculatorBody() {
             <WhatIfBooster inputs={urlInputs} />
           </div>
         </div>
-      </main>
-    </>
+      </div>
+    </div>
   );
 }
 
