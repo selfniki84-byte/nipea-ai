@@ -1,21 +1,3 @@
-/**
- * @fileoverview SEO guide: LMIA / job offer and French-language bonus in CRS.
- *
- * Original, thorough, scannable educational guide covering late-2026 job-offer /
- * LMIA validation nuances, NOC TEER point structure (TEER 0 = 200 pts, other
- * eligible TEER = 50 pts, or 0 pts when unvalidated/missing), Francophone /
- * French language bonus mechanics (up to 50 additional points), CLB/NCLC
- * thresholds, practical interaction examples, 2027–2029 Immigration Levels Plan
- * context, and Canada.ca verification reminders — with CTAs to /calculator and
- * cross-links to other guides.
- *
- * Static / server-rendered: no `use client`, no data fetching, no server data
- * storage. Safe for AdSense (CLS-safe reserved ad slots spaced away from
- * links/buttons).
- *
- * NOT legal or immigration advice — verify rules on Canada.ca.
- */
-
 import type { Metadata } from 'next';
 
 import { getSiteUrl } from '@/lib/site-url';
@@ -27,7 +9,6 @@ import {
   GuideFooterNotice,
   guideLinkClass,
   GuideMain,
-  GuideTableScroll,
 } from '@/components/guides/GuideShell';
 
 const SITE_URL = getSiteUrl();
@@ -40,7 +21,7 @@ export const metadata: Metadata = {
   title:
     'LMIA / Job Offer and French-Language Bonus — CRS Points for Canada PR',
   description:
-    'Learn how a valid LMIA-backed job offer and French-language proficiency add CRS points under Express Entry. Covers NOC TEER point structure (TEER 0 = 200 pts, other eligible TEER = 50 pts), French bonus up to 50 points, CLB/NCLC thresholds, and 2027–2029 Immigration Levels Plan context. Verify official rules on Canada.ca. Not legal advice.',
+    'Compare qualifying high-wage job offers and Canadian experience under Labour Market Integration, and check French-language bonuses.',
   alternates: {
     canonical: `${SITE_URL}/guides/lmia-job-offer-and-french-bonus`,
   },
@@ -50,7 +31,7 @@ export const metadata: Metadata = {
     title:
       'LMIA / Job Offer and French-Language Bonus — CRS Points for Canada PR',
     description:
-      'Learn how a valid LMIA-backed job offer and French-language proficiency add CRS points under Express Entry. Covers NOC TEER point structure (TEER 0 = 200 pts, other eligible TEER = 50 pts), French bonus up to 50 points, CLB/NCLC thresholds, and 2027–2029 Immigration Levels Plan context. Verify official rules on Canada.ca. Not legal advice.',
+      'Compare qualifying high-wage job offers and Canadian experience under Labour Market Integration, and check French-language bonuses.',
   },
 };
 
@@ -64,149 +45,14 @@ export default function LmiaJobOfferFrenchBonusPage() {
       <GuideMain>
         <GuideHeader
           title="LMIA / Job Offer and French-Language Bonus: CRS Points Explained"
-          subtitle="How a valid LMIA-backed job offer and French proficiency add CRS points under Express Entry, plus NOC TEER values, CLB/NCLC thresholds, and Francophone pathway context."
+          subtitle="Compare Canadian experience and a qualifying offer, then calculate the separate French-language bonus."
         />
-        {/* Intro */}
-        <section className="mb-8">
-          <p className="text-me-body text-me-fg-secondary mb-4">
-            In Express Entry, points come from four blocks — Core / Human
-            Capital, Spouse / Common-law, Skill Transferability, and Additional
-            Points. A valid LMIA-backed job offer and strong French-language
-            skills both sit in the Additional Points block and can meaningfully
-            lift a borderline profile toward an Invitation to Apply (ITA).
-          </p>
-          <p className="text-me-body text-me-fg-secondary">
-            This guide explains how job-offer / LMIA validation works under
-            late-2026 rules, the NOC TEER point structure (TEER 0 ={' '}
-            <span className="font-semibold text-me-fg">
-              200 pts
-            </span>
-            , other eligible TEER ={' '}
-            <span className="font-semibold text-me-fg">
-              50 pts
-            </span>
-            , or <span className="font-semibold text-me-fg">
-              0 pts</span>
-            when unvalidated or missing), and how the French-language bonus
-            (up to 50 additional points) interacts with CLB/NCLC thresholds and
-            Francophone draws. All figures are simplified estimates —{' '}
-            <span className="font-semibold text-me-fg">
-              verify current rules on Canada.ca
-            </span>
-            before relying on them.
-          </p>
-        </section>
-
-        {/* Late-2026 job-offer / LMIA validation nuances */}
-        <section className="mb-8">
-          <h2 className="text-me-section-title text-me-fg mb-4">
-            Late-2026 job-offer / LMIA validation nuances
-          </h2>
-          <p className="text-me-body text-me-fg-secondary mb-4">
-            Not every job offer earns CRS points. Under Express Entry rules, an
-            offer generally must be supported by a positive Labour Market Impact
-            Assessment (LMIA) — or fall under a recognized LMIA-exempt category
-            — and meet IRCC criteria for duration, skill level, and genuineness.
-            Recent late-2026 Express Entry / labour-market integration guidance
-            reinforces that IRCC scrutinizes whether an offer is real, ongoing,
-            and in a skilled NOC TEER before awarding points.
-          </p>
-          <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
-            <h3 className="text-me-card-title text-me-fg mb-3">
-              What an offer typically needs to count
-            </h3>
-            <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>
-                A genuine, continuous, paid, full-time (or equivalent)
-                offer of at least one year.
-              </li>
-              <li>
-                Supported by a positive LMIA, unless a recognized LMIA-exempt
-                category applies.
-              </li>
-              <li>
-                In a skilled occupation under NOC TEER 0, 1, 2, or 3 (for the
-                simplified additional-points grid used here).
-              </li>
-              <li>
-                Documentation ready: offer letter, LMIA number (where
-                applicable), and NOC TEER classification.
-              </li>
-            </ul>
-            <p className="mt-3 text-me-body text-me-fg-secondary">
-              Offers that are seasonal, casual, self-employed, or from an
-              employer not in good standing generally do not qualify.{' '}
-              <CanadaCaReminder topic="valid job offer and LMIA requirements" />
-            </p>
-          </div>
-        </section>
-
-        {/* NOC TEER point structure */}
-        <section className="mb-8">
-          <h2 className="text-me-section-title text-me-fg mb-4">
-            NOC TEER point structure (Additional Points)
-          </h2>
-          <p className="text-me-body text-me-fg-secondary mb-4">
-            When a job offer qualifies, its CRS value depends on the NOC TEER
-            of the occupation. In the simplified grid used by this site&apos;s
-            calculator:
-          </p>
-          <table className="w-full text-me-secondary border-collapse border border-me-border mb-4">
-            <thead>
-              <tr>
-                <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                  NOC TEER
-                </th>
-                <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                  Typical occupations
-                </th>
-                <th scope="col" className="border-b border-me-border bg-me-surface text-right text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                  Simplified CRS points*
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-me-border">
-              <tr>
-                <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">TEER 0</th>
-                <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Management occupations.
-                </td>
-                <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                  200
-                </td>
-              </tr>
-              <tr>
-                <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">
-                  TEER 1 / 2 / 3 (other eligible TEER)
-                </th>
-                <td className="text-me-fg-secondary p-2 sm:p-3">
-                  University/college degree, apprenticeship, or on-the-job
-                  training skilled occupations.
-                </td>
-                <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                  50
-                </td>
-              </tr>
-              <tr>
-                <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">
-                  Unvalidated / missing / ineligible offer
-                </th>
-                <td className="text-me-fg-secondary p-2 sm:p-3">
-                  No positive LMIA / exempt category, missing documents, or
-                  TEER 4/5 offer.
-                </td>
-                <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                  0
-                </td>
-              </tr>
-            </tbody>
-          </table>
-          <p className="text-me-body text-me-fg-secondary">
-            *Simplified grid used by this site&apos;s calculator — actual IRCC
-            values depend on a valid offer meeting program criteria, and a
-            provincial nomination (600 pts) dominates additional points.{' '}
-            <CanadaCaReminder topic="job-offer / LMIA points and NOC TEER classification" />
-          </p>
+        <section className="mb-8 space-y-me-standard">
+          <h2 className="text-me-section-title">How job offers affect CRS</h2>
+          <p>Since 3 November 2026, labour market integration uses the higher of your qualifying Canadian experience score and your qualifying high-wage job offer score. An LMIA is no longer required for an Express Entry job offer.</p>
+          <p>Find your occupation on IRCC’s current high-wage list. A qualifying offer in the 1.3×, 1.5× or 2× occupation tier earns 50, 70 or 100 points respectively. Personal salary and TEER alone cannot establish the tier.</p>
+          <p>On the experience side, add work-length points and the highest qualifying occupation tier for which you have at least 12 months of eligible experience. The corresponding experience premiums are 20, 40 and 70.</p>
+          <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">Read the official IRCC grid</a>
         </section>
 
         {/* French-language bonus mechanics */}
@@ -242,18 +88,18 @@ export default function LmiaJobOfferFrenchBonusPage() {
               <tbody className="divide-y divide-me-border">
                 <tr>
                   <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold">
-                    NCLC 7+ (English CLB 5 or lower, or no English result)
+                    NCLC 7+ (any English ability below CLB 5, or no English result)
                   </th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                    up to 50
+                    25
                   </td>
                 </tr>
                 <tr>
                   <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold">
-                    NCLC 7+ with strong English (CLB 7+ all four abilities)
+                    NCLC 7+ with strong English (CLB 5+ all four abilities)
                   </th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                    up to 50 (bilingual bonus context)
+                    50
                   </td>
                 </tr>
                 <tr>
@@ -293,102 +139,9 @@ export default function LmiaJobOfferFrenchBonusPage() {
           </div>
         </section>
 
-        {/* Practical comparison & examples */}
         <section className="mb-8">
-          <h2 className="text-me-section-title text-me-fg mb-4">
-            Practical comparison: job offer + French proficiency together
-          </h2>
-          <p className="text-me-body text-me-fg-secondary mb-4">
-            Job-offer/LMIA points and French-language bonus points stack
-            additively in the Additional Points block (unless a provincial
-            nomination applies, which dominates at 600). These simplified
-            examples show how the combination moves a candidate&apos;s total.
-          </p>
-          <div className="mb-4">
-            <GuideTableScroll label="Job offer and French bonus examples">
-              <table className="w-full min-w-[32rem] text-me-secondary border-collapse border border-me-border">
-                <thead>
-                  <tr>
-                    <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                      Scenario
-                    </th>
-                    <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                      Valid job offer / LMIA
-                    </th>
-                    <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                      French proficiency
-                    </th>
-                    <th scope="col" className="border-b border-me-border bg-me-surface text-right text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                      Estimated additional points*
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-me-border">
-                  <tr>
-                    <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">A. No offer, no French</th>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">None (0)</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Below NCLC 7 (0)</td>
-                    <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      0
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">
-                      B. TEER 3 offer + LMIA only
-                    </th>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">50</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Below NCLC 7 (0)</td>
-                    <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      50
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">
-                      C. French NCLC 7+ only
-                    </th>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">None (0)</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">NCLC 7+ (up to 50)</td>
-                    <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      up to 50
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">
-                      D. TEER 0 offer + LMIA + French NCLC 7+
-                    </th>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">200</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">NCLC 7+ (up to 50)</td>
-                    <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      up to 250
-                    </td>
-                  </tr>
-                  <tr>
-                    <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">
-                      E. TEER 0 offer + French + PNP nomination
-                    </th>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">200</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">NCLC 7+ (up to 50)</td>
-                    <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      600 (nomination dominates)
-                    </td>
-                  </tr>
-                </tbody>
-              </table>
-            </GuideTableScroll>
-          </div>
-          <p className="text-me-body text-me-fg-secondary">
-            *Simplified grid used by this site&apos;s calculator — totals are
-            capped at 1,200 CRS and a provincial nomination (600 pts) overrides
-            other additional points. Run your own numbers in{' '}
-            <a
-              href="/calculator"
-              className={guideLinkClass}
-            >
-              /calculator
-            </a>
-            .{' '}
-            <CanadaCaReminder topic="additional-points stacking rules and CRS cap" />
-          </p>
+          <h2 className="text-me-section-title">Worked example</h2>
+          <p>Without an accompanying spouse, two years of qualifying Canadian experience earn 53 work-length points. With at least 12 eligible months in the 1.5× tier, the experience score is 93. A qualifying 2× offer earns 100. The labour market integration factor is therefore 100. French at NCLC 7 in all four abilities with English at CLB 5 in each can add 50 in the separate additional-points block.</p>
         </section>
 
         {/* Cross-links */}

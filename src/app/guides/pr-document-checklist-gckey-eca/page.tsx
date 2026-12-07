@@ -262,8 +262,7 @@ export default function PrDocumentChecklistPage() {
                 and any province-specific forms or fees.
               </li>
               <li>
-                Job offer / LMIA: signed offer letter, positive LMIA (where
-                required), and NOC TEER documentation supporting the offer.
+                Job offer: keep a signed offer letter and the evidence that it meets IRCC requirements. An LMIA is no longer required for an Express Entry job offer.
               </li>
               <li>
                 Police certificates and medical exam instructions usually come
@@ -564,7 +563,7 @@ export default function PrDocumentChecklistPage() {
               .
             </li>
             <li>
-              LMIA-backed job offers and French-language CRS bonus mechanics:
+              Qualifying high-wage offers and the French-language CRS bonus:
               <a
                 href="/guides/lmia-job-offer-and-french-bonus"
                 className={guideLinkClass}

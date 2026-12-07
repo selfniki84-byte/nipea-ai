@@ -140,7 +140,7 @@ export default function ExpressEntryVsPnpPage() {
               <li>Language: CLB 7 in English or French across all four abilities.</li>
               <li>Education: Canadian credential or foreign credential + ECA.</li>
               <li>Must score 67+ on the FSW points grid (selection factors) to enter the pool.</li>
-              <li>No job offer required (a valid offer adds CRS points).</li>
+              <li>No job offer required (a qualifying high-wage offer may increase the labour market integration score).</li>
             </ul>
             <p className="mt-2 text-me-body text-me-fg-secondary">
               Best for: skilled workers applying from outside Canada or without
@@ -226,7 +226,7 @@ export default function ExpressEntryVsPnpPage() {
             <p className="text-me-body text-me-fg-secondary">
               Because Express Entry draws regularly invite candidates well below
               950, a nomination makes an ITA highly likely in the next eligible
-              draw. Total CRS is capped at 1,200. The 600-point bonus is applied
+              draw. Total CRS is capped at 1,270. The 600-point bonus is applied
               by IRCC after the province issues the nomination certificate — the
               calculator models this as an additional-points block.
               {' '}

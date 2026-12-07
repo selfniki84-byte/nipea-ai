@@ -27,7 +27,7 @@ it('puts the review notice beside the title and uses a native calculator link', 
 
 it.each([
   { Guide: LanguageGuide, label: 'IELTS General Training', column: 'Speaking', row: '4', value: '4.0' },
-  { Guide: CrsGuide, label: 'Core / Human Capital', column: 'Simplified max*', row: 'Age', value: '110' },
+  { Guide: CrsGuide, label: 'Core / Human Capital', column: 'Maximum without spouse*', row: 'Age', value: '110' },
 ])('exposes the $label table and its header associations', ({ Guide, label, column, row, value }) => {
   const page = new DOMParser().parseFromString(renderToStaticMarkup(createElement(Guide)), 'text/html');
   const region = page.querySelector(`[role="region"][aria-label="${label}"]`);

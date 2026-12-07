@@ -49,7 +49,10 @@ const BOOSTERS: BoosterDef[] = [
     description: 'Models strong French (CLB/NCLC 7+ across all four second-language abilities) for up to 50 CRS French-language points.',
     apply: (inputs) => ({
       ...inputs,
-      secondLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
+      [inputs.firstLanguageName === 'french' ? 'firstLanguage' : 'secondLanguage']: Object.fromEntries(
+        Object.entries(inputs.firstLanguageName === 'french' ? inputs.firstLanguage : inputs.secondLanguage)
+          .map(([ability, level]) => [ability, Math.max(7, level)]),
+      ),
       frenchLanguageBonus: true,
     }),
     deltaLabel: '+50 (max)',

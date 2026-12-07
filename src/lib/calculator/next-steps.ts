@@ -10,9 +10,6 @@
  *   (default 500; verify latest draw cutoff on Canada.ca).
  * - PNP nomination = 600 CRS points context; provincial streams are province-specific and
  *   NOT encoded here — verify with the relevant province and Canada.ca.
- * - Late-2026 job-offer / LMIA rule assumptions: a valid LMIA-backed job offer can add CRS
- *   points (TEER 0 = 200, other eligible TEER = 50); LMIA validity criteria change
- *   frequently — verify on Canada.ca.
  * - French-language / Francophone bonus (e.g., CLB/NCLC 7+ across abilities) may carry up
  *   to 50 additional CRS points and Francophone-targeted draw/stream context — verify on
  *   Canada.ca.
@@ -196,7 +193,7 @@ export function generateNextSteps(
     });
   }
 
-  if (flags.pathways.francophoneBonus && strongFrench(inputs.secondLanguage)) {
+  if (flags.pathways.francophoneBonus && strongFrench(inputs.firstLanguageName === 'french' ? inputs.firstLanguage : inputs.secondLanguage)) {
     steps.push({
       title: 'Leverage strong French proficiency for Francophone bonus / streams',
       description:
@@ -205,7 +202,7 @@ export function generateNextSteps(
       category: 'language',
       conditional: true,
     });
-  } else if (effectiveClb(inputs.secondLanguage) >= 5) {
+  } else if (effectiveClb(inputs.firstLanguageName === 'french' ? inputs.firstLanguage : inputs.secondLanguage) >= 5) {
     steps.push({
       title: 'Consider improving second-language French/English for extra CRS points',
       description:
@@ -216,33 +213,11 @@ export function generateNextSteps(
     });
   }
 
-  // ---- Tier 4: job offer / LMIA ----
-  if (inputs.hasValidJobOffer && !inputs.jobOfferNocTeer) {
+  if (inputs.hasValidJobOffer) {
     steps.push({
-      title: 'Validate your job offer / LMIA and NOC TEER',
-      description:
-        'You indicated a valid job offer but did not specify the NOC TEER. CRS additional points depend on TEER (TEER 0 = 200 pts; other eligible TEER = 50 pts) and a valid LMIA-backed offer meeting IRCC criteria. Confirm the NOC TEER and LMIA status on Canada.ca and with your employer.',
-      priority: 3,
-      category: 'job-offer',
-      conditional: true,
-    });
-  } else if (inputs.hasValidJobOffer) {
-    steps.push({
-      title: 'Confirm LMIA-backed job offer details for CRS points',
-      description:
-        `A valid LMIA-backed job offer (NOC TEER ${inputs.jobOfferNocTeer ?? 'unspecified'}) can add CRS additional points. Keep your offer letter, LMIA, and NOC TEER documentation ready for your profile and any future invitation to apply.`,
-      priority: 3,
-      category: 'job-offer',
-      conditional: true,
-    });
-  } else {
-    steps.push({
-      title: 'Explore a valid job offer or LMIA-supported employment',
-      description:
-        'You do not have a valid job offer recorded. A genuine LMIA-backed job offer can add meaningful CRS points and improve invitations prospects. Research Canadian employers in your occupation and verify LMIA requirements on Canada.ca.',
-      priority: 4,
-      category: 'job-offer',
-      conditional: true,
+      title: 'Verify your qualifying offer and occupation tier',
+      description: 'Check the IRCC occupation listing for your offer. Labour market integration uses the higher of qualifying experience and qualifying offer points.',
+      priority: 3, category: 'job-offer', conditional: true,
     });
   }
 

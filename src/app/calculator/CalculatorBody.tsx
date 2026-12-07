@@ -10,7 +10,7 @@
 
 'use client';
 
-import type { CrsInputs } from '@/lib/calculator/types';
+import { educationLabels, wageBands, type CanadianEducation, type WageBand, type CrsInputs } from '@/lib/calculator/types';
 import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 import { CountryPicker } from '@/components/calculator/CountryPicker';
@@ -41,6 +41,7 @@ const QUERY_KEYS = {
   foreignWorkExperienceYears: 'forExp',
   certificateOfQualification: 'cert',
   hasValidJobOffer: 'jobOffer',
+  hasFswArrangedEmployment: 'fswArrangedEmployment',
   jobOfferNocTeer: 'jobTeer',
   hasProvincialNomination: 'pnp',
   hasSiblingInCanada: 'sibling',
@@ -66,8 +67,9 @@ const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
   {
     label: 'PGWP Graduate',
     inputs: {
+      canadianStudy: 'short',
       age: 27,
-      educationLevel: 'post-secondary',
+      educationLevel: 'two-year',
       yearsOfEducation: 2,
       firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
       secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
@@ -84,7 +86,7 @@ const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
     label: 'Skilled Worker Abroad',
     inputs: {
       age: 32,
-      educationLevel: 'post-secondary',
+      educationLevel: 'bachelors',
       yearsOfEducation: 3,
       firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
       secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
@@ -101,7 +103,7 @@ const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
     label: 'Francophone CLB 7+',
     inputs: {
       age: 30,
-      educationLevel: 'post-secondary',
+      educationLevel: 'two-year',
       yearsOfEducation: 2,
       firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
       secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
@@ -110,6 +112,7 @@ const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
       hasValidJobOffer: false,
       hasProvincialNomination: false,
       hasSiblingInCanada: false,
+      firstLanguageName: 'french',
       frenchLanguageBonus: true,
       maritalStatus: 'single',
     },
@@ -118,7 +121,7 @@ const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
     label: 'PNP +600',
     inputs: {
       age: 30,
-      educationLevel: 'post-secondary',
+      educationLevel: 'two-year',
       yearsOfEducation: 2,
       firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
       secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
@@ -162,13 +165,15 @@ function safeNocTeer(value: string | null | undefined): NocTeer | undefined {
   return valid.includes(value as NocTeer) ? (value as NocTeer) : undefined;
 }
 
-type CanadianEducation = 'none' | 'secondary' | 'post-secondary';
+function safeBand(value: string | null): WageBand {
+  return wageBands.find((tier) => tier === value) ?? 'none';
+}
 
 function safeEducation(
   value: string | null | undefined,
   fallback: CanadianEducation,
 ): CanadianEducation {
-  const valid: CanadianEducation[] = ['none', 'secondary', 'post-secondary'];
+  const valid = Object.keys(educationLabels);
   if (value === null || value === undefined || value === '') return fallback;
   return valid.includes(value as CanadianEducation) ? (value as CanadianEducation) : fallback;
 }
@@ -202,13 +207,13 @@ function safeLanguageAbility(
 // ---------------------------------------------------------------------------
 
 /** Parse inputs from URL search params, safely clamping every field. */
-function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
+export function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
   return {
     age: safeNumber(
       searchParams.get(QUERY_KEYS.age),
       DEFAULT_INPUTS.age,
-      18,
-      60,
+      17,
+      120,
     ),
     educationLevel: safeEducation(
       searchParams.get(QUERY_KEYS.educationLevel),
@@ -252,6 +257,11 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
       searchParams.get(QUERY_KEYS.hasValidJobOffer),
       DEFAULT_INPUTS.hasValidJobOffer,
     ),
+    hasFswArrangedEmployment: searchParams.get(QUERY_KEYS.hasFswArrangedEmployment) === '1',
+    offerBand: searchParams.has('offerBand') ? safeBand(searchParams.get('offerBand')) : undefined,
+    experienceBand: safeBand(searchParams.get('experienceBand')),
+    firstLanguageName: searchParams.get('firstLang') === 'french' ? 'french' : 'english',
+    canadianStudy: searchParams.get('study') === 'long' ? 'long' : searchParams.get('study') === 'short' ? 'short' : 'none',
     jobOfferNocTeer: safeNocTeer(searchParams.get(QUERY_KEYS.jobOfferNocTeer)),
     hasProvincialNomination: safeBoolean(
       searchParams.get(QUERY_KEYS.hasProvincialNomination),
@@ -274,12 +284,12 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
         ? {
             educationLevel: safeEducation(
               searchParams.get(QUERY_KEYS.spouseEducation),
-              'post-secondary',
+              'none',
             ),
             firstLanguage: safeLanguageAbility(
               searchParams,
               QUERY_KEYS.spouseLanguageSpeaking.replace('Speaking', ''),
-              7,
+              1,
             ),
             canadianWorkExperienceYears: safeNumber(
               searchParams.get(QUERY_KEYS.spouseCanadianWorkExperienceYears),
@@ -293,7 +303,7 @@ function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
 }
 
 /** Serialize inputs to a URL search params string (client-side only). */
-function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
+export function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   const params = new URLSearchParams();
   params.set(QUERY_KEYS.age, String(inputs.age));
   params.set(QUERY_KEYS.educationLevel, inputs.educationLevel);
@@ -310,6 +320,13 @@ function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   params.set(QUERY_KEYS.foreignWorkExperienceYears, String(inputs.foreignWorkExperienceYears));
   params.set(QUERY_KEYS.certificateOfQualification, inputs.certificateOfQualification === 'provincial' ? '1' : '0');
   params.set(QUERY_KEYS.hasValidJobOffer, inputs.hasValidJobOffer ? '1' : '0');
+  if (inputs.hasFswArrangedEmployment === true) {
+    params.set(QUERY_KEYS.hasFswArrangedEmployment, '1');
+  }
+  params.set('offerBand', inputs.offerBand ?? 'none');
+  params.set('experienceBand', inputs.experienceBand ?? 'none');
+  params.set('firstLang', inputs.firstLanguageName ?? 'english');
+  params.set('study', inputs.canadianStudy ?? 'none');
   params.set(QUERY_KEYS.jobOfferNocTeer, inputs.jobOfferNocTeer ?? '');
   params.set(QUERY_KEYS.hasProvincialNomination, inputs.hasProvincialNomination ? '1' : '0');
   params.set(QUERY_KEYS.hasSiblingInCanada, inputs.hasSiblingInCanada ? '1' : '0');
@@ -475,7 +492,7 @@ function CalculatorBody() {
             aria-label="Calculator inputs"
             role="region"
           >
-            <InputForm initialInputs={urlInputs} onSubmit={handleSubmit} />
+            <InputForm key={urlKey} initialInputs={urlInputs} onSubmit={handleSubmit} />
             {showBanner && (
               <div className="rounded-lg border border-green-200 dark:border-green-800/50 bg-green-50 dark:bg-green-900/10 p-3 text-sm text-green-800 dark:text-green-200">
                 Results calculated and synced to the URL. Share this link to reproduce your score.

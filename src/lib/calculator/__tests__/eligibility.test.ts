@@ -17,7 +17,7 @@ import type { ExpressEntryFlags } from '../eligibility';
 /** Baseline eligible-ish single applicant. FSW grid = 69, CEC true, FST false. */
 const baseInput: CrsInputs = {
   age: 30,
-  educationLevel: 'post-secondary',
+  educationLevel: 'doctorate',
   yearsOfEducation: 2,
   firstLanguage: { speaking: 9, listening: 9, reading: 9, writing: 9 },
   secondLanguage: { speaking: 6, listening: 6, reading: 6, writing: 6 },
@@ -42,7 +42,7 @@ function flagsFor(input: Partial<CrsInputs>): ExpressEntryFlags {
 describe('evaluateExpressEntryEligibility — FSW / CEC / FST programs', () => {
   it('FSW: 67-point grid estimate >= 67 with acceptable language => eligible', () => {
     const flags = flagsFor({});
-    // By hand: age 30 (12) + post-sec 2yr (25) + CLB 9 first (22) + CLB 6 second (2)
+    // By hand: age 30 (12) + doctorate (25) + CLB 9 first (22) + CLB 6 second (2)
     //           + 3 yrs exp (10) = 71 points; first language CLB 9 >= 4.
     expect(flags.programs.fsw).toBe(true);
     expect(flags.programs.fswPoints).toBe(71);
