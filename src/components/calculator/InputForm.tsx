@@ -353,7 +353,10 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
 
   useEffect(() => {
     if (failedSubmissions) {
-      formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus();
+      const field = formRef.current?.querySelector<HTMLElement>('[aria-invalid="true"]');
+      // Keep the error and field clear of the sticky calculator header.
+      field?.focus({ preventScroll: true });
+      field?.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
   }, [failedSubmissions]);
 
