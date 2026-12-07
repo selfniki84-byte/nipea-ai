@@ -152,8 +152,7 @@ export default function ClbNclcConversionChartPage() {
             Language Benchmark (CLB) for English and the Niveaux de compétence
             linguistique canadien (NCLC) for French. Each accepted test reports
             per-skill scores (listening, reading, writing, speaking), which map
-            to a CLB/NCLC level. Your lowest ability across the four skills
-            typically sets your usable level for CRS language points.
+            to a CLB/NCLC level. Core CRS language points are calculated separately for each ability and added together. Some transferability combinations require all four abilities to meet a threshold.
           </p>
           <p className="text-me-body text-me-fg-secondary">
             The tables below are simplified reference ranges used by this
@@ -278,13 +277,10 @@ export default function ClbNclcConversionChartPage() {
                 CLB 9
               </h4>
               <p className="text-me-body text-me-fg-secondary mb-3">
-                Top-tier first language for core language points. Reaching CLB 9
-                across all four skills is often the single biggest language lever —
-                it maximizes first-language points and pairs with education for the
-                full 25-point transferability combination.
+                At CLB 9 in every ability, a qualifying advanced credential or three years of eligible foreign experience can earn 50 points in its language combination.
               </p>
               <p className="text-me-body font-semibold text-me-primary">
-                Unlocks: max first-language points + transferability
+                Higher transferability tier
               </p>
             </div>
             <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
@@ -292,9 +288,7 @@ export default function ClbNclcConversionChartPage() {
                 CLB 10+
               </h4>
               <p className="text-me-body text-me-fg-secondary mb-3">
-                Highest CRS language tier. No additional CRS points beyond CLB 9 for
-                most first-language cells, but keeps you in the top band for draws and
-                strengthens any French second-language bonus stack.
+                Each first-language ability at CLB 10 earns 34 points without an accompanying spouse or 32 with one. Higher levels earn the same.
               </p>
               <p className="text-me-body font-semibold text-me-primary">
                 Unlocks: top language band
@@ -317,7 +311,7 @@ export default function ClbNclcConversionChartPage() {
           </div>
 
           <p className="mt-4 text-me-body text-me-fg-secondary">
-            Skill-transferability combinations award up to 25 points each (block
+            Skill-transferability combinations award up to 50 points each (block
             capped at 100) and reward strong first language paired with education,
             Canadian work experience, foreign experience, or a certificate of
             qualification.{' '}
@@ -366,7 +360,7 @@ export default function ClbNclcConversionChartPage() {
                 LMIA / Job Offer &amp; French Bonus
               </span>
               <span className="text-me-caption text-me-fg-secondary">
-                Additional points for offers &amp; French
+                Core points for offers &amp; French
               </span>
             </Link>
           </div>

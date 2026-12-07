@@ -22,7 +22,7 @@ Google AdSense only. Target $0 development cost. Prioritise fast page loads, low
 M02 consolidates the remaining page-level UI work previously planned under M01.4–M01.7.
 
 - M02.1 — Homepage (merged in [PR #2](https://github.com/selfniki84-byte/nipea-ai/pull/2) at `3b4213f`)
-- M02.2 — Immigration guide reading experience (awaiting independent review)
+- M02.2 — Immigration guide reading experience (merged in PR #3 at `19d9069`)
 - M02.3 — Calculator inputs
 - M02.4 — Calculator results
 - M02.5 — Final UI acceptance

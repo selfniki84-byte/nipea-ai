@@ -71,7 +71,7 @@ export default function CrsScoreBreakdownPage() {
             The Comprehensive Ranking System (CRS) is the points system IRCC uses
             to rank Express Entry candidates. The maximum score is{' '}
             <span className="font-semibold text-me-fg">
-              1,200 points
+              1,270 points
             </span>
             , and candidates with the highest scores receive Invitations to
             Apply (ITAs) in draws that typically happen every few weeks.
@@ -132,7 +132,7 @@ export default function CrsScoreBreakdownPage() {
                       What counts
                     </th>
                     <th scope="col" className="border-b border-me-border bg-me-surface text-right text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                      Simplified max*
+                      Maximum without spouse*
                     </th>
                   </tr>
                 </thead>
@@ -140,8 +140,7 @@ export default function CrsScoreBreakdownPage() {
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">Age</th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      Age at profile submission; points peak in the mid-20s to
-                      early 30s and decline after about 32.
+                      Age peaks at 20–29 and declines from 30. At age 45 or older it earns zero.
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
                       110
@@ -166,7 +165,7 @@ export default function CrsScoreBreakdownPage() {
                       listening, reading, writing).
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      34
+                      136
                     </td>
                   </tr>
                   <tr>
@@ -177,18 +176,18 @@ export default function CrsScoreBreakdownPage() {
                       Your other official language.
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      6
+                      24
                     </td>
                   </tr>
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">
-                      Canadian work experience
+                      Labour market integration
                     </th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      Skilled (NOC TEER 0–3) work in Canada, up to 5 years.
+                      Higher of eligible Canadian experience (length plus high-wage tier) and a qualifying high-wage offer.
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      70
+                      150
                     </td>
                   </tr>
                 </tbody>
@@ -198,7 +197,7 @@ export default function CrsScoreBreakdownPage() {
               *Simplified-grid maxima used by this site&apos;s calculator — actual
               IRCC grid values award points per language ability and vary with
               marital status.{' '}
-              <CanadaCaReminder topic="the current CRS grid" />
+              <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html" className={guideLinkClass}>Official CRS grid</a>
             </p>
           </div>
 
@@ -282,7 +281,7 @@ export default function CrsScoreBreakdownPage() {
             <p className="text-me-body text-me-fg-secondary mb-3">
               Bonus points for combinations of factors — e.g. strong language
               plus education, or foreign experience plus Canadian experience.
-              Five combinations are scored, each worth up to 25 points.
+              Education combinations share a 50-point cap. Foreign work combinations share a separate 50-point cap. A qualifying trade certificate and language can earn up to 50.
             </p>
             <table className="w-full text-me-secondary border-collapse border border-me-border">
               <thead>
@@ -301,7 +300,7 @@ export default function CrsScoreBreakdownPage() {
                     Post-secondary education + strong first language
                   </th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                    25
+                    50
                   </td>
                 </tr>
                 <tr>
@@ -309,7 +308,7 @@ export default function CrsScoreBreakdownPage() {
                     Post-secondary education + Canadian work experience
                   </th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                    25
+                    50
                   </td>
                 </tr>
                 <tr>
@@ -317,7 +316,7 @@ export default function CrsScoreBreakdownPage() {
                     Foreign work experience + strong first language
                   </th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                    25
+                    50
                   </td>
                 </tr>
                 <tr>
@@ -325,7 +324,7 @@ export default function CrsScoreBreakdownPage() {
                     Foreign + Canadian work experience
                   </th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                    25
+                    50
                   </td>
                 </tr>
                 <tr>
@@ -333,7 +332,7 @@ export default function CrsScoreBreakdownPage() {
                     Certificate of qualification + strong first language
                   </th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                    25
+                    50
                   </td>
                 </tr>
               </tbody>
@@ -385,13 +384,13 @@ export default function CrsScoreBreakdownPage() {
                   </tr>
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">
-                      Job offer + positive LMIA
+                      Canadian study
                     </th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      Valid LMIA-backed offer; TEER determines the value.
+                      Eligible Canadian post-secondary credential.
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
-                      200 (TEER 0) / 50 (other eligible TEER)
+                      15 or 30
                     </td>
                   </tr>
                   <tr>
@@ -420,8 +419,8 @@ export default function CrsScoreBreakdownPage() {
             <p className="mt-3 text-me-body text-me-fg-secondary">
               If you have a provincial nomination, this site&apos;s simplified grid
               treats additional points as <b className="text-me-fg">600</b>
-              (the nomination dominates). Otherwise job-offer, French, and
-              sibling points stack additively. Total CRS is capped at 1,200.
+              (the nomination dominates). Otherwise Canadian study, French, and
+              sibling points stack additively. Total CRS is capped at 1,270.
               {' '}
               <CanadaCaReminder topic="additional-points rules and caps" />
             </p>
@@ -463,9 +462,8 @@ export default function CrsScoreBreakdownPage() {
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Secure a valid LMIA-backed job offer.</span>
-              Worth 50 points (or 200 for TEER 0 offers) — keep the offer letter,
-              LMIA, and NOC TEER documentation ready.
+                Check your occupation tier.</span>
+              Compare the score for your qualifying high-wage offer with qualifying Canadian experience. Only the higher score counts.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
@@ -476,8 +474,7 @@ export default function CrsScoreBreakdownPage() {
             <li>
               <span className="font-semibold text-me-fg">
                 Apply before age points decline.</span>
-              Core age points peak in the mid-20s to early 30s and drop after about
-              32 (age 47+ earns 0 FSW age points in this simplified grid).
+              CRS age points peak from ages 20 to 29 and reach zero at 45.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
@@ -552,7 +549,7 @@ export default function CrsScoreBreakdownPage() {
                 LMIA / Job Offer &amp; French Bonus
               </span>
               <span className="text-me-caption text-me-fg-secondary">
-                Additional points for offers &amp; French
+                Core points for offers &amp; French
               </span>
             </Link>
             <Link

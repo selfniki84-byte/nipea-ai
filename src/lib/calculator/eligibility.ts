@@ -15,9 +15,6 @@
  *   requirements vary by NOC TEER — verify on Canada.ca).
  * - 2027–2029 Immigration Levels Plan: ~380,000 annual PR target, regional/PNP/Francophone
  *   emphasis, temporary-to-PR transition measures. Planning targets, not guarantees of invites.
- * - Late-2026 job-offer / LMIA rule assumptions: a valid LMIA-backed job offer can support CRS
- *   additional points (TEER 0 = 200, other eligible TEER = 50) and arranged-employment points;
- *   LMIA validity criteria change frequently — verify on Canada.ca.
  * - PNP nomination = 600 CRS points context; provincial streams are province-specific and NOT
  *   encoded here — verify with the relevant province and Canada.ca.
  * - Francophone bonus context: strong French (e.g., NCLC/CLB 7+ across abilities) may carry
@@ -43,7 +40,7 @@ export const ELIGIBILITY_ASSUMPTIONS: string[] = [
   'FSW 67-point grid, CEC skilled-work and language thresholds, and FST trade-qualification rules follow IRCC guidance published on Canada.ca (reviewed 2026-12-03); verify current requirements before relying on results.',
   'Express Entry draw cutoffs change every draw and are NOT encoded here; baseline eligibility does not guarantee an invitation to apply.',
   'CLB < 4 in any required ability is flagged as not meeting the common Express Entry minimum language threshold — exact thresholds vary by program and NOC TEER; verify on Canada.ca.',
-  'LMIA-backed job-offer / arranged-employment points (TEER 0 = 200, other eligible TEER = 50) depend on a valid LMIA / job offer meeting IRCC criteria — verify on Canada.ca.',
+  'Check program-specific arranged employment eligibility separately from the CRS occupation tier.',
   'Provincial nomination (600 CRS points) and PNP eligibility are province-specific and NOT encoded here; verify with the relevant province and Canada.ca.',
   'French-language / Francophone bonus (e.g., CLB/NCLC 7+ across abilities) depends on documented proficiency and program rules — verify evidence requirements on Canada.ca.',
   '2027–2029 Immigration Levels Plan (~380,000 annual PR target, regional/PNP/Francophone emphasis) is a planning target, not a guarantee of invites.',
@@ -91,8 +88,10 @@ function fswGridEstimate(inputs: CrsInputs): number {
   // Education (FSW grid: max 25 points).
   if (inputs.educationLevel === 'post-secondary') {
     points += inputs.yearsOfEducation >= 2 ? 25 : 21;
-  } else if (inputs.educationLevel === 'secondary') {
-    points += 5;
+  } else {
+    const credentialPoints = { none: 0, secondary: 5, 'one-year': 15, 'two-year': 19,
+      bachelors: 21, multiple: 22, masters: 23, doctorate: 25 };
+    points += credentialPoints[inputs.educationLevel];
   }
 
   // First official language (FSW grid: max 24 points; CLB 7+ per ability).
@@ -119,7 +118,7 @@ function fswGridEstimate(inputs: CrsInputs): number {
   else if (totalExperience === 2) points += 8;
   else if (totalExperience === 1) points += 6;
 
-  // Arranged employment (valid LMIA-backed job offer) (FSW grid: max 10 points).
+  // Arranged employment (qualifying job offer) (FSW grid: max 10 points).
   if (inputs.hasValidJobOffer) points += 10;
 
   // Adaptability (simplified: sibling in Canada = 5 points; spouse language/education not modeled here).
@@ -238,18 +237,13 @@ export function evaluateExpressEntryEligibility(
 
   // ---- Pathway flags ----
   const pnpCheck = !inputs.hasProvincialNomination; // "Check province streams" when not already nominated
-  const francophoneBonus = strongFrench(inputs.secondLanguage); // French as second official language
+  const francophoneBonus = strongFrench(inputs.firstLanguageName === 'french' ? inputs.firstLanguage : inputs.secondLanguage);
   const pnpNomination600 = inputs.hasProvincialNomination;
 
   // ---- Edge cases ----
   const age47Plus = inputs.age >= 47;
   const marriedVsSingle = withSpouse;
-  // Job offer / LMIA validation: flag when a job offer is claimed but no NOC TEER is specified,
-  // or when LMIA-backed points depend on TEER 0 vs other eligible TEER.
-  const jobOfferLmia =
-    inputs.hasValidJobOffer && !inputs.jobOfferNocTeer
-      ? true // offer claimed but TEER unspecified -> needs validation
-      : inputs.hasValidJobOffer; // any valid offer is a note-worthy LMIA factor
+  const jobOfferLmia = inputs.hasValidJobOffer;
 
   const flags: ExpressEntryFlags = {
     eligible,

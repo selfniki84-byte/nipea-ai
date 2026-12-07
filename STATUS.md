@@ -1,8 +1,12 @@
 # STATUS.md — Canada PR Points & Pathways Platform
 
+## CRS accuracy review before M02.3
+
+- The calculator scoring corrections are awaiting independent review. Source review: 7 December 2026. The separate program eligibility estimator was not audited in full.
+
 ## M02.2 — Immigration guide reading experience
 
-- Awaiting independent review.
+- Merged in PR #3 at `19d9069`. Mobile WebKit table scrolling remains an M02.5 check.
 - All six guides use the MapleEntry reading layout, with keyboard- and touch-accessible scrolling for wide tables.
 - Starting point on `master` was `3b4213ff7b653aa454d56859bb22e9bdf58ebd4a` with 120 tests.
 

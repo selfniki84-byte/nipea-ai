@@ -5,7 +5,7 @@
  * deterministically calls computeCrs, evaluateExpressEntryEligibility, and
  * generateNextSteps, and renders the total CRS score, category breakdown,
  * eligibility flags & notes, prioritized next steps, the non-legal disclaimer,
- * and the rule-review badge (2026-12-03).
+ * and the rule-review badge (2026-12-07).
  *
  * AdSense-safe: placeholder containers use fixed heights (min-h-[90px]) and are
  * spaced generously away from form controls/buttons so CLS stays low and
@@ -41,7 +41,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 // ---------------------------------------------------------------------------
 
 /** Rule-set last-reviewed date (kept in sync with calculator lib modules). */
-export const RULE_SET_LAST_REVIEWED = '2026-12-03';
+export const RULE_SET_LAST_REVIEWED = '2026-12-07';
 
 /** Non-legal disclaimer shown alongside results. */
 export const DISCLAIMER =
@@ -286,17 +286,7 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
     );
   }
   if (data.flags.edgeCases.jobOfferLmia) {
-    if (data.inputs.hasValidJobOffer && !data.inputs.jobOfferNocTeer) {
-      notes.push(
-        'Job offer / LMIA validation: You indicated a valid job offer but did not specify the NOC TEER. CRS additional points depend on TEER (TEER 0 = 200 pts; other eligible TEER = 50 pts) and a valid LMIA-backed offer.',
-      );
-    } else {
-      notes.push(
-        `Job offer / LMIA validation: A valid LMIA-backed job offer (NOC TEER ${
-          data.inputs.jobOfferNocTeer ?? 'unspecified'
-        }) can add CRS additional points. Keep your offer letter, LMIA, and NOC TEER documentation ready.`,
-      );
-    }
+    notes.push('Check the IRCC occupation listing for your offer. Labour market integration uses the higher of qualifying experience and qualifying offer points.');
   }
   if (notes.length > 0) {
     push('NOTES:');
@@ -671,12 +661,8 @@ export function ScoreCard({
           )}
           {flags.edgeCases.jobOfferLmia && (
             <Note
-              title="Job offer / LMIA validation"
-              body={
-                inputs.hasValidJobOffer && !inputs.jobOfferNocTeer
-                  ? "You indicated a valid job offer but did not specify the NOC TEER. CRS additional points depend on TEER (TEER 0 = 200 pts; other eligible TEER = 50 pts) and a valid LMIA-backed offer."
-                  : `A valid LMIA-backed job offer (NOC TEER ${inputs.jobOfferNocTeer ?? 'unspecified'}) can add CRS additional points. Keep your offer letter, LMIA, and NOC TEER documentation ready.`
-              }
+              title="Qualifying job offer"
+              body="Check the IRCC occupation listing for your offer. Labour market integration uses the higher of qualifying experience and qualifying offer points."
               variant="info"
           />
           )}

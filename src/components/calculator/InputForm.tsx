@@ -18,18 +18,19 @@ import type {
   CrsInputs,
   LanguageAbility,
   MaritalStatus,
-  NocTeer,
+  WageBand,
   SpouseFactors,
 } from '@/lib/calculator/types';
 
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { educationLabels, wageBands } from '@/lib/calculator/types';
+import React, { useCallback, useState } from 'react';
 
 // ---------------------------------------------------------------------------
 // Constants
 // ---------------------------------------------------------------------------
 
 /** Rule-set last-reviewed date (kept in sync with calculator lib modules). */
-export const RULE_SET_LAST_REVIEWED = '2026-12-03';
+export const RULE_SET_LAST_REVIEWED = '2026-12-07';
 
 /** Disclaimer shown with the form (AdSense-safe: kept away from inputs/buttons). */
 export const DISCLAIMER =
@@ -54,24 +55,14 @@ const EDU_YEARS_MAX = 30;
 
 const LANGUAGE_ABILITIES = ['speaking', 'listening', 'reading', 'writing'] as const;
 
-const TEER_OPTIONS: { value: NocTeer; label: string; pointsNote: string }[] = [
-  { value: '0', label: 'TEER 0 (management)', pointsNote: '200 additional CRS points' },
-  { value: '1', label: 'TEER 1 (university degree typically required)', pointsNote: '50 additional CRS points' },
-  { value: '2', label: 'TEER 2 (college diploma/apprenticeship typically required)', pointsNote: '50 additional CRS points' },
-  { value: '3', label: 'TEER 3 (secondary school + on-the-job training typically required)', pointsNote: '50 additional CRS points' },
-  { value: '4', label: 'TEER 4 (secondary school typically required)', pointsNote: '50 additional CRS points' },
-  { value: '5', label: 'TEER 5 (short work demonstration / on-the-job training)', pointsNote: '50 additional CRS points' },
-];
-
-const EDUCATION_OPTIONS: { value: CanadianEducation; label: string }[] = [
-  { value: 'none', label: 'None / no formal credential' },
-  { value: 'secondary', label: 'Secondary (high school)' },
-  { value: 'post-secondary', label: 'Post-secondary (certificate/diploma/degree)' },
-];
+const EDUCATION_OPTIONS = Object.entries(educationLabels).map(([value, label]) => ({ value, label }));
+const BAND_OPTIONS = wageBands.map((value) => ({
+  value, label: value === 'none' ? 'No qualifying tier / unknown' : value + ' × median occupation wage',
+}));
 
 const MARITAL_OPTIONS: { value: MaritalStatus; label: string }[] = [
-  { value: 'single', label: 'Single' },
-  { value: 'spouse-common-law', label: 'Married or common-law partner' },
+  { value: 'single', label: 'Without an accompanying spouse (includes Canadian citizen or PR spouse)' },
+  { value: 'spouse-common-law', label: 'With an accompanying spouse or common-law partner' },
 ];
 
 // ---------------------------------------------------------------------------
@@ -97,14 +88,14 @@ const DEFAULT_FIRST_LANGUAGE: LanguageAbility = {
 
 /** Default spouse/common-law partner factors (shown only when married). */
 const DEFAULT_SPOUSE: SpouseFactors = {
-  educationLevel: 'post-secondary',
+  educationLevel: 'none',
   firstLanguage: { ...DEFAULT_FIRST_LANGUAGE },
   canadianWorkExperienceYears: 0,
 };
 
 export const DEFAULT_INPUTS: CrsInputs = {
   age: 30,
-  educationLevel: 'post-secondary',
+  educationLevel: 'none',
   yearsOfEducation: 2,
   firstLanguage: { ...DEFAULT_FIRST_LANGUAGE },
   secondLanguage: { ...EMPTY_LANGUAGE },
@@ -454,10 +445,6 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
   const [errors, setErrors] = useState<FormErrors>({});
   const [submitting, setSubmitting] = useState(false);
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  /** Tracks the id of the field the user is actively editing, so a URL sync
-   *  (back/forward nav) never clobbers mid-typing input. */
-  const [focusedFieldId, setFocusedFieldId] = useState<string | null>(null);
-
   const age47Plus = inputs.age >= AGE_NOTE_THRESHOLD;
 
   // ---- Field setters ----
@@ -485,11 +472,6 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
     [],
   );
 
-  const setJobOfferTeer = useCallback((value: NocTeer | undefined) => {
-    setInputs((prev) => ({ ...prev, jobOfferNocTeer: value }));
-    setTouched((prev) => ({ ...prev, jobOfferNocTeer: true }));
-  }, []);
-
   const setSpouseField = useCallback((key: keyof SpouseFactors, value: string | number) => {
     setSpouse((prev) => {
       if (!prev) return prev;
@@ -508,59 +490,6 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
     });
     setTouched((prev) => ({ ...prev, spouse: true }));
   }, []);
-
-  const formRef = useRef<HTMLFormElement>(null);
-
-  // Native focusin/focusout bubble, so the form can track which field id has
-  // focus without attaching handlers to every input.
-  useEffect(() => {
-    const form = formRef.current;
-    if (!form) return;
-    const onFocusIn = (e: FocusEvent) => {
-      setFocusedFieldId((e.target as HTMLElement).id || null);
-    };
-    const onFocusOut = () => {
-      setFocusedFieldId(null);
-    };
-    form.addEventListener('focusin', onFocusIn);
-    form.addEventListener('focusout', onFocusOut);
-    return () => {
-      form.removeEventListener('focusin', onFocusIn);
-      form.removeEventListener('focusout', onFocusOut);
-    };
-  }, []);
-
-  // ---- Sync local state when URL/initialInputs change (back/forward nav) ----
-  // Preserve any field the user is actively editing so typing isn't clobbered.
-  useEffect(() => {
-    // Sync external URL/prop state into local form state. Intentionally
-    // updates state in an effect so back/forward navigation re-hydrates the
-    // form without clobbering a field the user is actively editing.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setInputs((prev) => {
-      const merged = { ...DEFAULT_INPUTS, ...initialInputs } as CrsInputs;
-      if (focusedFieldId) {
-        const current = (prev as unknown as Record<string, unknown>)[focusedFieldId];
-        if (current !== undefined) {
-          (merged as unknown as Record<string, unknown>)[focusedFieldId] = current;
-        }
-      }
-      return merged;
-    });
-    // Sync spouse from initial inputs when married (preserve actively-edited spouse fields).
-    const marital = initialInputs?.maritalStatus ?? DEFAULT_INPUTS.maritalStatus;
-    if (marital === 'spouse-common-law' && initialInputs?.spouse) {
-      const activelyEditingSpouse =
-        focusedFieldId === 'spouse-educationLevel' ||
-        focusedFieldId === 'spouse-canadianWorkExperienceYears' ||
-        (focusedFieldId ?? '').startsWith('spouse-firstLanguage-');
-      if (!activelyEditingSpouse) {
-        setSpouse(initialInputs.spouse);
-      }
-    } else if (marital !== 'spouse-common-law') {
-      setSpouse(undefined);
-    }
-  }, [initialInputs, focusedFieldId]);
 
   // ---- Validation on blur / submit ----
   const validateOnBlur = useCallback(() => {
@@ -618,21 +547,8 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
     [inputs, onSubmit, validateOnBlur, spouse],
   );
 
-  // ---- Derived consistency checks (job offer / LMIA) ----
-  const jobOfferLmiaInconsistent =
-    inputs.hasValidJobOffer && !inputs.jobOfferNocTeer;
-
-  const frenchClb7Plus =
-    Math.min(
-      inputs.secondLanguage.speaking,
-      inputs.secondLanguage.listening,
-      inputs.secondLanguage.reading,
-      inputs.secondLanguage.writing,
-    ) >= 7;
-
   return (
     <form
-      ref={formRef}
       onSubmit={handleSubmit}
       className="max-w-lg mx-auto space-y-8 px-4 sm:px-6"
       noValidate
@@ -727,22 +643,17 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             options={EDUCATION_OPTIONS.map((o) => ({ value: o.value, label: o.label }))}
             hint="Select your highest completed education level."
           />
-          {inputs.educationLevel === 'post-secondary' && (
-            <NumberInput
-              id="yearsOfEducation"
-              label="Years of post-secondary education"
-              value={String(inputs.yearsOfEducation ?? '')}
-              onChange={(v) => setField('yearsOfEducation', v)}
-              error={touched.yearsOfEducation ? errors.yearsOfEducation : undefined}
-              min={EDU_YEARS_MIN}
-              max={EDU_YEARS_MAX}
-              hint="Number of years of post-secondary study."
-            />
-          )}
+          <SelectInput id="canadianStudy" label="Highest eligible Canadian study credential"
+            value={inputs.canadianStudy ?? 'none'} onChange={(value) => setField('canadianStudy', value)}
+            options={[{value:'none',label:'None / ineligible'}, {value:'short',label:'One- or two-year eligible program'}, {value:'long',label:'Three years or longer, qualifying professional degree, master’s or doctorate'}]}
+            hint="Count only a credential meeting IRCC’s Canadian study requirements." />
         </Section>
 
         {/* First official language */}
         <Section title="First official language" description="English or French — CLB/NCLC level per ability.">
+          <SelectInput id="firstLanguageName" label="First official language" value={inputs.firstLanguageName ?? 'english'}
+            options={[{value:'english',label:'English'}, {value:'french',label:'French'}]}
+            onChange={(value) => setField('firstLanguageName', value)} />
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {LANGUAGE_ABILITIES.map((skill) => (
               <NumberInput
@@ -785,18 +696,6 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
               />
             ))}
           </div>
-          <ToggleInput
-            id="frenchLanguageBonus"
-            label="French CLB 7+ bonus indicator"
-            checked={inputs.frenchLanguageBonus}
-            onChange={(v) => setField('frenchLanguageBonus', v)}
-            hint="Toggle if your second language is French at CLB/NCLC 7+ across all four abilities."
-            note={
-              frenchClb7Plus
-                ? 'Your entered French levels indicate CLB 7+ across all abilities.'
-                : 'French CLB 7+ across all four abilities may qualify for CRS French-language bonus points (up to 50).'
-            }
-          />
         </Section>
 
         {/* Canadian work experience */}
@@ -827,66 +726,18 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
           />
         </Section>
 
-        {/* Job offer / LMIA */}
-        <Section title="Job offer / LMIA" description="Valid job offer supported by a positive LMIA.">
-          <ToggleInput
-            id="hasValidJobOffer"
-            label="I have a valid LMIA-backed job offer"
-            checked={inputs.hasValidJobOffer}
-            onChange={(v) => {
-              setField('hasValidJobOffer', v);
-              if (!v) setJobOfferTeer(undefined);
-            }}
-            hint="A valid job offer supported by a Labour Market Impact Assessment (LMIA)."
-            note={
-              inputs.hasValidJobOffer
-                ? 'Please also select the NOC TEER of the offer below.'
-                : ''
-            }
-          />
-          {inputs.hasValidJobOffer && (
-            <div className="space-y-1">
-              <FieldLabel
-                htmlFor="jobOfferNocTeer"
-                label="NOC TEER of job offer"
-                hint="TEER determines additional CRS points (TEER 0 = 200; other eligible TEER = 50)."
-                required
-              />
-              <select
-                id="jobOfferNocTeer"
-                value={inputs.jobOfferNocTeer ?? ''}
-                onChange={(e) => setJobOfferTeer((e.target.value as NocTeer) || undefined)}
-                className="w-full rounded-lg border px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500
-                  ${jobOfferLmiaInconsistent
-                    ? 'border-red-500 focus-visible:ring-red-500 focus-visible:border-red-500'
-                    : 'border-zinc-300 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-100'}"
-              >
-                <option value="">Select a NOC TEER</option>
-                {TEER_OPTIONS.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
-                  </option>
-                ))}
-              </select>
-              {jobOfferLmiaInconsistent && (
-                <ErrorMessage message="Please select the NOC TEER for your job offer." />
-              )}
-              <div className="flex gap-2">
-                {TEER_OPTIONS.map((opt) => (
-                  <span
-                    key={opt.value}
-                    className={`text-xs rounded px-2 py-1 ${
-                      inputs.jobOfferNocTeer === opt.value
-                        ? 'bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800'
-                        : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-400 border border-zinc-200 dark:border-zinc-700'
-                    }`}
-                  >
-                    {opt.label}: {opt.pointsNote}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
+        <Section title="Labour market integration" description="IRCC uses the higher of your Canadian experience points and qualifying offer points.">
+          <a className="underline" href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">Check the IRCC high-wage occupation list</a>
+          <SelectInput id="experienceBand" label="Highest qualifying Canadian experience tier"
+            value={inputs.experienceBand ?? 'none'} options={BAND_OPTIONS}
+            onChange={(value) => setField('experienceBand', value as WageBand)}
+            hint="Use the listed occupation tier for which you have at least 12 qualifying months combined at that tier or higher. Your personal salary does not determine the tier." />
+          <ToggleInput id="hasValidJobOffer" label="I have a qualifying Express Entry job offer"
+            checked={inputs.hasValidJobOffer} onChange={(value) => setField('hasValidJobOffer', value)}
+            hint="Confirm that the offer meets IRCC requirements. An LMIA is no longer required." />
+          {inputs.hasValidJobOffer && <SelectInput id="offerBand" label="Job offer occupation tier"
+            value={inputs.offerBand ?? 'none'} options={BAND_OPTIONS} onChange={(value) => setField('offerBand', value)}
+            hint="Use the occupation’s current IRCC listing. TEER and personal salary alone cannot establish this tier." />}
         </Section>
 
         {/* Certificate of qualification */}

@@ -1,28 +1,23 @@
-/**
- * @fileoverview Type definitions for the Canada PR / Express Entry CRS calculator.
- *
- * Rule-set assumptions (reviewed 2026-12-03):
- * - CRS = Comprehensive Ranking System used by IRCC Express Entry.
- * - Core / human-capital, skill-transferability, and additional-points blocks follow the
- *   IRCC CRS grid as published on Canada.ca.
- * - LMIA = Labour Market Impact Assessment; a valid LMIA-backed job offer can add CRS points
- *   under the additional-points block (NOC TEER 0 = 200 pts; other eligible NOC TEER = 50 pts).
- * - 2027–2029 Immigration Levels Plan: ~380,000 annual PR target, regional/PNP/Francophone
- *   emphasis, temporary-to-PR transition measures.
- *
- * IMPORTANT: Dynamic Express Entry draw cutoffs, eligible occupation lists, LMIA validity
- * criteria, and provincial nominee program (PNP) rules change frequently and are NOT encoded
- * here. All figures below are estimates requiring verification on Canada.ca before any
- * immigration decision is made. This is NOT legal or immigration advice.
- */
-
 export type NocTeer = '0' | '1' | '2' | '3' | '4' | '5';
 
 export type LanguageTest = 'clb' | 'niveaux';
 
 export type MaritalStatus = 'single' | 'spouse-common-law';
 
-export type CanadianEducation = 'none' | 'secondary' | 'post-secondary';
+export const educationLabels = {
+  none: 'No completed credential',
+  secondary: 'Secondary school',
+  'post-secondary': 'Older profile — select a specific credential',
+  'one-year': 'One-year post-secondary credential',
+  'two-year': 'Two-year post-secondary credential',
+  bachelors: 'Bachelor’s degree or a program of three years or longer',
+  multiple: 'Two or more credentials, including a program of three years or longer',
+  masters: 'Master’s or qualifying entry-to-practice professional degree',
+  doctorate: 'Doctorate',
+} as const;
+export type CanadianEducation = keyof typeof educationLabels;
+export const wageBands = ['none', '1.3', '1.5', '2'] as const;
+export type WageBand = typeof wageBands[number];
 
 export type WorkExperienceLocation = 'canada' | 'foreign';
 
@@ -46,10 +41,14 @@ export interface CrsInputs {
   foreignWorkExperienceYears: number;
   /** Whether the applicant has a certificate of qualification in a trade issued by a Canadian province/territory. */
   certificateOfQualification: CertificateOfQualification;
-  /** Whether the applicant has a valid job offer supported by a positive/LMIA-based offer. */
+  /** Whether the applicant has a qualifying Express Entry job offer. */
   hasValidJobOffer: boolean;
-  /** NOC TEER category of the job offer (determines additional points: TEER 0 = 200, else 50). */
+  /** Legacy shared-link field. TEER alone does not determine points. */
   jobOfferNocTeer?: NocTeer;
+  offerBand?: WageBand;
+  experienceBand?: WageBand;
+  firstLanguageName?: 'english' | 'french';
+  canadianStudy?: 'none' | 'short' | 'long';
   /** Whether the applicant has a provincial nomination certificate (adds 600 CRS points). */
   hasProvincialNomination: boolean;
   /** Whether the applicant has a sibling in Canada who is a citizen or PR (15 additional points). */
@@ -108,7 +107,7 @@ export interface CrsEngineConfig {
 /** Additional-points block (max applicable points summarized here). */
 export interface AdditionalPoints {
   provincialNomination: number;    // 600 if nominated
-  jobOffer: number;                // 200 (TEER 0) or 50 (other eligible TEER)
+  canadianStudy: number;
   frenchLanguage: number;          // up to 50
   siblingInCanada: number;         // 15
 }
