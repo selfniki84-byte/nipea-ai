@@ -24,8 +24,9 @@ import {
   CanadaCaLink,
   CanadaCaReminder,
   GuideHeader,
-  GUIDE_DISCLAIMER,
-  RULE_SET_LAST_REVIEWED,
+  GuideFooterNotice,
+  GuideMain,
+  GuideTableScroll,
 } from '@/components/guides/GuideShell';
 
 const SITE_URL = getSiteUrl();
@@ -72,58 +73,60 @@ function testTable({
   note: string;
 }) {
   return (
-    <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
-      <div className="flex items-center gap-2 mb-3">
-        <h3 className="text-sm font-bold text-foreground tracking-tight">
+    <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
+      <div className="mb-3 flex flex-wrap items-center gap-me-compact">
+        <h3 className="text-me-card-title text-me-fg">
           {test}
         </h3>
-        <span className="ml-auto inline-flex items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2 py-0.5 text-[10px] font-semibold text-zinc-600 dark:text-zinc-400">
+        <span className="inline-flex items-center gap-1 rounded-me border border-me-border bg-me-surface px-2 py-0.5 text-me-caption font-semibold text-me-fg-secondary">
           CLB / NCLC
         </span>
       </div>
-      <table className="w-full text-sm border-collapse border border-zinc-200 dark:border-zinc-800">
-        <thead>
-          <tr>
-            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-left text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
-              CLB / NCLC
-            </th>
-            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
-              Listening
-            </th>
-            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
-              Reading
-            </th>
-            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
-              Writing
-            </th>
-            <th scope="col" className="border-b border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 text-center text-xs font-semibold text-zinc-600 dark:text-zinc-400 p-3">
-              Speaking
-            </th>
-          </tr>
-        </thead>
-        <tbody className="divide-y divide-zinc-200 dark:divide-zinc-800">
-          {rows.map((row) => (
-            <tr key={row.clb}>
-              <td className="text-zinc-700 dark:text-zinc-300 font-mono font-semibold p-3">
-                {row.clb}
-              </td>
-              <td className="text-center text-zinc-600 dark:text-zinc-400 p-3">
-                {row.listening}
-              </td>
-              <td className="text-center text-zinc-600 dark:text-zinc-400 p-3">
-                {row.reading}
-              </td>
-              <td className="text-center text-zinc-600 dark:text-zinc-400 p-3">
-                {row.writing}
-              </td>
-              <td className="text-center text-zinc-600 dark:text-zinc-400 p-3">
-                {row.speaking}
-              </td>
+      <GuideTableScroll label={test}>
+        <table className="w-full min-w-[24rem] text-me-secondary border-separate border-spacing-0 border border-me-border">
+          <thead>
+            <tr>
+              <th scope="col" className="sticky left-0 border-r border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
+                CLB / NCLC
+              </th>
+              <th scope="col" className="border-b border-me-border bg-me-surface whitespace-nowrap text-center text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
+                Listening
+              </th>
+              <th scope="col" className="border-b border-me-border bg-me-surface whitespace-nowrap text-center text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
+                Reading
+              </th>
+              <th scope="col" className="border-b border-me-border bg-me-surface whitespace-nowrap text-center text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
+                Writing
+              </th>
+              <th scope="col" className="border-b border-me-border bg-me-surface whitespace-nowrap text-center text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
+                Speaking
+              </th>
             </tr>
-          ))}
-        </tbody>
-      </table>
-      <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          </thead>
+          <tbody className="[&_td]:border-b [&_td]:border-me-border [&_th]:border-b [&_th]:border-me-border">
+            {rows.map((row) => (
+              <tr key={row.clb}>
+                <th scope="row" className="text-me-fg font-mono p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">
+                  {row.clb}
+                </th>
+                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
+                  {row.listening}
+                </td>
+                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
+                  {row.reading}
+                </td>
+                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
+                  {row.writing}
+                </td>
+                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
+                  {row.speaking}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </GuideTableScroll>
+      <p className="mt-3 text-me-body text-me-fg-secondary">
         {note}
       </p>
     </div>
@@ -136,19 +139,15 @@ function testTable({
 
 export default function ClbNclcConversionChartPage() {
   return (
-    <div className="flex flex-col flex-1 bg-zinc-50 dark:bg-zinc-900 font-sans">
-      <main
-        id="main-content"
-        tabIndex={-1}
-        className="flex-1 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none"
-      >
+    <div className="flex flex-1 flex-col bg-me-bg">
+      <GuideMain>
         <GuideHeader
           title="CLB / NCLC Language Conversion Chart"
           subtitle="Map IELTS, CELPIP, PTE Core, TEF Canada, and TCF Canada scores to Canadian Language Benchmark levels — and see how CLB 7 / 9 / 10 unlock CRS points."
         />
         {/* Intro */}
         <section className="mb-8">
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+          <p className="text-me-body text-me-fg-secondary mb-4">
             IRCC scores English and French language ability using the Canadian
             Language Benchmark (CLB) for English and the Niveaux de compétence
             linguistique canadien (NCLC) for French. Each accepted test reports
@@ -156,10 +155,10 @@ export default function ClbNclcConversionChartPage() {
             to a CLB/NCLC level. Your lowest ability across the four skills
             typically sets your usable level for CRS language points.
           </p>
-          <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+          <p className="text-me-body text-me-fg-secondary">
             The tables below are simplified reference ranges used by this
             site&apos;s calculator. They are{' '}
-            <span className="font-semibold text-zinc-900 dark:text-zinc-100">
+            <span className="font-semibold text-me-fg">
               estimates to verify on Canada.ca
             </span>
             ; official equivalencies, test validity, and accepted score
@@ -170,10 +169,10 @@ export default function ClbNclcConversionChartPage() {
 
         {/* Conversion tables */}
         <section className="mb-8">
-          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-4 tracking-tight">
+          <h2 className="text-me-section-title text-me-fg mb-4">
             Test score to CLB / NCLC conversion (CLB 4 – CLB 10+)
           </h2>
-          <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-4 leading-relaxed">
+          <p className="text-me-body text-me-fg-secondary mb-4">
             Ranges are per skill. CLB 10+ means CLB 10 or higher (the top tier
             for CRS purposes).
           </p>
@@ -256,58 +255,58 @@ export default function ClbNclcConversionChartPage() {
 
         {/* CLB 7 / 9 / 10 unlocks */}
         <section className="mb-8">
-          <h2 className="text-sm font-bold text-foreground uppercase tracking-wider mb-3 tracking-tight">
+          <h2 className="text-me-section-title text-me-fg mb-3">
             How CLB 7 / 9 / 10 unlock CRS points
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
-            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
-              <h4 className="text-sm font-bold text-foreground tracking-tight mb-2">
+            <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
+              <h4 className="text-sm font-bold text-me-fg tracking-tight mb-2">
                 CLB 7
               </h4>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3 leading-relaxed">
+              <p className="text-me-body text-me-fg-secondary mb-3">
                 Strong first-language threshold. CLB 7 across all four abilities is
                 commonly the minimum for Federal Skilled Worker eligibility and feeds
                 the first-language + education / Canadian-experience
                 transferability combinations.
               </p>
-              <p className="text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+              <p className="text-me-body font-semibold text-me-primary">
                 Unlocks: FSW minimum &amp; transferability combos
               </p>
             </div>
-            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
-              <h4 className="text-sm font-bold text-foreground tracking-tight mb-2">
+            <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
+              <h4 className="text-sm font-bold text-me-fg tracking-tight mb-2">
                 CLB 9
               </h4>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3 leading-relaxed">
+              <p className="text-me-body text-me-fg-secondary mb-3">
                 Top-tier first language for core language points. Reaching CLB 9
                 across all four skills is often the single biggest language lever —
                 it maximizes first-language points and pairs with education for the
                 full 25-point transferability combination.
               </p>
-              <p className="text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+              <p className="text-me-body font-semibold text-me-primary">
                 Unlocks: max first-language points + transferability
               </p>
             </div>
-            <div className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-6">
-              <h4 className="text-sm font-bold text-foreground tracking-tight mb-2">
+            <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
+              <h4 className="text-sm font-bold text-me-fg tracking-tight mb-2">
                 CLB 10+
               </h4>
-              <p className="text-xs text-zinc-600 dark:text-zinc-400 mb-3 leading-relaxed">
+              <p className="text-me-body text-me-fg-secondary mb-3">
                 Highest CRS language tier. No additional CRS points beyond CLB 9 for
                 most first-language cells, but keeps you in the top band for draws and
                 strengthens any French second-language bonus stack.
               </p>
-              <p className="text-[10px] font-semibold text-blue-600 dark:text-blue-400">
+              <p className="text-me-body font-semibold text-me-primary">
                 Unlocks: top language band
               </p>
             </div>
           </div>
 
-          <div className="mt-6 rounded-xl border border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 p-4 sm:p-6">
-            <h3 className="text-sm font-bold text-amber-900 dark:text-amber-100 mb-3 tracking-tight">
+          <div className="mt-6 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-me-standard sm:p-me-card">
+            <h3 className="text-me-card-title text-me-warning-fg mb-3">
               French / Francophone bonus (CLB/NCLC 7+)
             </h3>
-            <p className="text-xs text-amber-700 dark:text-amber-400 leading-relaxed mb-3">
+            <p className="text-me-body text-me-warning-fg mb-3">
               Strong French — CLB/NCLC 7 or higher across all four abilities — can
               unlock the French-language additional-points bonus (up to 50 points in
               this simplified grid) and Francophone-targeted Express Entry draws and
@@ -317,7 +316,7 @@ export default function ClbNclcConversionChartPage() {
             <CanadaCaReminder topic="French-language bonus and Francophone stream requirements" />
           </div>
 
-          <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          <p className="mt-4 text-me-body text-me-fg-secondary">
             Skill-transferability combinations award up to 25 points each (block
             capped at 100) and reward strong first language paired with education,
             Canadian work experience, foreign experience, or a certificate of
@@ -332,46 +331,46 @@ export default function ClbNclcConversionChartPage() {
         </div>
 
         {/* Related links + CTA */}
-        <section className="mb-8 rounded-xl border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4 sm:p-6">
-          <h3 className="text-sm font-bold text-blue-900 dark:text-blue-100 mb-3 tracking-tight">
+        <section className="mb-8 rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
+          <h2 className="text-me-section-title text-me-fg mb-3">
             Next steps &amp; related guides
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <Link
               href="/calculator"
-              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
             >
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
                 CRS Calculator
               </span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-me-caption text-me-fg-secondary">
                 Estimate your CRS score → /calculator
               </span>
             </Link>
             <Link
               href="/guides/crs-score-breakdown"
-              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
             >
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
                 CRS Score Breakdown
               </span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-me-caption text-me-fg-secondary">
                 Core / Spouse / Transferability / Additional points
               </span>
             </Link>
             <Link
               href="/guides/lmia-job-offer-and-french-bonus"
-              className="block rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 p-3 sm:p-4 text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 transition-colors"
+              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
             >
-              <span className="text-xs font-semibold text-blue-600 dark:text-blue-400 block mb-1">
+              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
                 LMIA / Job Offer &amp; French Bonus
               </span>
-              <span className="text-[10px] text-zinc-500 dark:text-zinc-400">
+              <span className="text-me-caption text-me-fg-secondary">
                 Additional points for offers &amp; French
               </span>
             </Link>
           </div>
-          <p className="mt-3 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+          <p className="mt-3 text-me-body text-me-fg-secondary">
             All figures are simplified estimates — verify current rules on{' '}
             <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on them.
           </p>
@@ -383,19 +382,12 @@ export default function ClbNclcConversionChartPage() {
         </div>
 
         {/* Footer disclaimer + badge */}
-        <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
-          <p className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
-            {GUIDE_DISCLAIMER}
-          </p>
-          <span className="inline-flex items-center gap-1 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/30 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800 dark:text-amber-200">
-            Rules last reviewed: {RULE_SET_LAST_REVIEWED}
-          </span>
-        </div>
+        <GuideFooterNotice />
 
         <div className="mt-8">
           <CalculatorCta />
         </div>
-      </main>
+      </GuideMain>
     </div>
   );
 }
