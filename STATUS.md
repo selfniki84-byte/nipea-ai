@@ -1,8 +1,20 @@
 # STATUS.md — Canada PR Points & Pathways Platform
 
+## M02.1 — Homepage
+
+- Awaiting independent approval on the feature pull request.
+- The root renders the MapleEntry homepage with calculator entry points, pathway guidance, and featured guide links.
+- The remaining page-level UI stages previously planned under M01.4–M01.7 are consolidated into M02.
+
+1. M02.1 — Homepage
+2. M02.2 — Immigration guides
+3. M02.3 — Calculator inputs
+4. M02.4 — Calculator results
+5. M02.5 — Final UI acceptance
+
 ## M01.3-P — Application Shell Polish & Codex Migration
 
-- The application shell baseline is `6b5dad5` on `master`.
+- M01.3-P was independently approved and merged at `547bbc4ad169f7dc88b443ba34a0757344e2da33` on `master`. The verified baseline had 114 tests.
 - Escape closes the mobile disclosure before returning keyboard focus to its trigger. The focus regression test checks the panel's visibility and the trigger's expanded state at the moment focus returns.
 - Delivery requires passing GitHub Actions CI and independent approval before merging.
 

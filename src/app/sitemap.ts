@@ -2,8 +2,7 @@
  * @fileoverview Sitemap route for the Canada PR Points & Pathways Calculator.
  *
  * Generated at build time (static by default in Next.js 15+) so it works with
- * static export / prerendering. Lists /calculator and all six /guides/... SEO
- * routes (seven URLs in total).
+ * static export / prerendering. Lists the homepage, /calculator and all six guide routes.
  *
  * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) with a safe
  * example.com placeholder fallback. No secrets, no personal data.
@@ -36,10 +35,12 @@ const ROUTES = [
 const LAST_REVIEWED = '2026-12-03';
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return ROUTES.map(({ path, priority }) => ({
+  const contentRoutes = ROUTES.map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
     lastModified: new Date(LAST_REVIEWED),
-    changeFrequency: 'monthly',
+    changeFrequency: 'monthly' as const,
     priority,
   }));
+
+  return [{ url: SITE_URL + '/', changeFrequency: 'monthly', priority: 1 }, ...contentRoutes];
 }

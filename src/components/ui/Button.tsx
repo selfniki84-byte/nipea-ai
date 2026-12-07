@@ -38,6 +38,25 @@ const SIZE_CLASSES: Record<ButtonSize, string> = {
   lg: 'min-h-12 px-6 py-2.5 text-me-body',
 };
 
+/** Shared visual treatment for buttons and links that act as calls to action. */
+export function buttonClasses(
+  variant: ButtonVariant = 'primary',
+  size: ButtonSize = 'md',
+  className?: string,
+) {
+  return [
+    'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-me border text-center font-semibold',
+    'transition-colors duration-[var(--me-duration-standard)] ease-[var(--me-easing-standard)] motion-reduce:transition-none',
+    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-bg',
+    'disabled:cursor-not-allowed aria-busy:cursor-wait',
+    VARIANT_CLASSES[variant],
+    SIZE_CLASSES[size],
+    className ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
+}
+
 export function Button({
   variant = 'primary',
   size = 'md',
@@ -56,17 +75,7 @@ export function Button({
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       onClick={loading ? undefined : onClick}
-      className={[
-        'inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-me border text-center font-semibold',
-        'transition-colors duration-[var(--me-duration-standard)] ease-[var(--me-easing-standard)] motion-reduce:transition-none',
-        'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-bg',
-        'disabled:cursor-not-allowed aria-busy:cursor-wait',
-        VARIANT_CLASSES[variant],
-        SIZE_CLASSES[size],
-        className ?? '',
-      ]
-        .filter(Boolean)
-        .join(' ')}
+      className={buttonClasses(variant, size, className)}
     >
       {loading ? (
         <span
