@@ -10,12 +10,22 @@ Google AdSense only. Target $0 development cost. Prioritise fast page loads, low
 - Next.js (App Router) + TypeScript + Tailwind CSS + pnpm.
 - Calculator logic pure, deterministic, unit-tested in `src/lib/calculator/`; UI components thin.
 - Client-side calculation + shareable state/summaries; zero server storage of personal immigration inputs without explicit consent.
-- Hosted on Cloudflare; brand pending.
+- Hosted on Cloudflare under the MapleEntry brand.
 - Calculator logic protected unless explicitly authorised by a future milestone (Milestone 3 treated as historical).
 
 ## Milestones
 - M00 — Engineering Foundation: skills consolidation, AGENTS.md/PROJECT.md/STATUS.md rewrite, verification.
 - M01.3-P — Application Shell Polish & Codex Migration. Covers mobile navigation Escape focus and the development workflow. Calculator logic remains protected.
+
+### M02 — Page-level UI
+
+M02 consolidates the remaining page-level UI work previously planned under M01.4–M01.7.
+
+- M02.1 — Homepage (awaiting independent approval)
+- M02.2 — Immigration guides
+- M02.3 — Calculator inputs
+- M02.4 — Calculator results
+- M02.5 — Final UI acceptance
 
 ## Permanent development workflow
 ChatGPT defines the architecture and milestone specifications and independently reviews changes. Codex Cloud is the primary implementation agent, with OpenCode as the fallback. The agents use the shared skills and safeguards in [AGENTS.md](AGENTS.md).
