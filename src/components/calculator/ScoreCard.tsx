@@ -511,7 +511,7 @@ export function ScoreCard({
       </div>
 
       <div className="@container mb-4">
-        <div className="grid gap-4 @lg:grid-cols-[2fr_3fr]">
+        <div className="grid gap-4 @md:grid-cols-[2fr_3fr]">
           <section aria-labelledby="crs-total-heading">
             <Card padding="none" className="h-full border-t-4 border-t-me-primary p-4 sm:p-5">
               <h3 id="crs-total-heading" className="text-heading-sm font-semibold">
@@ -559,7 +559,7 @@ export function ScoreCard({
           </dl>
 
           <div className="@container">
-            <div className="grid gap-x-6 gap-y-4 @lg:grid-cols-2">
+            <div className="grid gap-x-6 gap-y-4 @md:grid-cols-2">
               <div>
                 <h4 className="text-sm font-semibold">Express Entry programs</h4>
                 <dl className="mt-1 divide-y divide-me-border">
