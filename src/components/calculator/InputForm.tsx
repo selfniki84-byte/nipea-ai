@@ -334,8 +334,8 @@ function RadioGroup({ id, label, value, onChange, options }: RadioGroupProps) {
 interface InputFormProps {
   /** Initial inputs (defaults used when omitted). */
   initialInputs?: Partial<CrsInputs>;
-  /** Callback when the user submits a valid form. Receives normalized CrsInputs. */
-  onSubmit: (inputs: CrsInputs) => void;
+  /** Receives normalized inputs and, when hidden, the spouse draft for the form. */
+  onSubmit: (inputs: CrsInputs, hiddenSpouse?: SpouseFactors) => void;
 }
 
 export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
@@ -426,7 +426,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
         writing: clampNumber(safeNumber(inputs.secondLanguage.writing), CLB_MIN, CLB_MAX),
       },
     };
-    onSubmit(normalized);
+    onSubmit(normalized, inputs.maritalStatus === 'single' ? spouse : undefined);
   }
 
   return (
