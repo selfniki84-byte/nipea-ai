@@ -31,6 +31,7 @@ import {
   type NextStep,
   type NextStepsMetadata,
 } from '@/lib/calculator/next-steps';
+import { Badge, Button, Card, type BadgeVariant } from '@/components/ui';
 import { getOriginContext, getResidenceContext } from '@/data/country-context';
 
 import Link from 'next/link';
@@ -64,23 +65,6 @@ function AdSensePlaceholder({ label }: { label: string }) {
 // Presentational sub-components
 // ---------------------------------------------------------------------------
 
-interface ScoreBandProps {
-  label: string;
-  color: string;
-  bg: string;
-  border: string;
-}
-
-function ScoreBand({ label, color, bg, border }: ScoreBandProps) {
-  return (
-    <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-wider ${border} ${bg} ${color}`}
-    >
-      {label}
-    </span>
-  );
-}
-
 interface BreakdownRowProps {
   label: string;
   value: number;
@@ -88,14 +72,13 @@ interface BreakdownRowProps {
 }
 
 function BreakdownRow({ label, value, max }: BreakdownRowProps) {
-  const suffix = max !== undefined ? ` / ${max}` : '';
   return (
-    <div className="flex items-baseline justify-between text-sm">
-      <span className="text-zinc-600 dark:text-zinc-400">{label}</span>
-      <span className="font-mono font-semibold text-zinc-800 dark:text-zinc-100">
-        {value}{suffix}
+    <li className="flex items-baseline justify-between gap-3 py-2.5 text-sm">
+      <span className="text-me-fg-secondary">{label}</span>
+      <span className="shrink-0 font-semibold tabular-nums">
+        {value}{max !== undefined && <span className="font-normal text-me-fg-secondary"> / {max}</span>}
       </span>
-    </div>
+    </li>
   );
 }
 
@@ -107,16 +90,14 @@ interface FlagRowProps {
 
 function FlagRow({ label, value, hint }: FlagRowProps) {
   return (
-    <div className="flex items-start gap-2 text-sm">
-      <span className="text-zinc-500 dark:text-zinc-400">{label}</span>
-      <span
-        className={`font-semibold ${value ? 'text-green-600 dark:text-green-400' : 'text-red-600 dark:text-red-400'}`}
-      >
-        {value ? 'Yes' : 'No'}
-      </span>
-      {hint && (
-        <span className="ml-1 text-xs text-zinc-400 dark:text-zinc-500">({hint})</span>
-      )}
+    <div className="flex items-start justify-between gap-3 py-2.5 text-sm">
+      <dt>
+        <span className="font-medium">{label}</span>
+        {hint && <span className="mt-0.5 block text-xs text-me-fg-secondary">{hint}</span>}
+      </dt>
+      <dd className="shrink-0">
+        <Badge variant={value ? 'success' : 'neutral'}>{value ? 'Yes' : 'No'}</Badge>
+      </dd>
     </div>
   );
 }
@@ -129,14 +110,14 @@ interface NoteProps {
 
 function Note({ title, body, variant = 'info' }: NoteProps) {
   const base =
-    'rounded-lg border p-3 text-sm mb-3';
+    'rounded-me border p-3 text-sm';
   const variants: Record<string, string> = {
     info:
-      'border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 text-blue-800 dark:text-blue-200',
+      'border-me-info-border bg-me-info-bg text-me-info-fg',
     warn:
-      'border-amber-200 dark:border-amber-800/50 bg-amber-50 dark:bg-amber-900/10 text-amber-800 dark:text-amber-200',
+      'border-me-warning-border bg-me-warning-bg text-me-warning-fg',
     ok:
-      'border-green-200 dark:border-green-800/50 bg-green-50 dark:bg-green-900/10 text-green-800 dark:text-green-200',
+      'border-me-success-border bg-me-success-bg text-me-success-fg',
   };
   return (
     <div className={`${base} ${variants[variant]}`}>
@@ -422,18 +403,15 @@ export function ScoreCard({
   const { flags } = eligibility;
   const { steps, metadata } = nextSteps;
 
-  const scoreBand = ((): { label: string; color: string; bg: string; border: string } => {
-    if (total >= (referenceCutoff ?? 500)) {
-      return { label: 'Strong', color: 'text-green-700 dark:text-green-300', bg: 'bg-green-50 dark:bg-green-900/10', border: 'border-green-200 dark:border-green-800/30' };
-    }
-    if (total >= (referenceCutoff ?? 500) - 50) {
-      return { label: 'Competitive', color: 'text-amber-700 dark:text-amber-300', bg: 'bg-amber-50 dark:bg-amber-900/10', border: 'border-amber-200 dark:border-amber-800/30' };
-    }
-    if (total >= (referenceCutoff ?? 500) - 100) {
-      return { label: 'Moderate', color: 'text-blue-700 dark:text-blue-300', bg: 'bg-blue-50 dark:bg-blue-900/10', border: 'border-blue-200 dark:border-blue-800/30' };
-    }
-    return { label: 'Low / Not competitive', color: 'text-red-700 dark:text-red-300', bg: 'bg-red-50 dark:bg-red-900/10', border: 'border-red-200 dark:border-red-800/30' };
+  const cutoff = referenceCutoff ?? 500;
+  const scoreBand = ((): { label: string; variant: BadgeVariant } => {
+    if (total >= cutoff) return { label: 'Strong', variant: 'success' };
+    if (total >= cutoff - 50) return { label: 'Competitive', variant: 'warning' };
+    if (total >= cutoff - 100) return { label: 'Moderate', variant: 'neutral' };
+    return { label: 'Low / Not competitive', variant: 'error' };
   })();
+  const isPartialScore = inputs.educationLevel === 'post-secondary'
+    || inputs.spouse?.educationLevel === 'post-secondary';
 
   const handleReset = useCallback(() => {
     onReset?.();
@@ -504,99 +482,158 @@ export function ScoreCard({
 
   return (
     <section
-      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8"
+      className="mx-auto max-w-4xl py-8"
       aria-labelledby="scorecard-heading"
     >
       <h2 id="scorecard-heading" className="text-heading-lg font-bold text-foreground tracking-tight mb-1">
         Your CRS Score &amp; Eligibility
       </h2>
 
-      {/* Rule-set badge + disclaimer (page-level visibility) */}
-      <div className="mt-1 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 mb-6">
-        <span className="inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
-          Rules last reviewed: {RULE_SET_LAST_REVIEWED}
-        </span>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-          {DISCLAIMER}
-        </p>
+      <div className="mt-2 mb-5 space-y-2">
+        <Badge>Rules last reviewed: {RULE_SET_LAST_REVIEWED}</Badge>
+        <p className="text-xs leading-relaxed text-me-fg-secondary">{DISCLAIMER}</p>
       </div>
 
-      {/* ---- Copy / Print action (100% client-side; no server persistence) ---- */}
       <div className="mb-6 flex flex-wrap gap-3 print:hidden">
-        <button
-          type="button"
+        <Button
+          variant="secondary"
           onClick={handleCopy}
-          className="rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-800 px-3.5 py-2 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-50 dark:hover:bg-zinc-800/50 hover:border-zinc-400 dark:hover:border-zinc-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 transition-colors"
           aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
         >
-          {copied ? 'Copied!' : 'Copy score &amp; checklist'}
-        </button>
-        <button
-          type="button"
+          {copied ? 'Copied!' : 'Copy score & checklist'}
+        </Button>
+        <Button
           onClick={handlePrint}
-          className="rounded-lg bg-blue-600 dark:bg-blue-500 px-3.5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-blue-700 dark:hover:bg-blue-400 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1 transition-colors"
           aria-label="Print your CRS score, eligibility, country context, and next steps"
         >
           Print checklist
-        </button>
+        </Button>
       </div>
 
-      {/* ---- Total score ---- */}
-      <div className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
-          <div>
-            <p className="text-[10px] font-bold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
-              {inputs.educationLevel === 'post-secondary' || inputs.spouse?.educationLevel === 'post-secondary'
-                ? 'Partial CRS score — select the exact credential to include education points' : 'Estimated CRS score'}
-            </p>
-            <p className="mt-0.5 text-6xl font-black text-foreground tracking-tight">
-              {total}
-            </p>
+      <div className="@container mb-4">
+        <div className="grid gap-4 @md:grid-cols-[2fr_3fr]">
+          <section aria-labelledby="crs-total-heading">
+            <Card padding="none" className="h-full border-t-4 border-t-me-primary p-4 sm:p-5">
+              <h3 id="crs-total-heading" className="text-heading-sm font-semibold">
+                {isPartialScore ? 'Partial CRS score' : 'Estimated CRS score'}
+              </h3>
+              <p className="my-2 text-6xl font-bold tracking-tight tabular-nums text-me-primary">
+                {total}
+              </p>
+              {isPartialScore && (
+                <p className="mb-3 text-sm text-me-fg-secondary">
+                  Select the exact credential to include education points.
+                </p>
+              )}
+              <div className="space-y-1.5">
+                <Badge variant={scoreBand.variant}>{scoreBand.label}</Badge>
+                {referenceCutoff !== undefined && (
+                  <p className="text-xs text-me-fg-secondary">Reference cutoff ~{referenceCutoff}</p>
+                )}
+              </div>
+            </Card>
+          </section>
+
+          <section aria-labelledby="crs-factors-heading">
+            <Card padding="none" className="h-full p-4 sm:p-5">
+              <h3 id="crs-factors-heading" className="text-heading-sm font-semibold">CRS factor breakdown</h3>
+              <ul role="list" className="mt-2 divide-y divide-me-border">
+                <BreakdownRow label="Core / Human Capital" value={breakdown.coreHumanCapital} />
+                <BreakdownRow label="Spouse / Common-law" value={breakdown.spouseCommonLaw} />
+                <BreakdownRow label="Skill Transferability" value={breakdown.skillTransferability} max={100} />
+                <BreakdownRow label="Additional Points" value={breakdown.additionalPoints} />
+                <BreakdownRow label="Total" value={breakdown.total} />
+              </ul>
+            </Card>
+          </section>
+        </div>
+      </div>
+
+      <section className="mb-4" aria-labelledby="eligibility-heading">
+        <Card padding="none" className="p-4 sm:p-5">
+          <h3 id="eligibility-heading" className="text-heading-base font-semibold">
+            Program eligibility estimate
+          </h3>
+          <dl className="my-3 rounded-me border border-me-border bg-me-surface px-3">
+            <FlagRow label="Express Entry (any pathway)" value={flags.eligible} />
+          </dl>
+
+          <div className="@container">
+            <div className="grid gap-x-6 gap-y-4 @md:grid-cols-2">
+              <div>
+                <h4 className="text-sm font-semibold">Express Entry programs</h4>
+                <dl className="mt-1 divide-y divide-me-border">
+                  <FlagRow label="FSW (67-pt grid)" value={flags.programs.fsw} hint={`${flags.programs.fswPoints} pts`} />
+                  <FlagRow label="CEC" value={flags.programs.cec} hint="≥1 yr skilled Canadian exp" />
+                  <FlagRow label="FST" value={flags.programs.fst} hint="Certificate of qualification" />
+                </dl>
+              </div>
+              <div>
+                <h4 className="text-sm font-semibold">Provincial nomination</h4>
+                <dl className="mt-1 divide-y divide-me-border">
+                  <FlagRow label="PNP stream check" value={flags.pathways.pnpCheck} hint="Not yet nominated" />
+                  <FlagRow label="PNP = 600 pts" value={flags.pathways.pnpNomination600} hint="Nominated" />
+                </dl>
+              </div>
+            </div>
           </div>
-          <div className="flex items-center gap-2">
-            <ScoreBand {...scoreBand} />
-            {referenceCutoff !== undefined && (
-              <span className="text-xs text-zinc-500 dark:text-zinc-400">
-                Reference cutoff ~{referenceCutoff}
-              </span>
+
+          <div className="mt-4 space-y-2">
+            <Note
+              title="Summary"
+              body={flags.summary}
+              variant={flags.eligible ? 'ok' : 'warn'}
+            />
+            {flags.language.belowMinFirstLanguage && (
+              <Note
+                title="Language warning"
+                body="First language shows CLB < 4 in at least one ability, below the common Express Entry minimum threshold. Retake your language test."
+                variant="warn"
+              />
+            )}
+            {flags.pathways.francophoneBonus && (
+              <Note
+                title="Francophone bonus context"
+                body="Strong French (CLB/NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca."
+                variant="info"
+              />
+            )}
+            {flags.edgeCases.age47Plus && (
+              <Note
+                title="Age 47+ warning"
+                body="At age 47 or older, FSW age points are 0 under the 67-point grid. Consider CEC with strong Canadian experience, PNP, or a valid job offer."
+                variant="warn"
+              />
+            )}
+            {flags.edgeCases.marriedVsSingle && (
+              <Note
+                title="Married vs. single context"
+                body="Applying with a spouse changes the CRS grid (lower maximums in some blocks, but spouse points can be added). Model both scenarios if your situation may change."
+                variant="info"
+              />
+            )}
+            {flags.edgeCases.jobOfferLmia && (
+              <Note
+                title="Qualifying job offer"
+                body="Check the IRCC occupation listing for your offer. Labour market integration uses the higher of qualifying experience and qualifying offer points."
+                variant="info"
+              />
             )}
           </div>
-        </div>
+        </Card>
+      </section>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <BreakdownRow label="Core / Human Capital" value={breakdown.coreHumanCapital} />
-          <BreakdownRow label="Spouse / Common-law" value={breakdown.spouseCommonLaw} />
-          <BreakdownRow label="Skill Transferability" value={breakdown.skillTransferability} max={100} />
-          <BreakdownRow label="Additional Points" value={breakdown.additionalPoints} />
-          <div className="col-span-2 border-t border-zinc-200 dark:border-zinc-800 pt-2.5">
-            <BreakdownRow label="Total" value={breakdown.total} />
-          </div>
-        </div>
-      </div>
-
-      {/* ---- Competitive / reference-cutoff status ---- */}
-      <div className="mb-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6">
-        <div className="flex items-start gap-3 mb-2">
-          <span
-            className={`w-8 h-8 rounded-full flex items-center justify-center text-[11px] font-bold border ${scoreBand.border.replace('dark:', '')} ${scoreBand.bg} ${scoreBand.color}`}
-          >
-            !
-          </span>
-          <div>
-            <p className="text-sm font-bold text-foreground">
-              Competitiveness vs. reference cutoff
-            </p>
-            <p className="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
-              {total >= (referenceCutoff ?? 500)
-                ? `Your score of ${total} is at or above the reference cutoff (~${referenceCutoff ?? 500}), indicating a competitive profile. Draw cutoffs change every draw — verify the latest on Canada.ca.`
-                : total >= (referenceCutoff ?? 500) - 50
-                ? `Your score of ${total} is close to the reference cutoff (~${referenceCutoff ?? 500}). You are in the competitive band but not yet clearly above it — small improvements can help.`
-                : total >= (referenceCutoff ?? 500) - 100
-                ? `Your score of ${total} is below the competitive band (reference cutoff ~${referenceCutoff ?? 500}). Focus on high-impact gains (language, job offer, provincial nomination).`
-                : `Your score of ${total} is well below the reference cutoff (~${referenceCutoff ?? 500}) — not currently competitive. Prioritize eligibility and score-building steps before entering the pool.`}
-            </p>
-          </div>
-        </div>
+      <Card padding="none" className="mb-8 p-4 sm:p-5">
+        <h3 className="text-heading-sm font-semibold">Competitiveness vs. reference cutoff</h3>
+        <p className="mt-2 text-sm leading-relaxed text-me-fg-secondary">
+          {total >= cutoff
+            ? `Your score of ${total} is at or above the reference cutoff (~${cutoff}), indicating a competitive profile. Draw cutoffs change every draw — verify the latest on Canada.ca.`
+            : total >= cutoff - 50
+            ? `Your score of ${total} is close to the reference cutoff (~${cutoff}). You are in the competitive band but not yet clearly above it — small improvements can help.`
+            : total >= cutoff - 100
+            ? `Your score of ${total} is below the competitive band (reference cutoff ~${cutoff}). Focus on high-impact gains (language, job offer, provincial nomination).`
+            : `Your score of ${total} is well below the reference cutoff (~${cutoff}) — not currently competitive. Prioritize eligibility and score-building steps before entering the pool.`}
+        </p>
         {crsResult.assumptions.length > 0 && (
           <details className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
             <summary className="cursor-pointer underline decoration-zinc-400/30 hover:decoration-zinc-600/60">
@@ -609,66 +646,7 @@ export function ScoreCard({
             </ul>
           </details>
         )}
-      </div>
-
-      {/* ---- Eligibility flags & notes ---- */}
-      <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
-        <h3 className="text-sm font-bold text-foreground mb-3 tracking-tight">
-          Express Entry Eligibility &amp; Notes
-        </h3>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 mb-4">
-          <FlagRow label="Express Entry (any pathway)" value={flags.eligible} />
-          <FlagRow label="FSW (67-pt grid)" value={flags.programs.fsw} hint={`${flags.programs.fswPoints} pts`} />
-          <FlagRow label="CEC" value={flags.programs.cec} hint="≥1 yr skilled Canadian exp" />
-          <FlagRow label="FST" value={flags.programs.fst} hint="Certificate of qualification" />
-          <FlagRow label="PNP stream check" value={flags.pathways.pnpCheck} hint="Not yet nominated" />
-          <FlagRow label="PNP = 600 pts" value={flags.pathways.pnpNomination600} hint="Nominated" />
-        </div>
-
-        <div className="space-y-2">
-          <Note
-            title="Summary"
-            body={flags.summary}
-            variant={flags.eligible ? 'ok' : 'warn'}
-          />
-          {flags.language.belowMinFirstLanguage && (
-            <Note
-              title="Language warning"
-              body="First language shows CLB < 4 in at least one ability, below the common Express Entry minimum threshold. Retake your language test."
-              variant="warn"
-          />
-          )}
-          {flags.pathways.francophoneBonus && (
-            <Note
-              title="Francophone bonus context"
-              body="Strong French (CLB/NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca."
-              variant="info"
-          />
-          )}
-          {flags.edgeCases.age47Plus && (
-            <Note
-              title="Age 47+ warning"
-              body="At age 47 or older, FSW age points are 0 under the 67-point grid. Consider CEC with strong Canadian experience, PNP, or a valid job offer."
-              variant="warn"
-          />
-          )}
-          {flags.edgeCases.marriedVsSingle && (
-            <Note
-              title="Married vs. single context"
-              body="Applying with a spouse changes the CRS grid (lower maximums in some blocks, but spouse points can be added). Model both scenarios if your situation may change."
-              variant="info"
-          />
-          )}
-          {flags.edgeCases.jobOfferLmia && (
-            <Note
-              title="Qualifying job offer"
-              body="Check the IRCC occupation listing for your offer. Labour market integration uses the higher of qualifying experience and qualifying offer points."
-              variant="info"
-          />
-          )}
-        </div>
-      </section>
+      </Card>
 
       {/* ---- Country context note (non-CRS, guidance only) ---- */}
       {originCode || residenceCode ? (
@@ -760,13 +738,7 @@ export function ScoreCard({
 
       {/* Reset action (kept separate from calculate button, far from AdSense slots) */}
       <div className="mt-8 mb-4 print:hidden">
-        <button
-          type="button"
-          onClick={handleReset}
-          className="text-xs font-medium text-zinc-500 dark:text-zinc-400 underline decoration-zinc-400/30 hover:decoration-zinc-600/60 hover:text-zinc-700 dark:hover:text-zinc-300"
-        >
-          Reset score
-        </button>
+        <Button variant="ghost" onClick={handleReset}>Reset score</Button>
       </div>
     </section>
   );
