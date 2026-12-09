@@ -10,7 +10,7 @@
 
 'use client';
 
-import { educationLabels, wageBands, type CanadianEducation, type WageBand, type CrsInputs } from '@/lib/calculator/types';
+import { educationLabels, wageBands, type CanadianEducation, type WageBand, type SpouseFactors, type CrsInputs } from '@/lib/calculator/types';
 import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 import { CountryPicker } from '@/components/calculator/CountryPicker';
@@ -384,22 +384,36 @@ function CalculatorBody() {
   const [submittedKey, setSubmittedKey] = useState<string | null>(null);
   const showBanner = submittedKey !== null && submittedKey === urlKey;
 
+  const [spouseDraft, setSpouseDraft] = useState<{
+    currentKey: string;
+    targetKey: string;
+    spouse: SpouseFactors;
+  } | null>(null);
+  const [formRevision, setFormRevision] = useState(0);
+
+  // Carry the hidden draft across its own submit navigation. Discard it on
+  // departure so back/forward and shared profiles initialize from their URLs.
+  if (spouseDraft && spouseDraft.currentKey !== urlKey) {
+    setSpouseDraft(spouseDraft.targetKey === urlKey ? { ...spouseDraft, currentKey: urlKey } : null);
+  }
+
   // Country of origin / residence are client-side only (never URL-synced,
   // never logged or stored server-side). Default to OTHER fallback.
   const [originCode, setOriginCode] = useState<string>('OTHER');
   const [residenceCode, setResidenceCode] = useState<string>('OTHER');
 
   const handleSubmit = useCallback(
-    (nextInputs: CrsInputs) => {
+    (nextInputs: CrsInputs, hiddenSpouse?: SpouseFactors) => {
       const params = serializeInputsToUrl(nextInputs);
       const query = params.toString();
+      setSpouseDraft(hiddenSpouse ? { currentKey: urlKey, targetKey: query, spouse: hiddenSpouse } : null);
       // Remember the post-submit query key so the banner shows after navigation
       // applies the new URL, then clears on any subsequent navigation.
       setSubmittedKey(query || null);
       const target = query ? `${pathname}?${query}` : pathname;
       router.replace(target, { scroll: false });
     },
-    [pathname, router],
+    [pathname, router, urlKey],
   );
 
   // Deterministically reset inputs/state to defaults and clear URL query state
@@ -407,16 +421,22 @@ function CalculatorBody() {
   // form/scorecard re-derive defaults on the next render.
   const resetCalculator = useCallback(() => {
     setSubmittedKey(null);
+    setSpouseDraft(null);
+    if (!urlKey) setFormRevision((revision) => revision + 1);
     router.replace(pathname, { scroll: false });
-  }, [pathname, router]);
+  }, [pathname, router, urlKey]);
 
   // Apply a quick-preset profile through the existing URL-sync flow.
   const applyPreset = useCallback(
     (preset: Partial<CrsInputs>) => {
       const full: CrsInputs = { ...DEFAULT_INPUTS, ...preset };
+      // A preset can match the current URL while the form has unsaved edits.
+      if (serializeInputsToUrl(full).toString() === urlKey) {
+        setFormRevision((revision) => revision + 1);
+      }
       handleSubmit(full);
     },
-    [handleSubmit],
+    [handleSubmit, urlKey],
   );
 
   return (
@@ -492,7 +512,13 @@ function CalculatorBody() {
             aria-label="Calculator inputs"
             role="region"
           >
-            <InputForm key={urlKey} initialInputs={urlInputs} onSubmit={handleSubmit} />
+            <InputForm
+              key={`${formRevision}:${urlKey}`}
+              initialInputs={spouseDraft && spouseDraft.targetKey === urlKey
+                ? { ...urlInputs, spouse: spouseDraft.spouse }
+                : urlInputs}
+              onSubmit={handleSubmit}
+            />
             {showBanner && (
               <div className="rounded-lg border border-green-200 dark:border-green-800/50 bg-green-50 dark:bg-green-900/10 p-3 text-sm text-green-800 dark:text-green-200">
                 Results calculated and synced to the URL. Share this link to reproduce your score.

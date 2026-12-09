@@ -120,3 +120,106 @@ it('renders, shares, reopens and clears the separate FSW confirmation', () => {
     vi.unstubAllGlobals();
   }
 });
+
+it('keeps a hidden spouse draft through calculation and URL synchronization', () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const originalUrl = window.location.href;
+  const container = document.createElement('div');
+  document.body.append(container);
+  let root = createRoot(container);
+  const render = () => act(() => root.render(createElement(CalculatorBody)));
+  const field = <T extends HTMLInputElement | HTMLSelectElement>(id: string) =>
+    container.querySelector<T>(`#${id}`)!;
+  const chooseStatus = (value: string) =>
+    act(() => container.querySelector<HTMLInputElement>(`[name="maritalStatus"][value="${value}"]`)!.click());
+  const select = (id: string, value: string) => act(() => {
+    const input = field<HTMLSelectElement>(id);
+    input.value = value;
+    input.dispatchEvent(new Event('change', { bubbles: true }));
+  });
+  const submit = () => {
+    act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
+    render();
+    return new URLSearchParams(window.location.search);
+  };
+  const spousePoints = () => [...container.querySelectorAll('span')]
+    .find((span) => span.textContent === 'Spouse / Common-law')?.nextElementSibling?.textContent;
+  const expectSpouse = (education: string, speaking: string) => {
+    expect(field('spouse-educationLevel').value).toBe(education);
+    expect(field('spouse-firstLanguage-speaking').value).toBe(speaking);
+  };
+
+  try {
+    window.history.replaceState(null, '', reviewUrl);
+    render();
+    chooseStatus('spouse-common-law');
+    select('spouse-educationLevel', 'masters');
+    act(() => {
+      const speaking = field<HTMLInputElement>('spouse-firstLanguage-speaking');
+      Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(speaking, '10');
+      speaking.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    expectSpouse('masters', '10');
+    chooseStatus('single');
+    act(() => field<HTMLInputElement>('hasValidJobOffer').click());
+
+    const single = submit();
+    const singleUrl = window.location.href;
+    expect(single.get('marital')).toBe('single');
+    expect([...single.keys()].some((key) => key.startsWith('spouse'))).toBe(false);
+    expect(spousePoints()).toBe('0');
+    expect(single.get('jobOffer')).toBe('0');
+    expect(container.querySelector('#offerBand')).toBeNull();
+    act(() => field<HTMLInputElement>('hasValidJobOffer').click());
+    expect(field('offerBand').value).toBe('2');
+
+    chooseStatus('spouse-common-law');
+    expectSpouse('masters', '10');
+    const accompanied = submit();
+    expect(accompanied.get('spouseEdu')).toBe('masters');
+    expect(accompanied.get('spouseLangSpeaking')).toBe('10');
+    expect(spousePoints()).toBe('15');
+
+    chooseStatus('single');
+    const lastSingle = submit().toString();
+    window.history.replaceState(null, '', '/calculator?marital=spouse-common-law&spouseEdu=bachelors&spouseLangSpeaking=8');
+    render();
+    expectSpouse('bachelors', '8');
+    window.history.replaceState(null, '', `/calculator?${lastSingle}`);
+    render();
+    chooseStatus('spouse-common-law');
+    expectSpouse('none', '1');
+
+    window.history.replaceState(null, '', singleUrl);
+    render();
+    act(() => root.unmount());
+    root = createRoot(container);
+    render();
+    expect(container.querySelector<HTMLInputElement>('[name="maritalStatus"][value="single"]')?.checked).toBe(true);
+    expect(spousePoints()).toBe('0');
+    chooseStatus('spouse-common-law');
+    expectSpouse('none', '1');
+
+    select('spouse-educationLevel', 'masters');
+    chooseStatus('single');
+    submit();
+    const preset = [...container.querySelectorAll('button')].find((button) => button.textContent === 'Skilled Worker Abroad')!;
+    act(() => preset.click());
+    render();
+    chooseStatus('spouse-common-law');
+    expectSpouse('none', '1');
+
+    // Applying the same preset again should also discard unsaved edits.
+    select('spouse-educationLevel', 'masters');
+    act(() => preset.click());
+    render();
+    expect(container.querySelector<HTMLInputElement>('[name="maritalStatus"][value="single"]')?.checked).toBe(true);
+    chooseStatus('spouse-common-law');
+    expectSpouse('none', '1');
+  } finally {
+    act(() => root.unmount());
+    container.remove();
+    window.history.replaceState(null, '', originalUrl);
+    vi.unstubAllGlobals();
+  }
+});
