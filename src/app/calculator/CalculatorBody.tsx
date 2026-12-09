@@ -442,7 +442,7 @@ function CalculatorBody() {
   return (
     <div className="flex flex-1 flex-col bg-zinc-50 dark:bg-zinc-900 font-sans">
       {/* Page header with disclaimer + badge */}
-      <div className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
+      <div className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10 print:static">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -479,7 +479,7 @@ function CalculatorBody() {
         />
 
         {/* Quick presets: apply a sample profile via the existing URL state. */}
-        <section className="mb-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6">
+        <section className="mb-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 print:hidden">
           <div className="flex items-center gap-2 mb-4">
             <h2 className="text-xs font-bold text-foreground uppercase tracking-wider">
               Quick presets
