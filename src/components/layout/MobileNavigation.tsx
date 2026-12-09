@@ -176,7 +176,7 @@ export function MobileNavigation() {
   }
 
   return (
-    <div ref={containerRef} className="xl:hidden">
+    <div ref={containerRef} className="xl:hidden print:hidden">
       <button
         ref={toggleRef}
         type="button"

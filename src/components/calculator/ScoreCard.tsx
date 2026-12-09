@@ -73,7 +73,7 @@ interface BreakdownRowProps {
 
 function BreakdownRow({ label, value, max }: BreakdownRowProps) {
   return (
-    <li className="flex items-baseline justify-between gap-3 py-2.5 text-sm">
+    <li className="flex items-baseline justify-between gap-3 py-2.5 text-sm print:break-inside-avoid-page">
       <span className="text-me-fg-secondary">{label}</span>
       <span className="shrink-0 font-semibold tabular-nums">
         {value}{max !== undefined && <span className="font-normal text-me-fg-secondary"> / {max}</span>}
@@ -90,7 +90,7 @@ interface FlagRowProps {
 
 function FlagRow({ label, value, hint }: FlagRowProps) {
   return (
-    <div className="flex items-start justify-between gap-3 py-2.5 text-sm">
+    <div className="flex items-start justify-between gap-3 py-2.5 text-sm print:break-inside-avoid-page">
       <dt>
         <span className="font-medium">{label}</span>
         {hint && <span className="mt-0.5 block text-xs text-me-fg-secondary">{hint}</span>}
@@ -549,7 +549,7 @@ export function ScoreCard({
         </div>
       </div>
 
-      <section className="mb-4" aria-labelledby="eligibility-heading">
+      <section className="mb-4 print:break-inside-avoid-page" aria-labelledby="eligibility-heading">
         <Card padding="none" className="p-4 sm:p-5">
           <h3 id="eligibility-heading" className="text-heading-base font-semibold">
             Program eligibility estimate

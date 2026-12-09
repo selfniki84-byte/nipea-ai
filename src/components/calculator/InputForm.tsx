@@ -230,6 +230,7 @@ function Section({ title, description, children }: SectionProps) {
 }
 
 const FIELD_GRID = 'grid grid-cols-1 gap-me-standard sm:grid-cols-2 [&>*]:min-w-0';
+const LANGUAGE_FIELD_GRID = `${FIELD_GRID} print:[&>*]:break-inside-avoid-page`;
 const CHOICE_CONTROL =
   'size-5 shrink-0 accent-me-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-me-focus';
 const CHOICE_LABEL =
@@ -259,6 +260,7 @@ interface SelectInputProps {
   onChange: (value: string) => void;
   options: { value: string; label: string }[];
   hint?: string;
+  containerClassName?: string;
 }
 
 function SelectInput({ onChange, options, ...props }: SelectInputProps) {
@@ -466,7 +468,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             />
             <fieldset className="min-w-0">
               <legend className="mb-me-compact text-me-secondary font-semibold">First official language (CLB or NCLC)</legend>
-              <div className={FIELD_GRID}>
+              <div className={LANGUAGE_FIELD_GRID}>
                 {LANGUAGE_ABILITIES.map((skill) => (
                   <NumberInput
                     key={skill}
@@ -519,6 +521,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
       <Section title="Official languages" description="Enter a benchmark from 1 to 12 for each skill. Use CLB for English and NCLC for French.">
         <SelectInput
           id="firstLanguageName"
+          containerClassName="print:break-inside-avoid-page"
           label="First official language"
           value={inputs.firstLanguageName ?? 'english'}
           options={[{ value: 'english', label: 'English' }, { value: 'french', label: 'French' }]}
@@ -534,7 +537,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
                 Leave these at 1 if you have no results for your other official language.
               </p>
             )}
-            <div className={FIELD_GRID}>
+            <div className={LANGUAGE_FIELD_GRID}>
               {LANGUAGE_ABILITIES.map((skill) => (
                 <NumberInput
                   key={skill}
@@ -643,7 +646,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
         />
       </Section>
 
-      <div className="space-y-me-compact">
+      <div className="space-y-me-compact print:hidden">
         <p className="text-me-secondary text-me-fg-muted">
           Calculations run in your browser. Calculating updates the URL with your profile so you can share it.
         </p>
