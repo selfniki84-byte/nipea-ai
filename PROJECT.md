@@ -27,6 +27,15 @@ M02 consolidates the remaining page-level UI work previously planned under M01.4
 - M02.4 — Calculator results
 - M02.5 — Final UI acceptance
 
+### Guide discovery — first slice
+
+Add a static `/guides` index for the six published immigration guides. A reader starting at the homepage should be able to choose “View all guides” and reach any of the six articles. Keep the four existing featured links on the homepage.
+
+- Use the existing guide titles, destinations and MapleEntry page components. Give each article a short description that helps the reader choose it.
+- Give the index a unique page title, description and canonical URL. Include it once in the sitemap.
+- Verify the homepage entry point, all six destinations, keyboard focus and the page layout at 320 px and desktop width. Run typecheck, lint, tests and the production build.
+- Limit implementation to guide discovery. The existing articles and calculator are outside this slice.
+
 ## Permanent development workflow
 ChatGPT defines the architecture and milestone specifications and independently reviews changes. Codex Cloud is the primary implementation agent, with OpenCode as the fallback. The agents use the shared skills and safeguards in [AGENTS.md](AGENTS.md).
 
