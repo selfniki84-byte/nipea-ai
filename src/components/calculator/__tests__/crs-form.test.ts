@@ -285,7 +285,22 @@ it.each([
     expected: ['Missing first-language test results for listening, reading.'],
     supplied: ['flSpeaking=5', 'flWriting=4'],
   },
-])('renders, copies, recalculates and reopens pathway estimates for $query', async ({ query, expected, supplied }) => {
+  {
+    query: 'cert=1&forExp=2&slSpeaking=5&slListening=5&slReading=4&slWriting=1',
+    expected: [
+      'Missing first-language test results for speaking, listening, reading, writing.',
+      'Meet the second-language minimums for writing (CLB/NCLC 4 or higher).',
+    ],
+    supplied: [],
+    fst: false,
+  },
+  {
+    query: 'cert=1&forExp=2&slSpeaking=5&slListening=5&slReading=4&slWriting=4',
+    expected: ['Conditional match based on reported work, language and a declared certificate.'],
+    supplied: [],
+    fst: true,
+  },
+])('renders, copies, recalculates and reopens pathway estimates for $query', async ({ query, expected, supplied, fst }) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined);
   vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { clipboard: { writeText } }));
@@ -311,6 +326,7 @@ it.each([
     expect(card.querySelector('a[href$="language-test.html"]')).not.toBeNull();
     for (const output of [card.textContent, guidance.textContent, checklist]) {
       for (const message of messages) expect(output).toContain(message);
+      expect(output).not.toContain('Missing second-language test results');
       expect(output).not.toContain('no matching pathway');
       if (!messages.includes(cecVerified)) expect(output).not.toContain(cecVerified);
     }
@@ -339,6 +355,9 @@ it.each([
     root = createRoot(container);
     render();
     await verifyOutputs(expected);
+    if (fst !== undefined) {
+      expect(evaluateExpressEntryEligibility(readProfile(sharedUrl)).flags.programs.fst).toBe(fst);
+    }
 
     if (query === 'canExp=1') {
       for (const ability of ['speaking', 'listening', 'reading', 'writing']) {
