@@ -212,6 +212,8 @@ export function evaluateExpressEntryEligibility(
   }
   if (totalExperience === 0) {
     unmetMinimums.push('No skilled work was reported. FSW requires at least one qualifying continuous year.');
+  } else if (totalExperience < 1) {
+    unmetMinimums.push('The reported Canadian and foreign work experience totals less than one year. FSW requires at least one qualifying continuous year.');
   }
   if (inputs.educationLevel === 'none') {
     unmetMinimums.push('No completed credential was reported. FSW requires a completed secondary-or-higher credential.');

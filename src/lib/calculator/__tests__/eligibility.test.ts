@@ -270,6 +270,22 @@ describe('Federal Skilled Worker selection grid and requirements', () => {
       .toContain(`Unmet minimum — ${flags.fswAssessment.unmetMinimums[0]}`);
   });
 
+  it.each([
+    [0, 0, 81, false, 'No skilled work was reported. FSW requires at least one qualifying continuous year.'],
+    [0, 0.5, 81, false, 'The reported Canadian and foreign work experience totals less than one year. FSW requires at least one qualifying continuous year.'],
+    [0.5, 0.49, 81, false, 'The reported Canadian and foreign work experience totals less than one year. FSW requires at least one qualifying continuous year.'],
+    [0.5, 0.5, 90, true, null],
+  ])('checks the work minimum for %s Canadian and %s foreign years', (canadianWorkExperienceYears, foreignWorkExperienceYears, fswPoints, fsw, minimum) => {
+    const flags = flagsFor({
+      ...foreignWorker, age: 30, educationLevel: 'doctorate', firstLanguage: benchmarks(10),
+      canadianWorkExperienceYears, foreignWorkExperienceYears,
+      hasFswArrangedEmployment: true, hasSiblingInCanada: true,
+    });
+    expect(flags.programs).toMatchObject({ fsw, fswPoints });
+    expect(flags.fswAssessment.unmetMinimums).toEqual(minimum ? [minimum] : []);
+    expect(flags.fswAssessment.outstandingChecks).toContain('one qualifying continuous year of paid skilled work');
+  });
+
   it('asks for legacy education clarification even when 67 points are counted', () => {
     const flags = flagsFor({ ...foreignWorker, educationLevel: 'post-secondary',
       secondLanguage: benchmarks(5), hasFswArrangedEmployment: true, hasSiblingInCanada: true });
