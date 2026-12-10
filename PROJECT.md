@@ -36,6 +36,12 @@ Add a static `/guides` index for the six published immigration guides. A reader 
 - Verify the homepage entry point, all six destinations, keyboard focus and the page layout at 320 px and desktop width. Run typecheck, lint, tests and the production build.
 - Limit implementation to guide discovery. The existing articles and calculator are outside this slice.
 
+### Guide discovery — return to the index
+
+Readers who open any of the six articles directly should be able to choose another guide. Add a visible “All guides” link to `/guides` near each article heading using the shared guide layout. The index itself should not link to itself from its heading.
+
+Verify all six article links, keyboard activation and visible focus, and a complete article → index → different article journey at 320 px and desktop width. Keep this slice limited to article navigation and run the standard quality checks.
+
 ## Permanent development workflow
 ChatGPT defines the architecture and milestone specifications and independently reviews changes. Codex Cloud is the primary implementation agent, with OpenCode as the fallback. The agents use the shared skills and safeguards in [AGENTS.md](AGENTS.md).
 
