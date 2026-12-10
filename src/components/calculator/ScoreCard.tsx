@@ -21,6 +21,7 @@ import type {
   CrsEngineConfig,
   CrsInputs,
 } from '@/lib/calculator/types';
+import { CEC_RULES_URL, CEC_VERIFICATION, LANGUAGE_TEST_URL } from '@/lib/calculator/cec';
 import { computeCrs, DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
 import {
   evaluateExpressEntryEligibility,
@@ -239,7 +240,9 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push(`Outstanding FSW checks — ${fsw.outstandingChecks}`);
   push(fsw.omittedFactors);
   push(`FSW rules last reviewed: ${FSW_LAST_REVIEWED}`);
-  push(`CEC: ${ok(data.flags.programs.cec)}`);
+  push(`CEC verification — ${CEC_VERIFICATION}`);
+  push(CEC_RULES_URL);
+  push(LANGUAGE_TEST_URL);
   push(`FST: ${ok(data.flags.programs.fst)}`);
   push(`PNP stream check: ${ok(data.flags.pathways.pnpCheck)}`);
   push(`PNP = 600 pts: ${ok(data.flags.pathways.pnpNomination600)}`);
@@ -570,7 +573,6 @@ export function ScoreCard({
               <div>
                 <h4 className="text-sm font-semibold">Express Entry programs</h4>
                 <dl className="mt-1 divide-y divide-me-border">
-                  <FlagRow label="CEC" value={flags.programs.cec} hint="≥1 yr skilled Canadian exp" />
                   <FlagRow label="FST" value={flags.programs.fst} hint="Certificate of qualification" />
                 </dl>
               </div>
@@ -588,8 +590,15 @@ export function ScoreCard({
             <Note
               title="Summary"
               body={flags.summary}
-              variant={flags.eligible ? 'ok' : 'warn'}
+              variant={flags.eligible ? 'ok' : flags.cecAssessment.checkTeer ? 'info' : 'warn'}
             />
+            <div className="space-y-1 text-sm">
+              <Note title="Canadian Experience Class verification" body={CEC_VERIFICATION} />
+              <p className="flex flex-wrap gap-x-3">
+                <a className="underline" href={CEC_RULES_URL}>Official CEC requirements</a>
+                <a className="underline" href={LANGUAGE_TEST_URL}>Approved language tests and validity</a>
+              </p>
+            </div>
             {flags.language.belowMinFirstLanguage && (
               <Note
                 title="Language warning"
@@ -632,7 +641,9 @@ export function ScoreCard({
       <Card padding="none" className="mb-8 p-4 sm:p-5">
         <h3 className="text-heading-sm font-semibold">Competitiveness vs. reference cutoff</h3>
         <p className="mt-2 text-sm leading-relaxed text-me-fg-secondary">
-          {total >= cutoff
+          {flags.cecAssessment.checkTeer && total < cutoff
+            ? `Your score of ${total} is below the reference cutoff (~${cutoff}). Check recent draws on Canada.ca for invitation scores.`
+            : total >= cutoff
             ? `Your score of ${total} is at or above the reference cutoff (~${cutoff}), indicating a competitive profile. Draw cutoffs change every draw — verify the latest on Canada.ca.`
             : total >= cutoff - 50
             ? `Your score of ${total} is close to the reference cutoff (~${cutoff}). You are in the competitive band but not yet clearly above it — small improvements can help.`

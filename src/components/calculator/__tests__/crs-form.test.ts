@@ -225,3 +225,128 @@ it('keeps a hidden spouse draft through calculation and URL synchronization', ()
     vi.unstubAllGlobals();
   }
 });
+
+const cecConditional = 'Check the TEER of your Canadian work.';
+const cecVerified = 'Reported years and language meet the estimate. Verify qualifying work and test results.';
+const canadianShortfall = 'Less than one year of Canadian work was reported.';
+const languageShortfall = 'At least one reported first-language ability is below CLB/NCLC 5.';
+const fourFives = 'flSpeaking=5&flListening=5&flReading=5&flWriting=5';
+const fourSevens = 'flSpeaking=7&flListening=7&flReading=7&flWriting=7';
+
+it.each([
+  ['canExp=1&' + fourFives, cecConditional],
+  ['canExp=1&flSpeaking=7&flListening=7&flReading=6&flWriting=7', cecConditional],
+  ['canExp=1&' + fourFives.replace('flWriting=5', 'flWriting=4'), languageShortfall],
+  ['canExp=1&edu=none&' + fourSevens, cecVerified],
+  ['canExp=0&' + fourSevens, canadianShortfall],
+  ['canExp=0.99&' + fourSevens, canadianShortfall],
+  ['canExp=0&forExp=4&' + fourSevens, canadianShortfall],
+])('assesses CEC for %s', (query, expected) => {
+  const { flags } = evaluateExpressEntryEligibility(readProfile('/calculator?' + query));
+  expect(flags.summary).toContain(expected);
+  expect(flags.programs.cec).toBe(expected === cecVerified);
+});
+
+it('keeps CEC independent of legacy job TEER and wage tiers', () => {
+  const assessment = (params: string) => evaluateExpressEntryEligibility(
+    readProfile(`/calculator?canExp=1&${fourFives}&jobOffer=1&${params}`),
+  ).flags.cecAssessment;
+
+  expect(assessment('jobTeer=0&offerBand=1&experienceBand=2')).toEqual(
+    assessment('jobTeer=3&offerBand=2&experienceBand=1'),
+  );
+  expect(assessment('jobTeer=3').message).toContain(cecConditional);
+});
+
+it.each([
+  {
+    query: 'canExp=1',
+    expected: ['speaking (7), listening (7), reading (7), writing (7)', 'Enter your test results'],
+    supplied: [],
+  },
+  {
+    query: 'canExp=0&flSpeaking=7&flWriting=4',
+    expected: ['listening (7), reading (7)', canadianShortfall, languageShortfall],
+    supplied: ['flSpeaking=7', 'flWriting=4'],
+  },
+  { query: 'canExp=1&' + fourSevens, expected: [cecVerified], supplied: fourSevens.split('&') },
+  {
+    query: 'canExp=1&cert=1&' + fourFives,
+    expected: [cecConditional, 'CLB/NCLC 5 for TEER 2–3 or 7 for TEER 0–1', 'Potentially eligible via FST'],
+    supplied: fourFives.split('&'),
+  },
+])('renders, copies, recalculates and reopens CEC for $query', async ({ query, expected, supplied }) => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { clipboard: { writeText } }));
+  const originalUrl = window.location.href;
+  const container = document.createElement('div');
+  document.body.append(container);
+  let root = createRoot(container);
+  const render = () => act(() => root.render(createElement(CalculatorBody)));
+  const verifyOutputs = async (messages: string[]) => {
+    const card = container.querySelector('[aria-labelledby="eligibility-heading"]')!;
+    const guidance = [...container.querySelectorAll('p')]
+      .find((item) => item.textContent === 'Check your Express Entry pathways')!.parentElement!.parentElement!;
+    expect(guidance.textContent).toContain('P1');
+    const copy = container.querySelector<HTMLButtonElement>('button[aria-label^="Copy your CRS score"]')!;
+    await act(async () => copy.click());
+    const checklist = writeText.mock.lastCall![0];
+    expect(checklist).toContain('P1 — Check your Express Entry pathways');
+    expect(checklist).toContain('canadian-experience-class.html');
+    expect(checklist).toContain('language-test.html');
+    expect(card.querySelector('a[href$="canadian-experience-class.html"]')).not.toBeNull();
+    expect(card.querySelector('a[href$="language-test.html"]')).not.toBeNull();
+    for (const output of [card.textContent, guidance.textContent, checklist]) {
+      for (const message of messages) expect(output).toContain(message);
+      expect(output).not.toContain('no matching pathway');
+      if (!messages.includes(cecVerified)) expect(output).not.toContain(cecVerified);
+    }
+    for (const message of messages) expect(checklist.split(message)).toHaveLength(3);
+    if (messages.includes(cecConditional)) {
+      expect(checklist).not.toContain('Improve first-language results to CLB 7+');
+      expect(checklist).not.toContain('Improve your CRS score before entering the pool');
+    }
+  };
+
+  try {
+    window.history.replaceState(null, '', `/calculator?${query}`);
+    render();
+    await verifyOutputs(expected);
+
+    act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
+    render();
+    const sharedUrl = window.location.href;
+    const params = new URL(sharedUrl).searchParams;
+    expect([...params].filter(([key]) => key.startsWith('fl')).map(([key, value]) => `${key}=${value}`))
+      .toEqual(supplied);
+    await verifyOutputs(expected);
+
+    act(() => root.unmount());
+    window.history.replaceState(null, '', sharedUrl);
+    root = createRoot(container);
+    render();
+    await verifyOutputs(expected);
+
+    if (supplied.length === 0) {
+      for (const ability of ['speaking', 'listening', 'reading', 'writing']) {
+        const field = container.querySelector<HTMLInputElement>(`#firstLanguage-${ability}`)!;
+        const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;
+        for (const value of ['', '7']) {
+          act(() => {
+            setValue.call(field, value);
+            field.dispatchEvent(new Event('input', { bubbles: true }));
+          });
+        }
+      }
+      act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
+      render();
+      await verifyOutputs([cecVerified]);
+    }
+  } finally {
+    act(() => root.unmount());
+    container.remove();
+    window.history.replaceState(null, '', originalUrl);
+    vi.unstubAllGlobals();
+  }
+});
