@@ -182,9 +182,9 @@ export function generateNextSteps(
   // ---- Tier 3: language ----
   if (flags.language.belowMinFirstLanguage) {
     steps.push({
-      title: 'Retake your first-official-language test',
+      title: 'Improve first-language results for Federal Skilled Worker or Canadian Experience Class',
       description:
-        'Your first language shows CLB < 4 in at least one ability, which does not meet the common Express Entry minimum language threshold. Retake the test (IELTS/CELPIP for English; TEF Canada/TCF Canada for French) and aim for CLB 7+ across all four abilities where your program requires it.',
+        'If you are pursuing either pathway, consider retaking an approved test. Aim for CLB/NCLC 7 in each ability for FSW. For CEC, aim for 5 in each ability for TEER 2–3 or 7 in each ability for TEER 0–1. Check the approved tests for English or French on Canada.ca.',
       priority: 3,
       category: 'language',
       conditional: true,
