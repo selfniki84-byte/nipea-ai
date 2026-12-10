@@ -7,7 +7,20 @@
 
 ## CRS accuracy review before M02.3
 
-- The calculator scoring corrections merged in [PR #4](https://github.com/selfniki84-byte/nipea-ai/pull/4) at `d16e5ae`. The 7 December 2026 source review covered the scoring corrections. A full audit of the separate program eligibility estimator remains outstanding.
+- The calculator scoring corrections merged in [PR #4](https://github.com/selfniki84-byte/nipea-ai/pull/4) at `d16e5ae`. The 7 December 2026 source review covered the scoring corrections.
+
+## Program eligibility audit (complete)
+
+- **Federal Skilled Worker (FSW)** merged at `4b165d9`. Corrected first-language points by ability, the all-four CLB/NCLC 5 cutoff for second-language points, and work experience bands. Explicitly confirmed arranged employment contributes 10 selection points and 5 adaptability points, subject to the 10-point adaptability cap. Results show reported minimums, points toward 67, and outstanding requirements. The PR records review of the IRCC program page and IRPR section 83 on 10 December 2026. Users still need to verify qualifying work continuity and supporting evidence. Broader adaptability inputs remain follow-up work. [PR #9](https://github.com/selfniki84-byte/nipea-ai/pull/9)
+- **Canadian Experience Class (CEC)** merged at `c62f258`. The eligibility card, priority-one pathway guidance, and copied checklist share one assessment of reported Canadian work and first-language results. The estimate prompts users to verify the TEER of completed work at CLB/NCLC 5 or 6 and preserves omitted language results as missing across recalculation and shared links. Qualifying work and test results still require official verification. [PR #10](https://github.com/selfniki84-byte/nipea-ai/pull/10)
+- **Federal Skilled Trades (FST)** merged at `494d250`. The shared assessment screens reported Canadian and foreign work against two years and checks CLB/NCLC 5/5/4/4 in one official language. A declared certificate supports a conditional match. A qualifying trade offer remains an unassessed alternative. The calculator links to IRCC for verification. Cloud returned HTTP 403 for the official references supplied in the PR, leaving that source verification open. [PR #11](https://github.com/selfniki84-byte/nipea-ai/pull/11)
+
+## Guide discovery (complete)
+
+- **Homepage entry and guide index** merged at `fb57474`. The homepage's **View all guides** link opens the `/guides` index of all six articles. [PR #12](https://github.com/selfniki84-byte/nipea-ai/pull/12)
+- **Article return navigation** merged at `d027ebc`. Each article has an **All guides** link back to the index. The Chromium checks reported in PR #13 passed all 12 keyboard journeys at 320 px and 1440 px, going from each of the six articles through the index to a different article. The checks reported visible keyboard focus and no horizontal page overflow. [PR #13](https://github.com/selfniki84-byte/nipea-ai/pull/13)
+
+The project owner confirmed deployment. The production Vercel Git SHA remains independently unverified.
 
 ## M02.2 — Immigration guide reading experience
 
