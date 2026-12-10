@@ -1,5 +1,20 @@
 # STATUS.md — Canada PR Points & Pathways Platform
 
+## FST external source audit — 10 December 2026
+
+The external review verified the following Federal Skilled Trades (FST) requirements against the [PR #15 merge `abd3e48fac97b57894a0827f08b23654257a8412`](https://github.com/selfniki84-byte/nipea-ai/pull/15). This audit covers the FST estimate. The calculator’s global “Rules last reviewed” date is 7 December 2026.
+
+| Requirement verified by the external review | What the calculator assesses |
+| --- | --- |
+| **Skilled trades experience.** At least two years of qualifying work (3,120 hours of full-time work or the part-time equivalent) in the five years before applying, in the same eligible trade. The work must meet the applicable NOC job requirements and duties and count only after the applicant qualified to practise where they worked. [IRCC FST eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-trades.html) · [Justice Laws, IRPR section 87.2](https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-87.2.html) | Screens for at least two reported years by adding Canadian and foreign work duration. The eligible trade, five-year window, countable hours, duties and qualification to practise require verification outside the calculator. |
+| **Official-language proficiency.** CLB/NCLC 5 in speaking and listening and 4 in reading and writing in one official language, with approved test results less than two years old when creating the Express Entry profile and submitting the permanent residence application. [IRCC language tests and validity](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html) | Checks all four reported benchmarks in either the first or second official language on its own. Test approval and result validity require verification outside the calculator. |
+| **Certificate of qualification.** A certificate in the eligible trade issued by a competent Canadian provincial, territorial or federal authority is one way to meet the certificate-or-offer requirement. [IRCC FST eligibility](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-trades.html) | Uses the applicant’s certificate declaration. A declaration plus the work and language screens can produce a “Conditional match.” The issuing authority and trade coverage require verification outside the calculator. |
+| **Valid job offer.** A qualifying offer of continuous, paid, full-time work for at least one year in the eligible trade, from up to two employers, is the alternative to a certificate. [IRCC valid job offers](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/job-offer.html) · [Justice Laws, IRPR section 87.2](https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-87.2.html) | Leaves the offer route unassessed, including offer validity and LMIA or exemption evidence. If the work and language screens clear and no certificate is declared, the result is “Offer route unassessed.” |
+
+### Future offer-route work
+
+- Resolve whether the November 2026 LMIA change affects which offers qualify for FST under section 87.2 or affects LMIA processing alone. Confirm the scope and effective date against official sources before implementing offer-route assessment.
+
 ## M02.5 — Final UI acceptance (complete)
 
 - **iPhone Safari, 9 December 2026:** The reported mobile WebKit check passed for horizontal scrolling of wide tables in the immigration guides. The screen recording shows a Vercel deployment URL. The Git SHA of the recorded deployment is unverified.
