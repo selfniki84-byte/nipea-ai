@@ -140,7 +140,10 @@ export default function HomePage() {
 
       <section aria-labelledby="resources-title" className="border-y border-me-border bg-me-surface">
         <div className="mx-auto grid max-w-me-marketing gap-me-card px-me-gutter py-me-section md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <h2 id="resources-title" className="text-me-section-title">Featured guides</h2>
+          <div>
+            <h2 id="resources-title" className="text-me-section-title">Featured guides</h2>
+            <Link href="/guides" className={`mt-me-compact ${textLink}`}>View all guides</Link>
+          </div>
           <ul className="grid grid-cols-1 gap-x-me-card gap-y-me-standard sm:grid-cols-2">
             {RESOURCES.map(({ title, description, href }) => (
               <li key={href} className="border-t border-me-border pt-2">
