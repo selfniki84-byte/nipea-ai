@@ -23,6 +23,7 @@ import type {
 } from '@/lib/calculator/types';
 import { CEC_RULES_URL, CEC_VERIFICATION, LANGUAGE_TEST_URL } from '@/lib/calculator/cec';
 import { computeCrs, DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
+import { FST_RULES_URL } from '@/lib/calculator/fst';
 import {
   evaluateExpressEntryEligibility,
   LAST_REVIEWED as FSW_LAST_REVIEWED,
@@ -243,7 +244,7 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push(`CEC verification — ${CEC_VERIFICATION}`);
   push(CEC_RULES_URL);
   push(LANGUAGE_TEST_URL);
-  push(`FST: ${ok(data.flags.programs.fst)}`);
+  push(FST_RULES_URL);
   push(`PNP stream check: ${ok(data.flags.pathways.pnpCheck)}`);
   push(`PNP = 600 pts: ${ok(data.flags.pathways.pnpNomination600)}`);
   push(`Summary: ${data.flags.summary}`);
@@ -573,7 +574,11 @@ export function ScoreCard({
               <div>
                 <h4 className="text-sm font-semibold">Express Entry programs</h4>
                 <dl className="mt-1 divide-y divide-me-border">
-                  <FlagRow label="FST" value={flags.programs.fst} hint="Certificate of qualification" />
+                  <div className="py-2.5 text-sm">
+                    <dt className="font-medium">Federal Skilled Trades (FST)</dt>
+                    <dd>{flags.fstAssessment.status}</dd>
+                    <dd><a className="underline" href={FST_RULES_URL}>Official FST requirements</a></dd>
+                  </div>
                 </dl>
               </div>
               <div>

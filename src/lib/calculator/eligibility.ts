@@ -9,7 +9,7 @@
  *   adaptability. A score of 67+ is the common threshold referenced on Canada.ca for FSW.
  * - CEC: generally requires >= 1 year of skilled Canadian work experience in an eligible TEER
  *   (NOC TEER 0, 1, 2, or 3) and meeting language thresholds.
- * - FST: trade qualification / certificate of qualification in an eligible trade.
+ * - FST: reported work duration, language and a declared trade certificate support a conditional match.
  * - CLB < 4 in any required ability is flagged as not meeting the Express Entry minimum language
  *   threshold (IRCC commonly requires CLB 7 for FSW first official language; CEC language
  *   requirements vary by NOC TEER — verify on Canada.ca).
@@ -27,6 +27,7 @@
  */
 
 import { assessCec } from './cec';
+import { assessFst } from './fst';
 import type { CrsInputs, LanguageAbility } from './types';
 
 /** Last review of the FSW rules. */
@@ -135,10 +136,11 @@ export interface ExpressEntryFlags {
     fswPoints: number;
     /** CEC reported years and language meet the estimate for either eligible TEER group. */
     cec: boolean;
-    /** Federal Skilled Trades: trade qualification / certificate of qualification. */
+    /** Reported work, language and certificate support a conditional FST match. */
     fst: boolean;
   };
   cecAssessment: ReturnType<typeof assessCec>;
+  fstAssessment: ReturnType<typeof assessFst>;
   fswAssessment: {
     points: string;
     unmetMinimums: string[];
@@ -240,20 +242,18 @@ export function evaluateExpressEntryEligibility(
   const cecAssessment = assessCec(inputs);
   const cecEligible = cecAssessment.meetsEstimate;
 
-  // ---- FST (trade qualification / certificate of qualification) ----
-  const fstEligible = inputs.certificateOfQualification === 'provincial';
+  const fstAssessment = assessFst(inputs, totalExperience);
+  const fstEligible = fstAssessment.meetsEstimate;
 
   // ---- Overall Express Entry eligibility (any pathway) ----
   const eligible = fswEligible || cecEligible || fstEligible;
 
   // ---- Program summary ----
-  const programNames: string[] = [];
-  if (cecEligible) programNames.push('CEC');
-  if (fstEligible) programNames.push('FST');
   const summary = [
     fswEligible && 'The FSW points estimate reaches the threshold. Verify the outstanding FSW requirements.',
-    programNames.length > 0 && `Potentially eligible via ${programNames.join(', ')}. Verify program requirements.`,
+    cecEligible && 'Potentially eligible via CEC. Verify program requirements.',
     `CEC estimate — ${cecAssessment.message}`,
+    `FST estimate — ${fstAssessment.message}`,
   ].filter(Boolean).join(' ');
 
   // ---- Pathway flags ----
@@ -270,6 +270,7 @@ export function evaluateExpressEntryEligibility(
     eligible,
     summary,
     cecAssessment,
+    fstAssessment,
     fswAssessment,
     programs: { fsw: fswEligible, cec: cecEligible, fst: fstEligible, fswPoints },
     language: {

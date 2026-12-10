@@ -587,7 +587,7 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
           label="I have a Canadian certificate of qualification in a trade"
           checked={inputs.certificateOfQualification === 'provincial'}
           onChange={(value) => setField('certificateOfQualification', value ? 'provincial' : 'none')}
-          hint="A certificate issued by a province or territory can affect Federal Skilled Trades eligibility and CRS skill-transferability points."
+          hint="Declare a trade certificate issued by a Canadian provincial, territorial or federal authority. It can affect FST eligibility and CRS skill-transferability points."
         />
       </Section>
 
