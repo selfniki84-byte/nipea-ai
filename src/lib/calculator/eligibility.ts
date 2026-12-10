@@ -26,6 +26,7 @@
  * change frequently. All figures are estimates requiring verification on Canada.ca.
  */
 
+import { assessCec } from './cec';
 import type { CrsInputs, LanguageAbility } from './types';
 
 /** Last review of the FSW rules. */
@@ -132,11 +133,12 @@ export interface ExpressEntryFlags {
     fsw: boolean;
     /** FSW 67-point grid estimate (0-100). */
     fswPoints: number;
-    /** Canadian Experience Class: >= 1 year skilled Canadian work experience in eligible TEER + language OK. */
+    /** CEC reported years and language meet the estimate for either eligible TEER group. */
     cec: boolean;
     /** Federal Skilled Trades: trade qualification / certificate of qualification. */
     fst: boolean;
   };
+  cecAssessment: ReturnType<typeof assessCec>;
   fswAssessment: {
     points: string;
     unmetMinimums: string[];
@@ -235,9 +237,8 @@ export function evaluateExpressEntryEligibility(
     omittedFactors: FSW_OMISSIONS,
   };
 
-  // ---- CEC (>= 1 year skilled Canadian work experience in eligible TEER + language) ----
-  const cecEligible =
-    inputs.canadianWorkExperienceYears >= 1 && !belowMinFirstLanguage && meetsMinFirstLanguage;
+  const cecAssessment = assessCec(inputs);
+  const cecEligible = cecAssessment.meetsEstimate;
 
   // ---- FST (trade qualification / certificate of qualification) ----
   const fstEligible = inputs.certificateOfQualification === 'provincial';
@@ -249,12 +250,11 @@ export function evaluateExpressEntryEligibility(
   const programNames: string[] = [];
   if (cecEligible) programNames.push('CEC');
   if (fstEligible) programNames.push('FST');
-  const otherPrograms = programNames.length
-    ? `Potentially eligible via ${programNames.join(', ')}. Verify program requirements.`
-    : 'The CEC and FST estimates show no matching pathway.';
-  const summary = fswEligible
-    ? `The FSW points estimate reaches the threshold. Verify the outstanding FSW requirements. ${otherPrograms}`
-    : otherPrograms;
+  const summary = [
+    fswEligible && 'The FSW points estimate reaches the threshold. Verify the outstanding FSW requirements.',
+    programNames.length > 0 && `Potentially eligible via ${programNames.join(', ')}. Verify program requirements.`,
+    `CEC estimate — ${cecAssessment.message}`,
+  ].filter(Boolean).join(' ');
 
   // ---- Pathway flags ----
   const pnpCheck = !inputs.hasProvincialNomination; // "Check province streams" when not already nominated
@@ -269,6 +269,7 @@ export function evaluateExpressEntryEligibility(
   const flags: ExpressEntryFlags = {
     eligible,
     summary,
+    cecAssessment,
     fswAssessment,
     programs: { fsw: fswEligible, cec: cecEligible, fst: fstEligible, fswPoints },
     language: {

@@ -33,6 +33,8 @@ export interface CrsInputs {
   yearsOfEducation: number;
   /** First official language (English/French) CLB or NCLC level per ability. */
   firstLanguage: LanguageAbility;
+  /** Abilities displaying a fallback value instead of a reported benchmark. */
+  defaultFirstLanguageAbilities?: readonly (keyof LanguageAbility)[];
   /** Second official language CLB or NCLC level per ability. */
   secondLanguage: LanguageAbility;
   /** Years of skilled work experience in Canada (NOC TEER 0, 1, 2, or 3). */

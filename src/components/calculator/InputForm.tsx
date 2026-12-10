@@ -369,6 +369,9 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
   function setLanguage(lang: 'firstLanguage' | 'secondLanguage', skill: keyof LanguageAbility, value: string) {
     setInputs((previous) => ({
       ...previous,
+      defaultFirstLanguageAbilities: lang === 'firstLanguage'
+        ? previous.defaultFirstLanguageAbilities?.filter((ability) => ability !== skill)
+        : previous.defaultFirstLanguageAbilities,
       [lang]: { ...previous[lang], [skill]: value === '' ? NaN : safeNumber(value) },
     }));
   }
@@ -545,6 +548,9 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
                   label={skill.charAt(0).toUpperCase() + skill.slice(1)}
                   value={Number.isNaN(inputs[language][skill]) ? '' : String(inputs[language][skill])}
                   onChange={(value) => setLanguage(language, skill, value)}
+                  hint={language === 'firstLanguage' && inputs.defaultFirstLanguageAbilities?.includes(skill)
+                    ? 'Default value. Enter your test result.'
+                    : undefined}
                   error={errors[language]?.[skill]}
                   min={CLB_MIN}
                   max={CLB_MAX}

@@ -138,7 +138,14 @@ export function generateNextSteps(
   });
 
   // ---- Tier 2: CRS score band guidance ----
-  if (band === 'low') {
+  if (flags.cecAssessment.checkTeer && (band === 'low' || band === 'moderate')) {
+    steps.push({
+      title: 'Compare your CRS score with recent draws',
+      description: `Your estimated CRS score is ${total}, below the reference cutoff (~${referenceCutoff ?? 500}). Check recent draws on Canada.ca for invitation scores.`,
+      priority: 2,
+      category: 'crs-score',
+    });
+  } else if (band === 'low') {
     steps.push({
       title: 'Improve your CRS score before entering the pool',
       description:
@@ -182,7 +189,7 @@ export function generateNextSteps(
       category: 'language',
       conditional: true,
     });
-  } else if (!flags.language.meetsMinFirstLanguage) {
+  } else if (!flags.language.meetsMinFirstLanguage && !flags.cecAssessment.checkTeer) {
     steps.push({
       title: 'Improve first-language results to CLB 7+ where possible',
       description:

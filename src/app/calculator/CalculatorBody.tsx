@@ -10,7 +10,7 @@
 
 'use client';
 
-import { educationLabels, wageBands, type CanadianEducation, type WageBand, type SpouseFactors, type CrsInputs } from '@/lib/calculator/types';
+import { educationLabels, wageBands, type CanadianEducation, type WageBand, type SpouseFactors, type LanguageAbility, type CrsInputs } from '@/lib/calculator/types';
 import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 import { CountryPicker } from '@/components/calculator/CountryPicker';
@@ -54,6 +54,14 @@ const QUERY_KEYS = {
   spouseLanguageWriting: 'spouseLangWriting',
   spouseCanadianWorkExperienceYears: 'spouseCanExp',
 } as const;
+
+const FIRST_LANGUAGE_QUERY_KEYS = {
+  speaking: QUERY_KEYS.firstLanguageSpeaking,
+  listening: QUERY_KEYS.firstLanguageListening,
+  reading: QUERY_KEYS.firstLanguageReading,
+  writing: QUERY_KEYS.firstLanguageWriting,
+} satisfies Record<keyof LanguageAbility, string>;
+const firstLanguageAbilities = Object.keys(FIRST_LANGUAGE_QUERY_KEYS) as (keyof LanguageAbility)[];
 
 // ---------------------------------------------------------------------------
 // Quick presets (sample profiles applied through the existing URL state)
@@ -230,6 +238,10 @@ export function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
       QUERY_KEYS.firstLanguageSpeaking.replace('Speaking', ''),
       DEFAULT_INPUTS.firstLanguage.speaking,
     ),
+    defaultFirstLanguageAbilities: firstLanguageAbilities.filter((ability) => {
+      const value = searchParams.get(FIRST_LANGUAGE_QUERY_KEYS[ability]);
+      return !value || !Number.isFinite(Number(value));
+    }),
     secondLanguage: safeLanguageAbility(
       searchParams,
       QUERY_KEYS.secondLanguageSpeaking.replace('Speaking', ''),
@@ -308,10 +320,11 @@ export function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   params.set(QUERY_KEYS.age, String(inputs.age));
   params.set(QUERY_KEYS.educationLevel, inputs.educationLevel);
   params.set(QUERY_KEYS.yearsOfEducation, String(inputs.yearsOfEducation));
-  params.set(QUERY_KEYS.firstLanguageSpeaking, String(inputs.firstLanguage.speaking));
-  params.set(QUERY_KEYS.firstLanguageListening, String(inputs.firstLanguage.listening));
-  params.set(QUERY_KEYS.firstLanguageReading, String(inputs.firstLanguage.reading));
-  params.set(QUERY_KEYS.firstLanguageWriting, String(inputs.firstLanguage.writing));
+  for (const ability of firstLanguageAbilities) {
+    if (!inputs.defaultFirstLanguageAbilities?.includes(ability)) {
+      params.set(FIRST_LANGUAGE_QUERY_KEYS[ability], String(inputs.firstLanguage[ability]));
+    }
+  }
   params.set(QUERY_KEYS.secondLanguageSpeaking, String(inputs.secondLanguage.speaking));
   params.set(QUERY_KEYS.secondLanguageListening, String(inputs.secondLanguage.listening));
   params.set(QUERY_KEYS.secondLanguageReading, String(inputs.secondLanguage.reading));
