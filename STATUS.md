@@ -1,12 +1,17 @@
 # STATUS.md — Canada PR Points & Pathways Platform
 
+## M02.5 — Final UI acceptance (complete)
+
+- **iPhone Safari, 9 December 2026:** The reported mobile WebKit check passed for horizontal scrolling of wide tables in the immigration guides. The screen recording shows a Vercel deployment URL. The Git SHA of the recorded deployment is unverified.
+- **Calculator print checklist:** [PR #7](https://github.com/selfniki84-byte/nipea-ai/pull/7) merged at `7176c82`. The corrected nine-page US Letter PDF for the PGWP Graduate preset was reviewed in Chromium. Language labels and values stay together on pages 3–4. Page 6 contains the 357 CRS score, intact factor rows, and the full Program eligibility estimate card. [Corrected PDF](https://github.com/selfniki84-byte/nipea-ai/raw/3baba3d712c2c2158cf077ba5c34d0bb65b6599b/PGWP-Graduate-checklist-US-Letter.pdf)
+
 ## CRS accuracy review before M02.3
 
 - The calculator scoring corrections merged in [PR #4](https://github.com/selfniki84-byte/nipea-ai/pull/4) at `d16e5ae`. The 7 December 2026 source review covered the scoring corrections. A full audit of the separate program eligibility estimator remains outstanding.
 
 ## M02.2 — Immigration guide reading experience
 
-- Merged in PR #3 at `19d9069`. Mobile WebKit table scrolling remains an M02.5 check.
+- Merged in PR #3 at `19d9069`. The Mobile WebKit table-scrolling result is recorded under M02.5.
 - All six guides use the MapleEntry reading layout, with keyboard- and touch-accessible scrolling for wide tables.
 - Starting point on `master` was `3b4213ff7b653aa454d56859bb22e9bdf58ebd4a` with 120 tests.
 
@@ -20,7 +25,7 @@
 2. M02.2 — Immigration guides
 3. M02.3 — Calculator inputs
 4. M02.4 — Calculator results
-5. M02.5 — Final UI acceptance
+5. M02.5 — Final UI acceptance (complete)
 
 ## M01.3-P — Application Shell Polish & Codex Migration
 
