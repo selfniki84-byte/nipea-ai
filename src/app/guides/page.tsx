@@ -54,7 +54,7 @@ const GUIDES = [
 export default function GuidesPage() {
   return (
     <GuideMain>
-      <GuideHeader title={TITLE} subtitle={DESCRIPTION} />
+      <GuideHeader title={TITLE} subtitle={DESCRIPTION} showAllGuides={false} />
       <ul className="grid gap-me-standard md:grid-cols-2">
         {GUIDES.map(({ href, title, description }) => (
           <li key={href}>
