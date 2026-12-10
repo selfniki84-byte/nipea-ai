@@ -36,9 +36,25 @@ function GuideReviewNotice() {
   );
 }
 
-export function GuideHeader({ title, subtitle }: { title: string; subtitle?: string }) {
+export function GuideHeader({
+  title,
+  subtitle,
+  showAllGuides = true,
+}: {
+  title: string;
+  subtitle?: string;
+  showAllGuides?: boolean;
+}) {
   return (
     <header className="mb-me-section border-b border-me-border pb-me-card">
+      {showAllGuides && (
+        <Link
+          href="/guides"
+          className={`mb-me-compact inline-flex min-h-[var(--me-target-min)] items-center ${guideLinkClass}`}
+        >
+          All guides
+        </Link>
+      )}
       <h1 className="text-me-page-title">{title}</h1>
       {subtitle && (
         <p className="mt-me-standard max-w-prose text-me-body text-me-fg-secondary">
