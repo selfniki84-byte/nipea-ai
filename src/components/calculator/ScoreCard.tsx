@@ -51,6 +51,15 @@ export const RULE_SET_LAST_REVIEWED = '2026-12-07';
 export const DISCLAIMER =
   'Not legal or immigration advice — verify rules on Canada.ca.';
 
+function firstLanguageWarning(flags: ExpressEntryFlags): string | undefined {
+  if (!flags.language.belowMinFirstLanguage) return undefined;
+
+  const warning = 'First-language results below CLB/NCLC 4 fall short of the Federal Skilled Worker (FSW) and Canadian Experience Class (CEC) language minimums.';
+  return flags.fstAssessment.meetsEstimate
+    ? warning + ' The reported second-language results meet the language benchmarks used in the Federal Skilled Trades (FST) estimate.'
+    : warning;
+}
+
 /** Fixed-height AdSense placeholder (CLS-safe). */
 function AdSensePlaceholder({ label }: { label: string }) {
   return (
@@ -251,11 +260,8 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push('');
 
   const notes: string[] = [];
-  if (data.flags.language.belowMinFirstLanguage) {
-    notes.push(
-      'Language warning: First language shows CLB < 4 in at least one ability, below the common Express Entry minimum threshold. Retake your language test.',
-    );
-  }
+  const languageWarning = firstLanguageWarning(data.flags);
+  if (languageWarning) notes.push(`Language warning: ${languageWarning}`);
   if (data.flags.pathways.francophoneBonus) {
     notes.push(
       'Francophone bonus context: Strong French (CLB/NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca.',
@@ -407,6 +413,7 @@ export function ScoreCard({
   const { total, breakdown, referenceCutoff } = crsResult;
   const { flags } = eligibility;
   const { steps, metadata } = nextSteps;
+  const languageWarning = firstLanguageWarning(flags);
 
   const cutoff = referenceCutoff ?? 500;
   const scoreBand = ((): { label: string; variant: BadgeVariant } => {
@@ -604,10 +611,10 @@ export function ScoreCard({
                 <a className="underline" href={LANGUAGE_TEST_URL}>Approved language tests and validity</a>
               </p>
             </div>
-            {flags.language.belowMinFirstLanguage && (
+            {languageWarning && (
               <Note
                 title="Language warning"
-                body="First language shows CLB < 4 in at least one ability, below the common Express Entry minimum threshold. Retake your language test."
+                body={languageWarning}
                 variant="warn"
               />
             )}
