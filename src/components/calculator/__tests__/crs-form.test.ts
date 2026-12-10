@@ -272,10 +272,20 @@ it.each([
   { query: 'canExp=1&' + fourSevens, expected: [cecVerified], supplied: fourSevens.split('&') },
   {
     query: 'canExp=1&cert=1&' + fourFives,
-    expected: [cecConditional, 'CLB/NCLC 5 for TEER 2–3 or 7 for TEER 0–1', 'Potentially eligible via FST'],
+    expected: [cecConditional, 'CLB/NCLC 5 for TEER 2–3 or 7 for TEER 0–1', 'Work shortfall. Reported work totals 1 year'],
     supplied: fourFives.split('&'),
   },
-])('renders, copies, recalculates and reopens CEC for $query', async ({ query, expected, supplied }) => {
+  {
+    query: 'cert=1&forExp=2',
+    expected: ['Missing first-language test results for speaking, listening, reading, writing.'],
+    supplied: [],
+  },
+  {
+    query: 'cert=1&forExp=2&flSpeaking=5&flWriting=4',
+    expected: ['Missing first-language test results for listening, reading.'],
+    supplied: ['flSpeaking=5', 'flWriting=4'],
+  },
+])('renders, copies, recalculates and reopens pathway estimates for $query', async ({ query, expected, supplied }) => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const writeText = vi.fn<(text: string) => Promise<void>>().mockResolvedValue(undefined);
   vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { clipboard: { writeText } }));
@@ -295,6 +305,8 @@ it.each([
     expect(checklist).toContain('P1 — Check your Express Entry pathways');
     expect(checklist).toContain('canadian-experience-class.html');
     expect(checklist).toContain('language-test.html');
+    expect(checklist).toContain('federal-skilled-trades.html');
+    expect(checklist).not.toMatch(/FST: (Yes|No)/);
     expect(card.querySelector('a[href$="canadian-experience-class.html"]')).not.toBeNull();
     expect(card.querySelector('a[href$="language-test.html"]')).not.toBeNull();
     for (const output of [card.textContent, guidance.textContent, checklist]) {
@@ -328,7 +340,7 @@ it.each([
     render();
     await verifyOutputs(expected);
 
-    if (supplied.length === 0) {
+    if (query === 'canExp=1') {
       for (const ability of ['speaking', 'listening', 'reading', 'writing']) {
         const field = container.querySelector<HTMLInputElement>(`#firstLanguage-${ability}`)!;
         const setValue = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!;

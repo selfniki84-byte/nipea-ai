@@ -73,11 +73,15 @@ describe('evaluateExpressEntryEligibility — FSW / CEC / FST programs', () => {
     ).toBe(false); // CLB < 4 fails CEC language
   });
 
-  it('FST: provincial certificate of qualification => eligible', () => {
-    expect(flagsFor({}).programs.fst).toBe(false);
-    expect(
-      flagsFor({ certificateOfQualification: 'provincial' }).programs.fst
-    ).toBe(true);
+  it('blocks a certificate-only FST match with zero reported work', () => {
+    const flags = flagsFor({
+      canadianWorkExperienceYears: 0,
+      firstLanguage: { speaking: 5, listening: 5, reading: 4, writing: 4 },
+      certificateOfQualification: 'provincial',
+    });
+    expect(flags.programs.fst).toBe(false);
+    expect(flags.eligible).toBe(false);
+    expect(flags.summary).toContain('Work shortfall');
   });
 
   it('overall eligible is true when any of FSW/CEC/FST is eligible', () => {
@@ -88,6 +92,63 @@ describe('evaluateExpressEntryEligibility — FSW / CEC / FST programs', () => {
         certificateOfQualification: 'none',
       }).eligible
     ).toBe(false); // no pathway qualifies
+  });
+});
+
+describe('Federal Skilled Trades screening', () => {
+  const minimum = { speaking: 5, listening: 5, reading: 4, writing: 4 };
+  const profile = {
+    certificateOfQualification: 'provincial',
+    firstLanguage: minimum,
+    secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
+    canadianWorkExperienceYears: 0,
+    foreignWorkExperienceYears: 2,
+  } satisfies Partial<CrsInputs>;
+
+  it.each([[0, 1.99], [1, 0.99]])('blocks %s Canadian and %s foreign years', (canadianWorkExperienceYears, foreignWorkExperienceYears) => {
+    const flags = flagsFor({ ...profile, canadianWorkExperienceYears, foreignWorkExperienceYears });
+    expect(flags.programs.fst).toBe(false);
+    expect(flags.eligible).toBe(false);
+    expect(flags.fstAssessment.message).toContain('Reported work totals 1.99 years');
+  });
+
+  it.each([[0, 2], [1, 1]])('conditionally matches %s Canadian and %s foreign years', (canadianWorkExperienceYears, foreignWorkExperienceYears) => {
+    const flags = flagsFor({ ...profile, canadianWorkExperienceYears, foreignWorkExperienceYears });
+    expect(flags.programs.fst).toBe(true);
+    expect(flags.eligible).toBe(true);
+    expect(flags.fstAssessment.message).toContain('same eligible trade within the preceding 5 years');
+    expect(flags.fstAssessment.message).toContain('Verify that your Canadian certificate of qualification covers the eligible trade');
+  });
+
+  it.each(['speaking', 'listening', 'reading', 'writing'] as const)('names a shortfall in %s', (ability) => {
+    const firstLanguage = { ...minimum, [ability]: minimum[ability] - 1 };
+    const flags = flagsFor({ ...profile, firstLanguage });
+    expect(flags.programs.fst).toBe(false);
+    expect(flags.fstAssessment.message).toContain(`${ability} (${minimum[ability] - 1} reported, ${minimum[ability]} required)`);
+  });
+
+  it('accepts a complete second language without pooling across languages', () => {
+    const firstLanguage = { ...minimum, speaking: 4 };
+    const candidate = { ...profile, firstLanguage };
+    expect(flagsFor({ ...candidate, secondLanguage: minimum }).programs.fst).toBe(true);
+    const mixed = flagsFor({ ...candidate, secondLanguage: { ...minimum, writing: 3 } });
+    expect(mixed.programs.fst).toBe(false);
+    expect(mixed.fstAssessment.message).toContain('writing (3 reported, 4 required)');
+  });
+
+  it('retains work and language shortfalls alongside the unassessed offer route', () => {
+    const flags = flagsFor({
+      ...profile,
+      foreignWorkExperienceYears: 1,
+      firstLanguage: { ...minimum, speaking: 4 },
+      certificateOfQualification: 'none',
+      hasValidJobOffer: true,
+      hasFswArrangedEmployment: true,
+    });
+    expect(flags.programs.fst).toBe(false);
+    expect(flags.fstAssessment.message).toContain('Work shortfall');
+    expect(flags.fstAssessment.message).toContain('Language shortfall');
+    expect(flags.fstAssessment.message).toContain('This form has not assessed that route.');
   });
 });
 
@@ -297,7 +358,8 @@ describe('Federal Skilled Worker selection grid and requirements', () => {
   it('keeps CEC and FST available independently when FSW fails', () => {
     const flags = flagsFor({ educationLevel: 'none', certificateOfQualification: 'provincial' });
     expect(flags.programs).toMatchObject({ fsw: false, cec: true, fst: true });
-    expect(flags.summary).toContain('CEC, FST');
+    expect(flags.summary).toContain('Potentially eligible via CEC');
+    expect(flags.summary).toContain('FST estimate — Conditional match');
   });
 
   it.each([
