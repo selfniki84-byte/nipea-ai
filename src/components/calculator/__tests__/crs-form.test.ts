@@ -50,20 +50,21 @@ const readProfile = (url: string) => parseInputsFromUrl(new URL(url, 'https://ex
 it('scores the reviewed CRS offer independently from FSW arranged employment', () => {
   const offer = readProfile(reviewUrl);
   const crs = computeCrs(offer);
+  expect(crs.breakdown).toMatchObject({ total: 431, coreHumanCapital: 393, skillTransferability: 38 });
   const noOffer = computeCrs({ ...offer, hasValidJobOffer: false });
   expect(crs.breakdown.coreHumanCapital - noOffer.breakdown.coreHumanCapital).toBe(100);
   expect(crs.breakdown.total - noOffer.breakdown.total).toBe(100);
   expect(offer.hasFswArrangedEmployment).toBe(false);
-  expect(evaluateExpressEntryEligibility(offer).flags.programs).toMatchObject({ fsw: false, fswPoints: 59 });
+  expect(evaluateExpressEntryEligibility(offer).flags.programs).toMatchObject({ fsw: false, fswPoints: 60 });
 
   const confirmed = { ...offer, hasFswArrangedEmployment: true };
-  expect(evaluateExpressEntryEligibility(confirmed).flags.programs).toMatchObject({ fsw: true, fswPoints: 69 });
+  expect(evaluateExpressEntryEligibility(confirmed).flags.programs).toMatchObject({ fsw: true, fswPoints: 75 });
   expect(computeCrs(confirmed)).toEqual(crs);
 
   const legacy = readProfile(reviewUrl.replace('jobOffer=1&offerBand=2', 'jobOffer=1&jobTeer=0'));
   expect(legacy.hasFswArrangedEmployment).toBe(false);
   expect(computeCrs(legacy).breakdown).toEqual(noOffer.breakdown);
-  expect(evaluateExpressEntryEligibility(legacy).flags.programs).toMatchObject({ fsw: false, fswPoints: 59 });
+  expect(evaluateExpressEntryEligibility(legacy).flags.programs).toMatchObject({ fsw: false, fswPoints: 60 });
 });
 
 it('renders, shares, reopens and clears the separate FSW confirmation', () => {
@@ -83,8 +84,8 @@ it('renders, shares, reopens and clears the separate FSW confirmation', () => {
     window.history.replaceState(null, '', reviewUrl);
     render();
     expect(confirmation().checked).toBe(false);
-    expect(container.textContent).toContain('59 pts');
-    expect(container.textContent).not.toContain('Potentially eligible via: FSW');
+    expect(container.textContent).toContain('60 points counted. Below the 67-point threshold');
+    expect(container.textContent).not.toContain('The FSW points estimate reaches the threshold');
 
     act(() => confirmation().click());
     submit();
@@ -96,15 +97,16 @@ it('renders, shares, reopens and clears the separate FSW confirmation', () => {
     root = createRoot(container);
     render();
     expect(confirmation().checked).toBe(true);
-    expect(container.textContent).toContain('69 pts');
-    expect(container.textContent).toContain('Potentially eligible via: FSW');
+    expect(container.textContent).toContain('75 points counted. The 67-point threshold is reached');
+    expect(container.textContent).toContain('The FSW points estimate reaches the threshold');
+    expect(container.textContent).toContain('one qualifying continuous year');
     expect(computeCrs(readProfile(sharedUrl))).toEqual(computeCrs(readProfile(reviewUrl)));
 
     act(() => confirmation().click());
     submit();
-    expect(readProfile(window.location.href).hasFswArrangedEmployment).toBe(false);
-    expect(container.textContent).toContain('59 pts');
-    expect(container.textContent).not.toContain('Potentially eligible via: FSW');
+    expect(new URL(window.location.href).searchParams.has('fswArrangedEmployment')).toBe(false);
+    expect(container.textContent).toContain('60 points counted. Below the 67-point threshold');
+    expect(container.textContent).not.toContain('The FSW points estimate reaches the threshold');
 
     window.history.replaceState(null, '', sharedUrl);
     render();
@@ -112,7 +114,7 @@ it('renders, shares, reopens and clears the separate FSW confirmation', () => {
     act(() => preset.click());
     render();
     expect(confirmation().checked).toBe(false);
-    expect(container.textContent).toContain('59 pts');
+    expect(container.textContent).toContain('60 points counted. Below the 67-point threshold');
   } finally {
     act(() => root.unmount());
     container.remove();

@@ -14,7 +14,7 @@ import { computeCrs } from '../crs-engine';
 import type { CrsInputs } from '../types';
 import type { ExpressEntryFlags } from '../eligibility';
 
-/** Baseline eligible-ish single applicant. FSW grid = 69, CEC true, FST false. */
+/** Baseline single applicant with an FSW estimate above 67 and a positive CEC estimate. */
 const baseInput: CrsInputs = {
   age: 30,
   educationLevel: 'doctorate',
@@ -42,13 +42,13 @@ function flagsFor(input: Partial<CrsInputs>): ExpressEntryFlags {
 describe('evaluateExpressEntryEligibility — FSW / CEC / FST programs', () => {
   it('FSW: 67-point grid estimate >= 67 with acceptable language => eligible', () => {
     const flags = flagsFor({});
-    // By hand: age 30 (12) + doctorate (25) + CLB 9 first (22) + CLB 6 second (2)
-    //           + 3 yrs exp (10) = 71 points; first language CLB 9 >= 4.
+    // By hand: age 30 (12) + doctorate (25) + CLB 9 first (24) + CLB 6 second (4)
+    //           + 3 yrs exp (11) = 76 points.
     expect(flags.programs.fsw).toBe(true);
-    expect(flags.programs.fswPoints).toBe(71);
+    expect(flags.programs.fswPoints).toBe(76);
   });
 
-  it('FSW: below 67 points or CLB < 4 first language => not FSW eligible', () => {
+  it('FSW: below 67 points or CLB < 7 first language => not FSW eligible', () => {
     const lowScore = flagsFor({ age: 50, canadianWorkExperienceYears: 0 });
     expect(lowScore.programs.fswPoints).toBeLessThan(67);
     expect(lowScore.programs.fsw).toBe(false);
@@ -164,12 +164,12 @@ describe('evaluateExpressEntryEligibility — edge cases / warnings', () => {
     ).toBe(true); // offer claimed but TEER unspecified
   });
 
-  it('returns assumptions, disclaimer, and lastReviewed 2026-12-03', () => {
+  it('returns assumptions, disclaimer, and lastReviewed 2026-12-10', () => {
     const result = eligibility({});
     expect(Array.isArray(result.assumptions)).toBe(true);
     expect(result.assumptions.length).toBeGreaterThan(0);
     expect(result.disclaimer).toContain('Not legal or immigration advice');
-    expect(result.lastReviewed).toBe('2026-12-03');
+    expect(result.lastReviewed).toBe('2026-12-10');
   });
 });
 
@@ -224,5 +224,112 @@ describe('generateNextSteps — non-empty prioritized output', () => {
       s.category === 'pathways' && s.title.toLowerCase().includes('pnp')
     );
     expect(hasPnpStep).toBe(true);
+  });
+});
+
+const benchmarks = (level: number) => ({
+  speaking: level, listening: level, reading: level, writing: level,
+});
+
+const foreignWorker: Partial<CrsInputs> = {
+  canadianWorkExperienceYears: 0,
+  foreignWorkExperienceYears: 6,
+  secondLanguage: benchmarks(1),
+};
+
+describe('Federal Skilled Worker selection grid and requirements', () => {
+  it.each([
+    [45, 66, 'Below the 67-point threshold on this partial estimate', false],
+    [44, 67, 'The 67-point threshold is reached', true],
+  ])('distinguishes the threshold at age %i', (age, points, wording, fsw) => {
+    const flags = flagsFor({ ...foreignWorker, age, firstLanguage: benchmarks(10) });
+    expect(flags.programs).toMatchObject({ fsw, fswPoints: points });
+    expect(flags.fswAssessment.points).toContain(wording);
+    expect(flags.fswAssessment.unmetMinimums).toEqual([]);
+    expect(flags.fswAssessment.outstandingChecks).toContain('one qualifying continuous year');
+  });
+
+  it.each([
+    { input: { firstLanguage: benchmarks(6) }, minimum: 'CLB/NCLC 7 or higher' },
+    { input: { firstLanguage: { ...benchmarks(10), reading: 6 } }, minimum: 'CLB/NCLC 7 or higher' },
+    { input: { foreignWorkExperienceYears: 0 }, minimum: 'No skilled work was reported' },
+    { input: { educationLevel: 'none' as const }, minimum: 'No completed credential was reported' },
+  ])('blocks a positive FSW recommendation when $minimum', ({ input, minimum }) => {
+    const profile = {
+      ...baseInput, ...foreignWorker, secondLanguage: benchmarks(5),
+      hasFswArrangedEmployment: true, hasSiblingInCanada: true,
+      ...input,
+    };
+    const flags = evaluateExpressEntryEligibility(profile).flags;
+    const { steps } = generateNextSteps(computeCrs(profile), profile, flags);
+    expect(flags.programs.fswPoints).toBeGreaterThanOrEqual(67);
+    expect(flags.programs.fsw).toBe(false);
+    expect(flags.summary).not.toContain('The FSW points estimate reaches the threshold');
+    expect(flags.fswAssessment.unmetMinimums).toEqual([expect.stringContaining(minimum)]);
+    expect(steps.find(({ title }) => title.includes('Federal Skilled Worker'))?.description)
+      .toContain(`Unmet minimum — ${flags.fswAssessment.unmetMinimums[0]}`);
+  });
+
+  it.each([
+    [0, 0, 81, false, 'No skilled work was reported. FSW requires at least one qualifying continuous year.'],
+    [0, 0.5, 81, false, 'The reported Canadian and foreign work experience totals less than one year. FSW requires at least one qualifying continuous year.'],
+    [0.5, 0.49, 81, false, 'The reported Canadian and foreign work experience totals less than one year. FSW requires at least one qualifying continuous year.'],
+    [0.5, 0.5, 90, true, null],
+  ])('checks the work minimum for %s Canadian and %s foreign years', (canadianWorkExperienceYears, foreignWorkExperienceYears, fswPoints, fsw, minimum) => {
+    const flags = flagsFor({
+      ...foreignWorker, age: 30, educationLevel: 'doctorate', firstLanguage: benchmarks(10),
+      canadianWorkExperienceYears, foreignWorkExperienceYears,
+      hasFswArrangedEmployment: true, hasSiblingInCanada: true,
+    });
+    expect(flags.programs).toMatchObject({ fsw, fswPoints });
+    expect(flags.fswAssessment.unmetMinimums).toEqual(minimum ? [minimum] : []);
+    expect(flags.fswAssessment.outstandingChecks).toContain('one qualifying continuous year of paid skilled work');
+  });
+
+  it('asks for legacy education clarification even when 67 points are counted', () => {
+    const flags = flagsFor({ ...foreignWorker, educationLevel: 'post-secondary',
+      secondLanguage: benchmarks(5), hasFswArrangedEmployment: true, hasSiblingInCanada: true });
+    expect(flags.programs).toMatchObject({ fsw: false, fswPoints: 75 });
+    expect(flags.fswAssessment.unmetMinimums).toEqual([]);
+    expect(flags.fswAssessment.outstandingChecks).toContain('Clarify the legacy education entry');
+  });
+
+  it('keeps CEC and FST available independently when FSW fails', () => {
+    const flags = flagsFor({ educationLevel: 'none', certificateOfQualification: 'provincial' });
+    expect(flags.programs).toMatchObject({ fsw: false, cec: true, fst: true });
+    expect(flags.summary).toContain('CEC, FST');
+  });
+
+  it.each([
+    [benchmarks(5), 69],
+    [{ ...benchmarks(5), writing: 4 }, 65],
+  ])('counts first-language abilities separately and applies the second-language cutoff', (secondLanguage, expected) => {
+    const flags = flagsFor({
+      ...foreignWorker, age: 30, educationLevel: 'bachelors', foreignWorkExperienceYears: 3,
+      firstLanguage: { speaking: 7, listening: 8, reading: 9, writing: 10 }, secondLanguage,
+    });
+    expect(flags.programs.fswPoints).toBe(expected);
+  });
+
+  it.each([[0, 0], [1, 9], [2, 11], [3, 11], [4, 13], [5, 13], [6, 15], [7, 15]])(
+    'awards the correct work points for %i years', (foreignWorkExperienceYears, workPoints) => {
+      const flags = flagsFor({ ...foreignWorker, age: 38, firstLanguage: benchmarks(10), foreignWorkExperienceYears });
+      expect(flags.programs.fswPoints).toBe(58 + workPoints);
+    },
+  );
+
+  it('awards 67 points at age 44 with CLB 9 and six years of work', () => {
+    expect(flagsFor({ ...foreignWorker, age: 44 }).programs.fswPoints).toBe(67);
+  });
+
+  it('counts 10 direct points for a confirmed offer and caps combined adaptability at 10', () => {
+    const profile: Partial<CrsInputs> = { ...foreignWorker, age: 38, foreignWorkExperienceYears: 1 };
+    expect(flagsFor({ ...profile, hasFswArrangedEmployment: true }).programs.fswPoints).toBe(82);
+    expect(flagsFor({ ...profile, hasSiblingInCanada: true }).programs.fswPoints).toBe(72);
+    expect(flagsFor({
+      ...profile, hasFswArrangedEmployment: true, hasSiblingInCanada: true,
+      canadianStudy: 'long', maritalStatus: 'spouse-common-law',
+      spouse: { educationLevel: 'doctorate', firstLanguage: benchmarks(10), canadianWorkExperienceYears: 3 },
+    }).programs.fswPoints).toBe(87);
   });
 });
