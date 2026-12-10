@@ -1,7 +1,7 @@
 /**
  * @fileoverview Express Entry baseline eligibility evaluation for Canada PR / Express Entry.
  *
- * Rule-set assumptions (reviewed 2026-12-03):
+ * Rule-set assumptions (FSW reviewed 2026-12-10):
  * - IRCC Express Entry programs: Federal Skilled Worker (FSW), Canadian Experience Class (CEC),
  *   Federal Skilled Trades (FST). Baseline eligibility flags below are estimates requiring
  *   verification on Canada.ca before any immigration decision is made.
@@ -28,8 +28,8 @@
 
 import type { CrsInputs, LanguageAbility } from './types';
 
-/** Last-reviewed date for the rule set encoded in this module (kept in sync with crs-engine.ts). */
-export const LAST_REVIEWED = '2026-12-03';
+/** Last review of the FSW rules. */
+export const LAST_REVIEWED = '2026-12-10';
 
 /** Disclaimer shown alongside eligibility results. */
 export const DISCLAIMER =
@@ -37,7 +37,7 @@ export const DISCLAIMER =
 
 /** Verbose assumptions / verification notes returned with every eligibility result. */
 export const ELIGIBILITY_ASSUMPTIONS: string[] = [
-  'FSW 67-point grid, CEC skilled-work and language thresholds, and FST trade-qualification rules follow IRCC guidance published on Canada.ca (reviewed 2026-12-03); verify current requirements before relying on results.',
+  'The FSW selection grid was reviewed on 10 December 2026. Verify the current FSW, CEC and FST requirements on Canada.ca.',
   'Express Entry draw cutoffs change every draw and are NOT encoded here; baseline eligibility does not guarantee an invitation to apply.',
   'CLB < 4 in any required ability is flagged as not meeting the common Express Entry minimum language threshold — exact thresholds vary by program and NOC TEER; verify on Canada.ca.',
   'Check program-specific arranged employment eligibility separately from the CRS occupation tier.',
@@ -65,8 +65,8 @@ function strongFrench(ability: LanguageAbility): boolean {
   return effectiveClb(ability) >= 7;
 }
 
-/** FSW 67-point grid estimate (simplified; verify exact banding on Canada.ca). */
-function fswGridEstimate(inputs: CrsInputs): number {
+/** FSW selection points for the factors represented by the calculator. */
+function fswGridEstimate(inputs: CrsInputs, totalExperience: number): number {
   let points = 0;
 
   // Age (FSW grid: max 12 points, ages 18-35).
@@ -92,42 +92,29 @@ function fswGridEstimate(inputs: CrsInputs): number {
   };
   points += credentialPoints[inputs.educationLevel];
 
-  // First official language (FSW grid: max 24 points; CLB 7+ per ability).
-  const firstLang = effectiveClb(inputs.firstLanguage);
-  if (firstLang >= 10) points += 24;
-  else if (firstLang === 9) points += 22;
-  else if (firstLang === 8) points += 20;
-  else if (firstLang === 7) points += 16;
-  else if (firstLang === 6) points += 12;
-  else if (firstLang === 5) points += 8;
-  else if (firstLang === 4) points += 4;
+  const { speaking, listening, reading, writing } = inputs.firstLanguage;
+  for (const ability of [speaking, listening, reading, writing]) {
+    if (ability >= 7) points += Math.min(ability - 3, 6);
+  }
 
-  // Second official language (FSW grid: max 4 points).
-  const secondLang = effectiveClb(inputs.secondLanguage);
-  if (secondLang >= 7) points += 4;
-  else if (secondLang >= 5) points += 2;
-
-  // Work experience (FSW grid: max 15 points; skilled NOC TEER 0/1/2/3).
-  const totalExperience = inputs.canadianWorkExperienceYears + inputs.foreignWorkExperienceYears;
+  if (effectiveClb(inputs.secondLanguage) >= 5) points += 4;
   if (totalExperience >= 6) points += 15;
-  else if (totalExperience === 5) points += 12;
-  else if (totalExperience === 4) points += 11;
-  else if (totalExperience === 3) points += 10;
-  else if (totalExperience === 2) points += 8;
-  else if (totalExperience === 1) points += 6;
+  else if (totalExperience >= 4) points += 13;
+  else if (totalExperience >= 2) points += 11;
+  else if (totalExperience >= 1) points += 9;
 
-  // Arranged employment (qualifying job offer) (FSW grid: max 10 points).
-  if (inputs.hasFswArrangedEmployment === true) points += 10;
+  const arrangedEmployment = inputs.hasFswArrangedEmployment === true;
+  if (arrangedEmployment) points += 10;
+  const adaptability = (arrangedEmployment ? 5 : 0) + (inputs.hasSiblingInCanada ? 5 : 0);
 
-  // Adaptability (simplified: sibling in Canada = 5 points; spouse language/education not modeled here).
-  if (inputs.hasSiblingInCanada) points += 5;
-
-  return clamp(points, 0, 100);
+  return points + Math.min(adaptability, 10);
 }
 
-function clamp(value: number, min: number, max: number): number {
-  return Math.min(Math.max(value, min), max);
-}
+const FSW_VERIFICATION =
+  'Verify at least one qualifying continuous year of paid skilled work (1,560 hours within the past 10 years, counting at most 30 hours per week, in your primary NOC TEER 0–3, matching the lead statement and most main duties). Check valid approved language test results, a completed Canadian credential or valid immigration ECA for foreign education, settlement funds or exemption, admissibility, and intent to live outside Quebec. Entered values, defaults and presets cannot establish documentary evidence.';
+
+const FSW_OMISSIONS =
+  'The estimate omits qualifying Canadian work or study by you or your accompanying partner, partner language results, and eligible relatives in Canada other than siblings. Verify that any sibling counted meets IRCC’s FSW relative criteria. All adaptability points together are capped at 10.';
 
 // ---------------------------------------------------------------------------
 // Eligibility result types
@@ -141,7 +128,7 @@ export interface ExpressEntryFlags {
   summary: string;
   /** Program-specific flags. */
   programs: {
-    /** Federal Skilled Worker: FSW 67-point grid estimate >= 67 and language OK. */
+    /** FSW points threshold reached with no reported minimum failure or ambiguous credential. */
     fsw: boolean;
     /** FSW 67-point grid estimate (0-100). */
     fswPoints: number;
@@ -149,6 +136,12 @@ export interface ExpressEntryFlags {
     cec: boolean;
     /** Federal Skilled Trades: trade qualification / certificate of qualification. */
     fst: boolean;
+  };
+  fswAssessment: {
+    points: string;
+    unmetMinimums: string[];
+    outstandingChecks: string;
+    omittedFactors: string;
   };
   /** Language edge-case flags. */
   language: {
@@ -211,8 +204,34 @@ export function evaluateExpressEntryEligibility(
   const meetsMinFirstLanguage = meetsMinLanguage(inputs.firstLanguage);
 
   // ---- FSW (67-point grid estimate) ----
-  const fswPoints = fswGridEstimate(inputs);
-  const fswEligible = fswPoints >= 67 && !belowMinFirstLanguage;
+  const totalExperience = inputs.canadianWorkExperienceYears + inputs.foreignWorkExperienceYears;
+  const fswPoints = fswGridEstimate(inputs, totalExperience);
+  const unmetMinimums: string[] = [];
+  if (!meetsMinFirstLanguage) {
+    unmetMinimums.push('First official language requires CLB/NCLC 7 or higher in each of the four abilities.');
+  }
+  if (totalExperience === 0) {
+    unmetMinimums.push('No skilled work was reported. FSW requires at least one qualifying continuous year.');
+  }
+  if (inputs.educationLevel === 'none') {
+    unmetMinimums.push('No completed credential was reported. FSW requires a completed secondary-or-higher credential.');
+  }
+
+  const clarifyEducation = inputs.educationLevel === 'post-secondary';
+  const thresholdReached = fswPoints >= 67;
+  const fswEligible = thresholdReached && unmetMinimums.length === 0 && !clarifyEducation;
+  const adaptabilityAtCap = inputs.hasFswArrangedEmployment === true && inputs.hasSiblingInCanada;
+  const points = thresholdReached
+    ? `${fswPoints} points counted. The 67-point threshold is reached.`
+    : `${fswPoints} points counted. Below the 67-point threshold${adaptabilityAtCap ? '.' : ' on this partial estimate. Omitted adaptability factors could add points.'}`;
+  const fswAssessment = {
+    points,
+    unmetMinimums,
+    outstandingChecks: clarifyEducation
+      ? `Clarify the legacy education entry by selecting the completed credential. ${FSW_VERIFICATION}`
+      : FSW_VERIFICATION,
+    omittedFactors: FSW_OMISSIONS,
+  };
 
   // ---- CEC (>= 1 year skilled Canadian work experience in eligible TEER + language) ----
   const cecEligible =
@@ -226,12 +245,14 @@ export function evaluateExpressEntryEligibility(
 
   // ---- Program summary ----
   const programNames: string[] = [];
-  if (fswEligible) programNames.push('FSW');
   if (cecEligible) programNames.push('CEC');
   if (fstEligible) programNames.push('FST');
-  const summary = eligible
-    ? `Potentially eligible via: ${programNames.join(', ')}.`
-    : 'Does not appear to meet baseline Express Entry eligibility (FSW/CEC/FST) under current estimates.';
+  const otherPrograms = programNames.length
+    ? `Potentially eligible via ${programNames.join(', ')}. Verify program requirements.`
+    : 'The CEC and FST estimates show no matching pathway.';
+  const summary = fswEligible
+    ? `The FSW points estimate reaches the threshold. Verify the outstanding FSW requirements. ${otherPrograms}`
+    : otherPrograms;
 
   // ---- Pathway flags ----
   const pnpCheck = !inputs.hasProvincialNomination; // "Check province streams" when not already nominated
@@ -246,6 +267,7 @@ export function evaluateExpressEntryEligibility(
   const flags: ExpressEntryFlags = {
     eligible,
     summary,
+    fswAssessment,
     programs: { fsw: fswEligible, cec: cecEligible, fst: fstEligible, fswPoints },
     language: {
       belowMinFirstLanguage,

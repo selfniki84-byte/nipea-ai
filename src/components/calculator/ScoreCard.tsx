@@ -24,6 +24,7 @@ import type {
 import { computeCrs, DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
 import {
   evaluateExpressEntryEligibility,
+  LAST_REVIEWED as FSW_LAST_REVIEWED,
   type ExpressEntryFlags,
 } from '@/lib/calculator/eligibility';
 import {
@@ -232,12 +233,12 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push('----------------------------------------------');
   push('2. EXPRESS ENTRY ELIGIBILITY & NOTES');
   push('----------------------------------------------');
-  push(`Express Entry (any pathway): ${ok(data.flags.eligible)}`);
-  push(
-    `FSW (67-pt grid): ${ok(data.flags.programs.fsw)} (${
-      data.flags.programs.fswPoints
-    } pts)`,
-  );
+  const fsw = data.flags.fswAssessment;
+  push(`Federal Skilled Worker — ${fsw.points}`);
+  for (const minimum of fsw.unmetMinimums) push(`Unmet minimum — ${minimum}`);
+  push(`Outstanding FSW checks — ${fsw.outstandingChecks}`);
+  push(fsw.omittedFactors);
+  push(`FSW rules last reviewed: ${FSW_LAST_REVIEWED}`);
   push(`CEC: ${ok(data.flags.programs.cec)}`);
   push(`FST: ${ok(data.flags.programs.fst)}`);
   push(`PNP stream check: ${ok(data.flags.pathways.pnpCheck)}`);
@@ -554,16 +555,21 @@ export function ScoreCard({
           <h3 id="eligibility-heading" className="text-heading-base font-semibold">
             Program eligibility estimate
           </h3>
-          <dl className="my-3 rounded-me border border-me-border bg-me-surface px-3">
-            <FlagRow label="Express Entry (any pathway)" value={flags.eligible} />
-          </dl>
+          <div className="my-3 space-y-2">
+            <Note title="Federal Skilled Worker points" body={flags.fswAssessment.points} />
+            {flags.fswAssessment.unmetMinimums.map((minimum) => (
+              <Note key={minimum} title="Unmet FSW minimum" body={minimum} variant="warn" />
+            ))}
+            <Note title="Outstanding FSW checks" body={flags.fswAssessment.outstandingChecks} />
+            <p className="text-xs text-me-fg-secondary">{flags.fswAssessment.omittedFactors}</p>
+            <p className="text-xs text-me-fg-secondary">FSW rules last reviewed: {FSW_LAST_REVIEWED}</p>
+          </div>
 
           <div className="@container">
             <div className="grid gap-x-6 gap-y-4 @md:grid-cols-2">
               <div>
                 <h4 className="text-sm font-semibold">Express Entry programs</h4>
                 <dl className="mt-1 divide-y divide-me-border">
-                  <FlagRow label="FSW (67-pt grid)" value={flags.programs.fsw} hint={`${flags.programs.fswPoints} pts`} />
                   <FlagRow label="CEC" value={flags.programs.cec} hint="≥1 yr skilled Canadian exp" />
                   <FlagRow label="FST" value={flags.programs.fst} hint="Certificate of qualification" />
                 </dl>

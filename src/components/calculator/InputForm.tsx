@@ -29,7 +29,7 @@ import type { FormEvent, ReactNode } from 'react';
 // Constants
 // ---------------------------------------------------------------------------
 
-/** Rule-set last-reviewed date (kept in sync with calculator lib modules). */
+/** Rule-set last-reviewed date for the CRS calculator. */
 export const RULE_SET_LAST_REVIEWED = '2026-12-07';
 
 /** Disclaimer shown with the form (AdSense-safe: kept away from inputs/buttons). */
@@ -622,10 +622,10 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
           label="I confirm that I meet the Federal Skilled Worker arranged-employment requirements"
           checked={inputs.hasFswArrangedEmployment === true}
           onChange={(value) => setField('hasFswArrangedEmployment', value)}
-          hint="This separate confirmation adds 10 points to the Federal Skilled Worker eligibility estimate. Your CRS score stays the same."
+          hint="Confirm a paid, continuous, full-time (at least 30 hours/week), non-seasonal TEER 0–3 offer from one employer for at least one year after you become a permanent resident. An LMIA is no longer required for an Express Entry offer as of 3 November 2026. Check IRCC’s current offer and employer criteria before confirming. This counts for 10 FSW selection points plus 5 adaptability points, subject to the 10-point adaptability cap."
         />
-        <a className={REFERENCE_LINK} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/eligibility/federal-skilled-workers/six-selection-factors-federal-skilled-workers.html">
-          Check the IRCC Federal Skilled Worker selection factors
+        <a className={REFERENCE_LINK} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html">
+          Check IRCC’s Federal Skilled Worker offer and selection criteria
         </a>
       </Section>
 

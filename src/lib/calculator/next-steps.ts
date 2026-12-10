@@ -118,24 +118,24 @@ export function generateNextSteps(
 
   const steps: NextStep[] = [];
 
-  // ---- Tier 1: eligibility / CRS score foundation (always relevant) ----
-  if (!flags.eligible) {
-    steps.push({
-      title: 'Confirm Express Entry baseline eligibility before creating a profile',
-      description:
-        'You do not currently appear to meet FSW, CEC, or FST baseline estimates. Review which program fits your profile (skilled work experience, language, education, trade qualification) and address any gaps (e.g., gain eligible Canadian work experience, improve language results, or obtain a certificate of qualification) before registering.',
-      priority: 1,
-      category: 'eligibility',
-    });
-  } else {
-    steps.push({
-      title: 'Confirm which Express Entry program you qualify under (FSW / CEC / FST)',
-      description:
-        `You appear potentially eligible via: ${flags.programs.fsw ? 'FSW ' : ''}${flags.programs.cec ? 'CEC ' : ''}${flags.programs.fst ? 'FST' : ''}. Verify program-specific requirements (work experience, language, education, trade qualification) on Canada.ca before submitting a profile.`,
-      priority: 1,
-      category: 'eligibility',
-    });
-  }
+  const { points, unmetMinimums, outstandingChecks, omittedFactors } = flags.fswAssessment;
+  steps.push({
+    title: 'Review Federal Skilled Worker points and requirements',
+    description: [
+      points,
+      ...unmetMinimums.map((minimum) => `Unmet minimum — ${minimum}`),
+      outstandingChecks,
+      omittedFactors,
+    ].join(' '),
+    priority: 1,
+    category: 'eligibility',
+  });
+  steps.push({
+    title: 'Check your Express Entry pathways',
+    description: flags.summary,
+    priority: 1,
+    category: 'eligibility',
+  });
 
   // ---- Tier 2: CRS score band guidance ----
   if (band === 'low') {
@@ -164,9 +164,9 @@ export function generateNextSteps(
     });
   } else {
     steps.push({
-      title: 'Your CRS score is strong; proceed to profile submission',
+      title: 'Review your CRS score and verify program requirements',
       description:
-        `Your estimated CRS score is ${total} (at or above reference cutoff ~${referenceCutoff ?? 500}). Prepare your complete Express Entry profile and supporting documents, and monitor Express Entry draws on Canada.ca.`,
+        `Your estimated CRS score is ${total} (at or above reference cutoff ~${referenceCutoff ?? 500}). Verify eligibility before submitting an Express Entry profile, and monitor Express Entry draws on Canada.ca.`,
       priority: 2,
       category: 'crs-score',
     });
