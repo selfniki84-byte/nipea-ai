@@ -57,12 +57,22 @@ export const metadata: Metadata = {
 // Helpers
 // ---------------------------------------------------------------------------
 
+const testNames = {
+  'ielts-general-training': 'IELTS General Training',
+  'celpip-general': 'CELPIP-General',
+  'pte-core': 'PTE Core',
+  'tef-canada': 'TEF Canada',
+  'tcf-canada': 'TCF Canada',
+};
+
 function testTable({
-  test,
+  id,
+  test = testNames[id],
   rows,
   note,
 }: {
-  test: string;
+  id: keyof typeof testNames;
+  test?: string;
   rows: Array<{
     clb: string;
     listening: string;
@@ -75,7 +85,7 @@ function testTable({
   return (
     <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
       <div className="mb-3 flex flex-wrap items-center gap-me-compact">
-        <h3 className="text-me-card-title text-me-fg">
+        <h3 id={id} className="scroll-mt-24 md:scroll-mt-32 text-me-card-title text-me-fg">
           {test}
         </h3>
         <span className="inline-flex items-center gap-1 rounded-me border border-me-border bg-me-surface px-2 py-0.5 text-me-caption font-semibold text-me-fg-secondary">
@@ -176,8 +186,27 @@ export default function ClbNclcConversionChartPage() {
             for CRS purposes).
           </p>
 
+          {/* Keep fragment jumps immediate so they do not compete with keyboard focus scrolling. */}
+          <nav aria-labelledby="jump-to-test" className="mb-4 [html:has(&)]:scroll-auto!">
+            <p id="jump-to-test" className="mb-2 text-me-secondary font-semibold text-me-fg">
+              Jump to your test
+            </p>
+            <ul className="flex flex-wrap gap-me-compact">
+              {Object.entries(testNames).map(([id, label]) => (
+                <li key={id}>
+                  <a
+                    href={`#${id}`}
+                    className="inline-flex min-h-[var(--me-target-min)] items-center rounded-me border border-me-border-interactive bg-me-surface-elevated px-3 py-1 text-me-secondary font-medium text-me-fg hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-bg"
+                  >
+                    {label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           {testTable({
-            test: 'IELTS General Training',
+            id: 'ielts-general-training',
             rows: [
               { clb: '4', listening: '4.5', reading: '3.5', writing: '4.0', speaking: '4.0' },
               { clb: '5', listening: '5.0', reading: '4.0', writing: '5.0', speaking: '5.0' },
@@ -192,7 +221,7 @@ export default function ClbNclcConversionChartPage() {
           })}
 
           {testTable({
-            test: 'CELPIP-General',
+            id: 'celpip-general',
             rows: [
               { clb: '4', listening: '4', reading: '4', writing: '4', speaking: '4' },
               { clb: '5', listening: '5', reading: '5', writing: '5', speaking: '5' },
@@ -207,7 +236,7 @@ export default function ClbNclcConversionChartPage() {
           })}
 
           {testTable({
-            test: 'PTE Core',
+            id: 'pte-core',
             rows: [
               { clb: '4', listening: '23–28', reading: '28–35', writing: '31–40', speaking: '33–40' },
               { clb: '5', listening: '29–36', reading: '36–42', writing: '41–51', speaking: '41–51' },
@@ -222,6 +251,7 @@ export default function ClbNclcConversionChartPage() {
           })}
 
           {testTable({
+            id: 'tef-canada',
             test: 'TEF Canada (French)',
             rows: [
               { clb: '4', listening: '145–180', reading: '151–180', writing: '181–225', speaking: '181–225' },
@@ -237,6 +267,7 @@ export default function ClbNclcConversionChartPage() {
           })}
 
           {testTable({
+            id: 'tcf-canada',
             test: 'TCF Canada (French)',
             rows: [
               { clb: '4', listening: '181–212', reading: '151–180', writing: '3–4', speaking: '3–4' },
