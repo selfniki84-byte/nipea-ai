@@ -16,6 +16,20 @@ The external review verified the following Federal Skilled Trades (FST) requirem
 - Effective 3 November 2026, IRCC no longer requires a Labour Market Impact Assessment (LMIA) for a job offer to qualify under the Federal Skilled Trades Program. [IRCC valid job offers](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/job-offer.html)
 - Reconcile IRCC’s job-offer guidance with [IRPR section 87.2](https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-87.2.html) before implementing offer-route assessment.
 
+### FST offer-route follow-up — 11 December 2026
+
+The 11 December external review verified Part 2 and its FST exemption list alongside IRCC’s FST job-offer guidance. Cloud could not open the two IRCC pages. The policy applies to a submitted FST application following an invitation issued on or after 3 November 2026 and remains effective until revoked. Officers may grant the listed exemptions when the Part 2 conditions are met. [IRCC temporary public policy](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/public-policies/exempt-lmia-express-entry.html)
+
+The exemptions concern specific requirements in IRPR 87.2(3)(d).
+
+- **(ii)(A), (B) and (D)** cover the positive LMIA basis for the permit, including the requirement that the underlying assessment remain in force, current work for an employer named on the permit, and the requirement for the offering employers to be named on the permit, respectively.
+- **(iii)(A), (C) and (D)** cover current work for an employer named on the permit, the requirement for the offering employers to be named on the permit, and at least one year of full-time work experience (or the part-time equivalent) over a continuous period with the offering employers, respectively.
+- **(iv)(C)** covers officer approval of the offer based on a valid LMIA. **(v)(C)** is exemptible only insofar as it incorporates (iv)(C).
+
+IRCC still specifies a maximum of two offering employers. All other unexempted requirements continue to apply. [IRCC temporary public policy](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/public-policies/exempt-lmia-express-entry.html) · [IRCC job-offer guidance, Federal Skilled Trades Program](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/job-offer.html)
+
+The calculator retains **“Offer route unassessed.”** Its current inputs do not establish the offer terms, the eligible trade, or which offer pathway applies in this case. An officer must assess whether the offer is genuine.
+
 ## M02.5 — Final UI acceptance (complete)
 
 - **iPhone Safari, 9 December 2026:** The reported mobile WebKit check passed for horizontal scrolling of wide tables in the immigration guides. The screen recording shows a Vercel deployment URL. The Git SHA of the recorded deployment is unverified.
