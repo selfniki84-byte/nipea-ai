@@ -186,7 +186,8 @@ export default function ClbNclcConversionChartPage() {
             for CRS purposes).
           </p>
 
-          <nav aria-labelledby="jump-to-test" className="mb-4">
+          {/* Keep fragment jumps immediate so they do not compete with keyboard focus scrolling. */}
+          <nav aria-labelledby="jump-to-test" className="mb-4 [html:has(&)]:scroll-auto!">
             <p id="jump-to-test" className="mb-2 text-me-secondary font-semibold text-me-fg">
               Jump to your test
             </p>
