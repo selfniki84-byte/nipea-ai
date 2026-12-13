@@ -110,7 +110,7 @@ function GuidancePanel({
 
   return (
     <section
-      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 mb-6"
+      className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 mb-6 print:break-inside-avoid-page"
       aria-labelledby={`country-guidance-${isOrigin ? 'origin' : 'residence'}`}
     >
       <h3
@@ -180,7 +180,7 @@ function GuidancePanel({
         )
       : null)}
 
-      <div className="mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
+      <div className="print:hidden mt-3 pt-3 border-t border-zinc-200 dark:border-zinc-800">
         <h4 className="text-[10px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-2">
           Related guidance
         </h4>

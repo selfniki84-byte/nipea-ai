@@ -275,3 +275,11 @@ hr {
   opacity: 0.25;
   margin: 1.5rem 0;
 }
+
+/* Keep site navigation and interactive projections out of calculator checklists. */
+@media print {
+  body:has(#scorecard-heading) footer,
+  [aria-labelledby="whatif-heading"] {
+    display: none;
+  }
+}

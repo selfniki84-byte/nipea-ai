@@ -348,7 +348,7 @@ function NextStepItem({ step }: NextStepItemProps) {
   return (
     <div
       key={step.title}
-      className="flex gap-2 mb-2"
+      className="flex gap-2 mb-2 print:break-inside-avoid-page"
     >
       <span
         className={`min-w-[1.5rem] text-center rounded-lg px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-tighter ${step.priority <= 2 ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800' : step.priority === 3 ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800' : 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800'}`}
@@ -526,7 +526,7 @@ export function ScoreCard({
         </Button>
       </div>
 
-      <div className="@container mb-4">
+      <div className="@container mb-4 print:break-inside-avoid-page">
         <div className="grid gap-4 @md:grid-cols-[2fr_3fr]">
           <section aria-labelledby="crs-total-heading">
             <Card padding="none" className="h-full border-t-4 border-t-me-primary p-4 sm:p-5">
@@ -686,7 +686,7 @@ export function ScoreCard({
 
       {/* ---- Country context note (non-CRS, guidance only) ---- */}
       {originCode || residenceCode ? (
-        <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+        <section className="print:hidden mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
           <h3 className="text-sm font-bold text-foreground mb-3 tracking-tight flex items-center gap-1.5">
             <span className="text-[12px]">&#127757;</span>
             Country context (guidance only — never CRS points)
