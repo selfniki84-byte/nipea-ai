@@ -1,5 +1,7 @@
 import { afterAll, expect, it, vi } from 'vitest';
 
+import robots from '@/app/robots';
+import sitemap from '@/app/sitemap';
 import { metadata as layout } from '@/app/layout';
 import { metadata as home } from '@/app/page';
 import { metadata as calculator } from '@/app/calculator/page';
@@ -68,4 +70,19 @@ it('has nine distinct page titles and descriptions', () => {
   const entries = Object.values(pages);
   expect(new Set(entries.map(page => page.openGraph?.title)).size).toBe(9);
   expect(new Set(entries.map(page => page.description)).size).toBe(9);
+});
+
+it('lists each clean canonical exactly once without inferred modification dates', () => {
+  const entries = sitemap();
+  expect(entries.map(({ url }) => url).sort()).toEqual(
+    Object.keys(pages).map(path => origin + path).sort(),
+  );
+  for (const entry of entries) expect(entry.lastModified).toBeUndefined();
+});
+
+it('allows public crawling and advertises the canonical sitemap', () => {
+  expect(robots()).toEqual({
+    rules: [{ userAgent: '*', allow: '/' }],
+    sitemap: origin + '/sitemap.xml',
+  });
 });
