@@ -26,22 +26,13 @@ export const DESKTOP_NAV_MEDIA_QUERY = `(min-width: ${DESKTOP_NAV_BREAKPOINT_PX}
 
 /** Primary destinations shared by desktop, mobile, and footer navigation. */
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
-  { href: '/calculator', label: 'CRS Calculator' },
-  { href: '/guides/country-context', label: 'Country Context' },
-  { href: '/guides/crs-score-breakdown', label: 'CRS Score Breakdown' },
+  { href: '/', label: 'Home' },
+  { href: '/guides', label: 'Guides' },
   { href: '/guides/clb-nclc-language-conversion-chart', label: 'CLB / NCLC Chart' },
-  { href: '/guides/express-entry-vs-pnp-levels-plan', label: 'Express Entry vs PNP' },
-  {
-    href: '/guides/lmia-job-offer-and-french-bonus',
-    label: 'LMIA / Job Offer & French Bonus',
-  },
-  {
-    href: '/guides/pr-document-checklist-gckey-eca',
-    label: 'PR Document Checklist',
-  },
+  { href: '/calculator', label: 'CRS Calculator' },
 ] as const;
 
-/** Header CTA, using the approved calculator call-to-action label. */
+/** Homepage calculator call to action. */
 export const PRIMARY_CTA = {
   href: '/calculator',
   label: 'Estimate your CRS score',
@@ -92,9 +83,15 @@ export function isActivePath(
   pathname: string | null | undefined,
   href: string,
 ): boolean {
-  if (!pathname) return false;
+  const path = routePath(pathname);
+  return path === href || (href !== '/' && path.startsWith(`${href}/`));
+}
 
-  const path = pathname.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/';
+function routePath(pathname: string | null | undefined): string {
+  if (!pathname) return '';
+  return pathname.split(/[?#]/, 1)[0].replace(/\/+$/, '') || '/';
+}
 
-  return path === href || path.startsWith(`${href}/`);
+export function isCurrentPath(pathname: string | null, href: string): boolean {
+  return routePath(pathname) === href;
 }

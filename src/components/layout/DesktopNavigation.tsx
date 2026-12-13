@@ -7,10 +7,9 @@
  * `aria-current="page"`. The markup itself is a plain semantic `<nav>`/`<ul>`.
  */
 
-import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 
-import { isActivePath, PRIMARY_NAV_ITEMS } from './navigation';
+import { NavigationLinks } from './NavigationLinks';
 
 export function DesktopNavigation() {
   const pathname = usePathname();
@@ -18,34 +17,11 @@ export function DesktopNavigation() {
   return (
     <nav
       aria-label="Primary"
-      className="hidden border-t border-me-border xl:block"
+      className="hidden xl:block print:hidden"
     >
-      <div className="mx-auto max-w-me-app px-me-gutter">
-        <ul className="flex flex-wrap items-center gap-1 py-1.5">
-          {PRIMARY_NAV_ITEMS.map(({ href, label }) => {
-            const active = isActivePath(pathname, href);
-
-            return (
-              <li key={href}>
-                <Link
-                  href={href}
-                  aria-current={active ? 'page' : undefined}
-                  className={[
-                    'inline-flex min-h-[var(--me-target-min)] items-center rounded-me px-3 text-me-caption font-semibold',
-                    'transition-colors duration-[var(--me-duration-standard)] motion-reduce:transition-none',
-                    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface-elevated',
-                    active
-                      ? 'bg-me-primary-soft text-me-primary'
-                      : 'text-me-fg-secondary hover:bg-me-surface hover:text-me-fg',
-                  ].join(' ')}
-                >
-                  {label}
-                </Link>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+      <ul className="flex flex-wrap items-center gap-2">
+        <NavigationLinks pathname={pathname} />
+      </ul>
     </nav>
   );
 }

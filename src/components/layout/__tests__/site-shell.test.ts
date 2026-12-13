@@ -54,13 +54,10 @@ vi.mock('next/link', async () => {
 });
 
 const EXPECTED_ROUTES = [
-  '/calculator',
-  '/guides/country-context',
-  '/guides/crs-score-breakdown',
+  '/',
+  '/guides',
   '/guides/clb-nclc-language-conversion-chart',
-  '/guides/express-entry-vs-pnp-levels-plan',
-  '/guides/lmia-job-offer-and-french-bonus',
-  '/guides/pr-document-checklist-gckey-eca',
+  '/calculator',
 ];
 
 beforeEach(() => {
@@ -68,7 +65,7 @@ beforeEach(() => {
 });
 
 describe('navigation route inventory', () => {
-  it('matches the approved sitemap routes exactly', () => {
+  it('matches the publisher destinations exactly', () => {
     expect(PRIMARY_NAV_ITEMS.map(({ href }) => href)).toEqual(EXPECTED_ROUTES);
   });
 
@@ -149,19 +146,26 @@ describe('DesktopNavigation', () => {
       expect(text).toContain(label);
     }
   });
+});
 
-  it('marks exactly the current route with aria-current="page"', () => {
-    navState.pathname = '/guides/crs-score-breakdown';
-
-    const markup = renderToStaticMarkup(
-      React.createElement(DesktopNavigation),
-    );
-
-    expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
-    expect(markup).toContain('bg-me-primary-soft');
-
-    const activeLink = markup.match(/<a[^>]*aria-current="page"[^>]*>/)?.[0] ?? '';
-    expect(activeLink).toContain('href="/guides/crs-score-breakdown"');
+describe.each([DesktopNavigation, MobileNavigation])('%s route state', (Menu) => {
+  it.each([
+    ['/?source=test#intro', '/'],
+    ['/guides/#articles', '/guides'],
+    ['/calculator/?age=30', '/calculator'],
+    ['/guides/clb-nclc-language-conversion-chart/#table', '/guides/clb-nclc-language-conversion-chart'],
+    ['/guides/country-context/', null],
+  ])('reserves page state for an exact match on %s', (path, current) => {
+    navState.pathname = path!;
+    const markup = renderToStaticMarkup(React.createElement(Menu));
+    const links = markup.match(/<a [^>]+>/g) ?? [];
+    const pages = links.filter(link => link.includes('aria-current="page"'));
+    expect(pages).toHaveLength(current ? 1 : 0);
+    if (current) expect(pages[0]).toContain(`href="${current}"`);
+    if (path?.startsWith('/guides/')) {
+      expect(links.find(link => link.includes('href="/guides"'))).toContain('bg-me-primary-soft');
+    }
+    expect(markup.match(/href="\/calculator"/g)).toHaveLength(1);
   });
 });
 
@@ -180,7 +184,7 @@ describe('MobileNavigation', () => {
     expect(markup).toContain('<nav aria-label="Primary mobile"');
   });
 
-  it('contains every destination plus the CTA and marks the active link', () => {
+  it('contains every destination without a separate CTA', () => {
     navState.pathname = '/guides/lmia-job-offer-and-french-bonus';
 
     const markup = renderToStaticMarkup(
@@ -193,22 +197,16 @@ describe('MobileNavigation', () => {
       expect(text).toContain(label);
     }
 
-    expect(markup).toContain(`href="${PRIMARY_CTA.href}"`);
-    expect(markup).toContain(PRIMARY_CTA.label);
-    expect(markup.match(/aria-current="page"/g)).toHaveLength(1);
-    expect(markup).toContain('href="/guides/lmia-job-offer-and-french-bonus"');
+    expect(markup).not.toContain(PRIMARY_CTA.label);
   });
 });
 
 describe('SiteHeader', () => {
-  it('renders one global banner with brand, CTA, and navigation', () => {
+  it('links the wordmark home and limits calculator links to one per menu', () => {
     const markup = renderToStaticMarkup(React.createElement(SiteHeader));
-
-    expect(markup.match(/<header/g)).toHaveLength(1);
-    expect(markup).toContain('MapleEntry');
-    expect(markup).toContain('Canada PR points and pathways');
-    expect(markup).toContain(PRIMARY_CTA.label);
-    expect(markup).toContain('href="/calculator"');
+    expect(markup).toMatch(/<a href="\/"[^>]*><span[^>]*>MapleEntry/);
+    expect(markup.match(/href="\/calculator"/g)).toHaveLength(2);
+    expect(markup).not.toContain(PRIMARY_CTA.label);
     expect(markup).toContain('aria-label="Primary"');
     expect(markup).toContain('aria-label="Open navigation menu"');
   });
@@ -219,7 +217,7 @@ describe('SiteFooter', () => {
     const markup = renderToStaticMarkup(React.createElement(SiteFooter));
 
     const text = markup.replaceAll('&amp;', '&');
-    expect(markup).toContain('<footer');
+    expect(markup).toMatch(/<a href="\/"[^>]*>MapleEntry/);
     expect(markup).toContain('<nav aria-label="Footer"');
     for (const { href, label } of PRIMARY_NAV_ITEMS) {
       expect(markup).toContain(`href="${href}"`);

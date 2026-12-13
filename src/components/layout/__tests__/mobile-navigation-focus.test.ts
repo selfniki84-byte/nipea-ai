@@ -55,3 +55,34 @@ it('closes the mobile disclosure before restoring focus on Escape', () => {
     vi.unstubAllGlobals();
   }
 });
+
+it('collapses on destination selection and desktop breakpoint crossing', () => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  const media = new EventTarget();
+  vi.stubGlobal('matchMedia', () => media);
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+
+  try {
+    act(() => root.render(createElement(MobileNavigation)));
+    const trigger = container.querySelector('button')!;
+    const guides = container.querySelector<HTMLAnchorElement>('a[href="/guides"]')!;
+    container.addEventListener('click', event => event.preventDefault());
+    act(() => trigger.click());
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    act(() => guides.click());
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+
+    act(() => trigger.click());
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    act(() => {
+      media.dispatchEvent(Object.assign(new Event('change'), { matches: true }));
+    });
+    expect(trigger.getAttribute('aria-expanded')).toBe('false');
+  } finally {
+    act(() => root.unmount());
+    container.remove();
+    vi.unstubAllGlobals();
+  }
+});
