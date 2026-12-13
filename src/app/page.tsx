@@ -1,161 +1,95 @@
 import Link from 'next/link';
-import React from 'react';
 
+import { GuideList } from '@/components/guides/GuideDiscovery';
 import { PRIMARY_CTA } from '@/components/layout/navigation';
-import { Badge } from '@/components/ui/Badge';
-import { buttonClasses } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
-import { GUIDE_DISCLAIMER } from '@/lib/site-constants';
+import { guides, topics } from '@/lib/guides';
 import { pageMetadata } from '@/lib/page-metadata';
+import { GUIDE_DISCLAIMER } from '@/lib/site-constants';
 
-const TITLE = 'Canada Immigration Guides & CRS Calculator';
-const DESCRIPTION =
-  'Estimate your Express Entry CRS score with MapleEntry’s free calculator. Compare Canadian immigration pathways and find guides to language tests and PR documents.';
-const PATHWAYS_GUIDE = '/guides/express-entry-vs-pnp-levels-plan';
-const CRS_GUIDE = '/guides/crs-score-breakdown';
+export const metadata = pageMetadata(
+  '/',
+  'Canada Immigration Guides & CRS Calculator',
+  'Compare Express Entry and provincial pathways, understand language benchmarks, prepare PR documents and estimate your CRS score with MapleEntry.',
+);
 
-export const metadata = pageMetadata('/', TITLE, DESCRIPTION);
-
-const PATHWAYS = [
-  {
-    title: 'Express Entry',
-    description: 'Understand how Express Entry uses the Comprehensive Ranking System (CRS) to rank profiles.',
-    href: PATHWAYS_GUIDE,
-    label: 'Explore Express Entry',
-  },
-  {
-    title: 'Provincial Nominee Programs',
-    description: 'Learn how provincial nomination fits into permanent residence planning and how it relates to Express Entry.',
-    href: PATHWAYS_GUIDE,
-    label: 'Explore provincial nomination',
-  },
-  {
-    title: 'Improve your CRS score',
-    description: 'See how language, education and work experience contribute to your score before deciding what to focus on.',
-    href: CRS_GUIDE,
-    label: 'Understand CRS factors',
-  },
-];
-
-const RESOURCES = [
-  {
-    title: 'CRS score breakdown',
-    description: 'See what contributes to your Express Entry ranking.',
-    href: CRS_GUIDE,
-  },
-  {
-    title: 'Language conversion chart',
-    description: 'Convert English and French test results to CLB or NCLC levels.',
-    href: '/guides/clb-nclc-language-conversion-chart',
-  },
-  {
-    title: 'Country context',
-    description: 'Find country-specific guidance on credentials and documents.',
-    href: '/guides/country-context',
-  },
-  {
-    title: 'PR document checklist',
-    description: 'Plan for education assessments, police certificates and other records.',
-    href: '/guides/pr-document-checklist-gckey-eca',
-  },
-];
-
-const textLink =
-  'inline-flex min-h-[var(--me-target-min)] items-center rounded-me-sm font-semibold text-me-primary underline decoration-me-primary/40 underline-offset-4 hover:decoration-current focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-bg';
+const link = 'inline-flex min-h-[var(--me-target-min)] items-center font-semibold text-me-primary underline-offset-4 hover:underline';
+const heading = 'text-xl font-bold tracking-tight';
+const columns = 'grid gap-7 md:grid-cols-[1.3fr_1fr] lg:gap-12';
+const sidebar = 'border-me-border max-md:border-t max-md:pt-5 md:border-l md:pl-7 lg:pl-12';
 
 export default function HomePage() {
   return (
-    <main id="main-content" tabIndex={-1} className="flex-1 bg-me-bg text-me-fg">
-      <section aria-labelledby="home-title" className="border-b border-me-border bg-me-surface">
-        <div className="mx-auto grid max-w-me-marketing items-center gap-me-section px-me-gutter py-me-section md:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
-          <div>
-            <Badge>Free calculator and guides</Badge>
-            <h1 id="home-title" className="mt-me-standard max-w-[17ch] text-me-display">
-              Plan your Canadian immigration journey
-            </h1>
-            <p className="mt-me-standard max-w-[52ch] text-me-body text-me-fg-secondary">
-              MapleEntry helps you estimate your Express Entry score, compare permanent
-              residence pathways and prepare for your next step.
+    <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-me-gutter py-6 text-me-fg sm:py-9 [&_a:focus-visible]:outline-me-focus">
+      <header className="border-b-2 border-me-fg pb-5">
+        <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
+          Canada immigration guides and PR tools
+        </h1>
+        <p className="mt-2 text-pretty text-me-fg-secondary">
+          Independent guides to Canadian permanent residence, from comparing programs to preparing an application.
+        </p>
+      </header>
+
+      <div className={`${columns} py-6 md:py-8`}>
+        <article className="self-center">
+          <p className="text-xs font-bold tracking-[0.14em] text-me-primary uppercase">Pathways explained</p>
+          <Link href={guides.pathways.href} aria-labelledby="lead-title lead-link" className="group mt-3 block">
+            <h2 id="lead-title" className="font-serif text-[clamp(2rem,4vw,3.5rem)] leading-[1.06] font-bold tracking-tight text-balance">
+              Express Entry vs&nbsp;PNP: How do the pathways overlap?
+            </h2>
+            <p className="mt-4 max-w-[48ch] text-lg leading-relaxed text-pretty text-me-fg-secondary">
+              Some Provincial Nominee Program (PNP) streams work through Express Entry.
+              Compare the three federal programs and see how a nomination can change your CRS score.
             </p>
-            <div className="mt-me-card flex flex-wrap gap-me-compact">
-              <Link href={PRIMARY_CTA.href} className={buttonClasses()}>
-                {PRIMARY_CTA.label}
-              </Link>
-              <Link href={PATHWAYS_GUIDE} className={buttonClasses('secondary')}>
-                Compare pathways
-              </Link>
-            </div>
-          </div>
-          <Card elevation="none" className="border-t-4 border-t-me-primary">
-            <h2 className="text-me-section-title">Using MapleEntry</h2>
-            <dl className="mt-me-standard divide-y divide-me-border">
-              <div className="pb-me-standard">
-                <dt className="text-me-card-title">Independent guidance</dt>
-                <dd className="mt-1 text-me-secondary text-me-fg-secondary">
-                  Free, independent information to help you explore your options.
-                  Verify requirements with the Canadian government.
-                </dd>
-              </div>
-              <div className="pt-me-standard">
-                <dt className="text-me-card-title">Calculated in your browser</dt>
-                <dd className="mt-1 text-me-secondary text-me-fg-secondary">
-                  The calculator puts scoring inputs in a shareable URL. Anyone
-                  with that link can see those inputs.
-                </dd>
-              </div>
-            </dl>
-          </Card>
+            <span id="lead-link" className={`mt-3 gap-2 group-hover:underline ${link}`}>
+              Read the comparison <span aria-hidden="true">→</span>
+            </span>
+          </Link>
+        </article>
+        <section aria-labelledby="essential" className={sidebar}>
+          <h2 id="essential" className={heading}>Essential guides</h2>
+          <GuideList articles={['crs', 'language', 'documents']} />
+        </section>
+      </div>
+
+      <section aria-labelledby="tools" className="grid gap-3 border-y border-me-border bg-me-surface p-5 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[auto_1fr_1fr] lg:gap-12 lg:p-6">
+        <h2 id="tools" className={`${heading} sm:col-span-2 lg:col-span-1 lg:pt-2`}>Tools and resources</h2>
+        <div>
+          <h3><Link href={PRIMARY_CTA.href} className={link}>{PRIMARY_CTA.label}</Link></h3>
+          <p className="text-me-secondary text-me-fg-secondary">
+            Use the CRS Calculator to see your estimated points by factor.
+          </p>
+        </div>
+        <div>
+          <h3><Link href={guides.language.href} className={link}>CLB / NCLC Language Conversion Chart</Link></h3>
+          <p className="text-me-secondary text-me-fg-secondary">
+            Look up scores for IELTS, CELPIP, PTE Core, TEF Canada or TCF Canada.
+          </p>
         </div>
       </section>
 
-      <section aria-labelledby="pathways-title" className="mx-auto max-w-me-marketing px-me-gutter py-me-section">
-        <h2 id="pathways-title" className="text-me-section-title">Explore immigration pathways</h2>
-        <div className="mt-me-card grid gap-me-standard md:grid-cols-3">
-          {PATHWAYS.map(({ title, description, href, label }) => (
-            <Card key={title} elevation="none" className="flex flex-col items-start">
-              <h3 className="text-me-card-title">{title}</h3>
-              <p className="mt-2 grow text-me-body text-me-fg-secondary">{description}</p>
-              <Link href={href} className={`mt-me-compact text-me-secondary ${textLink}`}>
-                {label}
-              </Link>
-            </Card>
-          ))}
-        </div>
-      </section>
-
-      <section aria-labelledby="resources-title" className="border-y border-me-border bg-me-surface">
-        <div className="mx-auto grid max-w-me-marketing gap-me-card px-me-gutter py-me-section md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div>
-            <h2 id="resources-title" className="text-me-section-title">Featured guides</h2>
-            <Link href="/guides" className={`mt-me-compact ${textLink}`}>View all guides</Link>
-          </div>
-          <ul className="grid grid-cols-1 gap-x-me-card gap-y-me-standard sm:grid-cols-2">
-            {RESOURCES.map(({ title, description, href }) => (
-              <li key={href} className="border-t border-me-border pt-2">
-                <h3 className="text-me-card-title">
-                  <Link href={href} className={textLink}>{title}</Link>
-                </h3>
-                <p className="text-me-secondary text-me-fg-secondary">{description}</p>
-              </li>
+      <div className={`${columns} py-8`}>
+        <section aria-labelledby="continue">
+          <h2 id="continue" className={heading}>Continue reading</h2>
+          <GuideList articles={['offers', 'country']} />
+        </section>
+        <section aria-labelledby="topics" className={sidebar}>
+          <h2 id="topics" className={heading}>Explore by topic</h2>
+          <ul className="mt-3 divide-y divide-me-border">
+            {topics.map(({ id, title }) => (
+              <li key={id}><Link href={`/guides#${id}`} className={`${link} py-2`}>{title}</Link></li>
             ))}
           </ul>
-        </div>
-      </section>
+          <Link href="/guides" className={`mt-2 gap-2 ${link}`}>View all guides <span aria-hidden="true">→</span></Link>
+        </section>
+      </div>
 
-      <section aria-labelledby="calculator-title" className="mx-auto max-w-me-marketing px-me-gutter py-me-section">
-        <Card elevation="none" className="grid items-center gap-me-standard bg-me-primary-soft md:grid-cols-[minmax(0,1fr)_auto]">
-          <div>
-            <h2 id="calculator-title" className="text-me-section-title">What could your CRS score be?</h2>
-            <p className="mt-2 text-me-body text-me-fg-secondary">
-              Enter your profile to see an estimate and a breakdown of your points.
-            </p>
-          </div>
-          <Link href={PRIMARY_CTA.href} className={buttonClasses('primary', 'md', 'justify-self-start whitespace-normal')}>
-            Open the CRS calculator
-          </Link>
-        </Card>
-        <p className="mt-me-standard text-me-secondary text-me-fg-secondary">{GUIDE_DISCLAIMER}</p>
-      </section>
+      <div className="border-t border-me-border pt-4 text-me-secondary text-me-fg-secondary">
+        <p>
+          <Link href={PRIMARY_CTA.href} className={`${link} underline`}>Open the CRS calculator</Link>{' '}
+          to estimate points in your browser. Anyone with your shared URL can see the scoring inputs.
+        </p>
+        <p>{GUIDE_DISCLAIMER}</p>
+      </div>
     </main>
   );
 }

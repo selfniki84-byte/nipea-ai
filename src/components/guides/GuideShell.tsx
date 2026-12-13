@@ -46,7 +46,7 @@ export function GuideHeader({
   showAllGuides?: boolean;
 }) {
   return (
-    <header className="mb-me-section border-b border-me-border pb-me-card">
+    <header className={showAllGuides ? 'mb-me-section border-b border-me-border pb-me-card' : 'pb-me-card'}>
       {showAllGuides && (
         <Link
           href="/guides"

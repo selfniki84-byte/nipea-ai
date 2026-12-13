@@ -18,8 +18,7 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
-import Link from 'next/link';
-
+import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
   AdSlot,
@@ -497,79 +496,7 @@ export default function CountryContextPage() {
           </p>
         </section>
 
-        {/* Related guides + calculator — directional internal links */}
-        <section className="mb-8 rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
-          <h2 className="text-me-section-title text-me-fg mb-3">
-            Explore related guides
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <Link
-              href="/calculator"
-              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
-            >
-              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
-                CRS Calculator
-              </span>
-              <span className="text-me-caption text-me-fg-secondary">
-                Estimate your CRS score → /calculator
-              </span>
-            </Link>
-            <Link
-              href="/guides/crs-score-breakdown"
-              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
-            >
-              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
-                CRS Score Breakdown
-              </span>
-              <span className="text-me-caption text-me-fg-secondary">
-                Core, Spouse, Transferability &amp; Additional points
-              </span>
-            </Link>
-            <Link
-              href="/guides/express-entry-vs-pnp-levels-plan"
-              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
-            >
-              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
-                Express Entry vs PNP
-              </span>
-              <span className="text-me-caption text-me-fg-secondary">
-                CEC, FSW, FST, PNP &amp; 2027–2029 Levels Plan
-              </span>
-            </Link>
-            <Link
-              href="/guides/lmia-job-offer-and-french-bonus"
-              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
-            >
-              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
-                LMIA / Job Offer &amp; French Bonus
-              </span>
-              <span className="text-me-caption text-me-fg-secondary">
-                Additional points for offers &amp; French
-              </span>
-            </Link>
-            <Link
-              href="/guides/pr-document-checklist-gckey-eca"
-              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
-            >
-              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
-                PR Document Checklist
-              </span>
-              <span className="text-me-caption text-me-fg-secondary">
-                GCKey, ECA, language tests &amp; 60-day ITA
-              </span>
-            </Link>
-            <Link
-              href="/guides/clb-nclc-language-conversion-chart"
-              className="block rounded-me border border-me-border bg-me-surface-elevated p-me-standard text-me-fg hover:bg-me-surface transition-colors"
-            >
-              <span className="text-me-secondary font-semibold text-me-primary block mb-1">
-                CLB / NCLC Conversion Chart
-              </span>
-              <span className="text-me-caption text-me-fg-secondary">
-                English CLB vs French NCLC levels
-              </span>
-            </Link>
-          </div>
+        <RelatedGuides current="country">
           <p className="mt-3 text-me-body text-me-fg-secondary">
             Test any profile in{' '}
             <a
@@ -581,7 +508,7 @@ export default function CountryContextPage() {
             . All figures are simplified estimates — verify current rules on{' '}
             <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on them.
           </p>
-        </section>
+        </RelatedGuides>
 
         {/* Ad slot 1 */}
         <div className="mb-8 mt-8">

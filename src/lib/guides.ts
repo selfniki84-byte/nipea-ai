@@ -1,0 +1,49 @@
+export const guides = {
+  pathways: {
+    href: '/guides/express-entry-vs-pnp-levels-plan',
+    title: 'Express Entry vs PNP',
+    description: 'Compare the federal programs and see where a provincial nomination fits into Express Entry.',
+  },
+  crs: {
+    href: '/guides/crs-score-breakdown',
+    title: 'CRS score breakdown',
+    description: 'See how education, work experience and language results contribute to your ranking.',
+  },
+  language: {
+    href: '/guides/clb-nclc-language-conversion-chart',
+    title: 'CLB / NCLC language conversion',
+    description: 'Match English and French test scores to Canadian benchmarks for each skill.',
+  },
+  offers: {
+    href: '/guides/lmia-job-offer-and-french-bonus',
+    title: 'Job offers and French bonus points',
+    description: 'Check how LMIAs and qualifying offers fit into CRS scoring, then see a French bonus calculation.',
+  },
+  country: {
+    href: '/guides/country-context',
+    title: 'Country of origin and residence',
+    description: 'Learn why your places of study and residence matter for credential assessments and police certificates.',
+  },
+  documents: {
+    href: '/guides/pr-document-checklist-gckey-eca',
+    title: 'PR document checklist',
+    description: 'Organize the records you need before and after an invitation to apply.',
+  },
+} as const;
+
+export type GuideId = keyof typeof guides;
+
+export const topics = [
+  { id: 'pathways', title: 'Permanent residence pathways', articles: ['pathways'] },
+  { id: 'points', title: 'CRS points and language tests', articles: ['crs', 'language', 'offers'] },
+  { id: 'preparation', title: 'Application documents', articles: ['documents', 'country'] },
+] satisfies { id: string; title: string; articles: GuideId[] }[];
+
+export const related = {
+  pathways: ['crs', 'documents'],
+  crs: ['language', 'offers', 'pathways'],
+  language: ['crs', 'offers'],
+  offers: ['crs', 'language'],
+  country: ['documents', 'pathways'],
+  documents: ['country', 'language', 'pathways'],
+} satisfies Record<GuideId, GuideId[]>;
