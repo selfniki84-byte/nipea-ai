@@ -1,0 +1,65 @@
+// @vitest-environment jsdom
+import { act, createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import { CalculatorBody } from './CalculatorBody';
+
+vi.mock('next/navigation', () => ({
+  usePathname: () => window.location.pathname,
+  useSearchParams: () => new URLSearchParams(window.location.search),
+  useRouter: () => ({ replace: (url: string) => window.history.replaceState(null, '', url) }),
+}));
+
+const example = 'Example score based on default inputs.';
+let container: HTMLDivElement;
+let root: ReturnType<typeof createRoot>;
+
+beforeEach(() => {
+  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
+  container = document.createElement('div');
+  document.body.append(container);
+  root = createRoot(container);
+});
+
+afterEach(() => {
+  act(() => root.unmount());
+  container.remove();
+  window.history.replaceState(null, '', '/');
+  vi.unstubAllGlobals();
+});
+
+function visit(query: string) {
+  window.history.replaceState(null, '', '/calculator' + query);
+  act(() => root.render(createElement(CalculatorBody)));
+}
+
+it.each(['', '?utm_source=instagram', '?ref=newsletter&campaign=spring'])(
+  'labels the example when no profile is supplied (%s)',
+  (query) => {
+    visit(query);
+    expect(container.textContent).toContain(example);
+  },
+);
+
+it.each(['age=32', 'study=long', 'firstLang=french', 'offerBand=2', 'experienceBand=1'])(
+  'recognises a profile alongside tracking (%s)',
+  (profile) => {
+    visit('?utm_source=instagram&' + profile);
+    expect(container.textContent).not.toContain(example);
+  },
+);
+
+it('hides the example for submitted and shared defaults until reset', () => {
+  visit('');
+  act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
+  const shared = window.location.search;
+  expect(new URLSearchParams(shared).has('age')).toBe(true);
+  expect(container.textContent).not.toContain(example);
+
+  visit(shared + '&utm_source=instagram');
+  expect(container.textContent).not.toContain(example);
+  const reset = [...container.querySelectorAll('button')].find(button => button.textContent === 'Reset score')!;
+  act(() => reset.click());
+  expect(window.location.search).toBe('');
+  expect(container.textContent).toContain(example);
+});

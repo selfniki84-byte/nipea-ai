@@ -41,6 +41,10 @@ const QUERY_KEYS = {
   certificateOfQualification: 'cert',
   hasValidJobOffer: 'jobOffer',
   hasFswArrangedEmployment: 'fswArrangedEmployment',
+  offerBand: 'offerBand',
+  experienceBand: 'experienceBand',
+  firstLanguageName: 'firstLang',
+  canadianStudy: 'study',
   jobOfferNocTeer: 'jobTeer',
   hasProvincialNomination: 'pnp',
   hasSiblingInCanada: 'sibling',
@@ -53,6 +57,8 @@ const QUERY_KEYS = {
   spouseLanguageWriting: 'spouseLangWriting',
   spouseCanadianWorkExperienceYears: 'spouseCanExp',
 } as const;
+
+const PROFILE_KEYS = Object.values(QUERY_KEYS);
 
 const FIRST_LANGUAGE_QUERY_KEYS = {
   speaking: QUERY_KEYS.firstLanguageSpeaking,
@@ -269,10 +275,10 @@ export function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
       DEFAULT_INPUTS.hasValidJobOffer,
     ),
     hasFswArrangedEmployment: searchParams.get(QUERY_KEYS.hasFswArrangedEmployment) === '1',
-    offerBand: searchParams.has('offerBand') ? safeBand(searchParams.get('offerBand')) : undefined,
-    experienceBand: safeBand(searchParams.get('experienceBand')),
-    firstLanguageName: searchParams.get('firstLang') === 'french' ? 'french' : 'english',
-    canadianStudy: searchParams.get('study') === 'long' ? 'long' : searchParams.get('study') === 'short' ? 'short' : 'none',
+    offerBand: searchParams.has(QUERY_KEYS.offerBand) ? safeBand(searchParams.get(QUERY_KEYS.offerBand)) : undefined,
+    experienceBand: safeBand(searchParams.get(QUERY_KEYS.experienceBand)),
+    firstLanguageName: searchParams.get(QUERY_KEYS.firstLanguageName) === 'french' ? 'french' : 'english',
+    canadianStudy: searchParams.get(QUERY_KEYS.canadianStudy) === 'long' ? 'long' : searchParams.get(QUERY_KEYS.canadianStudy) === 'short' ? 'short' : 'none',
     jobOfferNocTeer: safeNocTeer(searchParams.get(QUERY_KEYS.jobOfferNocTeer)),
     hasProvincialNomination: safeBoolean(
       searchParams.get(QUERY_KEYS.hasProvincialNomination),
@@ -335,10 +341,10 @@ export function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   if (inputs.hasFswArrangedEmployment === true) {
     params.set(QUERY_KEYS.hasFswArrangedEmployment, '1');
   }
-  params.set('offerBand', inputs.offerBand ?? 'none');
-  params.set('experienceBand', inputs.experienceBand ?? 'none');
-  params.set('firstLang', inputs.firstLanguageName ?? 'english');
-  params.set('study', inputs.canadianStudy ?? 'none');
+  params.set(QUERY_KEYS.offerBand, inputs.offerBand ?? 'none');
+  params.set(QUERY_KEYS.experienceBand, inputs.experienceBand ?? 'none');
+  params.set(QUERY_KEYS.firstLanguageName, inputs.firstLanguageName ?? 'english');
+  params.set(QUERY_KEYS.canadianStudy, inputs.canadianStudy ?? 'none');
   params.set(QUERY_KEYS.jobOfferNocTeer, inputs.jobOfferNocTeer ?? '');
   params.set(QUERY_KEYS.hasProvincialNomination, inputs.hasProvincialNomination ? '1' : '0');
   params.set(QUERY_KEYS.hasSiblingInCanada, inputs.hasSiblingInCanada ? '1' : '0');
@@ -384,6 +390,9 @@ function CalculatorBody() {
   // Stable key derived from the current URL query state; used to reset the
   // "synced to URL" banner whenever a new URL loads (incl. back/forward nav).
   const urlKey = useMemo(() => searchParams.toString(), [searchParams]);
+
+  // A shared profile can match the defaults. Unrelated query parameters do not supply a profile.
+  const hasProfile = PROFILE_KEYS.some((key) => searchParams.has(key));
 
   // Inputs derived directly from the URL (safe parsing; defaults when missing /
   // malformed). Memoized so InputForm/ScoreCard get a stable reference.
@@ -582,7 +591,7 @@ function CalculatorBody() {
             <ScoreCard
               inputs={urlInputs}
               headingRef={resultHeading}
-              isDefaultExample={!urlKey}
+              isDefaultExample={!hasProfile}
               onReset={resetCalculator}
               originCode={originCode}
               residenceCode={residenceCode}
