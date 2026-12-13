@@ -530,6 +530,14 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
           options={[{ value: 'english', label: 'English' }, { value: 'french', label: 'French' }]}
           onChange={(value) => setField('firstLanguageName', value)}
         />
+        <a
+          className={`${REFERENCE_LINK} print:hidden`}
+          href="/guides/clb-nclc-language-conversion-chart"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Have your test scores? Convert them to CLB/NCLC (opens in a new tab).
+        </a>
         {(['firstLanguage', 'secondLanguage'] as const).map((language) => (
           <fieldset key={language} className="min-w-0 space-y-me-compact border-t border-me-border pt-me-compact">
             <legend className="pr-2 text-me-secondary font-semibold">
