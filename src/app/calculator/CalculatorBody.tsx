@@ -15,7 +15,6 @@ import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 import { CountryPicker } from '@/components/calculator/CountryPicker';
 import { WhatIfBooster } from '@/components/calculator/WhatIfBooster';
-import { CountryContextBanner } from './CountryContextBanner';
 
 import { useCallback, useMemo, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
@@ -412,6 +411,7 @@ function CalculatorBody() {
 
   // Country of origin / residence are client-side only (never URL-synced,
   // never logged or stored server-side). Default to OTHER fallback.
+  const [countryGuidanceOpen, setCountryGuidanceOpen] = useState(false);
   const [originCode, setOriginCode] = useState<string>('OTHER');
   const [residenceCode, setResidenceCode] = useState<string>('OTHER');
 
@@ -462,10 +462,6 @@ function CalculatorBody() {
               <h1 className="text-xl font-semibold text-zinc-900 dark:text-zinc-100">
                 Canada PR Points Calculator
               </h1>
-              <p className="text-sm text-zinc-500 dark:text-zinc-400">
-                Estimate your Express Entry CRS score, check eligibility, and see
-                prioritized next steps.
-              </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <span className="inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
@@ -480,42 +476,48 @@ function CalculatorBody() {
       </div>
 
       <div>
-        {/* Lightweight country-context callout (client-side only; never URL-synced). */}
-        <CountryContextBanner originCode={originCode} residenceCode={residenceCode} />
-
-        {/* Country picker: origin + residence dropdowns + context guidance panels. */}
-        <CountryPicker
-          originCode={originCode}
-          onOriginChange={setOriginCode}
-          residenceCode={residenceCode}
-          onResidenceChange={setResidenceCode}
-        />
-
         {/* Quick presets: apply a sample profile via the existing URL state. */}
-        <section className="mb-8 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-5 sm:p-6 print:hidden">
-          <div className="flex items-center gap-2 mb-4">
+        <section className="mb-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-3 sm:p-4 print:hidden">
+          <div className="flex items-center gap-2 mb-2">
             <h2 className="text-xs font-bold text-foreground uppercase tracking-wider">
               Quick presets
             </h2>
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-2">
             {QUICK_PRESETS.map((preset) => (
               <button
                 key={preset.label}
                 type="button"
                 onClick={() => applyPreset(preset.inputs)}
-                className="px-3.5 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
+                className="min-h-11 px-3 py-2 rounded-lg text-xs font-medium border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800/50 text-zinc-700 dark:text-zinc-200 hover:bg-blue-50 dark:hover:bg-blue-900/20 hover:border-blue-200 dark:hover:border-blue-800/50 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-1"
               >
                 {preset.label}
               </button>
             ))}
           </div>
-          <p className="mt-4 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
-            Applies a sample profile and syncs it to the URL (shareable link).
-            Country of origin/residence stay client-side only and are never
-            written to the URL.
+          <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
+            Choose a sample profile to load its values and shareable link.
           </p>
         </section>
+
+        <button
+          type="button"
+          aria-expanded={countryGuidanceOpen}
+          aria-controls="country-guidance"
+          onClick={() => setCountryGuidanceOpen((open) => !open)}
+          className="mb-2 flex min-h-11 items-center gap-2 rounded px-2 text-sm font-medium text-me-primary focus-visible:outline-2 focus-visible:outline-me-focus print:hidden"
+        >
+          <span aria-hidden="true">{countryGuidanceOpen ? '▾' : '▸'}</span>
+          Country and document guidance
+        </button>
+        <div id="country-guidance" className={countryGuidanceOpen ? 'block' : 'hidden print:block'}>
+          <CountryPicker
+            originCode={originCode}
+            onOriginChange={setOriginCode}
+            residenceCode={residenceCode}
+            onResidenceChange={setResidenceCode}
+          />
+        </div>
 
         {/* Mobile-first: stack form on top, scorecard below. On sm+ they sit side-by-side. */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
