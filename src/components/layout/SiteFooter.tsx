@@ -13,7 +13,7 @@ import {
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
 } from '@/lib/site-constants';
-import { PRIMARY_CTA, PRIMARY_NAV_ITEMS } from './navigation';
+import { PRIMARY_NAV_ITEMS } from './navigation';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -21,42 +21,27 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-me-border bg-me-surface text-me-fg">
       <div className="mx-auto max-w-me-app px-me-gutter py-8">
-        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
-          <div>
-            <Link
-              href={PRIMARY_CTA.href}
-              className="inline-flex rounded-me text-heading-base font-bold tracking-tight text-me-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface"
-            >
-              MapleEntry
-            </Link>
-            <p className="mt-2 max-w-sm text-me-secondary text-me-fg-secondary">
-              Free client-side CRS estimates and original Canada PR guidance for
-              skilled workers, international students, and provincial nominees.
-            </p>
-            <p className="mt-3 text-me-caption text-me-fg-muted">
-              Country of origin or residence never changes CRS points.
-            </p>
-          </div>
-
-          <div>
-            <h2 className="text-me-caption font-semibold uppercase tracking-wider text-me-fg-muted">
-              Explore the site
-            </h2>
-            <nav aria-label="Footer" className="mt-3">
-              <ul className="grid gap-x-6 gap-y-1 sm:grid-cols-2">
-                {PRIMARY_NAV_ITEMS.map(({ href, label }) => (
-                  <li key={href}>
-                    <Link
-                      href={href}
-                      className="inline-flex min-h-[var(--me-target-min)] items-center rounded-me text-me-secondary text-me-fg-secondary transition-colors duration-[var(--me-duration-standard)] hover:text-me-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface motion-reduce:transition-none"
-                    >
-                      {label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-me-standard">
+          <Link
+            href="/"
+            className="inline-flex rounded-me text-heading-base font-bold tracking-tight text-me-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface"
+          >
+            MapleEntry
+          </Link>
+          <nav aria-label="Footer">
+            <ul className="flex flex-wrap gap-x-6 gap-y-1">
+              {PRIMARY_NAV_ITEMS.map(({ href, label }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="inline-flex min-h-[var(--me-target-min)] items-center rounded-me text-me-secondary text-me-fg-secondary transition-colors duration-[var(--me-duration-standard)] hover:text-me-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface motion-reduce:transition-none"
+                  >
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
 
         <div className="mt-8 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-4">

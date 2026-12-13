@@ -22,17 +22,15 @@
  * viewport and remains independently scrollable.
  */
 
-import Link from 'next/link';
+import { NavigationLinks } from './NavigationLinks';
 import { usePathname } from 'next/navigation';
 import React, { useEffect, useReducer, useRef } from 'react';
 import { flushSync } from 'react-dom';
 
 import {
   DESKTOP_NAV_MEDIA_QUERY,
-  isActivePath,
+  isCurrentPath,
   mobileMenuReducer,
-  PRIMARY_CTA,
-  PRIMARY_NAV_ITEMS,
 } from './navigation';
 
 const PANEL_ID = 'mobile-primary-navigation';
@@ -80,7 +78,7 @@ export function MobileNavigation() {
     pendingHrefRef.current = null;
     dispatch('navigate');
 
-    if (pendingHref && isActivePath(pathname, pendingHref)) {
+    if (pendingHref && isCurrentPath(pathname, pendingHref)) {
       focusMainContent();
     }
   }, [pathname]);
@@ -165,7 +163,7 @@ export function MobileNavigation() {
 
     dispatch('close');
 
-    if (isActivePath(pathname, href)) {
+    if (isCurrentPath(pathname, href)) {
       // Same route: no pathname change will occur, so move focus now.
       focusMainContent();
       return;
@@ -219,38 +217,8 @@ export function MobileNavigation() {
           className="mx-auto max-w-me-app px-me-gutter py-3"
         >
           <ul className="flex flex-col gap-1">
-            {PRIMARY_NAV_ITEMS.map(({ href, label }) => {
-              const active = isActivePath(pathname, href);
-
-              return (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    aria-current={active ? 'page' : undefined}
-                    onClick={(event) => handleDestinationClick(event, href)}
-                    className={[
-                      'flex min-h-[var(--me-target-min)] items-center rounded-me px-3 py-2 text-me-secondary font-medium',
-                      'transition-colors duration-[var(--me-duration-standard)] motion-reduce:transition-none',
-                      'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface-elevated',
-                      active
-                        ? 'bg-me-primary-soft text-me-primary font-semibold'
-                        : 'text-me-fg-secondary hover:bg-me-surface hover:text-me-fg',
-                    ].join(' ')}
-                  >
-                    {label}
-                  </Link>
-                </li>
-              );
-            })}
+            <NavigationLinks pathname={pathname} onSelect={handleDestinationClick} />
           </ul>
-
-          <Link
-            href={PRIMARY_CTA.href}
-            onClick={(event) => handleDestinationClick(event, PRIMARY_CTA.href)}
-            className="mt-3 inline-flex min-h-[var(--me-target-min)] w-full items-center justify-center rounded-me border border-me-primary bg-me-primary px-me-standard py-2 text-me-secondary font-semibold text-me-primary-fg shadow-me-subtle transition-colors duration-[var(--me-duration-standard)] hover:bg-me-primary-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface-elevated motion-reduce:transition-none"
-          >
-            {PRIMARY_CTA.label}
-          </Link>
         </nav>
       </div>
     </div>
