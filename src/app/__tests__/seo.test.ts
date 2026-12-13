@@ -1,0 +1,71 @@
+import { afterAll, expect, it, vi } from 'vitest';
+
+import { metadata as layout } from '@/app/layout';
+import { metadata as home } from '@/app/page';
+import { metadata as calculator } from '@/app/calculator/page';
+import { metadata as guides } from '@/app/guides/page';
+import { metadata as language } from '@/app/guides/clb-nclc-language-conversion-chart/page';
+import { metadata as country } from '@/app/guides/country-context/page';
+import { metadata as crs } from '@/app/guides/crs-score-breakdown/page';
+import { metadata as pathways } from '@/app/guides/express-entry-vs-pnp-levels-plan/page';
+import { metadata as offers } from '@/app/guides/lmia-job-offer-and-french-bonus/page';
+import { metadata as documents } from '@/app/guides/pr-document-checklist-gckey-eca/page';
+
+vi.mock('next/font/google', () => ({
+  Geist: () => ({ variable: '' }),
+  Geist_Mono: () => ({ variable: '' }),
+}));
+
+// Static page exports resolve the origin at import time.
+const origin = vi.hoisted(() => {
+  vi.stubEnv('VERCEL_ENV', 'production');
+  vi.stubEnv('NEXT_PUBLIC_SITE_URL', 'https://seo-fixture.ca///');
+  return 'https://seo-fixture.ca';
+});
+afterAll(() => vi.unstubAllEnvs());
+
+const pages = {
+  '/': home,
+  '/calculator': calculator,
+  '/guides': guides,
+  '/guides/clb-nclc-language-conversion-chart': language,
+  '/guides/country-context': country,
+  '/guides/crs-score-breakdown': crs,
+  '/guides/express-entry-vs-pnp-levels-plan': pathways,
+  '/guides/lmia-job-offer-and-french-bonus': offers,
+  '/guides/pr-document-checklist-gckey-eca': documents,
+};
+
+it('sets the child title template and keeps public crawling enabled', () => {
+  expect(layout.title).toEqual({ default: 'MapleEntry', template: '%s | MapleEntry' });
+  expect(layout.robots).toMatchObject({
+    index: true, follow: true, googleBot: { index: true, follow: true },
+  });
+});
+
+it.each(Object.entries(pages))('publishes clean, complete metadata for %s', (path, page) => {
+  const url = origin + path;
+  const { title, description } = page;
+  const socialTitle = page.openGraph?.title;
+  expect(socialTitle).toEqual(expect.stringMatching(/^.+ \| MapleEntry$/));
+  expect(String(socialTitle).match(/MapleEntry/g)).toHaveLength(1);
+  if (path === '/') {
+    expect(title).toEqual({ absolute: socialTitle });
+  } else {
+    expect(title).toEqual(expect.stringMatching(/\S/));
+    expect(socialTitle).toBe(`${title} | MapleEntry`);
+  }
+  expect(description).toEqual(expect.stringMatching(/\S/));
+  expect(page.robots).toBeUndefined();
+  expect(page.alternates?.canonical).toBe(url);
+  expect(page.openGraph).toEqual({
+    type: 'website', siteName: 'MapleEntry', locale: 'en_CA', url, title: socialTitle, description,
+  });
+  expect(page.twitter).toEqual({ card: 'summary', title: socialTitle, description });
+});
+
+it('has nine distinct page titles and descriptions', () => {
+  const entries = Object.values(pages);
+  expect(new Set(entries.map(page => page.openGraph?.title)).size).toBe(9);
+  expect(new Set(entries.map(page => page.description)).size).toBe(9);
+});

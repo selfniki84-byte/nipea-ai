@@ -1,22 +1,14 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
 import { GuideHeader, GuideMain, guideLinkClass } from '@/components/guides/GuideShell';
 import { Card } from '@/components/ui/Card';
-import { getSiteUrl } from '@/lib/site-url';
+import { pageMetadata } from '@/lib/page-metadata';
 
 const TITLE = 'Canada Immigration Guides';
 const DESCRIPTION =
   'Compare Canadian permanent residence pathways and find guides to CRS points, language tests, job offers and application documents.';
-const GUIDES_URL = getSiteUrl() + '/guides';
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE + ' | MapleEntry' },
-  description: DESCRIPTION,
-  alternates: { canonical: GUIDES_URL },
-  openGraph: { title: TITLE, description: DESCRIPTION, url: GUIDES_URL },
-  twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },
-};
+export const metadata = pageMetadata('/guides', TITLE, DESCRIPTION);
 
 const GUIDES = [
   {
