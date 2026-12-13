@@ -580,7 +580,7 @@ function CalculatorBody() {
               onSubmit={calculate}
             />
             {showBanner && (
-              <div className="rounded-lg border border-green-200 dark:border-green-800/50 bg-green-50 dark:bg-green-900/10 p-3 text-sm text-green-800 dark:text-green-200">
+              <div className="print:hidden rounded-lg border border-green-200 dark:border-green-800/50 bg-green-50 dark:bg-green-900/10 p-3 text-sm text-green-800 dark:text-green-200">
                 Results calculated and synced to the URL. Share this link to reproduce your score.
               </div>
             )}

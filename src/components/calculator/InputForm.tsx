@@ -217,8 +217,8 @@ function Section({ title, description, children }: SectionProps) {
   const titleId = useId();
 
   return (
-    <section aria-labelledby={titleId}>
-      <Card padding="standard" className="space-y-me-standard sm:p-me-card">
+    <section aria-labelledby={titleId} className="print:break-inside-avoid-page">
+      <Card padding="standard" className="space-y-me-standard sm:p-me-card print:p-3 print:space-y-3">
         <div className="space-y-1">
           <h2 id={titleId} className="text-me-section-title">{title}</h2>
           {description && <p className="text-me-secondary text-me-fg-muted">{description}</p>}
