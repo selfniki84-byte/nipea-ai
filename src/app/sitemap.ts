@@ -4,8 +4,8 @@
  * Generated at build time (static by default in Next.js 15+) so it works with
  * static export / prerendering. Lists the homepage, /calculator, the guide index and all six articles.
  *
- * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) with a safe
- * example.com placeholder fallback. No secrets, no personal data.
+ * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) validated
+ * at build time. No secrets, no personal data.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
