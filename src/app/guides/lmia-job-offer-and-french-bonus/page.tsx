@@ -1,4 +1,5 @@
 
+import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
   AdSlot,
@@ -129,65 +130,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
           <p>Without an accompanying spouse, two years of qualifying Canadian experience earn 53 work-length points. With at least 12 eligible months in the 1.5× tier, the experience score is 93. A qualifying 2× offer earns 100. The labour market integration factor is therefore 100. French at NCLC 7 in all four abilities with English at CLB 5 in each can add 50 in the separate additional-points block.</p>
         </section>
 
-        {/* Cross-links */}
-        <section className="mb-8 rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
-          <h2 className="text-me-section-title text-me-fg mb-2">
-            Related guides
-          </h2>
-          <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-            <li>
-              Country of origin &amp; residence context (ECA, language tests,
-              police certificates, inland vs. outland):
-              <a
-                href="/guides/country-context"
-                className={guideLinkClass}
-              >
-                Country Context guide
-              </a>
-              .
-            </li>
-            <li>
-              Full Core / Spouse / Transferability / Additional point blocks:
-              <a
-                href="/guides/crs-score-breakdown"
-                className={guideLinkClass}
-              >
-                CRS score breakdown guide
-              </a>
-              .
-            </li>
-            <li>
-              Choosing between Express Entry, CEC/FSW/FST, and PNP:
-              <a
-                href="/guides/express-entry-vs-pnp-levels-plan"
-                className={guideLinkClass}
-              >
-                Express Entry vs PNP &amp; 2027–2029 Levels Plan guide
-              </a>
-              .
-            </li>
-            <li>
-              Documents to gather before and after an ITA (GCKey, ECA, language
-              tests, work proof, spouse / PNP / LMIA items):
-              <a
-                href="/guides/pr-document-checklist-gckey-eca"
-                className={guideLinkClass}
-              >
-                PR Document Checklist guide
-              </a>
-              .
-            </li>
-            <li>
-              How English CLB and French NCLC test levels compare:
-              <a
-                href="/guides/clb-nclc-language-conversion-chart"
-                className={guideLinkClass}
-              >
-                CLB / NCLC language conversion chart
-              </a>
-              .
-            </li>
-          </ul>
+        <RelatedGuides current="offers">
           <p className="mt-3 text-me-body text-me-fg-secondary">
             Test any scenario in{' '}
             <a
@@ -198,7 +141,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
             </a>
             .
           </p>
-        </section>
+        </RelatedGuides>
 
         {/* 2027-2029 levels plan */}
         <section className="mb-8 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-me-standard sm:p-me-card">

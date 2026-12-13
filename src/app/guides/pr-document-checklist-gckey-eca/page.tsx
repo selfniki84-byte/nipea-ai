@@ -18,6 +18,7 @@
  */
 
 
+import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
   AdSlot,
@@ -508,66 +509,7 @@ export default function PrDocumentChecklistPage() {
           </ul>
         </section>
 
-        {/* Cross-links */}
-        <section className="mb-8 rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
-          <h2 className="text-me-section-title text-me-fg mb-2">
-            Related guides
-          </h2>
-          <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-            <li>
-              Country of origin &amp; residence context (ECA, language tests,
-              police certificates, inland vs. outland):
-              <a
-                href="/guides/country-context"
-                className={guideLinkClass}
-              >
-                Country Context guide
-              </a>
-              .
-            </li>
-            <li>
-              How Express Entry CRS points are built up (Core / Spouse /
-              Transferability / Additional):
-              <a
-                href="/guides/crs-score-breakdown"
-                className={guideLinkClass}
-              >
-                CRS score breakdown guide
-              </a>
-              .
-            </li>
-            <li>
-              Choosing between CEC / FSW / FST and PNP, plus 2027–2029 Levels
-              Plan context:
-              <a
-                href="/guides/express-entry-vs-pnp-levels-plan"
-                className={guideLinkClass}
-              >
-                Express Entry vs PNP &amp; 2027–2029 Levels Plan guide
-              </a>
-              .
-            </li>
-            <li>
-              Qualifying high-wage offers and the French-language CRS bonus:
-              <a
-                href="/guides/lmia-job-offer-and-french-bonus"
-                className={guideLinkClass}
-              >
-                LMIA / job offer &amp; French bonus guide
-              </a>
-              .
-            </li>
-            <li>
-              How English CLB and French NCLC test levels compare:
-              <a
-                href="/guides/clb-nclc-language-conversion-chart"
-                className={guideLinkClass}
-              >
-                CLB / NCLC language conversion chart
-              </a>
-              .
-            </li>
-          </ul>
+        <RelatedGuides current="documents">
           <p className="mt-3 text-me-body text-me-fg-secondary">
             Test any profile in{' '}
             <a
@@ -578,7 +520,7 @@ export default function PrDocumentChecklistPage() {
             </a>
             .
           </p>
-        </section>
+        </RelatedGuides>
 
         {/* Ad slot 1 — reserved, spaced away from links/buttons */}
         <div className="mb-8 mt-8">

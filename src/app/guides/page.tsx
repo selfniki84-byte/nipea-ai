@@ -1,7 +1,6 @@
-import Link from 'next/link';
-
-import { GuideHeader, GuideMain, guideLinkClass } from '@/components/guides/GuideShell';
-import { Card } from '@/components/ui/Card';
+import { GuideList } from '@/components/guides/GuideDiscovery';
+import { GuideHeader, GuideMain } from '@/components/guides/GuideShell';
+import { topics } from '@/lib/guides';
 import { pageMetadata } from '@/lib/page-metadata';
 
 const TITLE = 'Canada Immigration Guides';
@@ -10,57 +9,18 @@ const DESCRIPTION =
 
 export const metadata = pageMetadata('/guides', TITLE, DESCRIPTION);
 
-const GUIDES = [
-  {
-    href: '/guides/express-entry-vs-pnp-levels-plan',
-    title: 'Express Entry vs PNP: Choosing Your Canada PR Pathway',
-    description: 'Compare federal Express Entry programs and see how provincial nomination fits into your plans.',
-  },
-  {
-    href: '/guides/crs-score-breakdown',
-    title: 'Canada CRS Score Breakdown: How Express Entry Points Are Calculated',
-    description: 'See how education, work experience, language results and other factors contribute to your ranking.',
-  },
-  {
-    href: '/guides/clb-nclc-language-conversion-chart',
-    title: 'CLB / NCLC Language Conversion Chart',
-    description: 'Look up how scores from approved English and French tests convert to Canadian benchmark levels.',
-  },
-  {
-    href: '/guides/lmia-job-offer-and-french-bonus',
-    title: 'LMIA / Job Offer and French-Language Bonus: CRS Points Explained',
-    description: 'See how qualifying job offers and Canadian work experience compare, and how French can earn additional points.',
-  },
-  {
-    href: '/guides/country-context',
-    title: 'Country of Origin & Residence: Canada PR Context',
-    description: 'Find out how your country of origin and residence affect credential assessments and police certificates.',
-  },
-  {
-    href: '/guides/pr-document-checklist-gckey-eca',
-    title: 'Canada PR Document Checklist: GCKey, IRCC Portal, ECA & Language Tests',
-    description: 'Prepare your IRCC account and organize the records you need before and after an invitation to apply.',
-  },
-];
-
 export default function GuidesPage() {
   return (
     <GuideMain>
       <GuideHeader title={TITLE} subtitle={DESCRIPTION} showAllGuides={false} />
-      <ul className="grid gap-me-standard md:grid-cols-2">
-        {GUIDES.map(({ href, title, description }) => (
-          <li key={href}>
-            <Card elevation="none" padding="standard" className="h-full">
-              <h2 className="text-me-card-title">
-                <Link href={href} className={`inline-flex min-h-[var(--me-target-min)] items-center ${guideLinkClass}`}>
-                  {title}
-                </Link>
-              </h2>
-              <p className="mt-2 text-me-secondary text-me-fg-secondary">{description}</p>
-            </Card>
-          </li>
-        ))}
-      </ul>
+      {topics.map(({ id, title, articles }) => (
+        <section key={id} aria-labelledby={id} className="grid gap-x-10 border-t-2 border-me-fg pt-5 pb-8 md:grid-cols-[1fr_2fr]">
+          <h2 id={id} tabIndex={-1} className="scroll-mt-8 self-start font-serif text-2xl leading-tight font-bold text-balance md:pt-1 md:text-3xl">
+            {title}
+          </h2>
+          <GuideList articles={articles} />
+        </section>
+      ))}
     </GuideMain>
   );
 }
