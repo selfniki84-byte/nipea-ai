@@ -18,10 +18,9 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getSiteUrl } from '@/lib/site-url';
+import { pageMetadata } from '@/lib/page-metadata';
 import {
   AdSlot,
   CalculatorCta,
@@ -33,8 +32,6 @@ import {
   GuideMain,
 } from '@/components/guides/GuideShell';
 import { TOP_COUNTRIES } from '@/data/country-context';
-
-const SITE_URL = getSiteUrl();
 
 // Quick scannable pre-application checks per top origin country.
 // Document / pathway reminders only — country context never awards CRS points.
@@ -99,23 +96,11 @@ const COUNTRY_CHECKLISTS: Record<string, string[]> = {
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
 
-export const metadata: Metadata = {
-  title:
-    'Country of Origin & Residence Context — Canada PR Credential & Document Guidance',
-  description:
-    'Understand how your country of origin and country of residence affect Educational Credential Assessment (ECA), language-test options, police certificates, and inland vs. outland Canada PR applications. Country context guides pathways and documents — it never awards CRS points. Verify official rules on Canada.ca. Not legal advice.',
-  alternates: {
-    canonical: `${SITE_URL}/guides/country-context`,
-  },
-  openGraph: {
-    type: 'website',
-    url: `${SITE_URL}/guides/country-context`,
-    title:
-      'Country of Origin & Residence Context — Canada PR Credential & Document Guidance',
-    description:
-      'Understand how your country of origin and country of residence affect Educational Credential Assessment (ECA), language-test options, police certificates, and inland vs. outland Canada PR applications. Country context guides pathways and documents — it never awards CRS points. Verify official rules on Canada.ca. Not legal advice.',
-  },
-};
+export const metadata = pageMetadata(
+  '/guides/country-context',
+  'Canada PR Documents and Credentials by Country',
+  'Understand how your country of origin and country of residence affect Educational Credential Assessment (ECA), language-test options, police certificates, and inland vs. outland Canada PR applications. Country context guides pathways and documents — it never awards CRS points. Verify official rules on Canada.ca. Not legal advice.',
+);
 
 // ---------------------------------------------------------------------------
 // Page (static, server-rendered)

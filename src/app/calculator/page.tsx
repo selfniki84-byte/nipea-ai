@@ -16,34 +16,21 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
-import type { Metadata } from 'next';
 import { Suspense } from 'react';
 
-import { getSiteUrl } from '@/lib/site-url';
+import { pageMetadata } from '@/lib/page-metadata';
 import { RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 import { CalculatorBody } from './CalculatorBody';
-
-const SITE_URL = getSiteUrl();
 
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
 
-export const metadata: Metadata = {
-  title: 'Canada PR Points Calculator — Express Entry CRS Score Estimator',
-  description:
-    'Calculate your Express Entry Comprehensive Ranking System (CRS) score for Canada PR. Estimate Core, Spouse, Transferability, and Additional points, check eligibility, and get prioritized next steps. Free, client-side calculator — verify official rules on Canada.ca. Not legal or immigration advice.',
-  alternates: {
-    canonical: `${SITE_URL}/calculator`,
-  },
-  openGraph: {
-    type: 'website',
-    url: `${SITE_URL}/calculator`,
-    title: 'Canada PR Points Calculator — Express Entry CRS Score Estimator',
-    description:
-      'Calculate your Express Entry Comprehensive Ranking System (CRS) score for Canada PR. Estimate Core, Spouse, Transferability, and Additional points, check eligibility, and get prioritized next steps. Free, client-side calculator — verify official rules on Canada.ca. Not legal or immigration advice.',
-  },
-};
+export const metadata = pageMetadata(
+  '/calculator',
+  'Canada PR Points Calculator for Express Entry',
+  'Calculate your Express Entry Comprehensive Ranking System (CRS) score for Canada PR. Estimate Core, Spouse, Transferability, and Additional points, check eligibility, and get prioritized next steps. Free, client-side calculator — verify official rules on Canada.ca. Not legal or immigration advice.',
+);
 
 // ---------------------------------------------------------------------------
 // Page (server-rendered, static)

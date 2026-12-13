@@ -1,4 +1,3 @@
-import type { Metadata } from 'next';
 import Link from 'next/link';
 import React from 'react';
 
@@ -7,29 +6,15 @@ import { Badge } from '@/components/ui/Badge';
 import { buttonClasses } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { GUIDE_DISCLAIMER } from '@/lib/site-constants';
-import { getSiteUrl } from '@/lib/site-url';
+import { pageMetadata } from '@/lib/page-metadata';
 
-const TITLE = 'MapleEntry | Canada Immigration Guides & CRS Calculator';
+const TITLE = 'Canada Immigration Guides & CRS Calculator';
 const DESCRIPTION =
   'Estimate your Express Entry CRS score with MapleEntry’s free calculator. Compare Canadian immigration pathways and find guides to language tests and PR documents.';
-const HOME_URL = getSiteUrl() + '/';
 const PATHWAYS_GUIDE = '/guides/express-entry-vs-pnp-levels-plan';
 const CRS_GUIDE = '/guides/crs-score-breakdown';
 
-export const metadata: Metadata = {
-  title: { absolute: TITLE },
-  description: DESCRIPTION,
-  alternates: { canonical: HOME_URL },
-  openGraph: {
-    type: 'website',
-    locale: 'en_CA',
-    siteName: 'MapleEntry',
-    url: HOME_URL,
-    title: TITLE,
-    description: DESCRIPTION,
-  },
-  twitter: { card: 'summary', title: TITLE, description: DESCRIPTION },
-};
+export const metadata = pageMetadata('/', TITLE, DESCRIPTION);
 
 const PATHWAYS = [
   {

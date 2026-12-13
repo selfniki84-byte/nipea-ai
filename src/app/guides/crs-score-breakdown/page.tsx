@@ -14,10 +14,9 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getSiteUrl } from '@/lib/site-url';
+import { pageMetadata } from '@/lib/page-metadata';
 import {
   AdSlot,
   CalculatorCta,
@@ -30,29 +29,15 @@ import {
   guideLinkClass,
 } from '@/components/guides/GuideShell';
 
-const SITE_URL = getSiteUrl();
-
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
 
-export const metadata: Metadata = {
-  title:
-    'Canada CRS Score Breakdown — Core, Spouse, Transferability & Additional Points',
-  description:
-    'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes practical ways to boost your score and 2027–2029 Immigration Levels Plan context (~380,000 annual PR target). Verify official rules on Canada.ca. Not legal advice.',
-  alternates: {
-    canonical: `${SITE_URL}/guides/crs-score-breakdown`,
-  },
-  openGraph: {
-    type: 'website',
-    url: `${SITE_URL}/guides/crs-score-breakdown`,
-    title:
-      'Canada CRS Score Breakdown — Core, Spouse, Transferability & Additional Points',
-    description:
-      'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes practical ways to boost your score and 2027–2029 Immigration Levels Plan context (~380,000 annual PR target). Verify official rules on Canada.ca. Not legal advice.',
-  },
-};
+export const metadata = pageMetadata(
+  '/guides/crs-score-breakdown',
+  'Express Entry CRS Score Breakdown',
+  'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes practical ways to boost your score and 2027–2029 Immigration Levels Plan context (~380,000 annual PR target). Verify official rules on Canada.ca. Not legal advice.',
+);
 
 // ---------------------------------------------------------------------------
 // Page (static, server-rendered)

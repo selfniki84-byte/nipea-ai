@@ -4,8 +4,8 @@
  * Generated at build time (static by default in Next.js 15+) so it works with
  * static export / prerendering. Lists the homepage, /calculator, the guide index and all six articles.
  *
- * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) with a safe
- * example.com placeholder fallback. No secrets, no personal data.
+ * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) validated
+ * at build time. No secrets, no personal data.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
@@ -22,6 +22,8 @@ import { getSiteUrl } from '@/lib/site-url';
 const SITE_URL = getSiteUrl();
 
 const ROUTES = [
+  { path: '/', priority: 1 },
+  { path: '/guides', priority: 0.8 },
   { path: '/calculator', priority: 1 },
   { path: '/guides/country-context', priority: 0.8 },
   { path: '/guides/crs-score-breakdown', priority: 0.8 },
@@ -31,20 +33,11 @@ const ROUTES = [
   { path: '/guides/pr-document-checklist-gckey-eca', priority: 0.8 },
 ] as const;
 
-/** Rule-set last-reviewed date, kept in sync with the guide pages. */
-const LAST_REVIEWED = '2026-12-03';
-
 export default function sitemap(): MetadataRoute.Sitemap {
-  const contentRoutes = ROUTES.map(({ path, priority }) => ({
+  // Omit lastModified until reliable per-page revision dates are available.
+  return ROUTES.map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
-    lastModified: new Date(LAST_REVIEWED),
-    changeFrequency: 'monthly' as const,
+    changeFrequency: 'monthly',
     priority,
   }));
-
-  return [
-    { url: SITE_URL + '/', changeFrequency: 'monthly', priority: 1 },
-    { url: SITE_URL + '/guides', changeFrequency: 'monthly', priority: 0.8 },
-    ...contentRoutes,
-  ];
 }

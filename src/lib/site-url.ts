@@ -1,30 +1,49 @@
-/**
- * @fileoverview Single source of truth for the public site URL used by
- * discovery/SEO metadata routes (robots.ts, sitemap.ts) and page metadata
- * (canonical URL + Open Graph og:url).
- *
- * Reads NEXT_PUBLIC_SITE_URL from the environment. When the env var is unset
- * (development, or a deployment that hasn't configured it yet), it falls back
- * to a clearly-marked example.com placeholder so the app builds and prerenders
- * without a real domain. example.com is a reserved documentation domain and is
- * never a real publisher, production site, or AdSense publisher ID.
- *
- * Guardrails (AGENTS.md):
- * - Never read or write .env* files here.
- * - Never invent a fake AdSense publisher ID or production domain.
- * - Country codes never enter URL query params or award CRS points.
- *
- * Before launch, set NEXT_PUBLIC_SITE_URL on your deployment platform (e.g.
- * Vercel project settings) to your real canonical domain, e.g.
- * https://canadapr-calculator.example.com (replace with your real domain).
- *
- * NOT legal or immigration advice — verify rules on Canada.ca.
- */
+const RESERVED_HOST = /(^|\.)(localhost|local|test|invalid|example|example\.(com|net|org))$/;
+const LOCAL_ADDRESS = /^(127\.|0\.0\.0\.0$|\[::1?\]$|\[::ffff:7f[0-9a-f]{2}:)/;
 
-export function getSiteUrl(): string {
-  const envUrl = process.env.NEXT_PUBLIC_SITE_URL;
-  if (envUrl) {
-    return envUrl.replace(/\/$/, '');
+function parseOrigin(value: string): URL {
+  // URL alone repairs missing slashes, dot segments and empty query/fragment
+  // markers. Accept only an authority and optional trailing slashes as input.
+  if (!/^https?:\/\/[^/\\@?#\s]+\/*$/i.test(value) || /:\/*$/.test(value) || !URL.canParse(value)) {
+    throw new Error('NEXT_PUBLIC_SITE_URL must be an HTTP(S) origin without credentials, path, query or fragment.');
   }
-  return 'https://canadapr-calculator.example.com';
+
+  const url = new URL(value);
+  const host = url.hostname.replace(/\.$/, '');
+  const validLabel = /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/;
+  if (!host.startsWith('[') && (host.length > 253 || host.split('.').some((label) => !validLabel.test(label)))) {
+    throw new Error('NEXT_PUBLIC_SITE_URL has an invalid hostname.');
+  }
+  return url;
+}
+
+/**
+ * These URLs are prerendered. Vercel must expose system variables at build
+ * time. Other production builders must also set VERCEL_ENV=production and
+ * NEXT_PUBLIC_SITE_URL to the verified permanent HTTPS origin. Never promote
+ * a preview artifact. NODE_ENV=production also applies to local and CI builds.
+ */
+export function getSiteUrl(): string {
+  const production = process.env.VERCEL_ENV === 'production';
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  if (!configured) {
+    if (production) throw new Error('Set NEXT_PUBLIC_SITE_URL before building for production.');
+    return 'http://localhost:3000';
+  }
+
+  const url = parseOrigin(configured);
+  const host = url.hostname.replace(/\.$/, '');
+  // Only an explicitly configured, confirmed production alias may use vercel.app.
+  const unverifiedAlias = host.endsWith('.vercel.app') &&
+    host !== process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
+  if (production && (
+    url.protocol !== 'https:' ||
+    RESERVED_HOST.test(host) ||
+    LOCAL_ADDRESS.test(host) ||
+    unverifiedAlias
+  )) {
+    throw new Error('Production requires a permanent public HTTPS origin in NEXT_PUBLIC_SITE_URL.');
+  }
+  return url.origin;
 }

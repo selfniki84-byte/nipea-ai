@@ -5,8 +5,8 @@
  * static export / prerendering. Allows crawling of /calculator and all guide
  * routes and points crawlers at the sitemap.
  *
- * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) with a safe
- * example.com placeholder fallback. No secrets, no personal data.
+ * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) validated
+ * at build time. No secrets, no personal data.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */

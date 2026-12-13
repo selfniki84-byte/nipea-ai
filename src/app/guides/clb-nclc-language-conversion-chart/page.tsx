@@ -14,10 +14,9 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
-import type { Metadata } from 'next';
 import Link from 'next/link';
 
-import { getSiteUrl } from '@/lib/site-url';
+import { pageMetadata } from '@/lib/page-metadata';
 import {
   AdSlot,
   CalculatorCta,
@@ -29,29 +28,15 @@ import {
   GuideTableScroll,
 } from '@/components/guides/GuideShell';
 
-const SITE_URL = getSiteUrl();
-
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
 
-export const metadata: Metadata = {
-  title:
-    'CLB / NCLC Language Conversion Chart — IELTS, CELPIP, PTE Core, TEF & TCF to Canadian Levels',
-  description:
-    'Convert IELTS General, CELPIP-General, PTE Core, TEF Canada, and TCF Canada scores to CLB/NCLC levels (CLB 4 through CLB 10+). Learn how CLB 7, 9, and 10 unlock skill-transferability and Francophone bonus points in Express Entry. Verify official rules on Canada.ca. Not legal advice.',
-  alternates: {
-    canonical: `${SITE_URL}/guides/clb-nclc-language-conversion-chart`,
-  },
-  openGraph: {
-    type: 'website',
-    url: `${SITE_URL}/guides/clb-nclc-language-conversion-chart`,
-    title:
-      'CLB / NCLC Language Conversion Chart — IELTS, CELPIP, PTE Core, TEF & TCF to Canadian Levels',
-    description:
-      'Convert IELTS General, CELPIP-General, PTE Core, TEF Canada, and TCF Canada scores to CLB/NCLC levels (CLB 4 through CLB 10+). Learn how CLB 7, 9, and 10 unlock skill-transferability and Francophone bonus points in Express Entry. Verify official rules on Canada.ca. Not legal advice.',
-  },
-};
+export const metadata = pageMetadata(
+  '/guides/clb-nclc-language-conversion-chart',
+  'CLB and NCLC Language Test Conversion Chart',
+  'Convert IELTS General, CELPIP-General, PTE Core, TEF Canada, and TCF Canada scores to CLB/NCLC levels (CLB 4 through CLB 10+). Learn how CLB 7, 9, and 10 unlock skill-transferability and Francophone bonus points in Express Entry. Verify official rules on Canada.ca. Not legal advice.',
+);
 
 // ---------------------------------------------------------------------------
 // Helpers

@@ -1,6 +1,5 @@
-import type { Metadata } from 'next';
 
-import { getSiteUrl } from '@/lib/site-url';
+import { pageMetadata } from '@/lib/page-metadata';
 import {
   AdSlot,
   CalculatorCta,
@@ -11,29 +10,15 @@ import {
   GuideMain,
 } from '@/components/guides/GuideShell';
 
-const SITE_URL = getSiteUrl();
-
 // ---------------------------------------------------------------------------
 // Page metadata (SEO)
 // ---------------------------------------------------------------------------
 
-export const metadata: Metadata = {
-  title:
-    'LMIA / Job Offer and French-Language Bonus — CRS Points for Canada PR',
-  description:
-    'Compare qualifying high-wage job offers and Canadian experience under Labour Market Integration, and check French-language bonuses.',
-  alternates: {
-    canonical: `${SITE_URL}/guides/lmia-job-offer-and-french-bonus`,
-  },
-  openGraph: {
-    type: 'website',
-    url: `${SITE_URL}/guides/lmia-job-offer-and-french-bonus`,
-    title:
-      'LMIA / Job Offer and French-Language Bonus — CRS Points for Canada PR',
-    description:
-      'Compare qualifying high-wage job offers and Canadian experience under Labour Market Integration, and check French-language bonuses.',
-  },
-};
+export const metadata = pageMetadata(
+  '/guides/lmia-job-offer-and-french-bonus',
+  'LMIA, Job Offers and French Bonus Points for CRS',
+  'Compare qualifying high-wage job offers and Canadian experience under Labour Market Integration, and check French-language bonuses.',
+);
 
 // ---------------------------------------------------------------------------
 // Page (static, server-rendered)
