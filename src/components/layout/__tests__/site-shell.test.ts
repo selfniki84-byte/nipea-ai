@@ -56,6 +56,7 @@ vi.mock('next/link', async () => {
 const EXPECTED_ROUTES = [
   '/',
   '/guides',
+  '/draws',
   '/guides/clb-nclc-language-conversion-chart',
   '/calculator',
 ];

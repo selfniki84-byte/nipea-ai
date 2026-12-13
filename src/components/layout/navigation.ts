@@ -28,6 +28,7 @@ export const DESKTOP_NAV_MEDIA_QUERY = `(min-width: ${DESKTOP_NAV_BREAKPOINT_PX}
 export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { href: '/', label: 'Home' },
   { href: '/guides', label: 'Guides' },
+  { href: '/draws', label: 'Draws' },
   { href: '/guides/clb-nclc-language-conversion-chart', label: 'CLB / NCLC Chart' },
   { href: '/calculator', label: 'CRS Calculator' },
 ] as const;

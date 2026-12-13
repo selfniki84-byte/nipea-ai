@@ -1,3 +1,4 @@
+import { metadata as draws } from '@/app/draws/page';
 import { afterAll, expect, it, vi } from 'vitest';
 
 import robots from '@/app/robots';
@@ -30,6 +31,7 @@ const pages = {
   '/': home,
   '/calculator': calculator,
   '/guides': guides,
+  '/draws': draws,
   '/guides/clb-nclc-language-conversion-chart': language,
   '/guides/country-context': country,
   '/guides/crs-score-breakdown': crs,
@@ -66,10 +68,10 @@ it.each(Object.entries(pages))('publishes clean, complete metadata for %s', (pat
   expect(page.twitter).toEqual({ card: 'summary', title: socialTitle, description });
 });
 
-it('has nine distinct page titles and descriptions', () => {
+it('has distinct page titles and descriptions', () => {
   const entries = Object.values(pages);
-  expect(new Set(entries.map(page => page.openGraph?.title)).size).toBe(9);
-  expect(new Set(entries.map(page => page.description)).size).toBe(9);
+  expect(new Set(entries.map(page => page.openGraph?.title)).size).toBe(entries.length);
+  expect(new Set(entries.map(page => page.description)).size).toBe(entries.length);
 });
 
 it('lists each clean canonical exactly once without inferred modification dates', () => {
@@ -77,7 +79,9 @@ it('lists each clean canonical exactly once without inferred modification dates'
   expect(entries.map(({ url }) => url).sort()).toEqual(
     Object.keys(pages).map(path => origin + path).sort(),
   );
-  for (const entry of entries) expect(entry.lastModified).toBeUndefined();
+  for (const entry of entries) {
+    expect(entry.lastModified).toBe(entry.url === origin + '/draws' ? '2026-12-13' : undefined);
+  }
 });
 
 it('allows public crawling and advertises the canonical sitemap', () => {

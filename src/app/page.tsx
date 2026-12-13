@@ -1,3 +1,4 @@
+import { DrawScroller } from '@/components/draws/DrawScroller';
 import Link from 'next/link';
 
 import { GuideList } from '@/components/guides/GuideDiscovery';
@@ -19,6 +20,8 @@ const sidebar = 'border-me-border max-md:border-t max-md:pt-5 md:border-l md:pl-
 
 export default function HomePage() {
   return (
+    <>
+    <DrawScroller />
     <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-me-gutter py-6 text-me-fg sm:py-9 [&_a:focus-visible]:outline-me-focus">
       <header className="border-b-2 border-me-fg pb-5">
         <h1 className="text-2xl font-bold tracking-tight text-balance sm:text-3xl">
@@ -91,5 +94,6 @@ export default function HomePage() {
         <p>{GUIDE_DISCLAIMER}</p>
       </div>
     </main>
+    </>
   );
 }

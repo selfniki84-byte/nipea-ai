@@ -1,3 +1,4 @@
+import { DrawScroller } from '@/components/draws/DrawScroller';
 import { GuideList } from '@/components/guides/GuideDiscovery';
 import { GuideHeader, GuideMain } from '@/components/guides/GuideShell';
 import { topics } from '@/lib/guides';
@@ -11,6 +12,8 @@ export const metadata = pageMetadata('/guides', TITLE, DESCRIPTION);
 
 export default function GuidesPage() {
   return (
+    <>
+    <DrawScroller />
     <GuideMain>
       <GuideHeader title={TITLE} subtitle={DESCRIPTION} showAllGuides={false} />
       {topics.map(({ id, title, articles }) => (
@@ -22,5 +25,6 @@ export default function GuidesPage() {
         </section>
       ))}
     </GuideMain>
+    </>
   );
 }
