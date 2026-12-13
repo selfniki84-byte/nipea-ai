@@ -385,6 +385,8 @@ function NextStepItem({ step }: NextStepItemProps) {
 interface ScoreCardProps {
   /** Normalized calculator inputs. */
   inputs: CrsInputs;
+  headingRef?: React.Ref<HTMLHeadingElement>;
+  isDefaultExample?: boolean;
   /** Optional engine config / cutoff override (defaults to DEFAULT_CONFIG). */
   config?: CrsEngineConfig;
   /** Action triggered by the "Reset score" button; owned by the page so URL
@@ -398,6 +400,8 @@ interface ScoreCardProps {
 
 export function ScoreCard({
   inputs,
+  headingRef,
+  isDefaultExample,
   config,
   onReset,
   originCode,
@@ -497,7 +501,7 @@ export function ScoreCard({
       className="mx-auto max-w-4xl py-8"
       aria-labelledby="scorecard-heading"
     >
-      <h2 id="scorecard-heading" className="text-heading-lg font-bold text-foreground tracking-tight mb-1">
+      <h2 ref={headingRef} id="scorecard-heading" tabIndex={-1} className="text-heading-lg font-bold text-foreground tracking-tight mb-1">
         Your CRS Score &amp; Eligibility
       </h2>
 
@@ -532,6 +536,9 @@ export function ScoreCard({
               <p className="my-2 text-6xl font-bold tracking-tight tabular-nums text-me-primary">
                 {total}
               </p>
+              {isDefaultExample && (
+                <p className="mb-3 text-sm text-me-fg-secondary">Example score based on default inputs.</p>
+              )}
               {isPartialScore && (
                 <p className="mb-3 text-sm text-me-fg-secondary">
                   Select the exact credential to include education points.

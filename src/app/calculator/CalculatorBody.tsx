@@ -16,7 +16,7 @@ import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calc
 import { CountryPicker } from '@/components/calculator/CountryPicker';
 import { WhatIfBooster } from '@/components/calculator/WhatIfBooster';
 
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 
 // ---------------------------------------------------------------------------
@@ -41,6 +41,10 @@ const QUERY_KEYS = {
   certificateOfQualification: 'cert',
   hasValidJobOffer: 'jobOffer',
   hasFswArrangedEmployment: 'fswArrangedEmployment',
+  offerBand: 'offerBand',
+  experienceBand: 'experienceBand',
+  firstLanguageName: 'firstLang',
+  canadianStudy: 'study',
   jobOfferNocTeer: 'jobTeer',
   hasProvincialNomination: 'pnp',
   hasSiblingInCanada: 'sibling',
@@ -53,6 +57,8 @@ const QUERY_KEYS = {
   spouseLanguageWriting: 'spouseLangWriting',
   spouseCanadianWorkExperienceYears: 'spouseCanExp',
 } as const;
+
+const PROFILE_KEYS = Object.values(QUERY_KEYS);
 
 const FIRST_LANGUAGE_QUERY_KEYS = {
   speaking: QUERY_KEYS.firstLanguageSpeaking,
@@ -269,10 +275,10 @@ export function parseInputsFromUrl(searchParams: URLSearchParams): CrsInputs {
       DEFAULT_INPUTS.hasValidJobOffer,
     ),
     hasFswArrangedEmployment: searchParams.get(QUERY_KEYS.hasFswArrangedEmployment) === '1',
-    offerBand: searchParams.has('offerBand') ? safeBand(searchParams.get('offerBand')) : undefined,
-    experienceBand: safeBand(searchParams.get('experienceBand')),
-    firstLanguageName: searchParams.get('firstLang') === 'french' ? 'french' : 'english',
-    canadianStudy: searchParams.get('study') === 'long' ? 'long' : searchParams.get('study') === 'short' ? 'short' : 'none',
+    offerBand: searchParams.has(QUERY_KEYS.offerBand) ? safeBand(searchParams.get(QUERY_KEYS.offerBand)) : undefined,
+    experienceBand: safeBand(searchParams.get(QUERY_KEYS.experienceBand)),
+    firstLanguageName: searchParams.get(QUERY_KEYS.firstLanguageName) === 'french' ? 'french' : 'english',
+    canadianStudy: searchParams.get(QUERY_KEYS.canadianStudy) === 'long' ? 'long' : searchParams.get(QUERY_KEYS.canadianStudy) === 'short' ? 'short' : 'none',
     jobOfferNocTeer: safeNocTeer(searchParams.get(QUERY_KEYS.jobOfferNocTeer)),
     hasProvincialNomination: safeBoolean(
       searchParams.get(QUERY_KEYS.hasProvincialNomination),
@@ -335,10 +341,10 @@ export function serializeInputsToUrl(inputs: CrsInputs): URLSearchParams {
   if (inputs.hasFswArrangedEmployment === true) {
     params.set(QUERY_KEYS.hasFswArrangedEmployment, '1');
   }
-  params.set('offerBand', inputs.offerBand ?? 'none');
-  params.set('experienceBand', inputs.experienceBand ?? 'none');
-  params.set('firstLang', inputs.firstLanguageName ?? 'english');
-  params.set('study', inputs.canadianStudy ?? 'none');
+  params.set(QUERY_KEYS.offerBand, inputs.offerBand ?? 'none');
+  params.set(QUERY_KEYS.experienceBand, inputs.experienceBand ?? 'none');
+  params.set(QUERY_KEYS.firstLanguageName, inputs.firstLanguageName ?? 'english');
+  params.set(QUERY_KEYS.canadianStudy, inputs.canadianStudy ?? 'none');
   params.set(QUERY_KEYS.jobOfferNocTeer, inputs.jobOfferNocTeer ?? '');
   params.set(QUERY_KEYS.hasProvincialNomination, inputs.hasProvincialNomination ? '1' : '0');
   params.set(QUERY_KEYS.hasSiblingInCanada, inputs.hasSiblingInCanada ? '1' : '0');
@@ -385,6 +391,9 @@ function CalculatorBody() {
   // "synced to URL" banner whenever a new URL loads (incl. back/forward nav).
   const urlKey = useMemo(() => searchParams.toString(), [searchParams]);
 
+  // A shared profile can match the defaults. Unrelated query parameters do not supply a profile.
+  const hasProfile = PROFILE_KEYS.some((key) => searchParams.has(key));
+
   // Inputs derived directly from the URL (safe parsing; defaults when missing /
   // malformed). Memoized so InputForm/ScoreCard get a stable reference.
   const urlInputs = useMemo(() => parseInputsFromUrl(searchParams), [searchParams]);
@@ -402,6 +411,34 @@ function CalculatorBody() {
     spouse: SpouseFactors;
   } | null>(null);
   const [formRevision, setFormRevision] = useState(0);
+  const stickyHeader = useRef<HTMLDivElement>(null);
+  const resultHeading = useRef<HTMLHeadingElement>(null);
+  const pendingResultFocus = useRef<{ from: string; to: string } | null>(null);
+  const [calculateCount, setCalculateCount] = useState(0);
+
+  useEffect(() => {
+    const request = pendingResultFocus.current;
+    if (!request) return;
+    if (urlKey !== request.to) {
+      if (urlKey !== request.from) pendingResultFocus.current = null;
+      return;
+    }
+
+    // Let the form remount and the browser settle its scroll position first.
+    const frame = requestAnimationFrame(() => {
+      if (pendingResultFocus.current !== request) return;
+      pendingResultFocus.current = null;
+      const heading = resultHeading.current;
+      const header = stickyHeader.current;
+      if (!heading || !header) return;
+
+      heading.focus({ preventScroll: true });
+      const top = heading.getBoundingClientRect().top - header.offsetHeight - 16;
+      // Override global smooth scrolling so focus and the score arrive together.
+      window.scrollTo({ top: window.scrollY + top, behavior: 'instant' });
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [calculateCount, urlKey]);
 
   // Carry the hidden draft across its own submit navigation. Discard it on
   // departure so back/forward and shared profiles initialize from their URLs.
@@ -416,9 +453,12 @@ function CalculatorBody() {
   const [residenceCode, setResidenceCode] = useState<string>('OTHER');
 
   const handleSubmit = useCallback(
-    (nextInputs: CrsInputs, hiddenSpouse?: SpouseFactors) => {
+    (nextInputs: CrsInputs, hiddenSpouse?: SpouseFactors, action?: 'calculate') => {
       const params = serializeInputsToUrl(nextInputs);
       const query = params.toString();
+      pendingResultFocus.current = action === 'calculate' ? { from: urlKey, to: query } : null;
+      // The URL can already match, so each Calculate press also schedules its own focus check.
+      if (action === 'calculate') setCalculateCount((count) => count + 1);
       setSpouseDraft(hiddenSpouse ? { currentKey: urlKey, targetKey: query, spouse: hiddenSpouse } : null);
       // Remember the post-submit query key so the banner shows after navigation
       // applies the new URL, then clears on any subsequent navigation.
@@ -429,10 +469,15 @@ function CalculatorBody() {
     [pathname, router, urlKey],
   );
 
+  const calculate = (inputs: CrsInputs, hiddenSpouse?: SpouseFactors) => {
+    handleSubmit(inputs, hiddenSpouse, 'calculate');
+  };
+
   // Deterministically reset inputs/state to defaults and clear URL query state
   // instead of being a no-op. Replaces the URL with the bare pathname so the
   // form/scorecard re-derive defaults on the next render.
   const resetCalculator = useCallback(() => {
+    pendingResultFocus.current = null;
     setSubmittedKey(null);
     setSpouseDraft(null);
     if (!urlKey) setFormRevision((revision) => revision + 1);
@@ -455,7 +500,7 @@ function CalculatorBody() {
   return (
     <div className="flex flex-1 flex-col bg-zinc-50 dark:bg-zinc-900 font-sans">
       {/* Page header with disclaimer + badge */}
-      <div className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10 print:static">
+      <div ref={stickyHeader} className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10 print:static">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
@@ -532,7 +577,7 @@ function CalculatorBody() {
               initialInputs={spouseDraft && spouseDraft.targetKey === urlKey
                 ? { ...urlInputs, spouse: spouseDraft.spouse }
                 : urlInputs}
-              onSubmit={handleSubmit}
+              onSubmit={calculate}
             />
             {showBanner && (
               <div className="rounded-lg border border-green-200 dark:border-green-800/50 bg-green-50 dark:bg-green-900/10 p-3 text-sm text-green-800 dark:text-green-200">
@@ -545,6 +590,8 @@ function CalculatorBody() {
           <div className="lg:col-span-7 space-y-8">
             <ScoreCard
               inputs={urlInputs}
+              headingRef={resultHeading}
+              isDefaultExample={!hasProfile}
               onReset={resetCalculator}
               originCode={originCode}
               residenceCode={residenceCode}
