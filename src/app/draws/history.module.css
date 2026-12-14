@@ -1,0 +1,14 @@
+.history nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--me-target-min);
+  scroll-margin-top: 5rem;
+}
+.history:has([id="express"]:target) [data-programme="BC PNP"],
+.history:has([id="bc"]:target) [data-programme="Express Entry"] {
+  display: none;
+}
+.history nav a:target,
+.history:not(:has(nav :target)) [id="all"] {
+  box-shadow: inset 0 -3px currentColor;
+}
