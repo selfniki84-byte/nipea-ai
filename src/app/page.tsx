@@ -1,3 +1,4 @@
+import { AdvertisingSlot } from '@/components/advertising/AdvertisingSlot';
 import { DrawScroller } from '@/components/draws/DrawScroller';
 import Link from 'next/link';
 
@@ -56,6 +57,8 @@ export default function HomePage() {
         </section>
       </div>
 
+      <AdvertisingSlot template="home" id="home-display-1" />
+
       <section aria-labelledby="tools" className="grid gap-3 border-y border-me-border bg-me-surface p-5 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-[auto_1fr_1fr] lg:gap-12 lg:p-6">
         <h2 id="tools" className={`${heading} sm:col-span-2 lg:col-span-1 lg:pt-2`}>Tools and resources</h2>
         <div>
@@ -73,13 +76,16 @@ export default function HomePage() {
       </section>
 
       {updates.length > 0 && (
-        <section aria-labelledby="updates" className="border-b border-me-border py-6">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4">
-            <h2 id="updates" className={heading}>Latest Immigration Updates</h2>
-            <Link href="/updates" className={link}>View all updates <span aria-hidden="true" className="ml-2">→</span></Link>
-          </div>
-          <UpdateList compact />
-        </section>
+        <>
+          <section aria-labelledby="updates" className="border-b border-me-border py-6">
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4">
+              <h2 id="updates" className={heading}>Latest Immigration Updates</h2>
+              <Link href="/updates" className={link}>View all updates <span aria-hidden="true" className="ml-2">→</span></Link>
+            </div>
+            <UpdateList compact />
+          </section>
+          <AdvertisingSlot template="home" id="home-feed-1" />
+        </>
       )}
 
       <div className={`${columns} py-8`}>
@@ -97,6 +103,8 @@ export default function HomePage() {
           <Link href="/guides" className={`mt-2 gap-2 ${link}`}>View all guides <span aria-hidden="true">→</span></Link>
         </section>
       </div>
+
+      <AdvertisingSlot template="home" id="home-display-2" />
 
       <div className="border-t border-me-border pt-4 text-me-secondary text-me-fg-secondary">
         <p>

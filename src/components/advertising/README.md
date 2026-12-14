@@ -4,12 +4,26 @@ The six guide pages use GuideAdSlot in GuideShell. It passes only the guide temp
 
 All inventory entries default to disabled. AdvertisingSlot also requires a matching template and explicit preview state, and returns null outside test and development even with enabled set. No URL or profile data enters the component.
 
+## Homepage inventory
+
+The homepage passes only the existing placement ID and `home` template. Each slot is a sibling of complete editorial groups.
+
+| Placement | Position | Reservation below 768px / from 768px |
+| --- | --- | --- |
+| `home-display-1` | After the lead and Essential guides, before Tools and resources | 200 / 144 px |
+| `home-feed-1` | After Latest Immigration Updates, before Continue reading. Omitted when there are no updates. | 280 / 250 px |
+| `home-display-2` | After Continue reading and Explore by topic, before the closing calculator note and footer | 280 / 250 px |
+
+For a future review, start with the upper display alone. Compare the pair with the in-feed sponsorship if editorial depth supports it. The lower display is an alternative. Showing all three puts two large units around a short reading group on desktop. Use that combination only to stress-test spacing.
+
 ## Review locally
 
 1. Run `pnpm build` for current static pages, styles and fonts.
-2. Run `AD_SLOT_DEMO=1 pnpm test advertising`. Vitest prints two temporary paths. The original format examples are in “Preview directory”. The six guides are in “Guide preview directory”.
-3. Open a guide file such as `country-context-filled.html` locally. If local files are restricted, run `python3 -m http.server 8000 --bind 127.0.0.1 --directory <guide-preview-directory>` with the printed path. Visit `http://127.0.0.1:8000/`. Never publish these files.
-4. Compare filled, delayed, empty, blocked and disabled files at the same section break. Reload to repeat the 1.2 second delay. The guide fixture renders the real page component inside its static shell with the built CSS and local fonts. It removes application scripts, so use the normal site to test hydrated navigation.
+2. Run `AD_SLOT_DEMO=1 pnpm test advertising`. Vitest prints two temporary paths. The original format examples are in “Preview directory”. The homepage and six guides are in “Page preview directory”.
+3. Open a file such as `home-display-1-filled.html` or `country-context-filled.html` locally. If local files are restricted, run `python3 -m http.server 8123 --bind 127.0.0.1 --directory <page-preview-directory>` with the printed path. Visit `http://127.0.0.1:8123/`. Never publish these files.
+4. Compare filled, delayed, empty, blocked and disabled files at the same section break. Reload to repeat the 1.2 second delay. The page fixture renders the real page component inside its static shell with the built CSS and local fonts. It removes application scripts, so use the normal site to test hydrated navigation.
+
+For each state, open `home-display-1-<state>.html`, `home-feed-1-<state>.html` or `home-display-2-<state>.html` for a single placement. Compare `home-pair-<state>.html` (upper display and feed) with `home-all-<state>.html` (all three). The fictional sponsored destination uses the reserved .example domain.
 
 Only the test fixture schedules a response. Empty and blocked simulate distinct outcomes with the same fallback. The inert, unlabelled reservation stays in place for the rest of the view without retries. Disabled omits the entire slot, including margins. Print hides all slots.
 

@@ -11,6 +11,18 @@ export interface AdvertisingSlotProps {
   className?: string;
 }
 
+function SponsoredLink() {
+  return (
+    <a
+      className="inline-flex min-h-11 items-center text-sm font-semibold text-me-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-me-focus"
+      href="https://pinefold.example/"
+      rel="sponsored noreferrer"
+    >
+      Sponsored link · pinefold.example
+    </a>
+  );
+}
+
 function Creative({ format }: { format: AdFormat }) {
   if (format === 'text-sponsor') {
     return (
@@ -18,13 +30,7 @@ function Creative({ format }: { format: AdFormat }) {
         <p className="text-sm text-me-fg-secondary">Pinefold Press (fictional)</p>
         <p className="mt-1 text-lg font-semibold">A notebook for everyday plans</p>
         <p className="text-sm">Explore pocket journals with recycled paper and stitched bindings.</p>
-        <a
-          className="inline-flex min-h-11 items-center text-sm font-semibold text-me-primary underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-me-focus"
-          href="https://pinefold.example/"
-          rel="sponsored noreferrer"
-        >
-          Sponsored link · pinefold.example
-        </a>
+        <SponsoredLink />
       </div>
     );
   }
@@ -40,6 +46,7 @@ function Creative({ format }: { format: AdFormat }) {
       <p className="text-sm text-me-fg-secondary">Pinefold Press (fictional)</p>
       <p className="text-lg font-semibold">{copy[format]}</p>
       {format === 'in-feed' && <p className="text-sm">Six cover colours, in lined or dot grid.</p>}
+      {format === 'in-feed' && <SponsoredLink />}
       {format === 'in-article' && <p className="text-sm">Our trail journal has room for maps and field notes.</p>}
     </div>
   );
