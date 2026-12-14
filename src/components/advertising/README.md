@@ -59,3 +59,35 @@ Recheck these breaks when editing a story. All use the large reservation
 Compare `updates-<state>.html`, `express-entry-researcher-changes-2026-<state>.html`
 and `home-care-worker-immigration-pilots-<state>.html` using the local steps above.
 These fixtures remove fictional sponsor links, including delayed responses.
+
+## M05.1-G inventory audit
+
+Every row is **off** in production (no node, margin or reservation), hidden in
+print, and covered by the five-state local inventory fixture. Page fixtures
+also cover every wired position. Heights are CSS minima in pixels below /
+from 768 px. All span available width except the rail (hidden below 1024 px).
+The ID prefix identifies the template. Article paths below refer to the two
+reviewed slugs under /updates. Recheck depth before enabling any position.
+
+| ID | Route | Format | Minimum | Integration, editorial limit and review risk |
+|---|---|---|---|---|
+|home-display-1|/|display|200/144|Wired after Essential guides. Check upper-page density first.|
+|home-feed-1|/|in-feed|280/250|Wired only with updates. Keep the list intact.|
+|home-display-2|/|display|280/250|Wired after topics. Alternative to the feed to avoid crowding.|
+|guides-feed-1|/guides|in-feed|280/250|Wired after four links. Review against end display.|
+|guides-display-1|/guides|display|200/144|Wired after documents. Avoid stacking both.|
+|guide-body-1|/guides/*|in-article|280/250|Wired in all six between sections. Preserve tables.|
+|guide-body-2|/guides/*|in-article|280/250|Wired only in country, pathways and document guides. Keep short guides excluded.|
+|guide-end-1|/guides/*|text sponsor|280/250|Inventory only. No approved end break.|
+|guide-rail-1|/guides/*|display|hidden/250 at lg|Inventory only. Gate future requests by width.|
+|calculator-end-1|/calculator|display|280/250|Wired after all tools. Sensitive route excluded from providers.|
+|updates-feed-1|/updates|in-feed|280/250|Inventory only. Two stories are insufficient.|
+|updates-end-1|/updates|display|280/250|Wired after resources. Keep clear of disclaimer.|
+|update-body-1|both articles|in-article|280/250|Wired after What changed. Only candidate for Home Care.|
+|update-end-1|researcher only|text sponsor|280/250|Wired after worked comparisons. No automatic rollout.|
+
+Legacy ui/AdSlot has no page consumers. Keep its exported API and the size
+type used by inventory. Production rejects even explicit overrides. Only
+Vitest writes fixture files outside the app. The format fixture now iterates
+all IDs, including the three unwired positions. Reserved .example links
+are intentional link semantics tests. Never publish the fixtures.
