@@ -74,3 +74,9 @@ The nine shared skills remain in `.opencode/skills/` and are loaded selectively.
 ## M00 — Engineering Foundation
 
 M00 consolidated the active skills, archived legacy material, and established the project guidance. Its starting baseline was `efda2c8` on `master`.
+
+## M05.1-G and M05.2-A — independent review pending
+
+- [Inventory and isolated preview coverage](src/components/advertising/README.md#m051-g-inventory-audit) covers 14 disabled positions, 11 wired. No provider, consent or tracking activation.
+- [Calculator data flow and release checks](PRIVACY.md) record the site-wide no-referrer change, link exposure and provider exclusions. URL format and scoring are unchanged.
+- Production-build baseline from PR #37 used both sitemaps (18 pages, no contact route). A throttled desktop Terms run shifted 0.133 with web fonts and zero when fonts were blocked. Investigate publisher font metrics separately. These are lab observations. Playwright WebKit downloads returned HTTP 403 Domain forbidden.
