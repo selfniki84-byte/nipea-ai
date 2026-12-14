@@ -18,7 +18,7 @@ import {
 export const metadata = pageMetadata(
   '/guides/lmia-job-offer-and-french-bonus',
   'LMIA, Job Offers and French Bonus Points for CRS',
-  'Compare qualifying high-wage job offers and Canadian experience under Labour Market Integration, and check French-language bonuses.',
+  'Compare job offers and Canadian experience in the calculator, and check French-language bonuses.',
 );
 
 // ---------------------------------------------------------------------------
@@ -35,9 +35,13 @@ export default function LmiaJobOfferFrenchBonusPage() {
         />
         <section className="mb-8 space-y-me-standard">
           <h2 className="text-me-section-title">How job offers affect CRS</h2>
-          <p>Since 3 November 2026, labour market integration uses the higher of your qualifying Canadian experience score and your qualifying high-wage job offer score. An LMIA is no longer required for an Express Entry job offer.</p>
-          <p>Find your occupation on IRCC’s current high-wage list. A qualifying offer in the 1.3×, 1.5× or 2× occupation tier earns 50, 70 or 100 points respectively. Personal salary and TEER alone cannot establish the tier.</p>
-          <p>On the experience side, add work-length points and the highest qualifying occupation tier for which you have at least 12 months of eligible experience. The corresponding experience premiums are 20, 40 and 70.</p>
+          <p>A job offer or a Labour Market Impact Assessment (LMIA) alone does not establish your CRS score. Check the current ranking criteria before counting points.</p>
+          <p>In this calculator, “labour market integration” compares Canadian experience with a qualifying offer. Only the higher estimate enters the core score. The calculator models offer tiers of 1.3×, 1.5× and 2× as 50, 70 and 100 points. It models experience premiums of 20, 40 and 70 on top of work duration. Confirm the occupation and qualifying period with IRCC before selecting a tier.</p>
+          <h3 className="text-me-card-title">When an offer matters for eligibility</h3>
+          <p>Under the <a className={guideLinkClass} href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-82.html">Federal Skilled Worker rules on arranged employment</a>, qualifying employment can earn 10 FSW selection points. These are separate from CRS ranking. The offer must come from one eligible employer for continuous full-time work in Canada in TEER 0–3 for at least one year after a permanent resident visa is issued. Other conditions apply.</p>
+          <p>Federal Skilled Trades has certificate and job-offer routes. The <a className={guideLinkClass} href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-87.2.html">trades regulations</a> describe offers from up to two employers for continuous full-time work in the eligible trade for at least one year after visa issuance. Check which conditions and public policy exemptions apply to your invitation date. The calculator reports “Offer route unassessed” when its work and language checks pass without a declared certificate.</p>
+          <h3 className="text-me-card-title">Working in Canada</h3>
+          <p>An offer alone does not give you work authorization. Check whether you need a permit, whether it names the offering employer and whether a valid LMIA or an exemption applies. Confirm any separate provincial stream requirements.</p>
           <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">Read the official IRCC grid</a>
         </section>
 
@@ -47,8 +51,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
             Francophone / French-language bonus mechanics
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Strong French is rewarded in two ways: a standalone CRS bonus and
-            access to Francophone-targeted draws and pathways. In the simplified
+            Check French-language draw criteria separately from ranking points. In the simplified
             grid used here, French-language proficiency across all four
             abilities (speaking, listening, reading, writing) can add up to{' '}
             <span className="font-semibold text-me-fg">
@@ -111,12 +114,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
               Francophone draws and pathway context
             </h3>
             <p className="text-me-body text-me-warning-fg mb-3">
-              Category-based Express Entry draws can target French-language
-              proficiency, and several provinces run Francophone PNP streams for
-              French-speaking skilled workers. Combining French NCLC 7+ with an
-              English result can open both the CRS bonus and Francophone-targeted
-              invitations — but draw frequency, cutoffs, and eligible streams
-              change regularly.
+              Check the language threshold and other conditions for each round or provincial stream. A bonus alone cannot secure an invitation.
             </p>
             <p className="text-me-body text-me-warning-fg">
               {' '}
@@ -127,7 +125,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
 
         <section className="mb-8">
           <h2 className="text-me-section-title">Worked example</h2>
-          <p>Without an accompanying spouse, two years of qualifying Canadian experience earn 53 work-length points. With at least 12 eligible months in the 1.5× tier, the experience score is 93. A qualifying 2× offer earns 100. The labour market integration factor is therefore 100. French at NCLC 7 in all four abilities with English at CLB 5 in each can add 50 in the separate additional-points block.</p>
+          <p>In the calculator, two qualifying Canadian years without an accompanying spouse give 53 points. The 1.5× experience premium brings that to 53 + 40 = 93. A qualifying 2× offer scores 100, so the model uses 100 instead of 93. French NCLC 7 and English CLB 5 in every ability give a separate 50 unless a nomination already fills the additional block.</p>
         </section>
 
         <RelatedGuides current="offers">
@@ -143,26 +141,15 @@ export default function LmiaJobOfferFrenchBonusPage() {
           </p>
         </RelatedGuides>
 
-        {/* 2027-2029 levels plan */}
+        {/* Levels plan */}
         <section className="mb-8 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-me-standard sm:p-me-card">
           <h2 className="text-me-section-title text-me-warning-fg mb-3">
-            2027–2029 Immigration Levels Plan context
+            How to read the Immigration Levels Plan
           </h2>
           <p className="text-me-body text-me-warning-fg mb-3">
-            Canada&apos;s 2027–2029 Immigration Levels Plan targets roughly{' '}
-            <span className="font-semibold text-me-warning-fg">
-              380,000 new permanent residents per year
-            </span>
-            , with emphasis on regional immigration, Provincial Nominee Programs
-            (PNP), Francophone immigration, and temporary-to-PR transitions.
-          </p>
-          <p className="text-me-body text-me-warning-fg">
-            What this may mean for candidates: more invitations could flow
-            through PNP and Francophone/category-based draws, and French-language
-            proficiency may carry added weight. Targets are planning figures,
-            not guarantees — draw cutoffs, occupation lists, and provincial
-            rules change regularly.{' '}
-            <CanadaCaReminder topic="the 2027–2029 levels plan and current draw patterns" />
+            Admission targets describe how many people Canada plans to welcome as permanent residents.
+            They do not set the number of invitations or predict a draw cutoff.{' '}
+            <CanadaCaReminder topic="the current levels plan and invitation rounds" />
           </p>
         </section>
 
@@ -177,20 +164,19 @@ export default function LmiaJobOfferFrenchBonusPage() {
               <CanadaCaReminder topic="job offer and LMIA rules" />
             </li>
             <li>
-              NOC TEER classification for your occupation — points depend on
-              the correct TEER.
+              Confirm the occupation code and any offer criteria with IRCC.
             </li>
             <li>
               French-language bonus values and accepted tests (TEF/TCF) —{' '}
               <CanadaCaReminder topic="official-language requirements" />
             </li>
             <li>
-              Express Entry draw cutoffs change every draw and are not encoded
+              Express Entry draw cutoffs can change and are not encoded
               here — check the latest draw results on Canada.ca.
             </li>
             <li>
-              Francophone draws and PNP stream criteria vary by province and
-              over time — verify before applying.
+              Check federal French-language rounds and provincial streams separately. Criteria can change
+              over time.
             </li>
           </ul>
         </section>
@@ -208,7 +194,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
               Enter your job offer details, NOC TEER, and English/French language
-              levels to see your estimated Additional Points breakdown and get
+              levels to see your estimated CRS breakdown and get
               prioritized next steps.
             </p>
             <CalculatorCta nested />

@@ -1,11 +1,8 @@
 /**
- * @fileoverview SEO guide: Express Entry vs PNP — 2027–2029 Immigration Levels Plan.
+ * @fileoverview SEO guide: Express Entry vs PNP — Immigration Levels Plan.
  *
  * Original, thorough, scannable educational guide covering CEC vs FSW vs FST vs
- * PNP (including PNP nomination = +600 CRS points and provincial stream checks),
- * 2027–2029 Immigration Levels Plan context (~380,000 annual PR target,
- * regional/PNP/Francophone emphasis, temporary-to-PR transitions), and practical
- * scenarios mapping applicant profiles to pathways — plus cross-links to
+ * PNP, admissions targets and practical scenarios mapping applicant profiles to pathways — plus cross-links to
  * /calculator and /guides/crs-score-breakdown.
  *
  * Static / server-rendered: no `use client`, no data fetching, no server data
@@ -34,8 +31,8 @@ import {
 
 export const metadata = pageMetadata(
   '/guides/express-entry-vs-pnp-levels-plan',
-  'Express Entry vs PNP and the 2027–2029 Levels Plan',
-  'Compare CEC, FSW, FST, and Provincial Nominee Programs for Canada PR. Learn how PNP nomination = +600 CRS points, how provincial stream checks work, and how the 2027–2029 Immigration Levels Plan (~380,000 annual PR target, regional/PNP/Francophone emphasis) affects your pathway. Not legal advice — verify on Canada.ca.',
+  'Express Entry vs PNP and the Immigration Levels Plan',
+  'Compare CEC, FSW, FST and provincial nominations, explore a CRS example and distinguish admissions targets from invitation rounds.',
 );
 
 // ---------------------------------------------------------------------------
@@ -48,7 +45,7 @@ export default function ExpressEntryVsPnpPage() {
       <GuideMain>
         <GuideHeader
           title="Express Entry vs PNP: Choosing Your Canada PR Pathway"
-          subtitle="Compare CEC, FSW, FST, and Provincial Nominee Programs, understand how PNP nomination adds +600 CRS points, and map your profile to a pathway using the calculator."
+          subtitle="Compare federal eligibility, provincial nomination and Express Entry ranking before estimating your score."
         />
         {/* Intro */}
         <section className="mb-8">
@@ -60,8 +57,8 @@ export default function ExpressEntryVsPnpPage() {
             candidates who meet local labour-market needs.
           </p>
           <p className="text-me-body text-me-fg-secondary">
-            This guide compares those pathways, explains how a provincial
-            nomination adds <span className="font-semibold text-me-fg">+600 CRS points</span>{' '}
+            This guide shows how the calculator models an accepted provincial
+            nomination as <span className="font-semibold text-me-fg">+600 CRS points</span>{' '}
             in Express Entry, walks through provincial stream checks, and shows how
             to test each scenario in{' '}
             <a
@@ -84,9 +81,7 @@ export default function ExpressEntryVsPnpPage() {
             CEC vs FSW vs FST vs PNP at a glance
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            All four pathways can lead to permanent residence. Express Entry
-            programs rank candidates by CRS score; PNPs add a provincial
-            nomination layer on top.
+            Express Entry ranks eligible candidates. Provincial programs can operate through Express Entry or through a separate application process.
           </p>
 
           <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
@@ -98,16 +93,15 @@ export default function ExpressEntryVsPnpPage() {
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
-                Skilled (NOC TEER 0–3) work experience in Canada — at least 1 year
-                in the last 3 years.
+                At least one year of qualifying full-time Canadian work or its part-time equivalent in the past three years (TEER 0–3). Check duties, work authorization and temporary resident status.
               </li>
-              <li>No education requirement (education only adds points).</li>
+              <li>Work during full-time study is excluded. Check the language threshold for your occupation.</li>
               <li>No job offer required.</li>
               <li>Assessed through Express Entry using CRS.</li>
             </ul>
             <p className="mt-2 text-me-body text-me-fg-secondary">
               Best for: temporary residents (students, workers) already in Canada.
-              {' '}
+              Check the rules for self-employment and any applicable exemptions.
               <CanadaCaReminder topic="CEC eligibility requirements" />
             </p>
           </div>
@@ -117,19 +111,19 @@ export default function ExpressEntryVsPnpPage() {
               Federal Skilled Worker (FSW)
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-2">
-              For skilled workers with foreign experience — no Canadian experience needed.
+              Canadian or foreign experience can count.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>At least 1 year of continuous skilled (NOC TEER 0–3) work — Canadian or foreign.</li>
-              <li>Language: CLB 7 in English or French across all four abilities.</li>
+              <li>At least one continuous year of full-time skilled work or the part-time equivalent in your primary occupation (TEER 0–3) within the past ten years. Check the required duties.</li>
+              <li>Check the minimum for all four abilities in one language (English CLB or French NCLC).</li>
               <li>Education: Canadian credential or foreign credential + ECA.</li>
-              <li>Must score 67+ on the FSW points grid (selection factors) to enter the pool.</li>
-              <li>No job offer required (a qualifying high-wage offer may increase the labour market integration score).</li>
+              <li>Check the current FSW selection pass mark separately from CRS ranking.</li>
+              <li>An offer is optional. Qualifying arranged employment can earn 10 FSW selection points.</li>
             </ul>
             <p className="mt-2 text-me-body text-me-fg-secondary">
               Best for: skilled workers applying from outside Canada or without
               Canadian experience. {' '}
-              <CanadaCaReminder topic="FSW selection factors and minimum 67 points" />
+              <CanadaCaReminder topic="FSW selection factors and pass mark" />
             </p>
           </div>
 
@@ -141,10 +135,10 @@ export default function ExpressEntryVsPnpPage() {
               For people qualified in a skilled trade.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>At least 2 years of full-time work experience in a skilled trade within the last 5 years.</li>
-              <li>Meet job requirements for that trade under NOC.</li>
-              <li>Either a valid full-time job offer for at least 1 year, or a certificate of qualification from a Canadian province/territory.</li>
-              <li>Language: CLB 5 speaking/listening, CLB 4 reading/writing (English or French).</li>
+              <li>At least two years of full-time work or the part-time equivalent in the same eligible trade in the past five years, after qualifying to practise independently.</li>
+              <li>Check the NOC duties and employment requirements, including the exception for provincial certification.</li>
+              <li>A certificate of qualification in that trade from a competent Canadian provincial, territorial or federal authority, or a qualifying offer of continuous full-time work for at least a year after visa issuance. Check offer conditions and exemptions with IRCC.</li>
+              <li>Meet the speaking, listening, reading and writing thresholds in one language (English CLB or French NCLC).</li>
             </ul>
             <p className="mt-2 text-me-body text-me-fg-secondary">
               Best for: tradespeople (electricians, welders, plumbers, etc.).
@@ -161,10 +155,10 @@ export default function ExpressEntryVsPnpPage() {
               Provinces and territories nominate candidates who fit local needs.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>Each province sets its own streams, eligibility, and selection criteria.</li>
+              <li>Check provincial stream requirements and your intention to live in the nominating province.</li>
               <li>Some streams are aligned with Express Entry; others are base (non-Express Entry) streams.</li>
-              <li>A provincial nomination certificate adds <b className="text-me-fg">600 CRS points</b> in Express Entry — effectively guaranteeing an ITA in the next eligible draw.</li>
-              <li>Nominees must still apply to IRCC for permanent residence after nomination.</li>
+              <li>Meeting stream criteria does not guarantee a nomination. If nominated through Express Entry, check how to accept it in your profile. A base nomination follows a separate process.</li>
+              <li>An Express Entry invitation depends on eligibility and rank in the round. You must still apply for permanent residence and receive approval.</li>
             </ul>
             <p className="mt-2 text-me-body text-me-fg-secondary">
               Best for: candidates with a connection to a province (job offer,
@@ -178,12 +172,11 @@ export default function ExpressEntryVsPnpPage() {
         {/* PNP nomination +600 CRS */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
-            How PNP nomination = +600 CRS points works
+            How the calculator models an Express Entry nomination
           </h2>
           <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card mb-4">
             <p className="text-me-body text-me-fg-secondary mb-3">
-              When a province nominates you through an Express Entry-aligned
-              stream, IRCC adds a nomination bonus to your Express Entry profile:
+              This example assumes an accepted Express Entry nomination and no other additional points.
             </p>
             <table className="w-full text-me-secondary border-collapse border border-me-border mb-3">
               <thead>
@@ -194,7 +187,7 @@ export default function ExpressEntryVsPnpPage() {
               </thead>
               <tbody>
                 <tr>
-                  <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold">Your base CRS score (without nomination)</th>
+                  <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold">Subtotal before additional points</th>
                   <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">e.g. 350</td>
                 </tr>
                 <tr>
@@ -208,12 +201,7 @@ export default function ExpressEntryVsPnpPage() {
               </tbody>
             </table>
             <p className="text-me-body text-me-fg-secondary">
-              Because Express Entry draws regularly invite candidates well below
-              950, a nomination makes an ITA highly likely in the next eligible
-              draw. Total CRS is capped at 1,270. The 600-point bonus is applied
-              by IRCC after the province issues the nomination certificate — the
-              calculator models this as an additional-points block.
-              {' '}
+              The calculator replaces the additional block with 600. If your original 350 already included 15 additional points, the estimate would be 350 − 15 + 600 = 935. Neither example predicts an invitation.{' '}
               <CanadaCaReminder topic="provincial nomination CRS points and draw rules" />
             </p>
           </div>
@@ -231,38 +219,22 @@ export default function ExpressEntryVsPnpPage() {
               <li>Express Entry-aligned vs. base stream — affects processing path and whether you need an Express Entry profile first.</li>
             </ul>
             <p className="mt-2 text-me-body text-me-warning-fg">
-              Each province publishes its own criteria; check the province&apos;s
-              website and <CanadaCaReminder topic="PNP stream eligibility" /> before applying.
+              Check the province’s current requirements before applying.{' '}
+              <CanadaCaReminder topic="PNP stream eligibility" />
             </p>
           </div>
         </section>
 
-        {/* 2027-2029 levels plan */}
+        {/* Levels plan */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
-            2027–2029 Immigration Levels Plan context
+            How to read the Immigration Levels Plan
           </h2>
           <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card mb-4">
             <p className="text-me-body text-me-fg-secondary mb-3">
-              Canada&apos;s 2027–2029 Immigration Levels Plan targets roughly{' '}
-              <span className="font-semibold text-me-fg">
-                380,000 new permanent residents per year
-              </span>
-              , with continued emphasis on:
-            </p>
-            <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>Regional immigration — spreading newcomers beyond major cities.</li>
-              <li>Provincial Nominee Programs (PNP) — a growing share of admissions.</li>
-              <li>Francophone immigration — targeted French-speaking streams and draws.</li>
-              <li>Temporary-to-PR transitions — pathways for people already in Canada on work or study permits, including CEC-aligned routes.</li>
-            </ul>
-            <p className="mt-3 text-me-body text-me-fg-secondary">
-              What this may mean for candidates: more invitations could flow
-              through PNP and CEC-aligned draws, and French-language proficiency
-              may carry added weight. Targets are planning figures, not
-              guarantees — draw cutoffs and occupation lists change regularly.
-              {' '}
-              <CanadaCaReminder topic="the 2027–2029 levels plan and current draw patterns" />
+              Admission targets describe how many people Canada plans to welcome as permanent residents.
+              They do not set the number of invitations or predict a draw cutoff.{' '}
+              <CanadaCaReminder topic="the current levels plan and invitation rounds" />
             </p>
           </div>
         </section>
@@ -274,24 +246,8 @@ export default function ExpressEntryVsPnpPage() {
           </h2>
           <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card mb-4">
             <p className="text-me-body text-me-fg-secondary mb-3">
-              IRCC runs category-based Express Entry draws that target candidates
-              in specific occupations or with specific language proficiency,
-              rather than ranking the whole pool by CRS score alone. Recent
-              categories have included:
+              A round can rank candidates within a particular category. Read the instructions for that round to check the criteria and the number of invitations.
             </p>
-            <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>
-                Science, Technology, Engineering, and Math (STEM) occupations.
-              </li>
-              <li>Healthcare occupations.</li>
-              <li>Skilled trades occupations.</li>
-              <li>Transport occupations.</li>
-              <li>Agriculture and agri-food occupations.</li>
-              <li>
-                French-language proficiency (strong French across all four
-                abilities).
-              </li>
-            </ul>
             <p className="mt-3 text-me-body text-me-fg-secondary">
               Category-based draws run alongside general and PNP draws — meeting
               a category does not guarantee an ITA, and draw frequency, cutoffs,
@@ -347,25 +303,25 @@ export default function ExpressEntryVsPnpPage() {
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">Skilled worker, foreign experience, no Canadian ties</th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">FSW (Express Entry)</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Foreign skilled experience qualifies; needs CLB 7 and ECA if educated abroad.</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Enter foreign work, education/ECA, language; check 67-point FSW grid and CRS.</td>
+                    <td className="text-me-fg-secondary p-2 sm:p-3">Check work duties, language thresholds and any foreign credential assessment.</td>
+                    <td className="text-me-fg-secondary p-2 sm:p-3">Check FSW selection factors separately from your CRS estimate.</td>
                   </tr>
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">Qualified tradesperson with a trade certificate or job offer</th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">FST (Express Entry)</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Trade experience plus certificate of qualification or 1-year job offer.</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Enter trade work experience and language; note trade certificate adds transferability points.</td>
+                    <td className="text-me-fg-secondary p-2 sm:p-3">Verify the trade, work history, language and certificate or offer.</td>
+                    <td className="text-me-fg-secondary p-2 sm:p-3">Check certificate and language combinations. The calculator leaves the offer route unassessed.</td>
                   </tr>
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">Lower CRS but a province wants your skills</th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">PNP (Express Entry-aligned)</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Nomination adds +600 CRS points, dominating the score.</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">Run base CRS first, then model +600 additional points for nomination.</td>
+                    <td className="text-me-fg-secondary p-2 sm:p-3">Check the provincial stream and Express Entry eligibility.</td>
+                    <td className="text-me-fg-secondary p-2 sm:p-3">Compare estimates with and without an accepted nomination.</td>
                   </tr>
                   <tr>
-                    <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">French speaker, CLB 7+ in all four abilities</th>
+                    <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">French speaker, NCLC 7+ in all four abilities</th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">FSW/CEC + French bonus, Francophone streams</td>
-                    <td className="text-me-fg-secondary p-2 sm:p-3">French-language bonus up to 50 points; Francophone-targeted PNP streams and draws.</td>
+                    <td className="text-me-fg-secondary p-2 sm:p-3">Check the English results and the criteria for each stream or round.</td>
                     <td className="text-me-fg-secondary p-2 sm:p-3">Enter French language levels; see French bonus in additional points.</td>
                   </tr>
                 </tbody>

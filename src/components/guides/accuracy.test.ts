@@ -1,0 +1,47 @@
+// @vitest-environment jsdom
+import { createElement, type ComponentType } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { expect, it } from 'vitest';
+
+import Language from '@/app/guides/clb-nclc-language-conversion-chart/page';
+import Country from '@/app/guides/country-context/page';
+import Crs from '@/app/guides/crs-score-breakdown/page';
+import Pathways from '@/app/guides/express-entry-vs-pnp-levels-plan/page';
+import Offers from '@/app/guides/lmia-job-offer-and-french-bonus/page';
+import Documents from '@/app/guides/pr-document-checklist-gckey-eca/page';
+import { GUIDE_DISCLAIMER } from '@/lib/site-constants';
+
+function article(Page: ComponentType) {
+  return new DOMParser().parseFromString(renderToStaticMarkup(createElement(Page)), 'text/html')
+    .querySelector('main')!;
+}
+
+it.each([Language, Country, Crs, Pathways, Offers, Documents])('%s keeps advice conditional and links to IRCC', Page => {
+  const main = article(Page);
+  expect(main.textContent).not.toMatch(/French (?:speaker, )?CLB|guaranteeing an ITA|ITA highly likely|LMIA is no longer required|LMIA automatically (?:adds|awards)/i);
+  expect(main.querySelector('header')?.textContent).toContain(GUIDE_DISCLAIMER);
+  expect(main.querySelector('a[href="https://www.canada.ca/en/immigration-refugees-citizenship.html"]')?.textContent).toContain('Canada.ca');
+});
+
+it('distinguishes selection points and the unassessed trade offer route from CRS', () => {
+  const text = article(Offers).textContent;
+  expect(text).toContain('10 FSW selection points');
+  expect(text).toContain('Offer route unassessed');
+  expect(text).toContain('work authorization');
+});
+
+it('labels each score table by language', () => {
+  const tables = article(Language).querySelectorAll('[role="region"][tabindex="0"]');
+  expect(tables).toHaveLength(5);
+  for (const region of tables) {
+    const french = /^T[EC]F/.test(region.getAttribute('aria-label') ?? '');
+    expect(region.querySelector('thead th')?.textContent?.trim()).toBe(french ? 'NCLC' : 'CLB');
+  }
+});
+
+it('separates study and citizenship without a blanket US exception', () => {
+  const text = article(Country).textContent;
+  expect(text).not.toMatch(/origin \(where you studied\)|US-earned credentials may not need|US-educated applicants usually/i);
+  expect(text).toContain('country of birth');
+  expect(text).toContain('awarding institution');
+});
