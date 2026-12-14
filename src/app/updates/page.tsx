@@ -1,3 +1,4 @@
+import { AdvertisingSlot } from '@/components/advertising/AdvertisingSlot';
 import { Disclaimer, Resources, resourceLink } from '@/components/updates/Resources';
 import { UpdateList } from '@/components/updates/UpdateList';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -17,6 +18,7 @@ export default function UpdatesPage() {
         <UpdateList />
         <Resources articles={['pathways', 'documents']} />
       </div>
+      <AdvertisingSlot id="updates-end-1" template="updates" />
       <Disclaimer />
       <a href="/updates/sitemap.xml" className={resourceLink}>Updates sitemap (XML)</a>
     </main>

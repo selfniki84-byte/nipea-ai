@@ -21,6 +21,7 @@ describe('preview inventory', () => {
       'home-display-1', 'home-feed-1', 'home-display-2', 'guides-feed-1',
       'guides-display-1', 'guide-body-1', 'guide-body-2', 'guide-end-1',
       'guide-rail-1', 'calculator-end-1', 'update-body-1', 'update-end-1',
+      'updates-feed-1', 'updates-end-1',
     ].sort());
     for (const id of ids) {
       expect(inventory[id].enabled).toBe(false);
