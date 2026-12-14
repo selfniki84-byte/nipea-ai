@@ -11,8 +11,7 @@
  * guides.
  *
  * Static / server-rendered: no `use client`, no data fetching, no server data
- * storage. Safe for AdSense (CLS-safe reserved ad slots spaced away from
- * links/buttons).
+ * storage.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
@@ -21,7 +20,7 @@
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
-  AdSlot,
+  GuideAdSlot,
   CalculatorCta,
   CanadaCaReminder,
   GuideHeader,
@@ -242,6 +241,8 @@ export default function PrDocumentChecklistPage() {
           </div>
         </section>
 
+        <GuideAdSlot id="guide-body-1" />
+
         {/* Post-ITA readiness */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
@@ -350,6 +351,8 @@ export default function PrDocumentChecklistPage() {
             <CanadaCaReminder topic="current processing times and ITA submission deadlines" />
           </p>
         </section>
+
+        <GuideAdSlot id="guide-body-2" />
 
         {/* Common pitfalls */}
         <section className="mb-8">
@@ -473,11 +476,6 @@ export default function PrDocumentChecklistPage() {
           </p>
         </RelatedGuides>
 
-        {/* Ad slot 1 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
-
         {/* CTA */}
         <section className="mb-8">
           <div className="rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
@@ -492,11 +490,6 @@ export default function PrDocumentChecklistPage() {
             <CalculatorCta nested />
           </div>
         </section>
-
-        {/* Ad slot 2 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
 
         {/* Footer disclaimer + badge */}
         <GuideFooterNotice />

@@ -8,8 +8,7 @@
  * /calculator.
  *
  * Static / server-rendered: no `use client`, no data fetching, no server data
- * storage. Safe for AdSense (CLS-safe reserved ad slots spaced away from
- * links/buttons).
+ * storage.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
@@ -17,7 +16,7 @@
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
-  AdSlot,
+  GuideAdSlot,
   CalculatorCta,
   CanadaCaLink,
   CanadaCaReminder,
@@ -408,6 +407,8 @@ export default function CrsScoreBreakdownPage() {
           </div>
         </section>
 
+        <GuideAdSlot id="guide-body-1" />
+
         {/* How to boost */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
@@ -512,11 +513,6 @@ export default function CrsScoreBreakdownPage() {
           </ul>
         </section>
 
-        {/* Ad slot 1 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
-
         {/* CTA */}
         <section className="mb-8">
           <div className="rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
@@ -531,11 +527,6 @@ export default function CrsScoreBreakdownPage() {
             <CalculatorCta nested />
           </div>
         </section>
-
-        {/* Ad slot 2 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
 
         {/* Footer disclaimer + badge */}
         <GuideFooterNotice />

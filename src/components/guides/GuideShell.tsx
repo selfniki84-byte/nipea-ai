@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import Link from 'next/link';
 
+import { AdvertisingSlot } from '@/components/advertising/AdvertisingSlot';
 import { Badge } from '@/components/ui/Badge';
 import { buttonClasses } from '@/components/ui/Button';
 import {
@@ -9,7 +10,10 @@ import {
   RULE_SET_LAST_REVIEWED,
 } from '@/lib/site-constants';
 
-export { AdSlot } from '@/components/ui/AdSlot';
+export function GuideAdSlot({ id }: { id: 'guide-body-1' | 'guide-body-2' }) {
+  return <AdvertisingSlot id={id} template="guide" />;
+}
+
 export { CANADA_CA_URL, GUIDE_DISCLAIMER, RULE_SET_LAST_REVIEWED };
 
 export const guideLinkClass =

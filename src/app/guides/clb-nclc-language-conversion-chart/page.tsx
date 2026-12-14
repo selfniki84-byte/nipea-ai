@@ -8,8 +8,7 @@
  * /calculator.
  *
  * Static / server-rendered: no `use client`, no data fetching, no server data
- * storage. Safe for AdSense (CLS-safe reserved ad slots spaced away from
- * links/buttons).
+ * storage.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
@@ -17,7 +16,7 @@
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
-  AdSlot,
+  GuideAdSlot,
   CalculatorCta,
   CanadaCaLink,
   CanadaCaReminder,
@@ -246,6 +245,8 @@ export default function ClbNclcConversionChartPage() {
           })}
         </section>
 
+        <GuideAdSlot id="guide-body-1" />
+
         {/* CLB 7 / 9 / 10 unlocks */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-3">
@@ -303,22 +304,12 @@ export default function ClbNclcConversionChartPage() {
           </p>
         </section>
 
-        {/* Ad slot 1 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
-
         <RelatedGuides current="language">
           <p className="mt-3 text-me-body text-me-fg-secondary">
             Check current program rules on{' '}
             <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on them.
           </p>
         </RelatedGuides>
-
-        {/* Ad slot 2 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
 
         {/* Footer disclaimer + badge */}
         <GuideFooterNotice />
