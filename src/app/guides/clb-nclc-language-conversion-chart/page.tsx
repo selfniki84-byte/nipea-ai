@@ -42,6 +42,8 @@ export const metadata = pageMetadata(
 // Helpers
 // ---------------------------------------------------------------------------
 
+const irccTables = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html';
+
 const testNames = {
   'ielts-general-training': 'IELTS General Training',
   'celpip-general': 'CELPIP-General',
@@ -53,18 +55,12 @@ const testNames = {
 function testTable({
   id,
   test = testNames[id],
-  rows,
+  levelSeven,
   note,
 }: {
   id: keyof typeof testNames;
   test?: string;
-  rows: Array<{
-    clb: string;
-    listening: string;
-    reading: string;
-    writing: string;
-    speaking: string;
-  }>;
+  levelSeven?: [listening: string, reading: string, writing: string, speaking: string];
   note: string;
 }) {
   const benchmark = id === 'tef-canada' || id === 'tcf-canada' ? 'NCLC' : 'CLB';
@@ -100,30 +96,28 @@ function testTable({
             </tr>
           </thead>
           <tbody className="[&_td]:border-b [&_td]:border-me-border [&_th]:border-b [&_th]:border-me-border">
-            {rows.map((row) => (
-              <tr key={row.clb}>
+            {['4', '5', '6', '7', '8', '9', '10+'].map(level => (
+              <tr key={level}>
                 <th scope="row" className="text-me-fg font-mono p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">
-                  {row.clb}
+                  {level}
                 </th>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.listening}
-                </td>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.reading}
-                </td>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.writing}
-                </td>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.speaking}
-                </td>
+                {level === '7' && levelSeven ? levelSeven.map((range, index) => (
+                  <td key={index} className="text-center text-me-fg-secondary p-2 sm:p-3">
+                    {range}
+                  </td>
+                )) : (
+                  <td colSpan={4} className="text-center text-me-fg-secondary p-2 sm:p-3">
+                    Check IRCC for all four skills
+                  </td>
+                )}
               </tr>
             ))}
           </tbody>
         </table>
       </GuideTableScroll>
       <p className="mt-3 text-me-body text-me-fg-secondary">
-        {note}
+        {note}{' '}
+        <a className={guideLinkClass} href={irccTables}>Check {testNames[id]} scores with IRCC</a>
       </p>
     </div>
   );
@@ -147,7 +141,7 @@ export default function ClbNclcConversionChartPage() {
             English uses the Canadian Language Benchmarks (CLB). French uses the Niveaux de compétence linguistique canadiens (NCLC). Check listening, reading, writing and speaking separately. Some thresholds must be met in every ability.
           </p>
           <p className="text-me-body text-me-fg-secondary">
-            The calculator takes benchmark levels. These tables are unverified examples and may omit scores or use a different reporting scale. Before entering a level, use the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html">IRCC language test tables</a> for your exact test and test date. Check that your results will still be valid when you apply.
+            The calculator takes benchmark levels. This chart includes only level 7 examples for PTE Core, TEF Canada and TCF Canada. Before entering a level, use the <a className={guideLinkClass} href={irccTables}>IRCC language test tables</a> for your exact test and test date. Check that your results will still be valid when you apply.
           </p>
           <CanadaCaReminder topic="the official CLB / NCLC test-equivalency tables" />
         </section>
@@ -158,7 +152,7 @@ export default function ClbNclcConversionChartPage() {
             Test scores and benchmark levels 4–10+
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Read each skill separately. Do not interpolate between rows or use an overall average.
+            Ranges include both endpoints. For missing scores, check the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/standard-requirements/language-requirements/language-testing.html">IRCC equivalency tables</a>. Do not interpolate or average scores.
           </p>
 
           {/* Keep fragment jumps immediate so they do not compete with keyboard focus scrolling. */}
@@ -182,79 +176,28 @@ export default function ClbNclcConversionChartPage() {
 
           {testTable({
             id: 'ielts-general-training',
-            rows: [
-              { clb: '4', listening: '4.5', reading: '3.5', writing: '4.0', speaking: '4.0' },
-              { clb: '5', listening: '5.0', reading: '4.0', writing: '5.0', speaking: '5.0' },
-              { clb: '6', listening: '5.5', reading: '5.0', writing: '5.5', speaking: '5.5' },
-              { clb: '7', listening: '6.0', reading: '6.0', writing: '6.0', speaking: '6.0' },
-              { clb: '8', listening: '7.5', reading: '6.5', writing: '6.5', speaking: '6.5' },
-              { clb: '9', listening: '8.0', reading: '7.0', writing: '7.0', speaking: '7.0' },
-              { clb: '10+', listening: '8.5–9.0', reading: '8.0–9.0', writing: '7.5–9.0', speaking: '7.5–9.0' },
-            ],
-            note:
-              'IELTS is reported in 0.5-band increments. Overall band is the average of the four skills; IRCC uses per-skill CLB mapping.',
+            note: 'Use the individual General Training bands in the IRCC table.',
           })}
-
           {testTable({
             id: 'celpip-general',
-            rows: [
-              { clb: '4', listening: '4', reading: '4', writing: '4', speaking: '4' },
-              { clb: '5', listening: '5', reading: '5', writing: '5', speaking: '5' },
-              { clb: '6', listening: '6', reading: '6', writing: '6', speaking: '6' },
-              { clb: '7', listening: '7', reading: '7', writing: '7', speaking: '7' },
-              { clb: '8', listening: '8', reading: '8', writing: '8', speaking: '8' },
-              { clb: '9', listening: '9', reading: '9', writing: '9', speaking: '9' },
-              { clb: '10+', listening: '10–12', reading: '10–12', writing: '10–12', speaking: '10–12' },
-            ],
-            note:
-              'CELPIP-General scores each skill from 1 to 12. Check the test version before booking.',
+            note: 'Look up each CELPIP-General skill separately.',
           })}
-
           {testTable({
             id: 'pte-core',
-            rows: [
-              { clb: '4', listening: '23–28', reading: '28–35', writing: '31–40', speaking: '33–40' },
-              { clb: '5', listening: '29–36', reading: '36–42', writing: '41–51', speaking: '41–51' },
-              { clb: '6', listening: '37–43', reading: '43–51', writing: '52–60', speaking: '52–60' },
-              { clb: '7', listening: '44–52', reading: '52–61', writing: '61–70', speaking: '61–70' },
-              { clb: '8', listening: '53–64', reading: '62–72', writing: '71–78', speaking: '71–78' },
-              { clb: '9', listening: '65–76', reading: '73–82', writing: '79–86', speaking: '79–86' },
-              { clb: '10+', listening: '77–90', reading: '83–90', writing: '87–90', speaking: '87–90' },
-            ],
-            note:
-              'PTE Core scores each skill from 10 to 90. Check that your program accepts this test version.',
+            levelSeven: ['60–70', '60–68', '69–78', '68–75'],
+            note: 'Use the PTE Core table for these scores.',
           })}
-
           {testTable({
             id: 'tef-canada',
-            test: 'TEF Canada (French)',
-            rows: [
-              { clb: '4', listening: '145–180', reading: '151–180', writing: '181–225', speaking: '181–225' },
-              { clb: '5', listening: '181–216', reading: '181–246', writing: '226–270', speaking: '226–270' },
-              { clb: '6', listening: '217–248', reading: '247–279', writing: '271–309', speaking: '271–309' },
-              { clb: '7', listening: '249–279', reading: '280–314', writing: '310–348', speaking: '310–348' },
-              { clb: '8', listening: '280–315', reading: '315–348', writing: '349–370', speaking: '349–370' },
-              { clb: '9', listening: '316–348', reading: '349–370', writing: '371–392', speaking: '371–392' },
-              { clb: '10+', listening: '349+', reading: '371+', writing: '393+', speaking: '393+' },
-            ],
-            note:
-              'TEF Canada listening, reading, writing, and speaking modules are required. Scores shown are per skill on the TEF scale.',
+            test: 'TEF Canada (Express Entry previous-score equivalency)',
+            levelSeven: ['249–279', '207–232', '310–348', '310–348'],
+            note: 'For Express Entry, use the “Équivalence ancien score” column for each skill. Do not enter “Score / 699” or compare it with this row. For tests before December 11, 2023, check the earlier scale. For tests from December 11, 2023 through May 6, 2024, check IRCC’s special instructions and any revised results from the test provider before entering or updating scores. Always match the table to your test date.',
           })}
-
           {testTable({
             id: 'tcf-canada',
             test: 'TCF Canada (French)',
-            rows: [
-              { clb: '4', listening: '181–212', reading: '151–180', writing: '3–4', speaking: '3–4' },
-              { clb: '5', listening: '213–248', reading: '181–216', writing: '5–6', speaking: '5–6' },
-              { clb: '6', listening: '249–279', reading: '217–248', writing: '7–8', speaking: '7–8' },
-              { clb: '7', listening: '280–315', reading: '249–279', writing: '9–10', speaking: '9–10' },
-              { clb: '8', listening: '316–348', reading: '280–315', writing: '11–12', speaking: '11–12' },
-              { clb: '9', listening: '349–371', reading: '316–348', writing: '13–14', speaking: '13–14' },
-              { clb: '10+', listening: '372–399', reading: '349–399', writing: '15–16', speaking: '15–16' },
-            ],
-            note:
-              'TCF Canada listening and reading are scored up to 698; writing and speaking up to 20. Confirm each score using the official table.',
+            levelSeven: ['458–502', '453–498', '10–11', '10–11'],
+            note: 'Listening and reading use a different scale from writing and speaking.',
           })}
         </section>
 

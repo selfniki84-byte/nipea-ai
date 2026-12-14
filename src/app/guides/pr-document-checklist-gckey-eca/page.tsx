@@ -390,7 +390,6 @@ export default function PrDocumentChecklistPage() {
             <li>
               <span className="font-semibold text-me-fg">Missing police certificates:</span>{' '}
               check timing and issuing authority before ordering.
-              required.
             </li>
             <li>
               <span className="font-semibold text-me-fg">Stale deadlines or draw cutoffs:</span>{' '}
