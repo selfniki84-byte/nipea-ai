@@ -13,7 +13,7 @@ import {
   GUIDE_DISCLAIMER,
   RULE_SET_LAST_REVIEWED,
 } from '@/lib/site-constants';
-import { PRIMARY_NAV_ITEMS } from './navigation';
+import { PUBLISHER_NAV_ITEMS } from './navigation';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
@@ -30,7 +30,7 @@ export function SiteFooter() {
           </Link>
           <nav aria-label="Footer">
             <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {PRIMARY_NAV_ITEMS.map(({ href, label }) => (
+              {PUBLISHER_NAV_ITEMS.map(({ href, label }) => (
                 <li key={href}>
                   <Link
                     href={href}
