@@ -33,7 +33,7 @@ export const records: Update[] = [
   {
     slug: 'express-entry-researcher-changes-2026',
     headline: 'Express Entry changes in 2026 for university professors and research assistants',
-    summary: 'Some non-wage compensation can now count for professors and lecturers. Research assistant experience has left the researchers category.',
+    summary: 'Some non-wage compensation can now count for professors and lecturers. Experience under NOC 41201 no longer counts towards the researchers category.',
     category: 'Express Entry',
     type: 'Policy change',
     state: 'Published',
@@ -44,7 +44,7 @@ export const records: Update[] = [
     modified: '2026-12-14',
     verified: '2026-12-14',
     review: '2027-01-14',
-    answer: 'A university lecturer paid outside the usual payroll system may now have qualifying experience. A research assistant paid a regular salary could still miss the researchers category. The difference starts with the work each person did.',
+    answer: 'University professors and lecturers can now count certain non-wage compensation from Canadian entities. Research assistants whose work falls under NOC 41201 can no longer use that experience for the researchers category, even if they earned a salary.',
     changes: [
       'Occupation comes first. The National Occupational Classification (NOC) groups university professors and lecturers under 41200. Immigration, Refugees and Citizenship Canada (IRCC) removed experience under NOC 41201 from the Researchers with Canadian work experience category.',
       'Compensation is a separate question. For NOC 41200, certain forms of non-wage compensation from Canadian entities can qualify under the revised rules. Check the payment arrangement and who provided it before counting the time.',
