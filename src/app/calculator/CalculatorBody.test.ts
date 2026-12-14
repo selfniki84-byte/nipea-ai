@@ -80,3 +80,15 @@ it.each([
   visit(shared);
   expect(container.querySelector('#crs-total-heading + p')?.textContent).toBe(total);
 });
+
+it('keeps a restored profile out of navigation and web storage', () => {
+  visit('?age=37&marital=spouse-common-law&spouseLangSpeaking=8');
+  expect(container.querySelector<HTMLInputElement>('#age')?.value).toBe('37');
+  const links = [...container.querySelectorAll('a')];
+  expect(links.some(link => link.pathname.includes('language-conversion'))).toBe(true);
+  for (const link of links) {
+    expect(link.href).not.toMatch(/age=37|spouseLangSpeaking|spouse-common-law/);
+  }
+  expect(localStorage.length).toBe(0);
+  expect(sessionStorage.length).toBe(0);
+});

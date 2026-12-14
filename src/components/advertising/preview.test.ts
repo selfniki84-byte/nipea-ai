@@ -7,7 +7,7 @@ import { expect, it } from 'vitest';
 import { AdvertisingSlot, type PreviewState } from './AdvertisingSlot';
 import { inventory, type PlacementId } from './inventory';
 
-const examples: PlacementId[] = ['home-display-1', 'guides-feed-1', 'guide-body-1', 'guide-end-1'];
+const examples: PlacementId[] = Object.keys(inventory) as PlacementId[];
 
 function example(id: PlacementId, state: PreviewState) {
   const { template, format } = inventory[id];
@@ -32,9 +32,14 @@ it('demonstrates all formats with surrounding copy and a single simulated respon
 
   for (const state of ['filled', 'delayed', 'empty', 'blocked', 'disabled'] as const) {
     const sections = examples.map(id => example(id, state)).join('');
-    expect(sections.match(/<section>/g)).toHaveLength(4);
+    expect(sections.match(/<section>/g)).toHaveLength(examples.length);
     if (state === 'disabled') expect(sections).not.toContain('<aside');
-    if (state === 'delayed') expect(sections.match(/<template>/g)).toHaveLength(4);
+    if (state === 'delayed') expect(sections.match(/<template>/g)).toHaveLength(examples.length);
+    if (state === 'filled') {
+      for (const id of examples) {
+        expect(sections).toContain(`data-placement="${id}" data-format="${inventory[id].format}"`);
+      }
+    }
     if (!out) continue;
     writeFileSync(join(out, state + '.html'), `<!doctype html>
       <html lang="en"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow">

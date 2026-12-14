@@ -68,8 +68,8 @@ export default function Privacy() {
           body: <>
             <p>
               Opening or reloading a calculator link sends the path and query, including the
-              profile details, to the hosting service. Requests for other pages or files on
-              MapleEntry can also carry that address as the referring page.
+              profile details, to the hosting service. MapleEntry asks browsers to omit the referring
+              address when requesting other pages or files, including on this site.
             </p>
             <p>
               To deliver and protect the site, the host may process your IP address, browser
@@ -90,8 +90,8 @@ export default function Privacy() {
             <p>
               If you follow a link to Canada.ca or another outside site, that site receives
               your request and applies its own privacy and cookie practices. Our referrer policy
-              normally sends at most the MapleEntry site address across sites, without the page
-              path or profile. That protection does not apply when you paste the full link yourself.
+              also asks browsers to omit the referring address on outside links. It cannot
+              protect a full profile link you paste yourself.
             </p>
           </>,
         },
