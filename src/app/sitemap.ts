@@ -24,6 +24,8 @@ const SITE_URL = getSiteUrl();
 const ROUTES = [
   { path: '/', priority: 1 },
   { path: '/about', priority: 0.5 },
+  { path: '/privacy', priority: 0.5 },
+  { path: '/terms', priority: 0.5 },
   { path: '/editorial-policy', priority: 0.5 },
   { path: '/methodology', priority: 0.7 },
   { path: '/guides', priority: 0.8 },

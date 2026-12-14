@@ -38,6 +38,14 @@ const groups = [
       { href: '/methodology', label: 'Calculator methodology' },
     ],
   },
+  {
+    title: 'Site policies',
+    items: [
+      { href: '/privacy', label: 'Privacy & cookies' },
+      { href: '/terms', label: 'Terms of use' },
+      { href: '/terms#disclaimer', label: 'Disclaimer' },
+    ],
+  },
 ];
 
 export function SiteFooter() {
@@ -56,11 +64,11 @@ export function SiteFooter() {
               Canadian immigration guides, news and tools. Independent of the Government of Canada and IRCC.
             </p>
           </div>
-          <nav aria-label="Footer" className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-4 md:grid-cols-4">
             {groups.map(({ title, items }) => (
-              <div key={title} className="group last:col-span-full sm:last:col-span-1">
+              <div key={title}>
                 <h2 className="mb-1 font-bold">{title}</h2>
-                <ul className="group-last:flex group-last:flex-wrap group-last:gap-x-4 sm:group-last:block">
+                <ul>
                   {items.map(({ href, label }) => (
                     <li key={href}>
                       <Link
