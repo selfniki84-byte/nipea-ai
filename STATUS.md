@@ -75,8 +75,23 @@ The nine shared skills remain in `.opencode/skills/` and are loaded selectively.
 
 M00 consolidated the active skills, archived legacy material, and established the project guidance. Its starting baseline was `efda2c8` on `master`.
 
-## M05.1-G and M05.2-A — independent review pending
+## M05.1-G and M05.2-A — merged in PR #38
 
 - [Inventory and isolated preview coverage](src/components/advertising/README.md#m051-g-inventory-audit) covers 14 disabled positions, 11 wired. No provider, consent or tracking activation.
 - [Calculator data flow and release checks](PRIVACY.md) record the site-wide no-referrer change, link exposure and provider exclusions. URL format and scoring are unchanged.
 - Production-build baseline from PR #37 used both sitemaps (18 pages, no contact route). A throttled desktop Terms run shifted 0.133 with web fonts and zero when fonts were blocked. Investigate publisher font metrics separately. These are lab observations. Playwright WebKit downloads returned HTTP 403 Domain forbidden.
+
+## M05.2-B/C · 14 December 2026 · pending independent review
+
+- Exact PR #38 base acbc4c2. [Consent contract](CONSENT-AND-ANALYTICS.md)
+  stays isolated. [Owner gates and search audit](PUBLISHER-READINESS.md)
+  remain open. No live providers, publisher records or verification tokens.
+- Chromium production builds restored synthetic presets 357/320/322/963.
+  PGWP Letter matched all eight pages in text and 90 dpi rendering.
+  All 18 pages checked at 320/375/390/768/1024/1440 without page overflow.
+  Playwright WebKit build 2405 downloads returned 403 Domain forbidden.
+- M05.3 follow-up only. At 1440×900 with cache disabled, 150 ms latency
+  and 200 KB/s down, summed unexpected shifts were 0.1332 on Terms,
+  0.0035 on home and 0.0010 on guides. Blocking fonts reduced all to zero.
+  No ad nodes. Investigate Geist fallback metrics and line wrapping with
+  repeated cold loads before changing typography.

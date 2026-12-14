@@ -77,3 +77,10 @@ databases or Cache Storage entries were seen at the end of either run.
 All four preset scores survived reopening. PGWP Letter output with 0.4 inch
 margins and browser headers and footers off matched in extracted text and
 rendered pixels across all eight pages.
+
+## Batch 3
+
+The [optional service contract](CONSENT-AND-ANALYTICS.md) has no live
+consumer. The public notice now explains future category choices and
+withdrawal. No calculator processing or URL behaviour changed. Keep shared
+addresses out of Search Console inspection, support tickets and evidence.
