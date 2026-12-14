@@ -60,3 +60,14 @@ it('lists the hub and each published canonical with editorial dates', async () =
   }
   await expect(generateMetadata({ params: Promise.resolve({ slug: 'missing' }) })).rejects.toThrow(/404/);
 });
+
+it('rejects unknown slugs before streaming and passes public articles and the sitemap', async () => {
+  const { NextRequest } = await import('next/server');
+  const { proxy } = await import('@/proxy');
+  const check = (slug: string) => proxy(new NextRequest('https://example.org/updates/' + slug)).status;
+  expect(check('unknown')).toBe(404);
+  expect(check('sitemap.xml')).toBe(200);
+  for (const record of records) {
+    expect(check(record.slug)).toBe(record.state === 'Published' ? 200 : 404);
+  }
+});
