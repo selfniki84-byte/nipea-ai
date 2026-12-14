@@ -42,3 +42,20 @@ Only the test fixture schedules a response. Empty and blocked simulate distinct 
 ## Future integration
 
 Choose positions explicitly by template. Check available width and distance from controls before replacing any existing placeholder. The desktop rail uses the lg breakpoint. A future loader must also check viewport eligibility before requesting anything. Reserve space on the server and defer only the creative for lower-page units. Keep the reservation through failure and remeasure with actual creative dimensions. Provider selection, consent, URL exposure and production enablement require separate review.
+
+## Immigration updates
+
+The registry contains 14 disabled IDs. The two-story hub keeps its list intact.
+`updates-feed-1` is inventory only until there are distinct substantial groups.
+`updates-end-1` follows the complete list and resources grid before the disclaimer.
+
+Both reviewed stories use `update-body-1` after all of “What changed”.
+Only the researcher explainer has a worked example substantial enough for
+`update-end-1`, after both comparisons and before “What to do next”.
+The Home Care status update stops at one. New slugs get none pending review.
+Recheck these breaks when editing a story. All use the large reservation
+(280 px below 768 px, 250 px otherwise). Keep every position disabled.
+
+Compare `updates-<state>.html`, `express-entry-researcher-changes-2026-<state>.html`
+and `home-care-worker-immigration-pilots-<state>.html` using the local steps above.
+These fixtures remove fictional sponsor links, including delayed responses.

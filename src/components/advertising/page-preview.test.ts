@@ -6,6 +6,8 @@ import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import UpdatesPage from '@/app/updates/page';
+import ArticlePage from '@/app/updates/[slug]/page';
 import CalculatorPage from '@/app/calculator/page';
 import GuidesPage from '@/app/guides/page';
 import Home from '@/app/page';
@@ -232,15 +234,65 @@ it.each(['filled', 'delayed', 'empty', 'blocked', 'disabled'] as const)(
   },
 );
 
+const updateCases = [
+  { slug: 'updates', ids: ['updates-end-1'], following: ['P'] },
+  { slug: 'express-entry-researcher-changes-2026', ids: ['update-body-1', 'update-end-1'],
+    following: ['Who is affected', 'What to do next'] },
+  { slug: 'home-care-worker-immigration-pilots', ids: ['update-body-1'], following: ['Who is affected'] },
+];
+
+async function updateFixture(slug: string) {
+  if (slug === 'updates') return { Page: UpdatesPage, path: slug };
+  const article = await ArticlePage({ params: Promise.resolve({ slug }) });
+  return { Page: () => article, path: 'updates/' + slug };
+}
+
+describe.each(updateCases)('$slug', ({ slug, ids, following }) => {
+  it.each(['filled', 'delayed', 'empty', 'blocked', 'disabled'] as const)(
+    'preserves editorial breaks in the %s preview', async preview => {
+      const Slot = advertising.AdvertisingSlot;
+      // The async article resolves slot references when the page function runs.
+      const spy = vi.spyOn(advertising, 'AdvertisingSlot');
+      const { Page } = await updateFixture(slug);
+      const render = () => new DOMParser().parseFromString(
+        renderToStaticMarkup(createElement(Page)), 'text/html',
+      );
+      const baseline = render();
+      expect(baseline.querySelector('[data-placement]')).toBeNull();
+      spy.mockImplementation(props =>
+        createElement(Slot, { ...props, enabled: true, preview }));
+      const page = render();
+      const slots = [...page.querySelectorAll<HTMLElement>('[data-placement]')];
+      expect(slots.map(el => el.dataset.placement)).toEqual(preview === 'disabled' ? [] : ids);
+      slots.forEach((slot, index) => {
+        if (slug === 'updates') {
+          expect(slot.previousElementSibling?.querySelector('ol')).toBeTruthy();
+          expect(slot.nextElementSibling?.tagName).toBe('P');
+        } else {
+          expect(slot.previousElementSibling?.tagName).toBe('P');
+          expect(slot.nextElementSibling?.textContent).toBe(following[index]);
+        }
+        expect(slot.classList.contains('print:hidden')).toBe(true);
+        expect(slot.getAttribute('aria-label')).toBe(preview === 'filled' ? 'Advertisement' : null);
+        slot.remove();
+      });
+      expect(page.body.innerHTML).toBe(baseline.body.innerHTML);
+    },
+  );
+});
+
 // Use the built shell and fonts without hydration, a server or a runtime switch.
 if (process.env.AD_SLOT_DEMO === '1') {
-  it('exports local page previews', () => {
+  it('exports local page previews', async () => {
     const out = mkdtempSync(join(tmpdir(), 'mapleentry-pages-'));
     cpSync('.next/static/media', join(out, 'media'), { recursive: true });
     const Slot = advertising.AdvertisingSlot;
     const spy = vi.spyOn(advertising, 'AdvertisingSlot');
 
     const pages = [
+      ...await Promise.all(updateCases.map(async ({ slug, ids }) => ({
+        slug, ids, ...await updateFixture(slug),
+      }))),
       { slug: calculatorId, Page: CalculatorPage, path: 'calculator', ids: [calculatorId] },
       ...guides.map(({ slug, Page }) => ({ slug, Page, path: `guides/${slug}`, ids: null })),
       ...indexCases.map(entry => ({ ...entry, Page: GuidesPage, path: 'guides' })),
@@ -279,6 +331,12 @@ if (process.env.AD_SLOT_DEMO === '1') {
         });
         const markup = renderToStaticMarkup(createElement(Page));
         const article = new DOMParser().parseFromString(markup, 'text/html').querySelector('main')!;
+        // Updates mockups have no clickable sponsored destinations, including delayed content.
+        if (path.startsWith('updates')) {
+          for (const root of [article, ...Array.from(article.querySelectorAll('template'), t => t.content)]) {
+            root.querySelectorAll('[data-placement] a').forEach(link => link.remove());
+          }
+        }
         page.querySelector('main')!.replaceWith(article);
         writeFileSync(join(out, `${slug}-${state}.html`), '<!doctype html>' + page.documentElement.outerHTML);
       }
