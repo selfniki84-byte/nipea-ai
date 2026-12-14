@@ -30,7 +30,9 @@ export function GuideMain({ children }: { children: ReactNode }) {
 function GuideReviewNotice() {
   return (
     <div className="flex flex-col items-start gap-me-compact">
-      <Badge>Rules last reviewed: {RULE_SET_LAST_REVIEWED}</Badge>
+      <Badge className="[&_.sr-only]:whitespace-pre">
+        Rules last reviewed: {RULE_SET_LAST_REVIEWED}
+      </Badge>
       <p className="text-me-secondary text-me-fg-secondary">{GUIDE_DISCLAIMER}</p>
     </div>
   );
@@ -104,7 +106,7 @@ export function CanadaCaLink({ children }: { children: ReactNode }) {
       className={guideLinkClass}
     >
       {children}
-      <span className="sr-only">(opens in a new tab)</span>
+      <span className="sr-only whitespace-pre"> (opens in a new tab)</span>
     </Link>
   );
 }
