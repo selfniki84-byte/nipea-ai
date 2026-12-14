@@ -3,7 +3,7 @@
  *
  * Original, thorough, scannable educational guide covering the four CRS
  * point blocks (Core/Human Capital, Spouse/Common-law, Skill Transferability,
- * Additional Points), practical ways to boost points, 2027–2029 Immigration
+ * Additional Points), practical ways to boost points, Immigration
  * Levels Plan context, and Canada.ca verification reminders — with CTAs to
  * /calculator.
  *
@@ -35,7 +35,7 @@ import {
 export const metadata = pageMetadata(
   '/guides/crs-score-breakdown',
   'Express Entry CRS Score Breakdown',
-  'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes practical ways to boost your score and 2027–2029 Immigration Levels Plan context (~380,000 annual PR target). Verify official rules on Canada.ca. Not legal advice.',
+  'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes ways to explore changes to your score and guidance on reading admissions targets. Verify official rules on Canada.ca. Not legal advice.',
 );
 
 // ---------------------------------------------------------------------------
@@ -48,18 +48,14 @@ export default function CrsScoreBreakdownPage() {
       <GuideMain>
         <GuideHeader
           title="Canada CRS Score Breakdown: How Express Entry Points Are Calculated"
-          subtitle="Understand the four CRS point blocks, how spouse factors and skill transferability work, and practical ways to boost your score before you enter the pool."
+          subtitle="Understand the four CRS point blocks, how spouse factors and skill transferability work, and ways to explore changes to your score before you enter the pool."
         />
         {/* Intro */}
         <section className="mb-8">
           <p className="text-me-body text-me-fg-secondary mb-4">
-            The Comprehensive Ranking System (CRS) is the points system IRCC uses
-            to rank Express Entry candidates. The maximum score is{' '}
-            <span className="font-semibold text-me-fg">
-              1,270 points
-            </span>
-            , and candidates with the highest scores receive Invitations to
-            Apply (ITAs) in draws that typically happen every few weeks.
+            The Comprehensive Ranking System (CRS) ranks eligible Express Entry candidates.
+            This calculator models a maximum of 1,270 points. An invitation depends on
+            the criteria and rank required in a particular round.
           </p>
           <p className="text-me-body text-me-fg-secondary">
             This guide breaks down where points come from —{' '}
@@ -102,9 +98,7 @@ export default function CrsScoreBreakdownPage() {
             </div>
             <p className="text-me-body text-me-fg-secondary mb-3">
               Points for the principal applicant&apos;s personal factors: age,
-              education, first and second official language, and Canadian work
-              experience. With a spouse, the core tables are slightly lower and
-              some points shift to the spouse block.
+              education, official languages and labour market integration. The model allows up to 570 core points alone or 530 with an accompanying spouse or common-law partner.
             </p>
             <GuideTableScroll label="Core / Human Capital">
               <table className="w-full min-w-[28rem] text-me-secondary border-separate border-spacing-0 border border-me-border">
@@ -146,7 +140,7 @@ export default function CrsScoreBreakdownPage() {
                       First official language
                     </th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      English or French CLB/NCLC per ability (speaking,
+                      English CLB or French NCLC per ability (speaking,
                       listening, reading, writing).
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
@@ -194,7 +188,7 @@ export default function CrsScoreBreakdownPage() {
               </h3>
             </div>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              If you apply with a spouse or common-law partner, part of the
+              If you apply with an accompanying spouse or common-law partner, part of the
               score moves into this block: the spouse&apos;s education, first
               official language, and Canadian work experience.
             </p>
@@ -250,8 +244,7 @@ export default function CrsScoreBreakdownPage() {
             </GuideTableScroll>
             <p className="mt-3 text-me-body text-me-fg-secondary">
               The combined spouse block is capped at <b className="text-me-fg">40 points</b>{' '}
-              in this simplified grid. Modeling single vs. with-spouse can
-              change which strategy scores higher.{' '}
+              in this simplified grid (10 for education, 20 for language and 10 for work). Use your actual family situation.{' '}
               <CanadaCaReminder topic="with-spouse CRS tables" />
             </p>
           </div>
@@ -361,7 +354,7 @@ export default function CrsScoreBreakdownPage() {
                       Provincial nomination (PNP)
                     </th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      Nomination certificate from a province/territory.
+                      Accepted Express Entry nomination in this model.
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
                       600
@@ -383,7 +376,7 @@ export default function CrsScoreBreakdownPage() {
                       French-language bonus
                     </th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      Strong French (CLB/NCLC 7+ across all four abilities).
+                      Strong French (NCLC 7+ across all four abilities).
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
                       up to 50
@@ -392,7 +385,7 @@ export default function CrsScoreBreakdownPage() {
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">Sibling in Canada</th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      Sibling who is a Canadian citizen or permanent resident.
+                      Check the sibling’s relationship, age, Canadian residence and citizenship or permanent resident status.
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
                       15
@@ -405,7 +398,7 @@ export default function CrsScoreBreakdownPage() {
               If you have a provincial nomination, this site&apos;s simplified grid
               treats additional points as <b className="text-me-fg">600</b>{' '}
               (the nomination dominates). Otherwise Canadian study, French, and
-              sibling points stack additively. Total CRS is capped at 1,270.
+              sibling points stack additively. The calculator total is capped at 1,270.
               {' '}
               <CanadaCaReminder topic="additional-points rules and caps" />
             </p>
@@ -418,27 +411,23 @@ export default function CrsScoreBreakdownPage() {
             Practical ways to boost your CRS score
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Small gains in the right block can move you into a competitive
-            band. High-impact levers, roughly in order of impact:
+            Compare one change at a time. Eligibility, the rest of your profile and existing caps can limit or eliminate any gain.
           </p>
           <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
             <li>
               <span className="font-semibold text-me-fg">
                 Improve your first language.</span>{' '}
-              Reaching CLB 9+ is often the single biggest lever — retaking IELTS/CELPIP
-              (or TEF/TCF for French) can add tens of points.
+              Reaching CLB 9 in English or NCLC 9 in French across all abilities may improve transferability in this model.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
                 Build Canadian work experience.</span>{' '}
-              Up to 5 years of skilled (NOC TEER 0–3) Canadian experience scores core
-              points and feeds transferability combinations.
+              The calculator counts up to five qualifying years for duration. Check whether the work qualifies.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
                 Add a second official language.</span>{' '}
-              French CLB 7+ across all four abilities can unlock the French-language
-              bonus (up to 50 points) and Francophone-targeted draws/streams.
+              French NCLC 7 or higher in each ability may qualify for a bonus. The estimate depends on English results and the additional points cap.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
@@ -448,30 +437,27 @@ export default function CrsScoreBreakdownPage() {
             <li>
               <span className="font-semibold text-me-fg">
                 Check your occupation tier.</span>{' '}
-              Compare the score for your qualifying high-wage offer with qualifying Canadian experience. Only the higher score counts.
+              The calculator compares your eligible offer and Canadian experience. Verify the current grid before selecting a tier.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
                 Pursue a provincial nomination.</span>{' '}
-              Worth 600 points in this simplified grid — by far the largest single
-              lever, but rules are province-specific.
+              Check the stream first. The calculator replaces other additional points with 600 for an accepted Express Entry nomination.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Apply before age points decline.</span>{' '}
-              CRS age points peak from ages 20 to 29 and reach zero at 45.
+                Check your age band.</span>{' '}
+              In the calculator, age points peak from ages 20 to 29 and reach zero at 45.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Model single vs. with-spouse.</span>{' '}
-              The with-spouse grid has lower core maxima but adds the spouse block
-              (capped at 40) — run both scenarios in the calculator.
+                Check accompanying status.</span>{' '}
+                Use the applicable spouse or common-law partner rules for your application.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
                 Use a certificate of qualification or sibling tie.</span>{' '}
-              A provincial trade certificate feeds transferability; a sibling in
-              Canada adds 15 points.
+              Check certificate eligibility and language levels or the sibling criteria before including either in your estimate.
             </li>
           </ul>
         </section>
@@ -483,26 +469,15 @@ export default function CrsScoreBreakdownPage() {
           </p>
         </RelatedGuides>
 
-        {/* 2027-2029 levels plan */}
+        {/* Levels plan */}
         <section className="mb-8 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-me-standard sm:p-me-card">
           <h2 className="text-me-section-title text-me-warning-fg mb-3">
-            2027–2029 Immigration Levels Plan context
+            How to read the Immigration Levels Plan
           </h2>
           <p className="text-me-body text-me-warning-fg mb-3">
-            Canada&apos;s 2027–2029 Immigration Levels Plan targets roughly{' '}
-            <span className="font-semibold text-me-warning-fg">
-              380,000 new permanent residents per year
-            </span>
-            , with continued emphasis on regional immigration, Provincial Nominee
-            Programs (PNP), Francophone immigration, and temporary-to-PR
-            transitions (including Canadian Experience Class pathways).
-          </p>
-          <p className="text-me-body text-me-warning-fg">
-            What this may mean for Express Entry candidates: more invitations
-            could flow through PNP and CEC-aligned draws, and French-language
-            proficiency may carry added weight. Targets are planning figures,
-            not guarantees —{' '}
-            <CanadaCaReminder topic="the 2027–2029 levels plan and draw patterns" />
+            Admission targets describe how many people Canada plans to welcome as permanent residents.
+            They do not set the number of invitations or predict a draw cutoff.{' '}
+            <CanadaCaReminder topic="the current levels plan and invitation rounds" />
           </p>
         </section>
 
@@ -517,12 +492,11 @@ export default function CrsScoreBreakdownPage() {
               <CanadaCaReminder topic="the official CRS grid" />
             </li>
             <li>
-              Express Entry draw cutoffs change every draw and are not encoded
+              Express Entry draw cutoffs can change and are not encoded
               here — check the latest draw results on Canada.ca.
             </li>
             <li>
-              Job offer / LMIA validity rules and NOC TEER classifications —
-              points depend on a valid offer meeting IRCC criteria.
+              Check offer and LMIA conditions separately from CRS ranking and FSW selection points.
             </li>
             <li>
               French-language bonus and Francophone streams — proficiency and

@@ -22,6 +22,7 @@ import {
   CanadaCaLink,
   CanadaCaReminder,
   GuideHeader,
+  guideLinkClass,
   GuideFooterNotice,
   GuideMain,
   GuideTableScroll,
@@ -34,12 +35,14 @@ import {
 export const metadata = pageMetadata(
   '/guides/clb-nclc-language-conversion-chart',
   'CLB and NCLC Language Test Conversion Chart',
-  'Convert IELTS General, CELPIP-General, PTE Core, TEF Canada, and TCF Canada scores to CLB/NCLC levels (CLB 4 through CLB 10+). Learn how CLB 7, 9, and 10 unlock skill-transferability and Francophone bonus points in Express Entry. Verify official rules on Canada.ca. Not legal advice.',
+  'Compare IELTS General Training, CELPIP-General, PTE Core, TEF Canada and TCF Canada scores with English CLB and French NCLC levels. Check official conversions before applying.',
 );
 
 // ---------------------------------------------------------------------------
 // Helpers
 // ---------------------------------------------------------------------------
+
+const irccTables = 'https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/language-test.html';
 
 const testNames = {
   'ielts-general-training': 'IELTS General Training',
@@ -49,6 +52,10 @@ const testNames = {
   'tcf-canada': 'TCF Canada',
 };
 
+const levels = ['4', '5', '6', '7', '8', '9', '10+'] as const;
+type Scores = readonly [listening: string, reading: string, writing: string, speaking: string];
+type ConversionTable = Record<(typeof levels)[number], Scores>;
+
 function testTable({
   id,
   test = testNames[id],
@@ -57,15 +64,10 @@ function testTable({
 }: {
   id: keyof typeof testNames;
   test?: string;
-  rows: Array<{
-    clb: string;
-    listening: string;
-    reading: string;
-    writing: string;
-    speaking: string;
-  }>;
+  rows: ConversionTable;
   note: string;
 }) {
+  const benchmark = id === 'tef-canada' || id === 'tcf-canada' ? 'NCLC' : 'CLB';
   return (
     <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
       <div className="mb-3 flex flex-wrap items-center gap-me-compact">
@@ -73,7 +75,7 @@ function testTable({
           {test}
         </h3>
         <span className="inline-flex items-center gap-1 rounded-me border border-me-border bg-me-surface px-2 py-0.5 text-me-caption font-semibold text-me-fg-secondary">
-          CLB / NCLC
+          {benchmark}
         </span>
       </div>
       <GuideTableScroll label={test}>
@@ -81,7 +83,7 @@ function testTable({
           <thead>
             <tr>
               <th scope="col" className="sticky left-0 border-r border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                CLB / NCLC
+                {benchmark}
               </th>
               <th scope="col" className="border-b border-me-border bg-me-surface whitespace-nowrap text-center text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
                 Listening
@@ -98,23 +100,16 @@ function testTable({
             </tr>
           </thead>
           <tbody className="[&_td]:border-b [&_td]:border-me-border [&_th]:border-b [&_th]:border-me-border">
-            {rows.map((row) => (
-              <tr key={row.clb}>
+            {levels.map(level => (
+              <tr key={level}>
                 <th scope="row" className="text-me-fg font-mono p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">
-                  {row.clb}
+                  {level}
                 </th>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.listening}
-                </td>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.reading}
-                </td>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.writing}
-                </td>
-                <td className="text-center text-me-fg-secondary p-2 sm:p-3">
-                  {row.speaking}
-                </td>
+                {rows[level].map((score, index) => (
+                  <td key={index} className="whitespace-nowrap text-center text-me-fg-secondary p-2 sm:p-3">
+                    {score}
+                  </td>
+                ))}
               </tr>
             ))}
           </tbody>
@@ -137,37 +132,30 @@ export default function ClbNclcConversionChartPage() {
       <GuideMain>
         <GuideHeader
           title="CLB / NCLC Language Conversion Chart"
-          subtitle="Map IELTS, CELPIP, PTE Core, TEF Canada, and TCF Canada scores to Canadian Language Benchmark levels — and see how CLB 7 / 9 / 10 unlock CRS points."
+          subtitle="Compare listening, reading, writing and speaking scores with English CLB and French NCLC levels."
         />
         {/* Intro */}
         <section className="mb-8">
           <p className="text-me-body text-me-fg-secondary mb-4">
-            IRCC scores English and French language ability using the Canadian
-            Language Benchmark (CLB) for English and the Niveaux de compétence
-            linguistique canadien (NCLC) for French. Each accepted test reports
-            per-skill scores (listening, reading, writing, speaking), which map
-            to a CLB/NCLC level. Core CRS language points are calculated separately for each ability and added together. Some transferability combinations require all four abilities to meet a threshold.
+            English uses the Canadian Language Benchmarks (CLB). French uses the Niveaux de compétence linguistique canadiens (NCLC). Check listening, reading, writing and speaking separately. Some thresholds must be met in every ability.
           </p>
           <p className="text-me-body text-me-fg-secondary">
-            The tables below are simplified reference ranges used by this
-            site&apos;s calculator. They are{' '}
-            <span className="font-semibold text-me-fg">
-              estimates to verify on Canada.ca
-            </span>
-            ; official equivalencies, test validity, and accepted score
-            combinations change over time.
+            Use the test version shown on your report. Enter each ability’s benchmark level in the calculator. Do not average your scores or use expired results.
           </p>
-          <CanadaCaReminder topic="the official CLB / NCLC test-equivalency tables" />
         </section>
 
         {/* Conversion tables */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
-            Test score to CLB / NCLC conversion (CLB 4 – CLB 10+)
+            Test scores and benchmark levels 4–10+
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Ranges are per skill. CLB 10+ means CLB 10 or higher (the top tier
-            for CRS purposes).
+            Ranges include both endpoints. If a score falls below the first threshold, check the{' '}
+            <a className={guideLinkClass} href={irccTables} target="_blank" rel="noopener noreferrer">
+              IRCC language conversion tables
+              <span className="sr-only whitespace-pre"> (opens in a new tab)</span>
+            </a>{' '}
+            for your test and test date.
           </p>
 
           {/* Keep fragment jumps immediate so they do not compete with keyboard focus scrolling. */}
@@ -191,108 +179,96 @@ export default function ClbNclcConversionChartPage() {
 
           {testTable({
             id: 'ielts-general-training',
-            rows: [
-              { clb: '4', listening: '4.5', reading: '3.5', writing: '4.0', speaking: '4.0' },
-              { clb: '5', listening: '5.0', reading: '4.0', writing: '5.0', speaking: '5.0' },
-              { clb: '6', listening: '5.5', reading: '5.0', writing: '5.5', speaking: '5.5' },
-              { clb: '7', listening: '6.0', reading: '6.0', writing: '6.0', speaking: '6.0' },
-              { clb: '8', listening: '7.5', reading: '6.5', writing: '6.5', speaking: '6.5' },
-              { clb: '9', listening: '8.0', reading: '7.0', writing: '7.0', speaking: '7.0' },
-              { clb: '10+', listening: '8.5–9.0', reading: '8.0–9.0', writing: '7.5–9.0', speaking: '7.5–9.0' },
-            ],
-            note:
-              'IELTS is reported in 0.5-band increments. Overall band is the average of the four skills; IRCC uses per-skill CLB mapping.',
+            rows: {
+              4: ['4.5', '3.5', '4.0', '4.0'],
+              5: ['5.0', '4.0', '5.0', '5.0'],
+              6: ['5.5', '5.0', '5.5', '5.5'],
+              7: ['6.0', '6.0', '6.0', '6.0'],
+              8: ['7.5', '6.5', '6.5', '6.5'],
+              9: ['8.0', '7.0', '7.0', '7.0'],
+              '10+': ['8.5–9.0', '8.0–9.0', '7.5–9.0', '7.5–9.0'],
+            },
+            note: 'IELTS General Training scores for CLB 4–9 are minimum thresholds. For each ability, use the highest level whose minimum you meet. For example, a listening score of 7.0 meets CLB 7. CLB 8 starts at 7.5.',
           })}
-
           {testTable({
             id: 'celpip-general',
-            rows: [
-              { clb: '4', listening: '4', reading: '4', writing: '4', speaking: '4' },
-              { clb: '5', listening: '5', reading: '5', writing: '5', speaking: '5' },
-              { clb: '6', listening: '6', reading: '6', writing: '6', speaking: '6' },
-              { clb: '7', listening: '7', reading: '7', writing: '7', speaking: '7' },
-              { clb: '8', listening: '8', reading: '8', writing: '8', speaking: '8' },
-              { clb: '9', listening: '9', reading: '9', writing: '9', speaking: '9' },
-              { clb: '10+', listening: '10–12', reading: '10–12', writing: '10–12', speaking: '10–12' },
-            ],
-            note:
-              'CELPIP-General scores each skill from 1 to 12. Only the CELPIP-General (not CELPIP-General LS) is accepted for PR.',
+            rows: {
+              4: ['4', '4', '4', '4'],
+              5: ['5', '5', '5', '5'],
+              6: ['6', '6', '6', '6'],
+              7: ['7', '7', '7', '7'],
+              8: ['8', '8', '8', '8'],
+              9: ['9', '9', '9', '9'],
+              '10+': ['10–12', '10–12', '10–12', '10–12'],
+            },
+            note: 'Use CELPIP-General results for all four abilities.',
           })}
-
           {testTable({
             id: 'pte-core',
-            rows: [
-              { clb: '4', listening: '23–28', reading: '28–35', writing: '31–40', speaking: '33–40' },
-              { clb: '5', listening: '29–36', reading: '36–42', writing: '41–51', speaking: '41–51' },
-              { clb: '6', listening: '37–43', reading: '43–51', writing: '52–60', speaking: '52–60' },
-              { clb: '7', listening: '44–52', reading: '52–61', writing: '61–70', speaking: '61–70' },
-              { clb: '8', listening: '53–64', reading: '62–72', writing: '71–78', speaking: '71–78' },
-              { clb: '9', listening: '65–76', reading: '73–82', writing: '79–86', speaking: '79–86' },
-              { clb: '10+', listening: '77–90', reading: '83–90', writing: '87–90', speaking: '87–90' },
-            ],
-            note:
-              'PTE Core scores each skill from 10 to 90. PTE Core is accepted for Express Entry and most PR pathways.',
+            rows: {
+              4: ['28–38', '33–41', '41–50', '42–50'],
+              5: ['39–49', '42–50', '51–59', '51–58'],
+              6: ['50–59', '51–59', '60–68', '59–67'],
+              7: ['60–70', '60–68', '69–78', '68–75'],
+              8: ['71–81', '69–77', '79–87', '76–83'],
+              9: ['82–88', '78–87', '88–89', '84–88'],
+              '10+': ['89–90', '88–90', '90', '89–90'],
+            },
+            note: 'Use PTE Core results. Each ability has its own score ranges.',
           })}
-
           {testTable({
             id: 'tef-canada',
-            test: 'TEF Canada (French)',
-            rows: [
-              { clb: '4', listening: '145–180', reading: '151–180', writing: '181–225', speaking: '181–225' },
-              { clb: '5', listening: '181–216', reading: '181–246', writing: '226–270', speaking: '226–270' },
-              { clb: '6', listening: '217–248', reading: '247–279', writing: '271–309', speaking: '271–309' },
-              { clb: '7', listening: '249–279', reading: '280–314', writing: '310–348', speaking: '310–348' },
-              { clb: '8', listening: '280–315', reading: '315–348', writing: '349–370', speaking: '349–370' },
-              { clb: '9', listening: '316–348', reading: '349–370', writing: '371–392', speaking: '371–392' },
-              { clb: '10+', listening: '349+', reading: '371+', writing: '393+', speaking: '393+' },
-            ],
-            note:
-              'TEF Canada listening, reading, writing, and speaking modules are required. Scores shown are per skill on the TEF scale.',
+            test: 'TEF Canada (Express Entry previous-score equivalency)',
+            rows: {
+              4: ['145–180', '121–150', '181–225', '181–225'],
+              5: ['181–216', '151–180', '226–270', '226–270'],
+              6: ['217–248', '181–206', '271–309', '271–309'],
+              7: ['249–279', '207–232', '310–348', '310–348'],
+              8: ['280–297', '233–247', '349–370', '349–370'],
+              9: ['298–315', '248–262', '371–392', '371–392'],
+              '10+': ['316–360', '263–300', '393–450', '393–450'],
+            },
+            note: 'For Express Entry, use the “Équivalence ancien score” column for each ability. Do not enter “Score / 699” values. If you tested from 11 December 2023 through 6 May 2024, CCI may have sent revised scores. Follow IRCC instructions for updating your profile or application. This does not extend test validity.',
           })}
-
           {testTable({
             id: 'tcf-canada',
             test: 'TCF Canada (French)',
-            rows: [
-              { clb: '4', listening: '181–212', reading: '151–180', writing: '3–4', speaking: '3–4' },
-              { clb: '5', listening: '213–248', reading: '181–216', writing: '5–6', speaking: '5–6' },
-              { clb: '6', listening: '249–279', reading: '217–248', writing: '7–8', speaking: '7–8' },
-              { clb: '7', listening: '280–315', reading: '249–279', writing: '9–10', speaking: '9–10' },
-              { clb: '8', listening: '316–348', reading: '280–315', writing: '11–12', speaking: '11–12' },
-              { clb: '9', listening: '349–371', reading: '316–348', writing: '13–14', speaking: '13–14' },
-              { clb: '10+', listening: '372–399', reading: '349–399', writing: '15–16', speaking: '15–16' },
-            ],
-            note:
-              'TCF Canada listening and reading are scored up to 698; writing and speaking up to 20. All four modules are required for PR.',
+            rows: {
+              4: ['331–368', '342–374', '4–5', '4–5'],
+              5: ['369–397', '375–405', '6', '6'],
+              6: ['398–457', '406–452', '7–9', '7–9'],
+              7: ['458–502', '453–498', '10–11', '10–11'],
+              8: ['503–522', '499–523', '12–13', '12–13'],
+              9: ['523–548', '524–548', '14–15', '14–15'],
+              '10+': ['549–699', '549–699', '16–20', '16–20'],
+            },
+            note: 'Listening and reading use a different scale from writing and speaking.',
           })}
         </section>
 
         {/* CLB 7 / 9 / 10 unlocks */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-3">
-            How CLB 7 / 9 / 10 unlock CRS points
+            How the calculator models levels 7, 9 and 10
           </h2>
           <div className="grid gap-4 sm:grid-cols-3">
             <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
               <h4 className="text-sm font-bold text-me-fg tracking-tight mb-2">
-                CLB 7
+                CLB 7 / NCLC 7
               </h4>
               <p className="text-me-body text-me-fg-secondary mb-3">
-                Strong first-language threshold. CLB 7 across all four abilities is
-                commonly the minimum for Federal Skilled Worker eligibility and feeds
-                the first-language + education / Canadian-experience
-                transferability combinations.
+                At level 7 in every first-language ability, the calculator checks combinations with education and foreign experience. Check FSW language requirements separately.
               </p>
               <p className="text-me-body font-semibold text-me-primary">
-                Unlocks: FSW minimum &amp; transferability combos
+                Check all four abilities
               </p>
             </div>
             <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
               <h4 className="text-sm font-bold text-me-fg tracking-tight mb-2">
-                CLB 9
+                CLB 9 / NCLC 9
               </h4>
               <p className="text-me-body text-me-fg-secondary mb-3">
-                At CLB 9 in every ability, a qualifying advanced credential or three years of eligible foreign experience can earn 50 points in its language combination.
+                At level 9 in every ability, a qualifying advanced credential or three years of eligible foreign experience can earn 50 points in its language combination.
               </p>
               <p className="text-me-body font-semibold text-me-primary">
                 Higher transferability tier
@@ -300,10 +276,10 @@ export default function ClbNclcConversionChartPage() {
             </div>
             <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
               <h4 className="text-sm font-bold text-me-fg tracking-tight mb-2">
-                CLB 10+
+                CLB 10+ / NCLC 10+
               </h4>
               <p className="text-me-body text-me-fg-secondary mb-3">
-                Each first-language ability at CLB 10 earns 34 points without an accompanying spouse or 32 with one. Higher levels earn the same.
+                Each first-language ability at level 10 earns 34 points without an accompanying spouse or 32 with one. Higher levels earn the same.
               </p>
               <p className="text-me-body font-semibold text-me-primary">
                 Unlocks: top language band
@@ -313,23 +289,16 @@ export default function ClbNclcConversionChartPage() {
 
           <div className="mt-6 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-me-standard sm:p-me-card">
             <h3 className="text-me-card-title text-me-warning-fg mb-3">
-              French / Francophone bonus (CLB/NCLC 7+)
+              French-language bonus (NCLC 7+)
             </h3>
             <p className="text-me-body text-me-warning-fg mb-3">
-              Strong French — CLB/NCLC 7 or higher across all four abilities — can
-              unlock the French-language additional-points bonus (up to 50 points in
-              this simplified grid) and Francophone-targeted Express Entry draws and
-              provincial streams. Bilingual candidates (strong English + strong
-              French) may stack both language bonuses where the grid allows.
+              The calculator models 25 additional points for French NCLC 7 or higher in every ability, rising to 50 with English CLB 5 or higher in every ability. A nomination can fill the entire additional block. Second-language points are calculated separately.
             </p>
             <CanadaCaReminder topic="French-language bonus and Francophone stream requirements" />
           </div>
 
           <p className="mt-4 text-me-body text-me-fg-secondary">
-            Skill-transferability combinations award up to 50 points each (block
-            capped at 100) and reward strong first language paired with education,
-            Canadian work experience, foreign experience, or a certificate of
-            qualification.{' '}
+            In the calculator, education and foreign work can each combine with language or Canadian experience. A qualifying trade certificate can combine with language. Each group is capped at 50 and the combined limit is 100.{' '}
             <CanadaCaReminder topic="skill-transferability combination rules" />
           </p>
         </section>
@@ -341,7 +310,7 @@ export default function ClbNclcConversionChartPage() {
 
         <RelatedGuides current="language">
           <p className="mt-3 text-me-body text-me-fg-secondary">
-            All figures are simplified estimates — verify current rules on{' '}
+            Check current program rules on{' '}
             <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on them.
           </p>
         </RelatedGuides>

@@ -2,11 +2,11 @@
  * @fileoverview SEO guide: PR document checklist (GCKey, ECA, IRCC portal).
  *
  * Original, thorough, scannable educational guide covering pre-ITA vs
- * post-ITA document readiness: IRCC account / GCKey setup, Educational
+ * post-ITA document readiness: IRCC account / GCKey access, Educational
  * Credential Assessment (ECA), designated language test results (English /
- * French CLB/NCLC), work experience reference letters & proof of work, and
+ * French NCLC), work experience reference letters & proof of work, and
  * spouse/common-law + PNP/LMIA supporting items — plus a practical timeline
- * and common pitfalls to double-check on Canada.ca. Includes 2027–2029
+ * and common pitfalls to double-check on Canada.ca. Includes
  * Immigration Levels Plan context and cross-links to /calculator and sibling
  * guides.
  *
@@ -37,7 +37,7 @@ import {
 export const metadata = pageMetadata(
   '/guides/pr-document-checklist-gckey-eca',
   'Canada PR Document Checklist, GCKey and ECA',
-  'Prepare your Canada PR document checklist before and after an ITA: IRCC account / GCKey setup, Educational Credential Assessment (ECA), designated language test results (CLB/NCLC), work experience reference letters, and spouse / PNP / LMIA supporting items. Includes practical timeline, common pitfalls, and 2027–2029 Immigration Levels Plan context. Verify official rules on Canada.ca. Not legal advice.',
+  'Prepare your Canada PR document checklist before and after an ITA: IRCC account / GCKey access, Educational Credential Assessment (ECA), designated language test results (CLB/NCLC), work experience reference letters, and spouse / PNP / LMIA supporting items. Includes practical timeline, common pitfalls and admissions planning. Verify official rules on Canada.ca. Not legal advice.',
 );
 
 // ---------------------------------------------------------------------------
@@ -49,22 +49,21 @@ export default function PrDocumentChecklistPage() {
     <div className="flex flex-1 flex-col bg-me-bg">
       <GuideMain>
         <GuideHeader
-          title="Canada PR Document Checklist: GCKey, IRCC Portal, ECA & Language Tests"
+          title="Canada PR Document Checklist: GCKey, IRCC Account, ECA & Language Tests"
           subtitle="Gather and organize your Express Entry documents before and after an ITA — IRCC account / GCKey readiness, ECA, designated language test results, work-experience proof, and supporting items for spouse, PNP, and LMIA."
         />
         {/* Intro */}
         <section className="mb-8">
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Receiving an Invitation to Apply (ITA) is only the start — you
-            typically have <b className="text-me-fg">60 days</b>{' '}
-            to submit a complete permanent residence application. Missing,
-            expired, or mismatched documents are a leading cause of refusal or
-            return, so assembling your file early (pre-ITA) and finalizing it
+            Read the expiry date on your Invitation to Apply (ITA) immediately.
+            If you have <b className="text-me-fg">60 days</b>{' '}
+            to submit, use the sample timeline below. Always follow your own invitation.
+            Accepting an invitation alone does not submit your permanent residence application.
             quickly (post-ITA) is critical.
           </p>
           <p className="text-me-body text-me-fg-secondary">
             This guide walks through what to prepare before and after an ITA:
-            IRCC account / GCKey and portal readiness, Educational Credential
+            IRCC account and GCKey access, Educational Credential
             Assessment (ECA), designated language test results (English CLB /
             French NCLC), work-experience reference letters and proof of work,
             plus spouse / common-law and PNP / LMIA supporting items. All
@@ -82,18 +81,16 @@ export default function PrDocumentChecklistPage() {
             Pre-ITA readiness: build your document foundation
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            You don’t need an ITA to start gathering most documents. Building
-            the file early avoids last-minute scrambling once the 60-day clock
-            starts.
+            Gather records early and check when each document must be issued.
           </p>
 
           <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
             <h3 className="text-me-card-title text-me-fg mb-3">
-              IRCC account, GCKey & portal readiness
+              IRCC account and GCKey access
             </h3>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
-                Create an IRCC secure account using{' '}
+                Check whether your IRCC secure account uses{' '}
                 <span className="font-semibold text-me-fg">
                   GCKey
                 </span>{' '}
@@ -104,12 +101,10 @@ export default function PrDocumentChecklistPage() {
                 losing access delays profile and application management.
               </li>
               <li>
-                Confirm you can reach the IRCC portal and that your profile /
-                application dashboard loads before you need to submit documents.
+                Confirm you can access the account that holds your Express Entry profile.
               </li>
               <li>
-                Use a reliable email you check regularly; IRCC sends
-                correspondence and requests through the portal and email.
+                Check your account messages and email regularly.
               </li>
             </ul>
             <p className="mt-3 text-me-body text-me-fg-secondary">
@@ -124,9 +119,7 @@ export default function PrDocumentChecklistPage() {
               Educational Credential Assessment (ECA)
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              If you studied outside Canada, an ECA confirms your foreign
-              credential is valid and equivalent to a Canadian one. It’s required
-              for FSW and earns CRS education points in Express Entry.
+              For Federal Skilled Worker (FSW) eligibility, provide a Canadian educational credential or your foreign credential with an assessment of authenticity and Canadian equivalency. Check whether your occupation requires a designated professional body.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
@@ -142,8 +135,7 @@ export default function PrDocumentChecklistPage() {
                 may ask for them, and you may need them again post-ITA.
               </li>
               <li>
-                Check expiry and validity: some ECAs are valid for 5 years for
-                Express Entry purposes.
+                For FSW, the assessment must be less than five years old when you apply for permanent residence. Check validity before creating your profile and again before submission.
               </li>
             </ul>
             <p className="mt-3 text-me-body text-me-fg-secondary">
@@ -158,32 +150,24 @@ export default function PrDocumentChecklistPage() {
               Designated language test results (English CLB / French NCLC)
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              Express Entry and most PR programs require results from an
-              IRCC-designated language test, reported in Canadian Language
-              Benchmark (CLB) for English or Niveaux de compétence linguistique
-              canadien (NCLC) for French.
+              Use Canadian Language Benchmarks (CLB) for English and Niveaux de compétence linguistique canadiens (NCLC) for French. Confirm the exact test version before booking.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
-                Take a designated test (e.g. IELTS CELPIP General for English;
-                TEF Canada / TCF Canada for French) — general, not academic,
-                modules where applicable.
+                Check IELTS General Training, CELPIP-General or PTE Core for English and TEF Canada or TCF Canada for French against the current approved list.
               </li>
               <li>
                 All four abilities matter: speaking, listening, reading, writing.
               </li>
               <li>
-                Results are typically valid for <b className="text-me-fg">2 years</b>{' '}
-                from the test date — schedule so results stay valid through
-                submission.
+                For FSW, results must be less than <b className="text-me-fg">2 years</b>{' '}
+                from the test date when you apply. Check validity when creating your profile and again before submission.
               </li>
               <li>
-                Enter exact CLB/NCLC levels in your Express Entry profile;
-                mismatches with the test report can cause problems post-ITA.
+                Use the score fields requested in your profile and check each against your test report.
               </li>
               <li>
-                Strong French (NCLC 7+ across all four abilities) can unlock
-                the French-language bonus and Francophone streams.
+                Check French bonus and provincial stream criteria separately.
               </li>
             </ul>
             <p className="mt-3 text-me-body text-me-fg-secondary">
@@ -198,9 +182,7 @@ export default function PrDocumentChecklistPage() {
               Work experience reference letters & proof of work
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              IRCC assesses skilled work experience (NOC TEER 0–3 for most
-              Express Entry streams) using reference letters and supporting
-              proof. Weak reference letters are a common refusal reason.
+              Check the evidence required for each job you claim. Examples to discuss with your employer include the following.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
@@ -213,8 +195,7 @@ export default function PrDocumentChecklistPage() {
                 contracts, ROE (Canada), social security / pension records.
               </li>
               <li>
-                Duties must match the NOC TEER you claim — lead with the NOC
-                description, not just your internal job title.
+                Describe your actual work. Compare it with the NOC lead statement and main duties, including all essential duties. A title or TEER category alone is insufficient.
               </li>
               <li>
                 Gaps, unverifiable employers, or self-employment without
@@ -233,35 +214,27 @@ export default function PrDocumentChecklistPage() {
               Spouse / common-law & PNP / LMIA supporting items
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              If you’re applying with a spouse or common-law partner, or relying
-              on a provincial nomination or job offer, additional documents are
-              required.
+              Use your personal checklist to identify which of these items apply.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
-                Spouse / common-law: marriage certificate or proof of
-                common-law cohabitation, spouse’s ECA and language results,
-                and spouse’s work experience documents (for CRS spouse points).
+                Spouse or partner — gather relationship evidence and support any claims for education, language or work points.
               </li>
               <li>
-                PNP: provincial nomination certificate, stream offer letter,
-                and any province-specific forms or fees.
+                Provincial nomination — check the certificate, any required offer and stream-specific forms.
               </li>
               <li>
-                Job offer: keep a signed offer letter and the evidence that it meets IRCC requirements. An LMIA is no longer required for an Express Entry job offer.
+                Job offer — keep the written terms and check whether you need work authorization records, a valid Labour Market Impact Assessment (LMIA) or evidence of an exemption.
               </li>
               <li>
-                Police certificates and medical exam instructions usually come
-                post-ITA — identify which countries require certificates early,
-                as they can take weeks or months.
+                Check police certificate instructions for current and past residences and relevant travel. Confirm medical exam timing before you submit. Check whether biometrics are required and follow any collection instructions.
               </li>
               <li>
-                Proof of funds (where required): bank statements showing
-                accessible settlement funds meeting IRCC thresholds by family size.
+                Settlement funds — check the required financial records and current amount for your family size. Funds must be available, transferable and free of debt or other obligations. Check the specific exceptions for <a className={guideLinkClass} href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-76.html">Federal Skilled Workers</a> and <a className={guideLinkClass} href="https://laws-lois.justice.gc.ca/eng/regulations/SOR-2002-227/section-87.2.html">Federal Skilled Trades</a>. An offer alone does not establish an exemption.
               </li>
             </ul>
             <p className="mt-3 text-me-body text-me-fg-secondary">
-              Spousal sponsorship, PNP streams, LMIA validity, police
+              Partner documents, PNP streams, LMIA validity, police
               certificates, and proof-of-funds rules differ by program and
               province —{' '}
               <CanadaCaReminder topic="spouse, PNP, job-offer / LMIA, and proof-of-funds requirements" />
@@ -272,20 +245,17 @@ export default function PrDocumentChecklistPage() {
         {/* Post-ITA readiness */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
-            Post-ITA readiness: finalize within 60 days
+            Post-ITA readiness: submit before your deadline
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Once you receive an ITA, the 60-day submission window starts. Use
-            your pre-ITA file as the base and add ITA-specific items.
+            Check the invitation, your continued eligibility and the deadline before deciding whether to proceed.
           </p>
           <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
             <li>
-              Log into your IRCC portal via GCKey and confirm the ITA and
-              document checklist appear correctly.
+              Open your invitation in the account holding your Express Entry profile and read the personalized document checklist.
             </li>
             <li>
-              Upload clear, legible scans/photos of every required document;
-              blurry or cropped pages can trigger requests or refusal.
+              Follow each upload field’s file type and size instructions. Check all pages for legibility.
             </li>
             <li>
               Complete the principal applicant and spouse forms accurately —
@@ -304,14 +274,14 @@ export default function PrDocumentChecklistPage() {
               applicable) before or with submission, as directed.
             </li>
             <li>
-              Submit before the 60-day deadline — late or incomplete
+              Submit before the invitation expires. Late or incomplete
               applications can be refused or returned.
             </li>
           </ul>
           <p className="mt-3 text-me-body text-me-fg-secondary">
             ITA document checklists, medical and police-certificate
             instructions, and deadlines are issued by IRCC per application —{' '}
-            <CanadaCaReminder topic="post-ITA document submission and 60-day deadline" />
+            <CanadaCaReminder topic="post-ITA document submission and invitation deadline" />
           </p>
         </section>
 
@@ -330,7 +300,7 @@ export default function PrDocumentChecklistPage() {
               <tr>
                 <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">Stage</th>
                 <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">What to do</th>
-                <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">Typical lead time</th>
+                <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">Sample timing</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-me-border">
@@ -354,16 +324,14 @@ export default function PrDocumentChecklistPage() {
               <tr>
                 <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">After ITA (day 0)</th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  ITA issued — 60-day clock starts. Log into portal, review
-                  personalized checklist, begin uploads.
+                  Check the deadline, review your checklist and begin uploads.
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">Day 0</td>
               </tr>
               <tr>
                 <th scope="row" className="text-me-fg p-2 sm:p-3 font-semibold text-left">Days 1–50</th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Upload documents; complete medical; order police
-                  certificates; pay fees.
+                  Gather and upload the required records. Follow medical, police and fee instructions.
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">~50 days</td>
               </tr>
@@ -378,9 +346,7 @@ export default function PrDocumentChecklistPage() {
             </tbody>
           </table>
           <p className="text-me-body text-me-fg-secondary">
-            Timelines are illustrative and depend on your country, program, and
-            third-party processing. IRCC-issued deadlines (e.g. the 60-day
-            ITA window) override general guidance —{' '}
+            This sample assumes a 60-day window. Adjust it to your actual deadline.{' '}
             <CanadaCaReminder topic="current processing times and ITA submission deadlines" />
           </p>
         </section>
@@ -399,7 +365,7 @@ export default function PrDocumentChecklistPage() {
           <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
             <li>
               <span className="font-semibold text-me-fg">Expired language results:</span>{' '}
-              test results older than 2 years at submission are not accepted.
+              FSW results must be less than two years old when you apply.
               Schedule retests early enough to stay valid.
             </li>
             <li>
@@ -423,8 +389,7 @@ export default function PrDocumentChecklistPage() {
             </li>
             <li>
               <span className="font-semibold text-me-fg">Missing police certificates:</span>{' '}
-              some countries take months — order as soon as you know which are
-              required.
+              check timing and issuing authority before ordering.
             </li>
             <li>
               <span className="font-semibold text-me-fg">Stale deadlines or draw cutoffs:</span>{' '}
@@ -445,29 +410,15 @@ export default function PrDocumentChecklistPage() {
           </p>
         </section>
 
-        {/* 2027-2029 levels plan */}
+        {/* Levels plan */}
         <section className="mb-8 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-me-standard sm:p-me-card">
           <h2 className="text-me-section-title text-me-warning-fg mb-3">
-            2027–2029 Immigration Levels Plan context
+            How to read the Immigration Levels Plan
           </h2>
           <p className="text-me-body text-me-warning-fg mb-3">
-            Canada’s 2027–2029 Immigration Levels Plan targets roughly{' '}
-            <span className="font-semibold text-me-warning-fg">
-              380,000 new permanent residents per year
-            </span>
-            , with continued emphasis on regional immigration, Provincial
-            Nominee Programs (PNP), Francophone immigration, and
-            temporary-to-PR transitions (including Canadian Experience Class
-            pathways).
-          </p>
-          <p className="text-me-body text-me-warning-fg">
-            What this may mean for document planning: more invitations could
-            flow through PNP and CEC-aligned draws, so PNP certificates,
-            Canadian work-experience proof, and French-language results may be
-            especially valuable. Targets are planning figures, not guarantees —
-            draw cutoffs, occupation lists, and program rules change
-            regularly.{' '}
-            <CanadaCaReminder topic="the 2027–2029 levels plan and current draw patterns" />
+            Admission targets describe how many people Canada plans to welcome as permanent residents.
+            They do not set the number of invitations or predict a draw cutoff.{' '}
+            <CanadaCaReminder topic="the current levels plan and invitation rounds" />
           </p>
         </section>
 
@@ -478,7 +429,7 @@ export default function PrDocumentChecklistPage() {
           </h2>
           <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
             <li>
-              IRCC account / GCKey setup and portal access —{' '}
+              IRCC account / GCKey access and profile access —{' '}
               <CanadaCaReminder topic="IRCC sign-in and account recovery" />
             </li>
             <li>
@@ -499,7 +450,7 @@ export default function PrDocumentChecklistPage() {
               program and province.
             </li>
             <li>
-              Police certificates, medical exams, and the 60-day ITA submission
+              Police certificates, medical exams, and the ITA submission
               deadline — follow IRCC’s personalized checklist exactly.
             </li>
             <li>

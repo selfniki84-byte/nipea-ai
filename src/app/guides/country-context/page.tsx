@@ -32,63 +32,53 @@ import {
 } from '@/components/guides/GuideShell';
 import { TOP_COUNTRIES } from '@/data/country-context';
 
-// Quick scannable pre-application checks per top origin country.
-// Document / pathway reminders only — country context never awards CRS points.
-const COUNTRY_CHECKLISTS: Record<string, string[]> = {
-  IN: [
-    'ECA from an IRCC-designated organization (degree + transcripts)',
-    'CGPA/percentage noted — ECA credential tier decides CRS points, not conversion',
-    'Indian police certificate (order early; can take weeks)',
-    'IELTS CELPIP General or TEF/TCF; results valid 2 years',
-  ],
-  PH: [
-    'ECA: transcript + diploma from a designated organization',
-    'Professional license (e.g. PRC) if claiming skilled work',
-    'NBI clearance / police certificate',
-    'Confirm a designated language test is available near you',
-  ],
-  NG: [
-    'ECA + transcript verification',
-    'Police certificate',
-    'Proof of funds meeting IRCC thresholds by family size',
-    'Language test results valid through submission',
-  ],
-  GB: [
-    'ECA usually straightforward for UK degrees; keep degree certificate',
-    'DBS / police certificate',
-    'IELTS CELPIP General or TEF/TCF',
-    'No ECA needed for credentials earned in Canada',
-  ],
-  AE: [
-    'Good conduct / police clearance certificate',
-    'Degree attestation + ECA from designated organization',
-    'Confirm designated language-test availability',
-    'Residence-status documents',
-  ],
-  US: [
-    'US-earned credentials may not need an ECA; foreign credentials do',
-    'FBI background check / police certificate',
-    'Language test only if claiming CRS language points',
-    'Proof of funds where required',
-  ],
-  CN: [
-    'ECA: degree certificate + transcript (English translation where needed)',
-    'Police certificate',
-    'Confirm designated language-test availability',
-    'Keep final degree certificate for post-ITA',
-  ],
-  BR: [
-    'ECA: diploma + transcript',
-    'Certificate of good conduct (antecedentes)',
-    'Designated language test',
-    'Proof of funds where required',
-  ],
-  OTHER: [
-    'Check the designated ECA organization for your country',
-    'Confirm local police-certificate requirements and timing',
-    'Verify accepted language tests near you',
-    'Review inland vs. outland application context',
-  ],
+// Guide-only prompts. The calculator also consumes TOP_COUNTRIES.
+const countryChecks: Record<string, { education: string; records: string; checklist: string[] }> = {
+  IN: {
+    education: 'If your transcript shows a CGPA, use the assessment report for Canadian equivalency. Identify the university that awarded the degree.',
+    records: 'Check how to request the correct police certificate from your current location.',
+    checklist: ['Confirm who sends the marksheets', 'Check the degree title and award date', 'Review police certificate instructions'],
+  },
+  PH: {
+    education: 'Ask whether the assessor needs both the diploma and transcript. Keep professional registration separate from the degree.',
+    records: 'Confirm the exact clearance named by IRCC before requesting a local police record.',
+    checklist: ['Check the diploma and transcript names', 'Verify any licensing evidence', 'Confirm the clearance type'],
+  },
+  NG: {
+    education: 'Ask whether a statement of results is acceptable while you wait for a final certificate.',
+    records: 'Check the issuing authority and the process for former residents if you have moved abroad.',
+    checklist: ['Check transcript delivery', 'Verify the police record process', 'Check program-specific settlement funds'],
+  },
+  GB: {
+    education: 'An honours classification alone cannot establish Canadian equivalency. Identify the awarding body if you attended an affiliated college.',
+    records: 'Check the certificate requested for immigration before ordering an employment background check.',
+    checklist: ['Identify the awarding body', 'Confirm the assessment requirements', 'Verify the certificate type'],
+  },
+  AE: {
+    education: 'For a branch campus, identify where you studied and which institution awarded the credential.',
+    records: 'Check which authority handles your request and whether the procedure differs for former residents.',
+    checklist: ['Check campus and issuer details', 'Confirm any attestation requirements', 'Review residence dates'],
+  },
+  US: {
+    education: 'A US degree is a foreign credential for Federal Skilled Worker purposes. If you rely on it for that requirement, include a designated assessment.',
+    records: 'Confirm the authority specified by IRCC before ordering a state or federal record.',
+    checklist: ['Check the conferral date', 'Verify the ECA requirement', 'Check language eligibility even if you studied in English'],
+  },
+  CN: {
+    education: 'If your school issued separate graduation and degree certificates, ask which records and translations to provide.',
+    records: 'Check whether the issuing authority needs details of your previous addresses.',
+    checklist: ['Compare certificate names', 'Confirm translation instructions', 'List previous residence dates'],
+  },
+  BR: {
+    education: 'Use the exact diploma title. Check whether the assessor needs the final diploma as well as the transcript.',
+    records: 'Check the required jurisdiction before requesting federal or state records.',
+    checklist: ['Identify the final diploma', 'Confirm transcript delivery', 'Check the issuing authority'],
+  },
+  OTHER: {
+    education: 'Ask the designated assessor for instructions matching the institution and credential.',
+    records: 'Check instructions for each relevant country, including how to apply from abroad.',
+    checklist: ['Verify the credential issuer', 'Check local test availability', 'Review police certificate instructions'],
+  },
 };
 
 // ---------------------------------------------------------------------------
@@ -98,7 +88,7 @@ const COUNTRY_CHECKLISTS: Record<string, string[]> = {
 export const metadata = pageMetadata(
   '/guides/country-context',
   'Canada PR Documents and Credentials by Country',
-  'Understand how your country of origin and country of residence affect Educational Credential Assessment (ECA), language-test options, police certificates, and inland vs. outland Canada PR applications. Country context guides pathways and documents — it never awards CRS points. Verify official rules on Canada.ca. Not legal advice.',
+  'Distinguish citizenship, residence, study and credential location when preparing an ECA, language results and police certificates for Canada PR.',
 );
 
 // ---------------------------------------------------------------------------
@@ -111,35 +101,27 @@ export default function CountryContextPage() {
       <GuideMain>
         <GuideHeader
           title="Country of Origin & Residence: Canada PR Context"
-          subtitle="How your country of origin and country of residence shape ECA, language-test, police-certificate, and inland/outland guidance — plus why country context never awards CRS points."
+          subtitle="Use your education and residence history to plan credential assessments, language tests and police certificates."
         />
         {/* Intro */}
         <section className="mb-8">
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Your country of origin (where you studied) and country of residence
-            (where you live now) do not add or subtract CRS points. They shape
-            the documents you gather, the credential assessment you need, the
-            language tests available to you, and whether you apply inland
-            (inside Canada) or outland (outside Canada).
+            Your citizenship or nationality, country of birth and current residence can all differ.
+            For education, record where you studied and where the awarding institution issued the credential.
+            For example, you might study at a branch campus in one country and receive a degree from another.
           </p>
           <div className="bg-me-warning-bg border border-me-warning-border rounded-me p-3 text-me-secondary text-me-warning-fg mb-4">
             <p className="font-semibold mb-1">
               Country context never awards CRS points
             </p>
             <p className="leading-relaxed">
-              IRCC awards CRS education points for the <b className="text-me-warning-fg">
-                ECA-verified credential level
-              </b>{' '}
-              — not for a CGPA-to-percentage conversion, local grade translation,
-              or your country of residence. Use this guide for document and
-              pathway context only.{' '}
+              When you need an Educational Credential Assessment (ECA), use the assessed Canadian equivalency.
+              Converting a grade average or CGPA to a percentage cannot establish that equivalency.{' '}
               <CanadaCaReminder topic="ECA and CRS education-point rules" />
             </p>
           </div>
           <p className="text-me-body text-me-fg-secondary">
-            Find your country of origin below for credential assessment guidance.
-            Check your country of residence for language tests, police certificates,
-            and inland or outland applications. All figures are simplified estimates —{' '}
+            Use the cards for each place relevant to your history. For police certificates, check previous and current residences and relevant travel. For language tests, confirm both program acceptance and local availability. Always{' '}
             <span className="font-semibold text-me-fg">
               verify current rules on Canada.ca
             </span>{' '}
@@ -168,31 +150,18 @@ export default function CountryContextPage() {
                 </h3>
                 <div className="mb-me-standard">
                   <h4 className="text-me-caption font-semibold uppercase tracking-wider text-me-fg-secondary mb-me-compact">
-                    Origin (credential / ECA)
+                    Credential and ECA
                   </h4>
                   <p className="text-me-body text-me-fg-secondary mb-me-compact">
-                    {country.origin.credentialContext}
+                    {(countryChecks[country.code] ?? countryChecks.OTHER).education}
                   </p>
-                  <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-                    {country.origin.pitfalls.slice(0, 2).map((p, i) => (
-                      <li key={i}>{p}</li>
-                    ))}
-                  </ul>
                 </div>
                 <div className="space-y-me-compact">
                   <h4 className="text-me-caption font-semibold uppercase tracking-wider text-me-fg-secondary">
-                    Residence (language / police / inland-outland)
+                    Residence records
                   </h4>
-                  {country.residence.languageTests.map((test) => (
-                    <p key={test} className="text-me-body text-me-fg-secondary">
-                      {test}
-                    </p>
-                  ))}
                   <p className="text-me-body text-me-fg-secondary">
-                    {country.residence.policeCertificate}
-                  </p>
-                  <p className="text-me-body text-me-fg-secondary">
-                    {country.residence.inlandOutland}
+                    {(countryChecks[country.code] ?? countryChecks.OTHER).records}
                   </p>
                 </div>
               </div>
@@ -212,7 +181,7 @@ export default function CountryContextPage() {
         {/* Origin vs residence distinction */}
         <section className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
           <h2 className="text-me-section-title text-me-fg mb-3">
-            Origin vs. residence: what each one affects
+            Where you studied and where you live
           </h2>
           <table className="w-full text-me-secondary border-collapse border border-me-border mb-4">
             <thead>
@@ -221,7 +190,7 @@ export default function CountryContextPage() {
                   Factor
                 </th>
                 <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                  Country of origin
+                  Place of study or award
                 </th>
                 <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
                   Country of residence
@@ -234,13 +203,10 @@ export default function CountryContextPage() {
                   Credential assessment (ECA)
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Where you studied; determines which transcripts, degree
-                  certificate, and grading scale the ECA body evaluates.
+                  Identify the school, awarding institution and credential.
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Generally does not change the ECA itself — but confirm which
-                  documents your residence country&rsquo;s applicants must
-                  provide.
+                  Tell the assessor where you live if it affects delivery.
                 </td>
               </tr>
               <tr>
@@ -248,7 +214,7 @@ export default function CountryContextPage() {
                   CRS points
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  None — country of origin never awards CRS points.
+                  Country alone gives no points. Check Canadian study separately.
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
                   None — country of residence never awards CRS points.
@@ -259,11 +225,10 @@ export default function CountryContextPage() {
                   Language tests
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Not a factor for test choice.
+                  Check the test version accepted by your program.
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Determines which designated tests (IELTS, CELPIP, TEF, TCF,
-                  PTE Core) are available/accepted near you.
+                  Check local test centres and dates.
                 </td>
               </tr>
               <tr>
@@ -271,11 +236,10 @@ export default function CountryContextPage() {
                   Police certificate
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Not a factor.
+                  Include study periods when reviewing where you lived.
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Where you order your police clearance certificate from;
-                                processing times and issuing authorities vary.
+                  Check the instructions for current and past residences.
                 </td>
               </tr>
               <tr>
@@ -283,11 +247,10 @@ export default function CountryContextPage() {
                   Inland vs. outland
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Not a factor.
+                  The school address does not establish where you apply from.
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Whether you apply from inside Canada (inland, valid temporary
-                  status) or outside Canada (outland).
+                  Check the rules for applying from inside or outside Canada, including any status conditions.
                 </td>
               </tr>
             </tbody>
@@ -303,17 +266,12 @@ export default function CountryContextPage() {
         {/* India CGPA / percentage vs ECA credential tier */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-3">
-            India: CGPA / percentage vs ECA credential tier (illustrative)
+            India: checking a credential against an ECA
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-3">
-            Indian applicants commonly ask how CGPA or percentage maps to CRS
-            education points. It doesn&rsquo;t directly — IRCC awards CRS
-            education points for the{' '}
-            <span className="font-semibold text-me-fg">
-              ECA-verified credential level
-            </span>, not for a CGPA-to-percentage conversion or local grade translation.
-            The table below is illustrative only; the designated ECA
-            organization determines the actual tier.
+            Use the <span className="font-semibold text-me-fg">ECA-verified credential level,</span>{' '}
+            even if another graduate with a similar degree received a different result.
+            These examples show what to check before estimating points.
           </p>
           <table className="w-full text-me-secondary border-collapse border border-me-border mb-4">
             <thead>
@@ -322,7 +280,7 @@ export default function CountryContextPage() {
                   Indian credential / grading indicator
                 </th>
                 <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
-                  Approximate ECA credential tier (indicative)
+                  What to check with the assessor
                 </th>
                 <th scope="col" className="border-b border-me-border bg-me-surface text-left text-me-secondary font-semibold text-me-fg p-2 sm:p-3">
                   What counts for CRS
@@ -335,10 +293,10 @@ export default function CountryContextPage() {
                   10+2 / diploma below bachelor&rsquo;s degree
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Secondary school diploma (indicative)
+                  Which completed award is being assessed?
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  ECA-verified credential level only
+                  Assessed Canadian equivalency
                 </td>
               </tr>
               <tr>
@@ -346,7 +304,7 @@ export default function CountryContextPage() {
                   3-year bachelor&rsquo;s (B.A. / B.Sc. / B.Com)
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  One-year post-secondary credential (indicative)
+                  Which institution conferred the degree?
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
                   ECA-verified credential level, not CGPA/percentage
@@ -354,11 +312,10 @@ export default function CountryContextPage() {
               </tr>
               <tr>
                 <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold">
-                  4-year bachelor&rsquo;s / BE / B.Tech / MBBS
+                  Professional or engineering degree
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Two-year+ post-secondary credential / bachelor&rsquo;s
-                  (indicative)
+                  Does a designated professional body apply?
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
                   ECA-verified credential level
@@ -369,7 +326,7 @@ export default function CountryContextPage() {
                   Master&rsquo;s (M.A. / M.Sc. / MBA / M.Tech, 1–2 years)
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  One- or two-year post-graduate credential (indicative)
+                  Does the assessor need your earlier degree?
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
                   ECA-verified credential level
@@ -380,7 +337,7 @@ export default function CountryContextPage() {
                   M.Phil. / Ph.D.
                 </th>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
-                  Doctoral / post-graduate credential (indicative)
+                  Does the report identify the exact award?
                 </td>
                 <td className="text-me-fg-secondary p-2 sm:p-3">
                   ECA-verified credential level
@@ -401,7 +358,7 @@ export default function CountryContextPage() {
             Quick checklists by country
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Scannable pre-application checks for the top origin countries. These
+            Use the countries relevant to your own history. These
             are document/pathway reminders only — country context never awards
             CRS points. Run your numbers in{' '}
             <a
@@ -428,11 +385,7 @@ export default function CountryContextPage() {
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-me-standard">
             {TOP_COUNTRIES.map((country) => {
-              const items = COUNTRY_CHECKLISTS[country.code] ?? [
-                'Check designated ECA organization for your country',
-                'Confirm local police-certificate requirements',
-                'Verify accepted language tests near you',
-              ];
+              const items = (countryChecks[country.code] ?? countryChecks.OTHER).checklist;
               return (
                 <div
                   key={country.code}
@@ -480,13 +433,12 @@ export default function CountryContextPage() {
             <li>
               <span className="font-semibold text-me-fg">
                 Assuming residence country grants CRS points:</span>{' '}
-              it does not — it affects language tests, police certificates, and
-              inland/outland context only.
+              check residence and travel history for document requirements.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
                 Ordering police certificates late:</span>{' '}
-              some countries take weeks or months; order early.
+              check when to order and which dates the certificate must cover.
             </li>
           </ul>
           <p className="mt-3 text-me-body text-me-fg-secondary">
