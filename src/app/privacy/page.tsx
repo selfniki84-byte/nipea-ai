@@ -86,6 +86,9 @@ export default function Privacy() {
             <p>
               MapleEntry serves its own copies of the Geist fonts from Google Fonts.
               Our pages include no advertising or analytics scripts.
+              Before introducing either service, we will update this notice and ask for
+              separate permission for analytics and advertising. You will be able to
+              withdraw permission and keep using the calculator.
             </p>
             <p>
               If you follow a link to Canada.ca or another outside site, that site receives
