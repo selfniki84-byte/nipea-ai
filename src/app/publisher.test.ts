@@ -1,0 +1,70 @@
+// @vitest-environment jsdom
+import { createElement, type ComponentType } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { expect, it } from 'vitest';
+
+import { SiteFooter } from '@/components/layout/SiteFooter';
+import { computeCrs } from '@/lib/calculator/crs-engine';
+import { pgwpGraduate } from '@/lib/calculator/pgwp-graduate';
+import About from './about/page';
+import Editorial from './editorial-policy/page';
+import Methodology from './methodology/page';
+import sitemap from './sitemap';
+import updates from './updates/sitemap';
+
+function render(Page: ComponentType) {
+  return new DOMParser().parseFromString(renderToStaticMarkup(createElement(Page)), 'text/html');
+}
+
+const pages = { '/about': About, '/editorial-policy': Editorial, '/methodology': Methodology };
+const routes = [...sitemap(), ...updates()].map(({ url }) => new URL(url).pathname);
+
+it.each(Object.entries(pages))('%s has a readable outline and working section links', (path, Page) => {
+  const doc = render(Page);
+  expect(doc.querySelectorAll('h1')).toHaveLength(1);
+  expect(doc.querySelector('main#main-content article h1')?.textContent).toBeTruthy();
+  expect(doc.querySelectorAll('h2').length).toBeGreaterThan(1);
+  for (const link of doc.querySelectorAll<HTMLAnchorElement>('nav a')) {
+    expect(doc.querySelector(link.hash)?.tagName).toBe('H2');
+  }
+  if (path !== '/about') expect(doc.querySelector('nav a')).toBeTruthy();
+});
+
+it.each(Object.entries({ ...pages, footer: SiteFooter }))('%s links to published destinations only', (_, Page) => {
+  const doc = render(Page);
+  expect(doc.body.textContent).not.toMatch(/\S+@\S+/);
+  expect(doc.querySelector('form, iframe, script')).toBeNull();
+  for (const link of doc.links) {
+    const href = link.getAttribute('href')!;
+    if (href.startsWith('/')) expect(routes).toContain(link.pathname);
+    else expect(href).toMatch(/^(https:\/\/|#.)/);
+  }
+});
+
+it('identifies an independent publisher and keeps the footer complete', () => {
+  const footer = render(SiteFooter);
+  for (const doc of [footer, render(About)]) {
+    expect(doc.body.textContent).toMatch(/independent of the Government of Canada/i);
+    expect(doc.body.textContent).toContain('IRCC');
+  }
+  for (const href of [...Object.keys(pages), '/', '/calculator', '/updates', '/guides', '/draws',
+    '/guides/clb-nclc-language-conversion-chart', '/guides/crs-score-breakdown', '/guides/pr-document-checklist-gckey-eca']) {
+    expect(footer.querySelectorAll(`nav a[href="${href}"]`)).toHaveLength(1);
+  }
+});
+
+it('keeps ranking separate from screening and leaves trade offers unassessed', () => {
+  const text = render(Methodology).body.textContent;
+  expect(text).toMatch(/ranking.*eligibility/i);
+  expect(text).toContain('Offer route unassessed');
+  expect(text).toContain('Conditional match');
+});
+
+it('shows the engine breakdown for the calculator’s PGWP preset', () => {
+  const { breakdown } = computeCrs(pgwpGraduate);
+  expect(breakdown).toEqual({
+    coreHumanCapital: 316, spouseCommonLaw: 0, skillTransferability: 26, additionalPoints: 15, total: 357,
+  });
+  const cells = render(Methodology).querySelectorAll('table td');
+  expect(Array.from(cells, cell => Number(cell.textContent))).toEqual([316, 0, 26, 15, 357]);
+});

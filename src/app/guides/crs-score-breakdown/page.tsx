@@ -56,6 +56,9 @@ export default function CrsScoreBreakdownPage() {
             The Comprehensive Ranking System (CRS) ranks eligible Express Entry candidates.
             This calculator models a maximum of 1,270 points. An invitation depends on
             the criteria and rank required in a particular round.
+            See the{' '}
+            <a href="/methodology#example" className={guideLinkClass}>worked graduate example</a>{' '}
+            for a step-by-step calculation.
           </p>
           <p className="text-me-body text-me-fg-secondary">
             This guide breaks down where points come from —{' '}

@@ -10,6 +10,8 @@
 
 'use client';
 
+import { pgwpGraduate } from '@/lib/calculator/pgwp-graduate';
+
 import { educationLabels, wageBands, type CanadianEducation, type WageBand, type SpouseFactors, type LanguageAbility, type CrsInputs } from '@/lib/calculator/types';
 import { InputForm, DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { ScoreCard, DISCLAIMER, RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
@@ -77,24 +79,7 @@ const firstLanguageAbilities = Object.keys(FIRST_LANGUAGE_QUERY_KEYS) as (keyof 
  *  the existing handleSubmit/serializeInputsToUrl flow, so the resulting link
  *  is shareable and country of origin/residence stay client-side only. */
 const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
-  {
-    label: 'PGWP Graduate',
-    inputs: {
-      canadianStudy: 'short',
-      age: 27,
-      educationLevel: 'two-year',
-      yearsOfEducation: 2,
-      firstLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
-      secondLanguage: { speaking: 1, listening: 1, reading: 1, writing: 1 },
-      canadianWorkExperienceYears: 1,
-      foreignWorkExperienceYears: 0,
-      hasValidJobOffer: false,
-      hasProvincialNomination: false,
-      hasSiblingInCanada: false,
-      frenchLanguageBonus: false,
-      maritalStatus: 'single',
-    },
-  },
+  { label: 'PGWP Graduate', inputs: pgwpGraduate },
   {
     label: 'Skilled Worker Abroad',
     inputs: {
