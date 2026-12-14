@@ -4,8 +4,9 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import { afterEach, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import GuidesPage from '@/app/guides/page';
 import Home from '@/app/page';
 import Language from '@/app/guides/clb-nclc-language-conversion-chart/page';
 import Country from '@/app/guides/country-context/page';
@@ -14,6 +15,7 @@ import Pathways from '@/app/guides/express-entry-vs-pnp-levels-plan/page';
 import Offers from '@/app/guides/lmia-job-offer-and-french-bonus/page';
 import Documents from '@/app/guides/pr-document-checklist-gckey-eca/page';
 import * as advertising from './AdvertisingSlot';
+import { inventory } from './inventory';
 
 const guides = [
   { slug: 'clb-nclc-language-conversion-chart', Page: Language, count: 1 },
@@ -108,6 +110,69 @@ it.each(['filled', 'delayed', 'empty', 'blocked', 'disabled'] as const)(
   },
 );
 
+const indexIds = ['guides-feed-1', 'guides-display-1'] as const;
+const indexCases = [
+  ...indexIds.map(id => ({ slug: id, ids: [id] })),
+  { slug: 'guides-all', ids: indexIds },
+];
+const renderIndex = () => new DOMParser().parseFromString(
+  renderToStaticMarkup(createElement(GuidesPage)), 'text/html',
+);
+
+it('uses only the two disabled guides index candidates', () => {
+  expect(inventory['guides-feed-1']).toMatchObject({
+    template: 'guides', format: 'in-feed', size: 'large', enabled: false,
+  });
+  expect(inventory['guides-display-1']).toMatchObject({
+    template: 'guides', format: 'display', size: 'small', enabled: false,
+  });
+  const spy = vi.spyOn(advertising, 'AdvertisingSlot');
+  expect(renderIndex().body.innerHTML).not.toMatch(/Advertisement|data-placement|pinefold/i);
+  expect(spy.mock.calls.map(([props]) => props)).toEqual(
+    indexIds.map(id => ({ id, template: 'guides' })),
+  );
+});
+
+describe.each(indexCases)('$slug', ({ ids }) => {
+  it.each(['filled', 'delayed', 'empty', 'blocked', 'disabled'] as const)(
+    'preserves the guides index in the %s fixture', preview => {
+      const baseline = renderIndex();
+      const Slot = advertising.AdvertisingSlot;
+      vi.spyOn(advertising, 'AdvertisingSlot').mockImplementation(props =>
+        ids.some(id => id === props.id) ? createElement(Slot, { ...props, enabled: true, preview }) : null);
+      const page = renderIndex();
+      const groups = [...page.querySelectorAll('main section')];
+      expect(groups.map(group => [
+        group.querySelector('h2')?.id,
+        ...Array.from(group.querySelectorAll('a'), a => a.getAttribute('href')),
+      ])).toEqual([
+        ['pathways', '/guides/express-entry-vs-pnp-levels-plan'],
+        ['points', '/guides/crs-score-breakdown', '/guides/clb-nclc-language-conversion-chart',
+          '/guides/lmia-job-offer-and-french-bonus'],
+        ['preparation', '/guides/pr-document-checklist-gckey-eca', '/guides/country-context'],
+      ]);
+      const slots = [...page.querySelectorAll<HTMLElement>('[data-placement]')];
+      expect(slots.map(el => el.dataset.placement)).toEqual(preview === 'disabled' ? [] : ids);
+      for (const slot of slots) {
+        const feed = slot.dataset.placement === 'guides-feed-1';
+        expect(slot.previousElementSibling).toBe(groups[feed ? 1 : 2]);
+        expect(slot.nextElementSibling).toBe(feed ? groups[2] : null);
+        expect(slot.classList.contains('print:hidden')).toBe(true);
+        expect(slot.querySelector('script, iframe, [src], [srcset], link, object')).toBeNull();
+        if (preview === 'filled') {
+          expect(slot.getAttribute('aria-label')).toBe('Advertisement');
+          expect(slot.textContent).toContain('Advertisement');
+        } else {
+          expect(slot.getAttribute('aria-hidden')).toBe('true');
+          expect(slot.textContent).toBe('');
+        }
+        slot.remove();
+      }
+      expect(page.body.innerHTML).toBe(baseline.body.innerHTML);
+    },
+  );
+});
+
 // Use the built shell and fonts without hydration, a server or a runtime switch.
 if (process.env.AD_SLOT_DEMO === '1') {
   it('exports local guide and homepage previews', () => {
@@ -118,6 +183,7 @@ if (process.env.AD_SLOT_DEMO === '1') {
 
     const pages = [
       ...guides.map(({ slug, Page }) => ({ slug, Page, path: `guides/${slug}`, ids: null })),
+      ...indexCases.map(entry => ({ ...entry, Page: GuidesPage, path: 'guides' })),
       ...homeIds.map(id => ({ slug: id, Page: Home, path: 'index', ids: [id] })),
       { slug: 'home-pair', Page: Home, path: 'index', ids: homeIds.slice(0, 2) },
       { slug: 'home-all', Page: Home, path: 'index', ids: homeIds },
