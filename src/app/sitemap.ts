@@ -2,7 +2,7 @@
  * @fileoverview Sitemap route for the Canada PR Points & Pathways Calculator.
  *
  * Generated at build time (static by default in Next.js 15+) so it works with
- * static export / prerendering. Lists the homepage, /calculator, the draw tracker, the guide index and all six articles.
+ * static export / prerendering. Updates have a separate sitemap.
  *
  * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) validated
  * at build time. No secrets, no personal data.
@@ -23,6 +23,9 @@ const SITE_URL = getSiteUrl();
 
 const ROUTES = [
   { path: '/', priority: 1 },
+  { path: '/about', priority: 0.5 },
+  { path: '/editorial-policy', priority: 0.5 },
+  { path: '/methodology', priority: 0.7 },
   { path: '/guides', priority: 0.8 },
   { path: '/draws', priority: 0.8 },
   { path: '/calculator', priority: 1 },

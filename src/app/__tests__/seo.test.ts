@@ -1,3 +1,6 @@
+import { metadata as about } from '@/app/about/page';
+import { metadata as editorial } from '@/app/editorial-policy/page';
+import { metadata as methodology } from '@/app/methodology/page';
 import { metadata as draws } from '@/app/draws/page';
 import { afterAll, expect, it, vi } from 'vitest';
 
@@ -28,6 +31,9 @@ const origin = vi.hoisted(() => {
 afterAll(() => vi.unstubAllEnvs());
 
 const pages = {
+  '/about': about,
+  '/editorial-policy': editorial,
+  '/methodology': methodology,
   '/': home,
   '/calculator': calculator,
   '/guides': guides,

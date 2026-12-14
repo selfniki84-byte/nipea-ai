@@ -63,3 +63,20 @@ it('hides the example for submitted and shared defaults until reset', () => {
   expect(window.location.search).toBe('');
   expect(container.textContent).toContain(example);
 });
+
+it.each([
+  ['PGWP Graduate', '357'],
+  ['Skilled Worker Abroad', '320'],
+  ['Francophone CLB 7+', '322'],
+  ['PNP +600', '963'],
+])('reproduces %s from its shared URL', (label, total) => {
+  visit('');
+  const button = [...container.querySelectorAll('button')].find(item => item.textContent === label)!;
+  act(() => button.click());
+  const shared = window.location.search;
+  expect(shared).toContain('age=');
+  act(() => root.unmount());
+  root = createRoot(container);
+  visit(shared);
+  expect(container.querySelector('#crs-total-heading + p')?.textContent).toBe(total);
+});

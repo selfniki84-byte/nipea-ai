@@ -17,34 +17,67 @@ import { PUBLISHER_NAV_ITEMS } from './navigation';
 
 const CURRENT_YEAR = new Date().getFullYear();
 
+const groups = [
+  {
+    title: 'Explore',
+    items: PUBLISHER_NAV_ITEMS.filter(({ href }) => ['/', '/guides', '/draws', '/updates'].includes(href)),
+  },
+  {
+    title: 'Tools',
+    items: [
+      ...PUBLISHER_NAV_ITEMS.filter(({ href }) => href === '/calculator' || href.startsWith('/guides/')),
+      { href: '/guides/crs-score-breakdown', label: 'CRS score breakdown' },
+      { href: '/guides/pr-document-checklist-gckey-eca', label: 'Document checklist' },
+    ],
+  },
+  {
+    title: 'MapleEntry',
+    items: [
+      { href: '/about', label: 'About' },
+      { href: '/editorial-policy', label: 'Editorial policy' },
+      { href: '/methodology', label: 'Calculator methodology' },
+    ],
+  },
+];
+
 export function SiteFooter() {
   return (
     <footer className="border-t border-me-border bg-me-surface text-me-fg">
       <div className="mx-auto max-w-me-app px-me-gutter py-8">
-        <div className="flex flex-wrap items-center justify-between gap-me-standard">
-          <Link
-            href="/"
-            className="inline-flex rounded-me text-heading-base font-bold tracking-tight text-me-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface"
-          >
-            MapleEntry
-          </Link>
-          <nav aria-label="Footer">
-            <ul className="flex flex-wrap gap-x-6 gap-y-1">
-              {PUBLISHER_NAV_ITEMS.map(({ href, label }) => (
-                <li key={href}>
-                  <Link
-                    href={href}
-                    className="inline-flex min-h-[var(--me-target-min)] items-center rounded-me text-me-secondary text-me-fg-secondary transition-colors duration-[var(--me-duration-standard)] hover:text-me-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-me-focus focus-visible:ring-offset-2 focus-visible:ring-offset-me-surface motion-reduce:transition-none"
-                  >
-                    {label}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        <div className="grid gap-6 lg:grid-cols-[1fr_2fr]">
+          <div>
+            <Link
+              href="/"
+              className="inline-flex min-h-11 items-center text-heading-xl font-bold tracking-tight focus-visible:outline-me-focus"
+            >
+              MapleEntry
+            </Link>
+            <p className="max-w-sm text-me-secondary leading-relaxed text-me-fg-secondary">
+              Canadian immigration guides, news and tools. Independent of the Government of Canada and IRCC.
+            </p>
+          </div>
+          <nav aria-label="Footer" className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+            {groups.map(({ title, items }) => (
+              <div key={title} className="group last:col-span-full sm:last:col-span-1">
+                <h2 className="mb-1 font-bold">{title}</h2>
+                <ul className="group-last:flex group-last:flex-wrap group-last:gap-x-4 sm:group-last:block">
+                  {items.map(({ href, label }) => (
+                    <li key={href}>
+                      <Link
+                        href={href}
+                        className="inline-flex min-h-11 items-center py-1 text-me-secondary text-me-fg-secondary underline-offset-4 hover:text-me-fg hover:underline focus-visible:outline-me-focus"
+                      >
+                        {label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </nav>
         </div>
 
-        <div className="mt-8 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-4">
+        <div className="mt-5 rounded-me-lg border border-me-warning-border bg-me-warning-bg p-4">
           <p className="text-me-secondary leading-relaxed text-me-warning-fg">
             {GUIDE_DISCLAIMER}
           </p>
@@ -65,7 +98,7 @@ export function SiteFooter() {
         </div>
 
         <p className="mt-6 text-me-caption text-me-fg-muted">
-          &copy; {CURRENT_YEAR} MapleEntry. Not legal or immigration advice.
+          &copy; {CURRENT_YEAR} MapleEntry.
         </p>
       </div>
     </footer>
