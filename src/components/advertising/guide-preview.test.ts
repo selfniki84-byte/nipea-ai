@@ -1,5 +1,8 @@
 // @vitest-environment jsdom
-import { createElement } from 'react';
+import { cpSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, expect, it, vi } from 'vitest';
 
@@ -41,3 +44,49 @@ it.each(guides)('$slug omits disabled slots and reserves only full section break
   }
   expect(page.body.innerHTML).toBe(new DOMParser().parseFromString(disabled, 'text/html').body.innerHTML);
 });
+
+// Use the built shell and fonts without hydration, a server or a runtime switch.
+if (process.env.AD_SLOT_DEMO === '1') {
+  it('exports local guide previews', () => {
+    const out = mkdtempSync(join(tmpdir(), 'mapleentry-guides-'));
+    cpSync('.next/static/media', join(out, 'media'), { recursive: true });
+    const Slot = advertising.AdvertisingSlot;
+    const spy = vi.spyOn(advertising, 'AdvertisingSlot');
+
+    for (const { slug, Page } of guides) {
+      const html = readFileSync(`.next/server/app/guides/${slug}.html`, 'utf8');
+      const page = new DOMParser().parseFromString(html, 'text/html');
+      page.querySelectorAll('script, link:not([rel="stylesheet"])').forEach(el => el.remove());
+      page.querySelector('meta[name="robots"]')?.setAttribute('content', 'noindex,nofollow');
+      for (const link of page.querySelectorAll('link[rel="stylesheet"]')) {
+        const css = link.getAttribute('href')!.replace('/_next/static/', '');
+        cpSync(join('.next/static', css), join(out, css));
+        link.setAttribute('href', css);
+      }
+
+      const response = page.createElement('script');
+      response.textContent = `setTimeout(() => {
+        for (const template of document.querySelectorAll('main template')) {
+          template.previousElementSibling.replaceWith(template.content);
+          template.remove();
+        }
+      }, 1200);`;
+      page.body.append(response);
+
+      for (const state of ['filled', 'delayed', 'empty', 'blocked', 'disabled'] as const) {
+        spy.mockImplementation(props => {
+          const slot = (preview: advertising.PreviewState) =>
+            createElement(Slot, { ...props, enabled: true, preview });
+          if (state === 'filled' || state === 'disabled') return slot(state);
+          return createElement(Fragment, null, slot('delayed'),
+            createElement('template', null, slot(state === 'delayed' ? 'filled' : state)));
+        });
+        const markup = renderToStaticMarkup(createElement(Page));
+        const article = new DOMParser().parseFromString(markup, 'text/html').querySelector('main')!;
+        page.querySelector('main')!.replaceWith(article);
+        writeFileSync(join(out, `${slug}-${state}.html`), '<!doctype html>' + page.documentElement.outerHTML);
+      }
+    }
+    console.info('Guide preview directory', out);
+  });
+}
