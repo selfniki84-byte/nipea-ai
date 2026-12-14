@@ -6,7 +6,7 @@
  * /calculator and /guides/crs-score-breakdown.
  *
  * Static / server-rendered: no `use client`, no data fetching, no server data
- * storage. Safe for AdSense (CLS-safe reserved ad slots spaced away from links/buttons).
+ * storage.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
@@ -14,7 +14,7 @@
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
-  AdSlot,
+  GuideAdSlot,
   CalculatorCta,
   CanadaCaLink,
   CanadaCaReminder,
@@ -169,6 +169,8 @@ export default function ExpressEntryVsPnpPage() {
           </div>
         </section>
 
+        <GuideAdSlot id="guide-body-1" />
+
         {/* PNP nomination +600 CRS */}
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
@@ -238,6 +240,8 @@ export default function ExpressEntryVsPnpPage() {
             </p>
           </div>
         </section>
+
+        <GuideAdSlot id="guide-body-2" />
 
         {/* Express Entry category-based selection */}
         <section className="mb-8">
@@ -343,11 +347,6 @@ export default function ExpressEntryVsPnpPage() {
           </p>
         </RelatedGuides>
 
-        {/* Ad slot 1 */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
-
         {/* CTA */}
         <section className="mb-8">
           <div className="rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
@@ -361,11 +360,6 @@ export default function ExpressEntryVsPnpPage() {
             <CalculatorCta nested />
           </div>
         </section>
-
-        {/* Ad slot 2 */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
 
         {/* Footer disclaimer + badge */}
         <GuideFooterNotice />

@@ -2,7 +2,7 @@
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
-  AdSlot,
+  GuideAdSlot,
   CalculatorCta,
   CanadaCaReminder,
   GuideHeader,
@@ -123,6 +123,8 @@ export default function LmiaJobOfferFrenchBonusPage() {
           </div>
         </section>
 
+        <GuideAdSlot id="guide-body-1" />
+
         <section className="mb-8">
           <h2 className="text-me-section-title">Worked example</h2>
           <p>In the calculator, two qualifying Canadian years without an accompanying spouse give 53 points. The 1.5× experience premium brings that to 53 + 40 = 93. A qualifying 2× offer scores 100, so the model uses 100 instead of 93. French NCLC 7 and English CLB 5 in every ability give a separate 50 unless a nomination already fills the additional block.</p>
@@ -181,11 +183,6 @@ export default function LmiaJobOfferFrenchBonusPage() {
           </ul>
         </section>
 
-        {/* Ad slot 1 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
-
         {/* CTA */}
         <section className="mb-8">
           <div className="rounded-me-lg border border-me-info-border bg-me-info-bg p-me-standard sm:p-me-card">
@@ -200,11 +197,6 @@ export default function LmiaJobOfferFrenchBonusPage() {
             <CalculatorCta nested />
           </div>
         </section>
-
-        {/* Ad slot 2 — reserved, spaced away from links/buttons */}
-        <div className="mb-8 mt-8">
-          <AdSlot label="Advertisement" />
-        </div>
 
         {/* Footer disclaimer + badge */}
         <GuideFooterNotice />
