@@ -42,3 +42,21 @@ it('publishes closed programmes, excludes drafts and archives, and orders by sub
   expect(findUpdate('withdrawn', sample)).toBeUndefined();
   for (const r of updates) expect(findUpdate(r.slug)).toBe(r);
 });
+
+it('lists the hub and each published canonical with editorial dates', async () => {
+  const { default: sitemap } = await import('@/app/updates/sitemap');
+  const { getSiteUrl } = await import('@/lib/site-url');
+  const { generateMetadata, generateStaticParams } = await import('@/app/updates/[slug]/page');
+  const hub = getSiteUrl() + '/updates';
+  expect(sitemap()).toEqual([
+    { url: hub, lastModified: updates[0].modified },
+    ...updates.map(r => ({ url: hub + '/' + r.slug, lastModified: r.modified })),
+  ]);
+  expect(generateStaticParams()).toEqual(updates.map(({ slug }) => ({ slug })));
+  for (const { slug } of updates) {
+    const meta = await generateMetadata({ params: Promise.resolve({ slug }) });
+    expect(meta.alternates?.canonical).toBe(hub + '/' + slug);
+    expect(meta.openGraph?.url).toBe(meta.alternates?.canonical);
+  }
+  await expect(generateMetadata({ params: Promise.resolve({ slug: 'missing' }) })).rejects.toThrow(/404/);
+});

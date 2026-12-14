@@ -1,0 +1,12 @@
+# Maintaining immigration updates
+
+1. Add a record in `src/lib/updates/collection.ts` with a unique lowercase hyphenated slug and state `Draft`. Write an original answer, changes, affected groups, steps and limits. Choose guide IDs from `src/lib/guides.ts`. Keep the slug stable for evergreen coverage.
+2. Open the official sources. Check the dated notice, current programme page and applicable instructions together, including exceptions, amendments and stream names. Record direct URLs and the actual verification date in UTC calendar format (YYYY-MM-DD). Hold disputed or unsupported claims in draft.
+3. Set policy status explicitly. Keep announcement and effective dates separate. Neither proves intake is open. Require explicit current intake evidence for each stream before reporting an opening.
+4. On publication, set `state` to `Published` and set `published` and `modified` to the real issue date. The launch issue is dated 14 December 2026. Confirm issue dates again at release if publication slips. No timer publishes content. Use `Archived` to withdraw a story from all public surfaces, or `Draft` while reworking it. A closed programme can have a published article.
+5. Recheck time-sensitive stories regularly, immediately after official changes and by the internal `review` date. After checking, update `verified` and schedule the next review. A routine check alone leaves `modified` unchanged. For a substantive revision, change `modified` and retain `published`. For a correction also append a dated `{ date, detail }` entry explaining the error and fix.
+6. The hub lists published stories by descending modification date, then publication date, then collection order. The homepage takes the first two. The same collection supplies static paths and the dedicated `/updates/sitemap.xml` linked from the hub. The existing site sitemap and robots file remain unchanged. Run the repository gates and inspect the article, links, structured data and sitemap before release.
+
+## Launch evidence
+
+Both records rely on the supplied independent 14 December 2026 editorial review. Cloud attempted all six listed IRCC URLs that day. The proxy refused every HTTPS CONNECT request with HTTP 403 before any government response. No live confirmation or redirect check was possible here. Reopen all six links during independent review. In particular, check the scope of non-wage compensation and the current intake instructions before expanding either article.
