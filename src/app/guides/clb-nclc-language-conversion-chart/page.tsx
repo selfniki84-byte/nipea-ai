@@ -52,15 +52,19 @@ const testNames = {
   'tcf-canada': 'TCF Canada',
 };
 
+const levels = ['4', '5', '6', '7', '8', '9', '10+'] as const;
+type Scores = readonly [listening: string, reading: string, writing: string, speaking: string];
+type ConversionTable = Record<(typeof levels)[number], Scores>;
+
 function testTable({
   id,
   test = testNames[id],
-  levelSeven,
+  rows,
   note,
 }: {
   id: keyof typeof testNames;
   test?: string;
-  levelSeven?: [listening: string, reading: string, writing: string, speaking: string];
+  rows: ConversionTable;
   note: string;
 }) {
   const benchmark = id === 'tef-canada' || id === 'tcf-canada' ? 'NCLC' : 'CLB';
@@ -96,28 +100,23 @@ function testTable({
             </tr>
           </thead>
           <tbody className="[&_td]:border-b [&_td]:border-me-border [&_th]:border-b [&_th]:border-me-border">
-            {['4', '5', '6', '7', '8', '9', '10+'].map(level => (
+            {levels.map(level => (
               <tr key={level}>
                 <th scope="row" className="text-me-fg font-mono p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">
                   {level}
                 </th>
-                {level === '7' && levelSeven ? levelSeven.map((range, index) => (
-                  <td key={index} className="text-center text-me-fg-secondary p-2 sm:p-3">
-                    {range}
+                {rows[level].map((score, index) => (
+                  <td key={index} className="whitespace-nowrap text-center text-me-fg-secondary p-2 sm:p-3">
+                    {score}
                   </td>
-                )) : (
-                  <td colSpan={4} className="text-center text-me-fg-secondary p-2 sm:p-3">
-                    Check IRCC for all four skills
-                  </td>
-                )}
+                ))}
               </tr>
             ))}
           </tbody>
         </table>
       </GuideTableScroll>
       <p className="mt-3 text-me-body text-me-fg-secondary">
-        {note}{' '}
-        <a className={guideLinkClass} href={irccTables}>Check {testNames[id]} scores with IRCC</a>
+        {note}
       </p>
     </div>
   );
@@ -141,9 +140,8 @@ export default function ClbNclcConversionChartPage() {
             English uses the Canadian Language Benchmarks (CLB). French uses the Niveaux de compétence linguistique canadiens (NCLC). Check listening, reading, writing and speaking separately. Some thresholds must be met in every ability.
           </p>
           <p className="text-me-body text-me-fg-secondary">
-            The calculator takes benchmark levels. This chart includes only level 7 examples for PTE Core, TEF Canada and TCF Canada. Before entering a level, use the <a className={guideLinkClass} href={irccTables}>IRCC language test tables</a> for your exact test and test date. Check that your results will still be valid when you apply.
+            Use the test version shown on your report. Enter each ability’s benchmark level in the calculator. Do not average your scores or use expired results.
           </p>
-          <CanadaCaReminder topic="the official CLB / NCLC test-equivalency tables" />
         </section>
 
         {/* Conversion tables */}
@@ -152,7 +150,12 @@ export default function ClbNclcConversionChartPage() {
             Test scores and benchmark levels 4–10+
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Ranges include both endpoints. For missing scores, check the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/publications-manuals/operational-bulletins-manuals/standard-requirements/language-requirements/language-testing.html">IRCC equivalency tables</a>. Do not interpolate or average scores.
+            Ranges include both endpoints. If a score falls below the first threshold, check the{' '}
+            <a className={guideLinkClass} href={irccTables} target="_blank" rel="noopener noreferrer">
+              IRCC language conversion tables
+              <span className="sr-only whitespace-pre"> (opens in a new tab)</span>
+            </a>{' '}
+            for your test and test date.
           </p>
 
           {/* Keep fragment jumps immediate so they do not compete with keyboard focus scrolling. */}
@@ -176,27 +179,69 @@ export default function ClbNclcConversionChartPage() {
 
           {testTable({
             id: 'ielts-general-training',
-            note: 'Use the individual General Training bands in the IRCC table.',
+            rows: {
+              4: ['4.5', '3.5', '4.0', '4.0'],
+              5: ['5.0', '4.0', '5.0', '5.0'],
+              6: ['5.5', '5.0', '5.5', '5.5'],
+              7: ['6.0', '6.0', '6.0', '6.0'],
+              8: ['7.5', '6.5', '6.5', '6.5'],
+              9: ['8.0', '7.0', '7.0', '7.0'],
+              '10+': ['8.5–9.0', '8.0–9.0', '7.5–9.0', '7.5–9.0'],
+            },
+            note: 'IELTS General Training scores for CLB 4–9 are minimum thresholds. For each ability, use the highest level whose minimum you meet. For example, a listening score of 7.0 meets CLB 7. CLB 8 starts at 7.5.',
           })}
           {testTable({
             id: 'celpip-general',
-            note: 'Look up each CELPIP-General skill separately.',
+            rows: {
+              4: ['4', '4', '4', '4'],
+              5: ['5', '5', '5', '5'],
+              6: ['6', '6', '6', '6'],
+              7: ['7', '7', '7', '7'],
+              8: ['8', '8', '8', '8'],
+              9: ['9', '9', '9', '9'],
+              '10+': ['10–12', '10–12', '10–12', '10–12'],
+            },
+            note: 'Use CELPIP-General results for all four abilities.',
           })}
           {testTable({
             id: 'pte-core',
-            levelSeven: ['60–70', '60–68', '69–78', '68–75'],
-            note: 'Use the PTE Core table for these scores.',
+            rows: {
+              4: ['28–38', '33–41', '41–50', '42–50'],
+              5: ['39–49', '42–50', '51–59', '51–58'],
+              6: ['50–59', '51–59', '60–68', '59–67'],
+              7: ['60–70', '60–68', '69–78', '68–75'],
+              8: ['71–81', '69–77', '79–87', '76–83'],
+              9: ['82–88', '78–87', '88–89', '84–88'],
+              '10+': ['89–90', '88–90', '90', '89–90'],
+            },
+            note: 'Use PTE Core results. Each ability has its own score ranges.',
           })}
           {testTable({
             id: 'tef-canada',
             test: 'TEF Canada (Express Entry previous-score equivalency)',
-            levelSeven: ['249–279', '207–232', '310–348', '310–348'],
-            note: 'For Express Entry, use the “Équivalence ancien score” column for each skill. Do not enter “Score / 699” or compare it with this row. For tests before December 11, 2023, check the earlier scale. For tests from December 11, 2023 through May 6, 2024, check IRCC’s special instructions and any revised results from the test provider before entering or updating scores. Always match the table to your test date.',
+            rows: {
+              4: ['145–180', '121–150', '181–225', '181–225'],
+              5: ['181–216', '151–180', '226–270', '226–270'],
+              6: ['217–248', '181–206', '271–309', '271–309'],
+              7: ['249–279', '207–232', '310–348', '310–348'],
+              8: ['280–297', '233–247', '349–370', '349–370'],
+              9: ['298–315', '248–262', '371–392', '371–392'],
+              '10+': ['316–360', '263–300', '393–450', '393–450'],
+            },
+            note: 'For Express Entry, use the “Équivalence ancien score” column for each ability. Do not enter “Score / 699” values. If you tested from 11 December 2023 through 6 May 2024, CCI may have sent revised scores. Follow IRCC instructions for updating your profile or application. This does not extend test validity.',
           })}
           {testTable({
             id: 'tcf-canada',
             test: 'TCF Canada (French)',
-            levelSeven: ['458–502', '453–498', '10–11', '10–11'],
+            rows: {
+              4: ['331–368', '342–374', '4–5', '4–5'],
+              5: ['369–397', '375–405', '6', '6'],
+              6: ['398–457', '406–452', '7–9', '7–9'],
+              7: ['458–502', '453–498', '10–11', '10–11'],
+              8: ['503–522', '499–523', '12–13', '12–13'],
+              9: ['523–548', '524–548', '14–15', '14–15'],
+              '10+': ['549–699', '549–699', '16–20', '16–20'],
+            },
             note: 'Listening and reading use a different scale from writing and speaking.',
           })}
         </section>
@@ -265,7 +310,7 @@ export default function ClbNclcConversionChartPage() {
 
         <RelatedGuides current="language">
           <p className="mt-3 text-me-body text-me-fg-secondary">
-            All figures are simplified estimates — verify current rules on{' '}
+            Check current program rules on{' '}
             <CanadaCaLink>Canada.ca</CanadaCaLink> before relying on them.
           </p>
         </RelatedGuides>
