@@ -1,3 +1,6 @@
+import { Fragment } from 'react';
+
+import { AdvertisingSlot } from '@/components/advertising/AdvertisingSlot';
 import { DrawScroller } from '@/components/draws/DrawScroller';
 import { GuideList } from '@/components/guides/GuideDiscovery';
 import { GuideHeader, GuideMain } from '@/components/guides/GuideShell';
@@ -17,13 +20,17 @@ export default function GuidesPage() {
     <GuideMain>
       <GuideHeader title={TITLE} subtitle={DESCRIPTION} showAllGuides={false} />
       {topics.map(({ id, title, articles }) => (
-        <section key={id} aria-labelledby={id} className="grid gap-x-10 border-t-2 border-me-fg pt-5 pb-8 md:grid-cols-[1fr_2fr]">
-          <h2 id={id} tabIndex={-1} className="scroll-mt-8 self-start font-serif text-2xl leading-tight font-bold text-balance md:pt-1 md:text-3xl">
-            {title}
-          </h2>
-          <GuideList articles={articles} />
-        </section>
+        <Fragment key={id}>
+          <section aria-labelledby={id} className="grid gap-x-10 border-t-2 border-me-fg pt-5 pb-8 md:grid-cols-[1fr_2fr]">
+            <h2 id={id} tabIndex={-1} className="scroll-mt-8 self-start font-serif text-2xl leading-tight font-bold text-balance md:pt-1 md:text-3xl">
+              {title}
+            </h2>
+            <GuideList articles={articles} />
+          </section>
+          {id === 'points' && <AdvertisingSlot template="guides" id="guides-feed-1" />}
+        </Fragment>
       ))}
+      <AdvertisingSlot template="guides" id="guides-display-1" />
     </GuideMain>
     </>
   );

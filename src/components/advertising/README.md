@@ -16,10 +16,16 @@ The homepage passes only the existing placement ID and `home` template. Each slo
 
 For a future review, start with the upper display alone. Compare the pair with the in-feed sponsorship if editorial depth supports it. The lower display is an alternative. Showing all three puts two large units around a short reading group on desktop. Use that combination only to stress-test spacing.
 
+## Guides index
+
+On `/guides`, `guides-feed-1` follows the complete CRS points and language tests group (after four guide links). `guides-display-1` follows Application documents, clear of footer navigation. Both are disabled. With six guides, consider at most one active placement in a future review.
+
+Compare `guides-feed-1-<state>.html` and `guides-display-1-<state>.html` individually. Use `guides-all-<state>.html` only to test both together.
+
 ## Review locally
 
 1. Run `pnpm build` for current static pages, styles and fonts.
-2. Run `AD_SLOT_DEMO=1 pnpm test advertising`. Vitest prints two temporary paths. The original format examples are in “Preview directory”. The homepage and six guides are in “Page preview directory”.
+2. Run `AD_SLOT_DEMO=1 pnpm test advertising`. Vitest prints two temporary paths. The original format examples are in “Preview directory”. The homepage, guides index and six guides are in “Page preview directory”.
 3. Open a file such as `home-display-1-filled.html` or `country-context-filled.html` locally. If local files are restricted, run `python3 -m http.server 8123 --bind 127.0.0.1 --directory <page-preview-directory>` with the printed path. Visit `http://127.0.0.1:8123/`. Never publish these files.
 4. Compare filled, delayed, empty, blocked and disabled files at the same section break. Reload to repeat the 1.2 second delay. The page fixture renders the real page component inside its static shell with the built CSS and local fonts. It removes application scripts, so use the normal site to test hydrated navigation.
 
