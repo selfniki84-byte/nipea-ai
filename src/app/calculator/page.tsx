@@ -42,7 +42,7 @@ export default function CalculatorPage() {
     <main
       id="main-content"
       tabIndex={-1}
-      className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none"
+      className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none"
     >
       <Suspense fallback={
         <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900 font-sans">
