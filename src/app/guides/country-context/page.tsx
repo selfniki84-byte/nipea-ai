@@ -137,12 +137,12 @@ export default function CountryContextPage() {
             </p>
           </div>
           <p className="text-me-body text-me-fg-secondary">
-            Select your country below for origin (credential/ECA) and residence
-            (language, police, inland/outland) guidance. All figures are
-            simplified estimates —{' '}
+            Find your country of origin below for credential assessment guidance.
+            Check your country of residence for language tests, police certificates,
+            and inland or outland applications. All figures are simplified estimates —{' '}
             <span className="font-semibold text-me-fg">
               verify current rules on Canada.ca
-            </span>
+            </span>{' '}
             before relying on them.
           </p>
         </section>
@@ -157,20 +157,20 @@ export default function CountryContextPage() {
             listed. Context below is for guidance only and never changes your
             CRS score.
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-me-standard">
             {TOP_COUNTRIES.map((country) => (
               <div
                 key={country.code}
-                className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 flex flex-col"
+                className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard"
               >
-                <h3 className="text-me-card-title text-me-fg mb-1">
+                <h3 className="text-me-card-title text-me-fg mb-me-compact">
                   {country.label}
                 </h3>
-                <div className="mb-3 flex-1">
-                  <h4 className="text-me-caption font-semibold uppercase tracking-wider text-me-fg-secondary mb-1">
+                <div className="mb-me-standard">
+                  <h4 className="text-me-caption font-semibold uppercase tracking-wider text-me-fg-secondary mb-me-compact">
                     Origin (credential / ECA)
                   </h4>
-                  <p className="text-me-body text-me-fg-secondary mb-1">
+                  <p className="text-me-body text-me-fg-secondary mb-me-compact">
                     {country.origin.credentialContext}
                   </p>
                   <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
@@ -179,14 +179,16 @@ export default function CountryContextPage() {
                     ))}
                   </ul>
                 </div>
-                <div className="mt-auto">
-                  <h4 className="text-me-caption font-semibold uppercase tracking-wider text-me-fg-secondary mb-1">
+                <div className="space-y-me-compact">
+                  <h4 className="text-me-caption font-semibold uppercase tracking-wider text-me-fg-secondary">
                     Residence (language / police / inland-outland)
                   </h4>
-                  <p className="text-me-body text-me-fg-secondary mb-1">
-                    {country.residence.languageTests.join('; ')}
-                  </p>
-                  <p className="text-me-body text-me-fg-secondary mb-1">
+                  {country.residence.languageTests.map((test) => (
+                    <p key={test} className="text-me-body text-me-fg-secondary">
+                      {test}
+                    </p>
+                  ))}
+                  <p className="text-me-body text-me-fg-secondary">
                     {country.residence.policeCertificate}
                   </p>
                   <p className="text-me-body text-me-fg-secondary">
@@ -197,7 +199,7 @@ export default function CountryContextPage() {
             ))}
           </div>
           <p className="mt-4 text-me-body text-me-fg-secondary">
-            Need a country not listed? Choose{' '}
+            If your country isn&rsquo;t listed, see{' '}
             <span className="font-semibold text-me-fg">
               Other Country
             </span>{' '}
@@ -309,8 +311,7 @@ export default function CountryContextPage() {
             education points for the{' '}
             <span className="font-semibold text-me-fg">
               ECA-verified credential level
-            </span>{' '
-            }, not for a CGPA-to-percentage conversion or local grade translation.
+            </span>, not for a CGPA-to-percentage conversion or local grade translation.
             The table below is illustrative only; the designated ECA
             organization determines the actual tier.
           </p>
@@ -425,7 +426,7 @@ export default function CountryContextPage() {
             </a>
             .
           </p>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 items-start gap-me-standard">
             {TOP_COUNTRIES.map((country) => {
               const items = COUNTRY_CHECKLISTS[country.code] ?? [
                 'Check designated ECA organization for your country',
@@ -435,12 +436,12 @@ export default function CountryContextPage() {
               return (
                 <div
                   key={country.code}
-                  className="bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-4 sm:p-5 flex flex-col"
+                  className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard"
                 >
-                  <h3 className="text-me-card-title text-me-fg mb-2">
+                  <h3 className="text-me-card-title text-me-fg mb-me-compact">
                     {country.label}
                   </h3>
-                  <ul className="flex-1 list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary mb-3">
+                  <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary mb-3">
                     {items.map((item, i) => (
                       <li key={i}>{item}</li>
                     ))}
