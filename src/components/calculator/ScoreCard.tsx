@@ -7,10 +7,6 @@
  * eligibility flags & notes, prioritized next steps, the non-legal disclaimer,
  * and the rule-review badge (2026-12-07).
  *
- * AdSense-safe: placeholder containers use fixed heights (min-h-[90px]) and are
- * spaced generously away from form controls/buttons so CLS stays low and
- * accidental clicks cannot happen.
- *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
@@ -58,19 +54,6 @@ function firstLanguageWarning(flags: ExpressEntryFlags): string | undefined {
   return flags.fstAssessment.meetsEstimate
     ? warning + ' The reported second-language results meet the language benchmarks used in the Federal Skilled Trades (FST) estimate.'
     : warning;
-}
-
-/** Fixed-height AdSense placeholder (CLS-safe). */
-function AdSensePlaceholder({ label }: { label: string }) {
-  return (
-    <div
-      className="min-h-[90px] w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900/50 flex items-center justify-center text-xs text-zinc-400 dark:text-zinc-500 print:hidden"
-      role="region"
-      aria-label={label}
-    >
-      {label}
-    </div>
-  );
 }
 
 // ---------------------------------------------------------------------------
@@ -766,13 +749,6 @@ export function ScoreCard({
         </span>
       </div>
 
-      {/* ---- AdSense placeholder slots (CLS-safe, fixed height, away from controls) ---- */}
-      <div className="mt-8 mb-8 flex flex-col gap-6">
-        <AdSensePlaceholder label="Advertisement" />
-        <AdSensePlaceholder label="Advertisement" />
-      </div>
-
-      {/* Reset action (kept separate from calculate button, far from AdSense slots) */}
       <div className="mt-8 mb-4 print:hidden">
         <Button variant="ghost" onClick={handleReset}>Reset score</Button>
       </div>

@@ -1,6 +1,6 @@
 # Advertising slot preview
 
-The six guide pages use GuideAdSlot in GuideShell. It passes only the guide template and an internal placement ID to AdvertisingSlot. Each guide uses guide-body-1, and the longer country, pathways and document guides also use guide-body-2. Both positions sit between complete sections. Calculator placeholders remain independent.
+The six guide pages use GuideAdSlot in GuideShell. It passes only the guide template and an internal placement ID to AdvertisingSlot. Each guide uses guide-body-1, and the longer country, pathways and document guides also use guide-body-2. Both positions sit between complete sections.
 
 All inventory entries default to disabled. AdvertisingSlot also requires a matching template and explicit preview state, and returns null outside test and development even with enabled set. No URL or profile data enters the component.
 
@@ -22,10 +22,16 @@ On `/guides`, `guides-feed-1` follows the complete CRS points and language tests
 
 Compare `guides-feed-1-<state>.html` and `guides-display-1-<state>.html` individually. Use `guides-all-<state>.html` only to test both together.
 
+## Calculator
+
+The disabled display candidate `calculator-end-1` follows the complete calculator, outside the input and results grid and after the What-If estimate note. The server page passes only the placement ID and template. Keep it disabled pending a separate privacy review of this sensitive route.
+
+Compare `calculator-end-1-<state>.html` for all five states below. The local fixture uses the default example. Expect no slot when disabled and a 280 px reservation below 768 px or 250 px from 768 px in the other states. Only a filled response shows “Advertisement”. Check that printing removes the entire reservation.
+
 ## Review locally
 
 1. Run `pnpm build` for current static pages, styles and fonts.
-2. Run `AD_SLOT_DEMO=1 pnpm test advertising`. Vitest prints two temporary paths. The original format examples are in “Preview directory”. The homepage, guides index and six guides are in “Page preview directory”.
+2. Run `AD_SLOT_DEMO=1 pnpm test advertising`. Vitest prints two temporary paths. The original format examples are in “Preview directory”. The calculator, homepage, guides index and six guides are in “Page preview directory”.
 3. Open a file such as `home-display-1-filled.html` or `country-context-filled.html` locally. If local files are restricted, run `python3 -m http.server 8123 --bind 127.0.0.1 --directory <page-preview-directory>` with the printed path. Visit `http://127.0.0.1:8123/`. Never publish these files.
 4. Compare filled, delayed, empty, blocked and disabled files at the same section break. Reload to repeat the 1.2 second delay. The page fixture renders the real page component inside its static shell with the built CSS and local fonts. It removes application scripts, so use the normal site to test hydrated navigation.
 

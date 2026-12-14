@@ -19,6 +19,7 @@
 import { Suspense } from 'react';
 
 import { pageMetadata } from '@/lib/page-metadata';
+import { AdvertisingSlot } from '@/components/advertising/AdvertisingSlot';
 import { RULE_SET_LAST_REVIEWED } from '@/components/calculator/ScoreCard';
 import { CalculatorBody } from './CalculatorBody';
 
@@ -64,6 +65,7 @@ export default function CalculatorPage() {
       }>
         <CalculatorBody />
       </Suspense>
+      <AdvertisingSlot id="calculator-end-1" template="calculator" />
     </main>
   );
 }
