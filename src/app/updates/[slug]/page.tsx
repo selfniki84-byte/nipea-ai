@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 
+import { AdvertisingSlot } from '@/components/advertising/AdvertisingSlot';
 import { Disclaimer, Resources, resourceLink } from '@/components/updates/Resources';
 import { DateLabel, StoryInfo } from '@/components/updates/UpdateList';
 import { pageMetadata } from '@/lib/page-metadata';
@@ -67,6 +68,9 @@ function StructuredData({ story }: { story: PublishedUpdate }) {
 
 export default async function ArticlePage(props: Props) {
   const story = await getStory(props);
+  // Review each story's section breaks explicitly. New stories get no slots.
+  const researcher = story.slug === 'express-entry-researcher-changes-2026';
+  const bodyEligible = researcher || story.slug === 'home-care-worker-immigration-pilots';
   return (
     <main id="main-content" tabIndex={-1} className="mx-auto w-full max-w-6xl flex-1 px-me-gutter pt-3 pb-10 text-me-fg [&_a:focus-visible]:outline-me-focus">
       <StructuredData story={story} />
@@ -86,12 +90,14 @@ export default async function ArticlePage(props: Props) {
             </p>
             <h2>What changed</h2>
             {story.changes.map(text => <p key={text}>{text}</p>)}
+            {bodyEligible && <AdvertisingSlot id="update-body-1" template="update" className="my-8!" />}
             <h2>Who is affected</h2>
             {story.audience.map(({ group, detail }) => <p key={group}><strong>{group}.</strong> {detail}</p>)}
             {story.example && (
               <>
                 <h2>{story.example.title}</h2>
                 {story.example.paragraphs.map(text => <p key={text}>{text}</p>)}
+                {researcher && <AdvertisingSlot id="update-end-1" template="update" className="my-8!" />}
               </>
             )}
             <h2>What to do next</h2>
