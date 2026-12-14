@@ -51,3 +51,19 @@ it.each(Object.entries(articles))('offers distinct onward reading from %s', (pat
   expect(paths).not.toContain(path);
   for (const destination of paths) expect(Object.keys(articles)).toContain(destination);
 });
+
+it.each([
+  ['pathways', Pathways, ['+600 CRS points in Express Entry', 'conversion chart for how']],
+  ['CRS', Crs, ['40 points in this', '100 points. Verify', '600 (the nomination', 'language. Reaching']],
+  ['offers', Offers, ['categories — Verify', '(TEF/TCF) — Verify']],
+  ['documents', Documents, ['60 days to submit', 'Canada.ca before you submit', 'GCKey (or', '2 years from']],
+  ['country', Country, ['Canada.ca before relying', 'ECA-verified credential level,']],
+] as const)('separates inline text in %s', (_, Page, phrases) => {
+  const main = render(Page).querySelector('main');
+  for (const phrase of phrases) expect(main?.textContent).toContain(phrase);
+});
+
+it('describes static country cards and separates language test entries', () => {
+  const main = render(Country).querySelector('main');
+  expect(main?.textContent).not.toMatch(/Select your country|Choose Other Country|\.;/);
+});
