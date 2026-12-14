@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { MouseEvent } from 'react';
 
-import { isActivePath, isCurrentPath, PRIMARY_NAV_ITEMS } from './navigation';
+import { isActivePath, isCurrentPath, PUBLISHER_NAV_ITEMS } from './navigation';
 
 interface NavigationLinksProps {
   pathname: string | null;
@@ -9,7 +9,7 @@ interface NavigationLinksProps {
 }
 
 export function NavigationLinks({ pathname, onSelect }: NavigationLinksProps) {
-  return PRIMARY_NAV_ITEMS.map(({ href, label }) => {
+  return PUBLISHER_NAV_ITEMS.map(({ href, label }) => {
     const current = isCurrentPath(pathname, href);
     const active = isActivePath(pathname, href);
 

@@ -33,6 +33,12 @@ export const PRIMARY_NAV_ITEMS: readonly NavItem[] = [
   { href: '/calculator', label: 'CRS Calculator' },
 ] as const;
 
+export const PUBLISHER_NAV_ITEMS: readonly NavItem[] = [
+  ...PRIMARY_NAV_ITEMS.slice(0, 1),
+  { href: '/updates', label: 'Updates' },
+  ...PRIMARY_NAV_ITEMS.slice(1),
+];
+
 /** Homepage calculator call to action. */
 export const PRIMARY_CTA = {
   href: '/calculator',

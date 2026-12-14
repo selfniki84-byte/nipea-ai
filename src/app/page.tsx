@@ -1,6 +1,8 @@
 import { DrawScroller } from '@/components/draws/DrawScroller';
 import Link from 'next/link';
 
+import { UpdateList } from '@/components/updates/UpdateList';
+import { updates } from '@/lib/updates/collection';
 import { GuideList } from '@/components/guides/GuideDiscovery';
 import { PRIMARY_CTA } from '@/components/layout/navigation';
 import { guides, topics } from '@/lib/guides';
@@ -69,6 +71,16 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      {updates.length > 0 && (
+        <section aria-labelledby="updates" className="border-b border-me-border py-6">
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4">
+            <h2 id="updates" className={heading}>Latest Immigration Updates</h2>
+            <Link href="/updates" className={link}>View all updates <span aria-hidden="true" className="ml-2">→</span></Link>
+          </div>
+          <UpdateList compact />
+        </section>
+      )}
 
       <div className={`${columns} py-8`}>
         <section aria-labelledby="continue">
