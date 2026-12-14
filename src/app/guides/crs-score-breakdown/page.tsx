@@ -249,7 +249,7 @@ export default function CrsScoreBreakdownPage() {
               </table>
             </GuideTableScroll>
             <p className="mt-3 text-me-body text-me-fg-secondary">
-              The combined spouse block is capped at <b className="text-me-fg">40 points</b>
+              The combined spouse block is capped at <b className="text-me-fg">40 points</b>{' '}
               in this simplified grid. Modeling single vs. with-spouse can
               change which strategy scores higher.{' '}
               <CanadaCaReminder topic="with-spouse CRS tables" />
@@ -324,7 +324,7 @@ export default function CrsScoreBreakdownPage() {
             </table>
             <p className="mt-3 text-me-body text-me-fg-secondary">
               Combined skill-transferability block is capped at{' '}
-              <b className="text-me-fg">100 points</b>.
+              <b className="text-me-fg">100 points</b>.{' '}
               <CanadaCaReminder topic="skill-transferability rules" />
             </p>
           </div>
@@ -403,7 +403,7 @@ export default function CrsScoreBreakdownPage() {
             </GuideTableScroll>
             <p className="mt-3 text-me-body text-me-fg-secondary">
               If you have a provincial nomination, this site&apos;s simplified grid
-              treats additional points as <b className="text-me-fg">600</b>
+              treats additional points as <b className="text-me-fg">600</b>{' '}
               (the nomination dominates). Otherwise Canadian study, French, and
               sibling points stack additively. Total CRS is capped at 1,270.
               {' '}
@@ -424,52 +424,52 @@ export default function CrsScoreBreakdownPage() {
           <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
             <li>
               <span className="font-semibold text-me-fg">
-                Improve your first language.</span>
+                Improve your first language.</span>{' '}
               Reaching CLB 9+ is often the single biggest lever — retaking IELTS/CELPIP
               (or TEF/TCF for French) can add tens of points.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Build Canadian work experience.</span>
+                Build Canadian work experience.</span>{' '}
               Up to 5 years of skilled (NOC TEER 0–3) Canadian experience scores core
               points and feeds transferability combinations.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Add a second official language.</span>
+                Add a second official language.</span>{' '}
               French CLB 7+ across all four abilities can unlock the French-language
               bonus (up to 50 points) and Francophone-targeted draws/streams.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Get a post-secondary credential (with ECA if studied outside Canada).</span>
+                Get a post-secondary credential (with ECA if studied outside Canada).</span>{' '}
               Education is worth up to 150 core points and feeds transferability.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Check your occupation tier.</span>
+                Check your occupation tier.</span>{' '}
               Compare the score for your qualifying high-wage offer with qualifying Canadian experience. Only the higher score counts.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Pursue a provincial nomination.</span>
+                Pursue a provincial nomination.</span>{' '}
               Worth 600 points in this simplified grid — by far the largest single
               lever, but rules are province-specific.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Apply before age points decline.</span>
+                Apply before age points decline.</span>{' '}
               CRS age points peak from ages 20 to 29 and reach zero at 45.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Model single vs. with-spouse.</span>
+                Model single vs. with-spouse.</span>{' '}
               The with-spouse grid has lower core maxima but adds the spouse block
               (capped at 40) — run both scenarios in the calculator.
             </li>
             <li>
               <span className="font-semibold text-me-fg">
-                Use a certificate of qualification or sibling tie.</span>
+                Use a certificate of qualification or sibling tie.</span>{' '}
               A provincial trade certificate feeds transferability; a sibling in
               Canada adds 15 points.
             </li>

@@ -61,7 +61,7 @@ export default function ExpressEntryVsPnpPage() {
           </p>
           <p className="text-me-body text-me-fg-secondary">
             This guide compares those pathways, explains how a provincial
-            nomination adds <span className="font-semibold text-me-fg">+600 CRS points</span>
+            nomination adds <span className="font-semibold text-me-fg">+600 CRS points</span>{' '}
             in Express Entry, walks through provincial stream checks, and shows how
             to test each scenario in{' '}
             <a
@@ -302,7 +302,7 @@ export default function ExpressEntryVsPnpPage() {
                 className={guideLinkClass}
               >
                 CLB/NCLC language conversion chart
-              </a>
+              </a>{' '}
               for how English CLB and French NCLC levels compare.{' '}
               <CanadaCaReminder topic="category-based Express Entry draw eligibility" />
             </p>

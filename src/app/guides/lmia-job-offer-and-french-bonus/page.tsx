@@ -173,7 +173,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
           </h2>
           <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
             <li>
-              Valid job offer / LMIA requirements and exempt categories —
+              Valid job offer / LMIA requirements and exempt categories —{' '}
               <CanadaCaReminder topic="job offer and LMIA rules" />
             </li>
             <li>
@@ -181,7 +181,7 @@ export default function LmiaJobOfferFrenchBonusPage() {
               the correct TEER.
             </li>
             <li>
-              French-language bonus values and accepted tests (TEF/TCF) —
+              French-language bonus values and accepted tests (TEF/TCF) —{' '}
               <CanadaCaReminder topic="official-language requirements" />
             </li>
             <li>
