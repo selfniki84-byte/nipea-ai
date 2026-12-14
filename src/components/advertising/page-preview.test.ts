@@ -6,6 +6,7 @@ import { createElement, Fragment } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
+import CalculatorPage from '@/app/calculator/page';
 import GuidesPage from '@/app/guides/page';
 import Home from '@/app/page';
 import Language from '@/app/guides/clb-nclc-language-conversion-chart/page';
@@ -173,15 +174,74 @@ describe.each(indexCases)('$slug', ({ ids }) => {
   );
 });
 
+vi.mock('next/navigation', () => ({
+  usePathname: () => '/calculator',
+  useSearchParams: () => new URLSearchParams(window.location.search),
+  useRouter: () => ({ replace: vi.fn() }),
+}));
+
+const calculatorId = 'calculator-end-1';
+
+it.each(['', '?age=32&canExp=1&preview=filled&enabled=true'])(
+  'passes only the static disabled placement on /calculator%s', query => {
+    const url = window.location.href;
+    const spy = vi.spyOn(advertising, 'AdvertisingSlot');
+    try {
+      window.history.replaceState(null, '', '/calculator' + query);
+      const html = renderToStaticMarkup(createElement(CalculatorPage));
+      expect(html).toContain('Reset score');
+      expect(html).not.toMatch(/Advertisement|data-placement|pinefold/i);
+      expect(spy.mock.calls.map(([props]) => props)).toStrictEqual([
+        { id: calculatorId, template: 'calculator' },
+      ]);
+    } finally {
+      window.history.replaceState(null, '', url);
+    }
+  },
+);
+
+it.each(['filled', 'delayed', 'empty', 'blocked', 'disabled'] as const)(
+  'keeps the %s calculator fixture outside the complete calculator', preview => {
+    const render = () => new DOMParser().parseFromString(
+      renderToStaticMarkup(createElement(CalculatorPage)), 'text/html',
+    );
+    const baseline = render();
+    const Slot = advertising.AdvertisingSlot;
+    vi.spyOn(advertising, 'AdvertisingSlot').mockImplementation(props =>
+      createElement(Slot, { ...props, enabled: true, preview }));
+    const page = render();
+    const slots = page.querySelectorAll('[data-placement]');
+    expect(slots).toHaveLength(preview === 'disabled' ? 0 : 1);
+    for (const slot of slots) {
+      expect(slot.matches('main > aside:last-child')).toBe(true);
+      expect(slot.getAttribute('data-placement')).toBe(calculatorId);
+      expect(slot.getAttribute('data-format')).toBe('display');
+      expect(slot.previousElementSibling?.querySelector('#whatif-heading')).toBeTruthy();
+      expect(slot.className).toContain('min-h-[280px] md:min-h-[250px]');
+      expect(slot.classList.contains('print:hidden')).toBe(true);
+      if (preview === 'filled') {
+        expect(slot.getAttribute('aria-label')).toBe('Advertisement');
+        expect(slot.textContent).toContain('Advertisement');
+      } else {
+        expect(slot.getAttribute('aria-hidden')).toBe('true');
+        expect(slot.innerHTML).toBe('');
+      }
+      slot.remove();
+    }
+    expect(page.body.innerHTML).toBe(baseline.body.innerHTML);
+  },
+);
+
 // Use the built shell and fonts without hydration, a server or a runtime switch.
 if (process.env.AD_SLOT_DEMO === '1') {
-  it('exports local guide and homepage previews', () => {
+  it('exports local page previews', () => {
     const out = mkdtempSync(join(tmpdir(), 'mapleentry-pages-'));
     cpSync('.next/static/media', join(out, 'media'), { recursive: true });
     const Slot = advertising.AdvertisingSlot;
     const spy = vi.spyOn(advertising, 'AdvertisingSlot');
 
     const pages = [
+      { slug: calculatorId, Page: CalculatorPage, path: 'calculator', ids: [calculatorId] },
       ...guides.map(({ slug, Page }) => ({ slug, Page, path: `guides/${slug}`, ids: null })),
       ...indexCases.map(entry => ({ ...entry, Page: GuidesPage, path: 'guides' })),
       ...homeIds.map(id => ({ slug: id, Page: Home, path: 'index', ids: [id] })),
