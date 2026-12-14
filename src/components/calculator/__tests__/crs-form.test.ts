@@ -317,6 +317,10 @@ it.each([
     const copy = container.querySelector<HTMLButtonElement>('button[aria-label^="Copy your CRS score"]')!;
     await act(async () => copy.click());
     const checklist = writeText.mock.lastCall![0];
+    expect(checklist).toContain(
+      'Your score is calculated in your browser. Calculator URLs may contain personal profile details and may appear in browser history or hosting logs. Review links before sharing.',
+    );
+    expect(checklist).not.toContain('no personal inputs are stored on a server');
     expect(checklist).toContain('P1 — Check your Express Entry pathways');
     expect(checklist).toContain('canadian-experience-class.html');
     expect(checklist).toContain('language-test.html');

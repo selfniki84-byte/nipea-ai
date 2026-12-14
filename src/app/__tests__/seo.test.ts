@@ -1,3 +1,5 @@
+import { metadata as privacy } from '@/app/privacy/page';
+import { metadata as terms } from '@/app/terms/page';
 import { metadata as about } from '@/app/about/page';
 import { metadata as editorial } from '@/app/editorial-policy/page';
 import { metadata as methodology } from '@/app/methodology/page';
@@ -32,6 +34,8 @@ afterAll(() => vi.unstubAllEnvs());
 
 const pages = {
   '/about': about,
+  '/privacy': privacy,
+  '/terms': terms,
   '/editorial-policy': editorial,
   '/methodology': methodology,
   '/': home,

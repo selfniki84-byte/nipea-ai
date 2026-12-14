@@ -218,7 +218,7 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push(`Generated: ${new Date().toISOString().slice(0, 10)}`);
   push(`Rules last reviewed: ${data.lastReviewed}`);
   push(
-    'Calculated 100% client-side in your browser — no personal inputs are stored on a server.',
+    'Your score is calculated in your browser. Calculator URLs may contain personal profile details and may appear in browser history or hosting logs. Review links before sharing.',
   );
   push('');
   push(data.disclaimer);

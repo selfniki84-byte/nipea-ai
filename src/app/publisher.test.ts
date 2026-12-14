@@ -9,6 +9,8 @@ import { pgwpGraduate } from '@/lib/calculator/pgwp-graduate';
 import About from './about/page';
 import Editorial from './editorial-policy/page';
 import Methodology from './methodology/page';
+import Privacy from './privacy/page';
+import Terms from './terms/page';
 import sitemap from './sitemap';
 import updates from './updates/sitemap';
 
@@ -16,7 +18,13 @@ function render(Page: ComponentType) {
   return new DOMParser().parseFromString(renderToStaticMarkup(createElement(Page)), 'text/html');
 }
 
-const pages = { '/about': About, '/editorial-policy': Editorial, '/methodology': Methodology };
+const pages = {
+  '/about': About,
+  '/editorial-policy': Editorial,
+  '/methodology': Methodology,
+  '/privacy': Privacy,
+  '/terms': Terms,
+};
 const routes = [...sitemap(), ...updates()].map(({ url }) => new URL(url).pathname);
 
 it.each(Object.entries(pages))('%s has a readable outline and working section links', (path, Page) => {
@@ -33,7 +41,7 @@ it.each(Object.entries(pages))('%s has a readable outline and working section li
 it.each(Object.entries({ ...pages, footer: SiteFooter }))('%s links to published destinations only', (_, Page) => {
   const doc = render(Page);
   expect(doc.body.textContent).not.toMatch(/\S+@\S+/);
-  expect(doc.querySelector('form, iframe, script')).toBeNull();
+  expect(doc.querySelector('form, iframe, script, img, a[href^="tel:"], a[href^="/contact"]')).toBeNull();
   for (const link of doc.links) {
     const href = link.getAttribute('href')!;
     if (href.startsWith('/')) expect(routes).toContain(link.pathname);
@@ -67,4 +75,18 @@ it('shows the engine breakdown for the calculator’s PGWP preset', () => {
   });
   const cells = render(Methodology).querySelectorAll('table td');
   expect(Array.from(cells, cell => Number(cell.textContent))).toEqual([316, 0, 26, 15, 357]);
+});
+
+it('links directly to the focusable terms disclaimer without advertising a contact route', () => {
+  expect(routes).not.toContain('/contact');
+  const link = render(SiteFooter).querySelector('nav a[href="/terms#disclaimer"]');
+  expect(link?.textContent).toBe('Disclaimer');
+  expect(render(Terms).querySelector('h2#disclaimer[tabindex="-1"]')?.textContent).toBe('Disclaimer');
+});
+
+it('explains profile sharing and the limits of resetting the URL', () => {
+  const notice = render(Privacy).body.textContent;
+  expect(notice).toContain('Anyone with the link');
+  expect(notice).toContain('Reset score');
+  expect(notice).toContain('access logs');
 });
