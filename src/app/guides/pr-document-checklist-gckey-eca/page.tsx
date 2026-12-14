@@ -56,7 +56,7 @@ export default function PrDocumentChecklistPage() {
         <section className="mb-8">
           <p className="text-me-body text-me-fg-secondary mb-4">
             Receiving an Invitation to Apply (ITA) is only the start — you
-            typically have <b className="text-me-fg">60 days</b>
+            typically have <b className="text-me-fg">60 days</b>{' '}
             to submit a complete permanent residence application. Missing,
             expired, or mismatched documents are a leading cause of refusal or
             return, so assembling your file early (pre-ITA) and finalizing it
@@ -71,7 +71,7 @@ export default function PrDocumentChecklistPage() {
             figures and requirements are simplified estimates —{' '}
             <span className="font-semibold text-me-fg">
               verify current document rules and deadlines on Canada.ca
-            </span>
+            </span>{' '}
             before you submit.
           </p>
         </section>
@@ -96,7 +96,7 @@ export default function PrDocumentChecklistPage() {
                 Create an IRCC secure account using{' '}
                 <span className="font-semibold text-me-fg">
                   GCKey
-                </span>
+                </span>{' '}
                 (or a Sign-In Partner where available).
               </li>
               <li>
@@ -173,7 +173,7 @@ export default function PrDocumentChecklistPage() {
                 All four abilities matter: speaking, listening, reading, writing.
               </li>
               <li>
-                Results are typically valid for <b className="text-me-fg">2 years</b>
+                Results are typically valid for <b className="text-me-fg">2 years</b>{' '}
                 from the test date — schedule so results stay valid through
                 submission.
               </li>
