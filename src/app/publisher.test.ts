@@ -90,3 +90,7 @@ it('explains profile sharing and the limits of resetting the URL', () => {
   expect(notice).toContain('Reset score');
   expect(notice).toContain('access logs');
 });
+
+it('keeps the Terms measure independent of the loaded zero glyph', () => {
+  expect(render(Terms).querySelector('article')?.classList.contains('max-w-[46.5rem]')).toBe(true);
+});

@@ -345,7 +345,7 @@ function NextStepItem({ step }: NextStepItemProps) {
         <p className="text-xs text-zinc-500 dark:text-zinc-400 leading-relaxed">
           {step.description}
         </p>
-        <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mt-0.5 block">
+        <span className="text-[10px] font-semibold uppercase tracking-wider text-zinc-600 dark:text-zinc-300 mt-0.5 block">
           {step.category}
         </span>
         {guideLink && (
