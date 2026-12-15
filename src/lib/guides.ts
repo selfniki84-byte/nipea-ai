@@ -1,4 +1,9 @@
 export const guides = {
+  cec: {
+    href: '/guides/compare-crs-with-cec-draws',
+    title: 'Compare your CRS score with past CEC draws',
+    description: 'Use one historical round to see when a tie-breaking time matters.',
+  },
   pathways: {
     href: '/guides/express-entry-vs-pnp-levels-plan',
     title: 'Express Entry vs PNP',
@@ -40,6 +45,7 @@ export const topics = [
 ] satisfies { id: string; title: string; articles: GuideId[] }[];
 
 export const related = {
+  cec: ['pathways', 'crs'],
   pathways: ['crs', 'documents'],
   crs: ['language', 'offers', 'pathways'],
   language: ['crs', 'offers'],
