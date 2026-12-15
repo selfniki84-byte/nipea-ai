@@ -149,7 +149,7 @@ describe.each(indexCases)('$slug', ({ ids }) => {
         group.querySelector('h2')?.id,
         ...Array.from(group.querySelectorAll('a'), a => a.getAttribute('href')),
       ])).toEqual([
-        ['pathways', '/guides/express-entry-vs-pnp-levels-plan'],
+        ['pathways', '/guides/express-entry-vs-pnp-levels-plan', '/guides/compare-crs-with-cec-draws'],
         ['points', '/guides/crs-score-breakdown', '/guides/clb-nclc-language-conversion-chart',
           '/guides/lmia-job-offer-and-french-bonus'],
         ['preparation', '/guides/pr-document-checklist-gckey-eca', '/guides/country-context'],
