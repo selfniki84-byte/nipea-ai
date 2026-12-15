@@ -11,7 +11,7 @@ export function PublisherArticle({ title, intro, sections, reviewed }: {
 }) {
   return (
     <GuideMain>
-      <article className="mx-auto max-w-[70ch] leading-7 [&_a]:font-medium [&_a]:text-me-primary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
+      <article className="mx-auto max-w-[46.5rem] leading-7 [&_a]:font-medium [&_a]:text-me-primary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
         <header className="border-b-2 border-me-fg pb-5">
           <p className="text-me-secondary text-me-fg-secondary">
             MapleEntry · {reviewed ? 'Reviewed' : 'Published'} <time dateTime="2026-12-14">14 December 2026</time>
