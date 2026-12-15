@@ -133,6 +133,7 @@ export default function DrawPage() {
         <p>
           The candidate pool, categories and number of invitations change.
           Matching a past score cannot guarantee a future invitation.
+          {' '}<a href={guides.cec.href}>Compare three scores with a past CEC cutoff</a>.
         </p>
         <p>
           Use the <a href="/calculator">CRS calculator</a>, compare{' '}

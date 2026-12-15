@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import Cec from '@/app/guides/compare-crs-with-cec-draws/page';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
@@ -14,6 +15,7 @@ import Documents from '@/app/guides/pr-document-checklist-gckey-eca/page';
 
 const articles = {
   '/guides/clb-nclc-language-conversion-chart': Language,
+  '/guides/compare-crs-with-cec-draws': Cec,
   '/guides/country-context': Country,
   '/guides/crs-score-breakdown': Crs,
   '/guides/express-entry-vs-pnp-levels-plan': Pathways,

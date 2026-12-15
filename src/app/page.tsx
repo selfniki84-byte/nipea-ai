@@ -91,7 +91,7 @@ export default function HomePage() {
       <div className={`${columns} py-8`}>
         <section aria-labelledby="continue">
           <h2 id="continue" className={heading}>Continue reading</h2>
-          <GuideList articles={['offers', 'country']} />
+          <GuideList articles={['offers', 'country', 'cec']} />
         </section>
         <section aria-labelledby="topics" className={sidebar}>
           <h2 id="topics" className={heading}>Explore by topic</h2>
