@@ -195,7 +195,7 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
                 <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed mb-2">
                   {def.description}
                 </p>
-                <span className={`text-xs font-semibold block ${active ? 'text-blue-700 dark:text-blue-300' : 'text-zinc-400 dark:text-zinc-500'}`}>
+                <span className={`text-xs font-semibold block ${active ? 'text-blue-700 dark:text-blue-300' : 'text-zinc-600 dark:text-zinc-300'}`}>
                   {active
                     ? `+${singleDelta}`
                     : `Try: ${def.deltaLabel}`}
