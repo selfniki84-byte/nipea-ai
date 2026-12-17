@@ -4,7 +4,7 @@ import { sources } from './sources.ts';
 
 const path = 'previous/state.json';
 const prior = existsSync(path) ? JSON.parse(readFileSync(path, 'utf8')) : {};
-const { state, ...report } = await check(prior, new Date().toISOString(), process.env.GITHUB_EVENT_NAME === 'schedule');
+const { state, ...report } = await check(prior, new Date().toISOString(), process.env.GITHUB_EVENT_NAME === 'schedule', sources.feed.confirmedDates);
 writeFileSync('state.json', JSON.stringify(state, null, 2));
 writeFileSync('report.json', JSON.stringify({ sources, ...report, checked: state.checked, success: state.success }, null, 2));
 const message = [

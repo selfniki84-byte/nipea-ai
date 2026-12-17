@@ -38,7 +38,7 @@ export default function ClbGuide() {
   return (
     <GuideMain>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
-      <GuideHeader title={title} subtitle="One writing improvement adds 31 points in our second example. Raising speaking instead adds just three. The difference comes from how your lowest result interacts with education and work." />
+      <GuideHeader reviewed="17 December 2026" title={title} subtitle="One writing improvement adds 31 points in our second example. Raising speaking instead adds just three. The difference comes from how your lowest result interacts with education and work." />
       <article className="space-y-5 leading-relaxed [&_h2]:text-me-section-title">
         <nav aria-label="On this page" className="flex flex-wrap gap-x-6">
           <a className={guideLinkClass + ' py-3'} href="#levels">CLB levels</a>
@@ -72,7 +72,7 @@ export default function ClbGuide() {
           <li>Change just one ability first. Compare the result with all four at target. For a real result enter all four actual levels, including any decreases.</li>
           <li>Reconcile the differences against the <a className={guideLinkClass} href="/guides/crs-score-breakdown">CRS breakdown</a> and current official grid before weighing retest cost and timing.</li>
         </ol>
-        <p>Rules last reviewed: 17 December 2026. Check the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">IRCC scoring grid</a> and <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html">Ministerial Instructions</a>. This comparison is educational and cannot provide legal or immigration advice.</p>
+        <p>Check the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">IRCC scoring grid</a> and <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html">Ministerial Instructions</a>. This comparison is educational and cannot provide legal or immigration advice.</p>
       </article>
       <RelatedGuides current="clb"><CalculatorCta nested /></RelatedGuides>
     </GuideMain>

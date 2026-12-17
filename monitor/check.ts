@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { notice } from '../src/lib/draws.ts';
 import { Backoff, Invalid, retrieve } from './sources.ts';
 import { compare, parse, trusted, type Round } from './snapshot.ts';
@@ -7,12 +8,14 @@ export type State = {
   success?: string;
   scheduled?: string;
   failures?: number;
+  modified?: number;
+  sha256?: string;
   records?: Round[];
   etag?: string;
   retryAfter?: string;
 };
 
-export async function check(previous: State, now: string, scheduled: boolean) {
+export async function check(previous: State, now: string, scheduled: boolean, confirmedDates: readonly string[] = []) {
   if (previous.checked && now <= previous.checked) throw new Invalid('Older execution');
   const state = { ...previous, checked: now };
   const elapsed = previous.scheduled ? Date.parse(now) - Date.parse(previous.scheduled) : 0;
@@ -24,17 +27,25 @@ export async function check(previous: State, now: string, scheduled: boolean) {
     if (previous.retryAfter && previous.retryAfter > now) throw new Error('Rate limited');
     const result = await retrieve(previous.records ? previous.etag : undefined);
     const records = result ? parse(result.body, now) : previous.records!;
+    const modified = result?.modified ? Date.parse(result.modified) : undefined;
+    if (modified !== undefined && (!Number.isFinite(modified) || modified < (previous.modified ?? 0)))
+      throw new Invalid('Stale or invalid Last-Modified');
+    const absentDates = confirmedDates.filter(date => !records.some(r => r.date === date));
     const changes = compare(records);
     const observed = compare(records, previous.records ?? trusted);
     const missing = [...changes, ...observed].some(c => c.kind === 'missing record');
     const truncated = records.some((r, i) => i && records[i-1].round !== r.round + 1);
-    if (missing || truncated || !records.length) {
-      return { ...failure('validation failure', 'Incomplete or stale feed'), changes, observed };
+    if (missing || truncated || !records.length || absentDates.length) {
+      return { ...failure('validation failure', 'Incomplete or stale feed'), absentDates, changes, observed };
     }
     state.records = records;
     state.success = now;
     state.retryAfter = undefined;
-    if (result) state.etag = result.etag;
+    if (result) {
+      state.etag = result.etag;
+      state.modified = modified ?? previous.modified;
+      state.sha256 = createHash('sha256').update(result.body).digest('hex');
+    }
     if (scheduled) state.failures = 0;
     const review = changes.length || observed.length;
     return { state, changes, observed, missed, delayedBeforeCheck: gap >= 2,

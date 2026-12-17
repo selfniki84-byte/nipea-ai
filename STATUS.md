@@ -95,3 +95,7 @@ M00 consolidated the active skills, archived legacy material, and established th
   0.0035 on home and 0.0010 on guides. Blocking fonts reduced all to zero.
   No ad nodes. Investigate Geist fallback metrics and line wrapping with
   repeated cold loads before changing typography.
+
+## Batch 6 review candidate
+
+M06.1-E uses the owner-supplied 17 December 2026 independent scoring review. The previous CLB draft hold is resolved for those examples. Public date pending. M06.2-A/B/C adds a read-only monitor and a simulated new round. See DRAWS.md for activation, manual sources and limitations. Live scheduled verification remains outstanding. No automated publishing.

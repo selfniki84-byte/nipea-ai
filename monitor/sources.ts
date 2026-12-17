@@ -8,6 +8,7 @@ const scoring = { ...federal, ...manual, destinations: ['/calculator', '/methodo
 
 export const sources = {
   feed: { ...rounds, strategy: 'conditional GET', mime: 'application/json', cadence: 'hourly', validation: 'rounds',
+    confirmedDates: ['2026-12-14', '2026-12-16', '2026-12-17'],
     url: 'https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json' },
   rounds: { ...rounds, ...manual, verified: '2026-12-13', url: ircc },
   bc: { ...manual, publisher: 'WelcomeBC', programme: 'BC PNP', destinations: ['/draws'], verified: '2026-12-13', url: welcomeBC },
@@ -58,7 +59,7 @@ export async function retrieve(etag?: string) {
     if (response?.status === 304 && etag) return null;
     if (response?.status === 200) {
       try {
-        return { body: await read(response), etag: response.headers.get('etag') ?? undefined };
+        return { body: await read(response), modified: response.headers.get('last-modified'), etag: response.headers.get('etag') ?? undefined };
       } finally {
         if (!response.bodyUsed) await response.body?.cancel();
       }
