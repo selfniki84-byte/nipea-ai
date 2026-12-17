@@ -1,4 +1,9 @@
 export const guides = {
+  cec: {
+    href: '/guides/compare-crs-with-cec-draws',
+    title: 'Compare your CRS score with past CEC draws',
+    description: 'Use one historical round to see when a tie-breaking time matters.',
+  },
   pathways: {
     href: '/guides/express-entry-vs-pnp-levels-plan',
     title: 'Express Entry vs PNP',
@@ -34,13 +39,14 @@ export const guides = {
 export type GuideId = keyof typeof guides;
 
 export const topics = [
-  { id: 'pathways', title: 'Permanent residence pathways', articles: ['pathways'] },
+  { id: 'pathways', title: 'Permanent residence pathways', articles: ['pathways', 'cec'] },
   { id: 'points', title: 'CRS points and language tests', articles: ['crs', 'language', 'offers'] },
   { id: 'preparation', title: 'Application documents', articles: ['documents', 'country'] },
 ] satisfies { id: string; title: string; articles: GuideId[] }[];
 
 export const related = {
-  pathways: ['crs', 'documents'],
+  cec: ['pathways', 'crs'],
+  pathways: ['crs', 'documents', 'cec'],
   crs: ['language', 'offers', 'pathways'],
   language: ['crs', 'offers'],
   offers: ['crs', 'language'],

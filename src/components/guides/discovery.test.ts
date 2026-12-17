@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import Cec from '@/app/guides/compare-crs-with-cec-draws/page';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
@@ -14,6 +15,7 @@ import Documents from '@/app/guides/pr-document-checklist-gckey-eca/page';
 
 const articles = {
   '/guides/clb-nclc-language-conversion-chart': Language,
+  '/guides/compare-crs-with-cec-draws': Cec,
   '/guides/country-context': Country,
   '/guides/crs-score-breakdown': Crs,
   '/guides/express-entry-vs-pnp-levels-plan': Pathways,
@@ -66,4 +68,35 @@ it.each([
 it('describes static country cards and separates language test entries', () => {
   const main = render(Country).querySelector('main');
   expect(main?.textContent).not.toMatch(/Select your country|Choose Other Country|\.;/);
+});
+
+it('keeps the unverified retest draft out of discovery', () => {
+  const draft = '/guides/clb-9-crs-score-improvement';
+  for (const page of [Home, Hub, ...Object.values(articles)]) {
+    expect(render(page).querySelector(`a[href="${draft}"]`)).toBeNull();
+  }
+});
+
+it('renders one sourced CEC snapshot with a clean onward journey and no ad space', () => {
+  const page = render(Cec);
+  const table = page.querySelector('table')!;
+  expect(table.querySelector('caption')?.textContent).toContain('458 · verified 13 December 2026');
+  expect(Array.from(table.querySelectorAll('td'), cell => cell.textContent)).toEqual([
+    'Canadian Experience Class', '9 December 2026', '6,000 invitations', '550',
+    '30 Nov 2026 at 07:58:29 UTC', 'Round 458 instructions',
+  ]);
+  expect(table.querySelector('a')?.href).toMatch(/^https:\/\/www\.canada\.ca\/.*invitations\.html\?q=458$/);
+  expect(table.querySelectorAll('th[scope=row]')).toHaveLength(6);
+  for (const score of ['555 (+5)', '550 (even)', '545 (−5)']) expect(page.body.textContent).toContain(score);
+  for (const href of ['/calculator', '/draws#express']) expect(page.querySelector(`a[href="${href}"]`)).toBeTruthy();
+  expect(page.querySelector('a[href^="/calculator?"], [data-ad-slot], [data-placement], iframe, script[src]')).toBeNull();
+  expect(page.body.textContent).not.toContain('Advertisement');
+  const scripts = page.querySelectorAll('script[type="application/ld+json"]');
+  expect(scripts).toHaveLength(1);
+  const [article, crumbs] = JSON.parse(scripts[0].textContent!)['@graph'];
+  expect(article['@type']).toBe('Article');
+  expect(article.headline).toBe(page.querySelector('h1')?.textContent);
+  expect(crumbs['@type']).toBe('BreadcrumbList');
+  expect(crumbs.itemListElement[1].item).toBe(article.url);
+  expect(article.url).toMatch(/\/guides\/compare-crs-with-cec-draws$/);
 });

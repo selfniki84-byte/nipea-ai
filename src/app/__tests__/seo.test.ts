@@ -1,3 +1,4 @@
+import { metadata as cec } from '@/app/guides/compare-crs-with-cec-draws/page';
 import { metadata as privacy } from '@/app/privacy/page';
 import { metadata as terms } from '@/app/terms/page';
 import { metadata as about } from '@/app/about/page';
@@ -43,6 +44,7 @@ const pages = {
   '/guides': guides,
   '/draws': draws,
   '/guides/clb-nclc-language-conversion-chart': language,
+  '/guides/compare-crs-with-cec-draws': cec,
   '/guides/country-context': country,
   '/guides/crs-score-breakdown': crs,
   '/guides/express-entry-vs-pnp-levels-plan': pathways,
