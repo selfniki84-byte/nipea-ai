@@ -1,3 +1,4 @@
+import { rounds } from './fixtures/ircc.json';
 import { afterEach, expect, it, vi } from 'vitest';
 import { check } from '../../monitor/check';
 import { bcScore, compare, invitations, parse, trusted } from '../../monitor/snapshot';
@@ -6,10 +7,7 @@ import { draws } from './draws';
 
 const now = '2026-12-18T00:00:00.000Z';
 const later = '2026-12-18T01:00:00.000Z';
-const rows = trusted.map(r => ({
-  drawNumber: String(r.round), drawDate: r.date, drawName: r.category,
-  drawCRS: String(r.score), drawSize: r.invitations.toLocaleString('en-US'), drawTieBreak: r.tie,
-}));
+const rows = rounds.slice(3);
 const synthetic = { ...rows[0], drawNumber: '459', drawDate: '2026-12-14', drawName: 'Synthetic test' };
 const feed = (rounds = rows) => JSON.stringify({ rounds });
 const json = (body = feed()) => new Response(body, { headers: { 'content-type': 'application/json', etag: '"1"' } });
@@ -33,7 +31,7 @@ it.each(['', '{', '<html>', '{}', feed([]), feed([...rows, rows[0]]),
   expect(() => parse(body, now)).toThrow();
 });
 it.each([{drawDate:'2026-02-30'}, {drawDate:'2027-01-01'}, {drawCRS:'1201'}, {drawCRS:undefined},
-  {drawCRS:''}, {drawSize:'0'}, {drawSize:'5,0'}, {drawTieBreak:'bad'}, {drawName:'<html>'},
+  {drawCRS:''}, {drawSize:'0'}, {drawSize:'5,0'}, {drawCutOff:'bad'}, {drawName:'<html>'},
   {drawNumber:undefined}])('rejects invalid fields %#', patch => {
   expect(() => parse(JSON.stringify({rounds:[{...rows[0], ...patch}]}), now)).toThrow();
 });
@@ -122,4 +120,49 @@ it('rejects older revisions even if round IDs match', async () => {
   mock(response);
   const state = { modified: Date.parse(now), records: trusted };
   expect(await check(state, later, true)).toMatchObject({ outcome:'validation failure', state });
+});
+
+// Independent IRCC evidence supplied on 17 December 2026. Keep cutoff spaces intact.
+it('stages only the three pending rounds across identical responses and conditional reuse', async () => {
+  const body = feed(rounds);
+  const fetch = mock(json(body), json(body), new Response(null, {status:304}));
+  const first = await check({}, now, true, sources.feed.confirmedDates);
+  const changes = [461, 460, 459].map(round => ({kind:'new record', after:{round}}));
+  expect(first).toMatchObject({outcome:'editorial review required', changes, observed:changes});
+  expect(first.state.records).toHaveLength(6);
+  expect(first.state.records?.slice(0,3)).toMatchObject([
+    {tie:'2026-10-06T16:31:49Z', invitations:500},
+    {tie:'2026-11-30T16:33:44Z', invitations:3000},
+    {tie:'2026-08-08T17:04:31Z', invitations:2},
+  ]);
+  const second = await check(first.state, later, true, sources.feed.confirmedDates);
+  const third = await check(second.state, '2026-12-18T02:00:00.000Z', true, sources.feed.confirmedDates);
+  for (const result of [second, third])
+    expect(result).toMatchObject({outcome:'editorial review required', changes, observed:[], state:{records:first.state.records}});
+  expect(fetch).toHaveBeenLastCalledWith(sources.feed.url, expect.objectContaining({headers:{'If-None-Match':'"1"'}}));
+});
+
+it.each(['  November 30, 2026 at 7:58:29 UTC ', 'November 30, 2026 07:58:29 UTC', '2026-11-30T07:58:29Z'])
+('canonicalizes cutoff %s', drawCutOff => {
+  expect(parse(feed([{...rows[0], drawCutOff}]), now)[0].tie).toBe('2026-11-30T07:58:29Z');
+});
+
+it.each([undefined, ' ', 'February 29, 2026 at 12:00:00 UTC', 'October 1, 2026 at 24:00:00 UTC',
+  'October 1, 2026 at 12:00:00 EST', '2026-11-30T07:60:29Z', '2026-11-30T07:58:29+00:00'])
+('retains the last good snapshot on invalid cutoff %# despite other timestamps', async drawCutOff => {
+  const bad = {...rounds[0], drawCutOff, drawDateTime:'2026-12-17T17:00:00Z', drawTieBreak:rows[0].drawCutOff};
+  mock(json(feed(rounds)), json(JSON.stringify({rounds:[bad,...rounds.slice(1)]})));
+  const {state} = await check({}, now, true);
+  expect(state.records).toHaveLength(6);
+  expect(await check(state, later, true)).toMatchObject({outcome:'validation failure',
+    state:{records:state.records, success:now, sha256:state.sha256}});
+});
+
+it('checks legacy identities without applying monitored field formats', () => {
+  const legacy = [{drawNumber:'1', drawDate:'January 31, 2015', drawName:'No Program Specified'},
+    {drawNumber:'455', drawCRS:'N/A', drawSize:'—', drawCutOff:null}];
+  const body = (...extra: unknown[]) => JSON.stringify({rounds:[...rows,...legacy,...extra]});
+  expect(parse(body(), now)).toEqual(trusted);
+  expect(() => parse(body(legacy[0]), now)).toThrow('Duplicate');
+  expect(() => parse(body({drawNumber:'bad'}), now)).toThrow();
 });

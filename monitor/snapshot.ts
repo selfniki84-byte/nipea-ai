@@ -30,13 +30,13 @@ export function bcScore(value: unknown) {
 
 function timestamp(value: unknown) {
   check(typeof value === 'string', 'Missing timestamp');
-  const english = /^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4}) (?:at )?(\d\d:\d\d:\d\d) UTC$/.exec(value);
+  let iso = value.trim();
+  const english = /^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4}) (?:at )?(\d{1,2}:\d\d:\d\d) UTC$/.exec(iso);
   if (english) {
     const [, month, day, year, time] = english;
     const m = new Date(month + ' 1, 2000 UTC').getUTCMonth() + 1;
-    value = year + '-' + String(m).padStart(2, '0') + '-' + day.padStart(2, '0') + 'T' + time + 'Z';
+    iso = year + '-' + String(m).padStart(2, '0') + '-' + day.padStart(2, '0') + 'T' + time.padStart(8, '0') + 'Z';
   }
-  const iso = String(value);
   check(/^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(iso) && Number.isFinite(Date.parse(iso))
     && new Date(iso).toISOString() === iso.replace('Z', '.000Z'), 'Invalid timestamp');
   return iso;
@@ -58,15 +58,15 @@ export function parse(body: string, now: string): Round[] {
     const round = integer(row?.drawNumber, 99999);
     check(!seen.has(round), 'Duplicate round ' + round);
     seen.add(round);
+    // Legacy rows participate in identity and duplicate checks only.
+    if (round < 456) continue;
     const date = row.drawDate;
-    check(typeof date === 'string' && timestamp(date + 'T00:00:00Z') <= now && date >= '2015-01-01', 'Draw date');
+    check(typeof date === 'string' && /^\d{4}-\d\d-\d\d$/.test(date) && timestamp(date + 'T00:00:00Z') <= now && date >= '2015-01-01', 'Draw date');
     const category = row.drawName;
     check(typeof category === 'string' && /^[\p{L}][\p{L}\p{N}\p{M} &.,'’():/–-]{1,179}$/u.test(category), 'Category');
     const score = integer(row.drawCRS, 1200);
     const count = invitations(row.drawSize);
-    // Early draws predate the tie-break rule. Only stage our coverage window.
-    if (round < 456) continue;
-    const tie = timestamp(row.drawTieBreak);
+    const tie = timestamp(row.drawCutOff);
     check(tie.slice(0, 10) <= date, 'Late tie');
     records.push({ round, date, category, invitations: count, score, tie });
   }

@@ -99,3 +99,9 @@ M00 consolidated the active skills, archived legacy material, and established th
 ## Batch 6 review candidate
 
 M06.1-E uses the owner-supplied 17 December 2026 independent scoring review. The previous CLB draft hold is resolved for those examples. Public date pending. M06.2-A/B/C adds a read-only monitor and a simulated new round. See DRAWS.md for activation, manual sources and limitations. Live scheduled verification remains outstanding. No automated publishing.
+
+### M06.2-B.1 · 17 December 2026
+
+The independent review supplied six IRCC records. The corrected parser and fixture CLI flag only rounds 459–461 for editorial review. Public history still ends at 458. Proxy CONNECT returned 403 here. Full-feed validation, successful scheduled retrieval and publication approval remain outstanding. See the [verification record](docs/M06.2-SOURCE-VERIFICATION.md). Automatic publication remains disabled.
+
+The CLB 9 arithmetic remains approved at 387 → 469 (A), 367 → 398 (B) and 367 → 370 (alternative speaking). No scoring changes.
