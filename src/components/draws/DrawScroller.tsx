@@ -17,7 +17,7 @@ export function DrawScroller() {
       <div className="mx-auto max-w-6xl px-me-gutter pb-3 text-sm">
         <div className="flex items-center gap-2 max-sm:text-xs">
           <h2 id="draw-heading" className="mr-auto font-bold">
-            {advisory ? 'Verified history' : 'Latest verified draws'}
+            {advisory ? 'Check for delays' : 'Selected draws'}
           </h2>
           <a
             className="flex min-h-[var(--me-target-min)] shrink-0 items-center font-semibold text-me-primary hover:underline"

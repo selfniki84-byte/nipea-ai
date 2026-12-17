@@ -15,6 +15,14 @@ export const sources = {
   instructions: { ...scoring, url: 'https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html' },
 } as const;
 
+export class Backoff extends Error {
+  until: string;
+  constructor(status: number, header: string) {
+    super('HTTP ' + status);
+    const deadline = /^\d+$/.test(header) ? Date.now() + Number(header) * 1000 : Date.parse(header);
+    this.until = new Date(Number.isFinite(deadline) && deadline < 8e15 ? deadline : Date.now() + 3600000).toISOString();
+  }
+}
 export class Invalid extends Error {}
 const limit = 5_000_000;
 
@@ -56,6 +64,8 @@ export async function retrieve(etag?: string) {
       }
     }
     await response?.body?.cancel();
+    const delay = response?.headers.get('retry-after');
+    if (response && delay) throw new Backoff(response.status, delay);
     if (attempt || (response && (response.status < 500 || response.headers.has('retry-after'))))
       throw new Error(response ? 'HTTP ' + response.status : signal.aborted ? 'Timeout' : 'Network failure');
     await sleep(1000);

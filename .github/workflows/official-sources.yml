@@ -1,0 +1,48 @@
+name: Official sources
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+concurrency:
+  group: official-sources-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Restore previous evidence from this workflow and branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          runs=$(gh run list --workflow official-sources.yml --branch "$GITHUB_REF_NAME" --status completed --limit 20 --json databaseId,event --jq '.[] | select(.event=="schedule" or .event=="workflow_dispatch") | .databaseId')
+          for run in $runs; do
+            count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run/artifacts" --jq '[.artifacts[] | select(.name=="official-evidence" and (.expired|not))] | length')
+            if [ "$count" -gt 0 ]; then
+              gh run download "$run" --name official-evidence --dir previous
+              test -s previous/state.json
+              break
+            fi
+          done
+      - run: node monitor/run.mts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: official-evidence
+          path: |
+            report.json
+            state.json
+          retention-days: 30
+          if-no-files-found: error
