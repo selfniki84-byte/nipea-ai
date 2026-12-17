@@ -52,14 +52,15 @@ export function parse(body: string, now: string): Round[] {
   let data;
   try { data = JSON.parse(body); } catch { throw new Invalid('Malformed JSON'); }
   check(Array.isArray(data?.rounds) && data.rounds.length, 'Missing rounds');
-  const seen = new Set<number>();
+  const seen = new Set<number | string>();
   const records: Round[] = [];
   for (const row of data.rounds) {
-    const round = integer(row?.drawNumber, 99999);
+    const raw: unknown = row?.drawNumber;
+    const round = raw === '91a' || raw === '91b' ? raw : integer(raw, 99999);
     check(!seen.has(round), 'Duplicate round ' + round);
     seen.add(round);
     // Legacy rows participate in identity and duplicate checks only.
-    if (round < 456) continue;
+    if (typeof round === 'string' || round < 456) continue;
     const date = row.drawDate;
     check(typeof date === 'string' && /^\d{4}-\d\d-\d\d$/.test(date) && timestamp(date + 'T00:00:00Z') <= now && date >= '2015-01-01', 'Draw date');
     const category = row.drawName;

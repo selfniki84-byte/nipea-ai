@@ -166,3 +166,36 @@ it('checks legacy identities without applying monitored field formats', () => {
   expect(() => parse(body(legacy[0]), now)).toThrow('Duplicate');
   expect(() => parse(body({drawNumber:'bad'}), now)).toThrow();
 });
+
+const split91 = [
+  {drawNumber:'91a', drawDate:'2018-05-30', drawName:'Federal Skilled Trades'},
+  {drawNumber:'91b', drawDate:'2018-05-30', drawName:'Provincial Nominee Program'},
+];
+const withHistory = (...history: unknown[]) => JSON.stringify({rounds:[...rounds,...history]});
+
+it.each(split91)('accepts historical $drawNumber alongside the official six', row => {
+  expect(parse(withHistory(row), now)).toEqual(parse(feed(rounds), now));
+  expect(() => parse(withHistory(row, row), now)).toThrow('Duplicate round ' + row.drawNumber);
+});
+
+it('keeps both historical identities distinct alongside the official six', () => {
+  expect(parse(withHistory(...split91), now)).toEqual(parse(feed(rounds), now));
+});
+
+it.each([
+  ['91c', 'Number format'], ['459a', 'Number format'], ['91a ', 'Number format'],
+  [undefined, 'Missing number'], [459, 'Duplicate round 459'],
+] as const)('rejects invalid or duplicate identity %s', (drawNumber, reason) => {
+  expect(() => parse(withHistory({drawNumber}), now)).toThrow(reason);
+});
+
+it('simulates 462 records with synthetic historical identities and the official six', () => {
+  const history = Array.from({length:455}, (_, i) => ({drawNumber:String(i + 1)}));
+  history.splice(90, 1, ...split91);
+  expect(history.length + rounds.length).toBe(462);
+  const records = parse(withHistory(...history), now);
+  expect(records).toHaveLength(6);
+  expect(compare(records)).toMatchObject([461, 460, 459].map(round => ({
+    kind:'new record', after:{round},
+  })));
+});
