@@ -95,3 +95,17 @@ M00 consolidated the active skills, archived legacy material, and established th
   0.0035 on home and 0.0010 on guides. Blocking fonts reduced all to zero.
   No ad nodes. Investigate Geist fallback metrics and line wrapping with
   repeated cold loads before changing typography.
+
+## Batch 6 review candidate
+
+M06.1-E uses the owner-supplied 17 December 2026 independent scoring review. The previous CLB draft hold is resolved for those examples. Public date pending. M06.2-A/B/C adds a read-only monitor and a simulated new round. See DRAWS.md for activation, manual sources and limitations. Live scheduled verification remains outstanding. No automated publishing.
+
+### M06.2-B.1 · 17 December 2026
+
+The independent review supplied six IRCC records. The corrected parser and fixture CLI flag only rounds 459–461 for editorial review. Public history still ends at 458. Proxy CONNECT returned 403 here. Full-feed validation, successful scheduled retrieval and publication approval remain outstanding. See the [verification record](docs/M06.2-SOURCE-VERIFICATION.md). Automatic publication remains disabled.
+
+The CLB 9 arithmetic remains approved at 387 → 469 (A), 367 → 398 (B) and 367 → 370 (alternative speaking). No scoring changes.
+
+### M06.2-B.2 · Historical IRCC identities
+
+The independent reviewer replayed 462 reconstructed official rows and verified the narrow fix for `91a` and `91b`. The local synthetic history plus official fixture yielded 462 inputs, six monitored records, three additions, zero corrections and zero missing records. Codex direct retrieval remained blocked by HTTP 403 at the proxy. Actual scheduled GitHub execution remains unverified. Public history ends at 458 and rounds 459–461 await editorial approval. See the [verification record](docs/M06.2-SOURCE-VERIFICATION.md).

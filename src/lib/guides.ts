@@ -1,4 +1,9 @@
 export const guides = {
+  clb: {
+    href: '/guides/clb-9-crs-score-improvement',
+    title: 'How much can CLB 9 improve your CRS score?',
+    description: 'Compare a writing retest with moving all four abilities up one level.',
+  },
   cec: {
     href: '/guides/compare-crs-with-cec-draws',
     title: 'Compare your CRS score with past CEC draws',
@@ -40,15 +45,16 @@ export type GuideId = keyof typeof guides;
 
 export const topics = [
   { id: 'pathways', title: 'Permanent residence pathways', articles: ['pathways', 'cec'] },
-  { id: 'points', title: 'CRS points and language tests', articles: ['crs', 'language', 'offers'] },
+  { id: 'points', title: 'CRS points and language tests', articles: ['crs', 'language', 'offers', 'clb'] },
   { id: 'preparation', title: 'Application documents', articles: ['documents', 'country'] },
 ] satisfies { id: string; title: string; articles: GuideId[] }[];
 
 export const related = {
-  cec: ['pathways', 'crs'],
+  clb: ['crs', 'language', 'cec'],
+  cec: ['pathways', 'crs', 'clb'],
   pathways: ['crs', 'documents', 'cec'],
   crs: ['language', 'offers', 'pathways'],
-  language: ['crs', 'offers'],
+  language: ['crs', 'offers', 'clb'],
   offers: ['crs', 'language'],
   country: ['documents', 'pathways'],
   documents: ['country', 'language', 'pathways'],

@@ -1,0 +1,10 @@
+{
+  "rounds": [
+    {"drawNumber":"461","drawDate":"2026-12-17","drawName":"Researchers with Canadian Work Experience, 2026-Version 2","drawSize":"500","drawCRS":"518","drawCutOff":"October 6, 2026 at 16:31:49 UTC"},
+    {"drawNumber":"460","drawDate":"2026-12-16","drawName":"French-Language proficiency 2026-Version 2","drawSize":"3,000","drawCRS":"424","drawCutOff":"November 30, 2026 at 16:33:44 UTC "},
+    {"drawNumber":"459","drawDate":"2026-12-14","drawName":"Skilled Military Recruits, 2026-Version 1","drawSize":"2","drawCRS":"367","drawCutOff":"August 08, 2026 at 17:04:31 UTC "},
+    {"drawNumber":"458","drawDate":"2026-12-09","drawName":"Canadian Experience Class","drawSize":"6,000","drawCRS":"550","drawCutOff":"November 30, 2026 at 07:58:29 UTC"},
+    {"drawNumber":"457","drawDate":"2026-12-07","drawName":"Provincial Nominee Program","drawSize":"717","drawCRS":"688","drawCutOff":"October 9, 2026 at 17:41:43 UTC "},
+    {"drawNumber":"456","drawDate":"2026-11-26","drawName":"STEM occupations, 2026-Version 3","drawSize":"600","drawCRS":"547","drawCutOff":"December 02, 2025 at 16:52:51 UTC"}
+  ]
+}

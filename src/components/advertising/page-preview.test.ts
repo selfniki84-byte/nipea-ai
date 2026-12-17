@@ -151,7 +151,7 @@ describe.each(indexCases)('$slug', ({ ids }) => {
       ])).toEqual([
         ['pathways', '/guides/express-entry-vs-pnp-levels-plan', '/guides/compare-crs-with-cec-draws'],
         ['points', '/guides/crs-score-breakdown', '/guides/clb-nclc-language-conversion-chart',
-          '/guides/lmia-job-offer-and-french-bonus'],
+          '/guides/lmia-job-offer-and-french-bonus', '/guides/clb-9-crs-score-improvement'],
         ['preparation', '/guides/pr-document-checklist-gckey-eca', '/guides/country-context'],
       ]);
       const slots = [...page.querySelectorAll<HTMLElement>('[data-placement]')];

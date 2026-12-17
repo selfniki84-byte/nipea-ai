@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
 import Cec from '@/app/guides/compare-crs-with-cec-draws/page';
+import Clb from '@/app/guides/clb-9-crs-score-improvement/page';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
@@ -15,6 +16,7 @@ import Documents from '@/app/guides/pr-document-checklist-gckey-eca/page';
 
 const articles = {
   '/guides/clb-nclc-language-conversion-chart': Language,
+  '/guides/clb-9-crs-score-improvement': Clb,
   '/guides/compare-crs-with-cec-draws': Cec,
   '/guides/country-context': Country,
   '/guides/crs-score-breakdown': Crs,
@@ -70,11 +72,14 @@ it('describes static country cards and separates language test entries', () => {
   expect(main?.textContent).not.toMatch(/Select your country|Choose Other Country|\.;/);
 });
 
-it('keeps the unverified retest draft out of discovery', () => {
-  const draft = '/guides/clb-9-crs-score-improvement';
-  for (const page of [Home, Hub, ...Object.values(articles)]) {
-    expect(render(page).querySelector(`a[href="${draft}"]`)).toBeNull();
-  }
+it('publishes both verified comparisons and article navigation', () => {
+  const page = render(Clb);
+  for (const value of ['387 → 469', '367 → 398', '+82', '+31', '370'])
+    expect(page.body.textContent).toContain(value);
+  const graph = JSON.parse(page.querySelector('script[type="application/ld+json"]')!.textContent!)['@graph'];
+  expect(graph.map((item: Record<string, string>) => item['@type'])).toEqual(['Article', 'BreadcrumbList']);
+  for (const link of page.querySelectorAll<HTMLAnchorElement>('nav a[href^="#"]'))
+    expect(page.querySelector(link.hash)).toBeTruthy();
 });
 
 it('renders one sourced CEC snapshot with a clean onward journey and no ad space', () => {

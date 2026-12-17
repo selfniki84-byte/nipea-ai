@@ -31,6 +31,7 @@ const ROUTES = [
   { path: '/guides', priority: 0.8 },
   { path: '/draws', priority: 0.8 },
   { path: '/calculator', priority: 1 },
+  { path: '/guides/clb-9-crs-score-improvement', priority: 0.8 },
   { path: '/guides/compare-crs-with-cec-draws', priority: 0.8 },
   { path: '/guides/country-context', priority: 0.8 },
   { path: '/guides/crs-score-breakdown', priority: 0.8 },

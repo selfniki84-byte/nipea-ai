@@ -31,11 +31,11 @@ export function GuideMain({ children }: { children: ReactNode }) {
   );
 }
 
-function GuideReviewNotice() {
+function GuideReviewNotice({ reviewed = RULE_SET_LAST_REVIEWED }: { reviewed?: string }) {
   return (
     <div className="flex flex-col items-start gap-me-compact">
       <Badge className="[&_.sr-only]:whitespace-pre">
-        Rules last reviewed: {RULE_SET_LAST_REVIEWED}
+        Rules last reviewed: {reviewed}
       </Badge>
       <p className="text-me-secondary text-me-fg-secondary">{GUIDE_DISCLAIMER}</p>
     </div>
@@ -46,10 +46,12 @@ export function GuideHeader({
   title,
   subtitle,
   showAllGuides = true,
+  reviewed,
 }: {
   title: string;
   subtitle?: string;
   showAllGuides?: boolean;
+  reviewed?: string;
 }) {
   return (
     <header className={showAllGuides ? 'mb-me-section border-b border-me-border pb-me-card' : 'pb-me-card'}>
@@ -68,7 +70,7 @@ export function GuideHeader({
         </p>
       )}
       <div className="mt-me-card">
-        <GuideReviewNotice />
+        <GuideReviewNotice reviewed={reviewed} />
       </div>
     </header>
   );
