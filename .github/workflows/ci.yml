@@ -39,3 +39,26 @@ jobs:
 
       - name: Production build
         run: pnpm build
+
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Monitor regression tests
+        run: |
+          node --test --test-isolation=none monitor/history.test.mjs
+          node --test --test-isolation=none monitor/recovery.test.mjs
+          node --test --test-isolation=none monitor/watchdog.test.mjs
