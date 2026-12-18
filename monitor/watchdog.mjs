@@ -40,19 +40,27 @@ async function live(now, request) {
   }
 }
 
-function persist(file, report) {
-  let previous;
+function readState(file, from, at) {
   try {
-    previous = JSON.parse(readFileSync(file, 'utf8'));
+    const previous = JSON.parse(readFileSync(file, 'utf8'));
+    const observed = utc(previous.at);
+    const start = Math.floor(observed / hour) * hour - 24 * hour;
     requireValid(previous.key === key && typeof previous.open === 'boolean' &&
-      utc(previous.at) <= utc(report.at));
+      observed >= utc(from) && observed <= utc(at) &&
+      (previous.lastCreation === null ? previous.open :
+        utc(previous.lastCreation) >= start && utc(previous.lastCreation) <= observed));
+    return previous;
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
-    previous = { open: false };
+    return null;
   }
+}
+
+function persist(file, report, previous) {
   const open = report.status === 'pending' ? previous.open : report.status === 'overdue';
   const temp = file + '.' + process.pid;
-  writeFileSync(temp, JSON.stringify({ key, open, at: report.at }), { flag: 'wx', mode: 0o600 });
+  const state = { key, open, at: report.at, lastCreation: report.lastCreation };
+  writeFileSync(temp, JSON.stringify(state), { flag: 'wx', mode: 0o600 });
   renameSync(temp, file);
   return open === previous.open ? null : open ? 'opened' : 'resolved';
 }
@@ -70,14 +78,29 @@ export async function poll({ now = Date.now(), history, request = fetch, file } 
     const scheduled = [...new Map(events.filter(r => r.event === 'schedule')
       .map(r => [r.id, r])).values()];
     const latest = scheduled.at(-1);
-    const missed = gaps.at(-1).estimated;
+    const previous = history === undefined && file ? readState(file, data.from, at) : null;
+    // Require overlap while the previous creation is still in the API window.
+    // A missing anchor could turn an incomplete response into a false gap.
+    if (previous?.lastCreation) {
+      const expired = utc(previous.lastCreation) < utc(data.from);
+      // Only an already-open incident can safely outlive the creation window.
+      requireValid(expired ? previous.open : scheduled.some(r => r.created_at === previous.lastCreation));
+    }
+    // Seed on first observation. Exclude the synthetic leading window and
+    // count only real intervals whose right endpoint advances the cursor.
+    const cursor = previous && utc(previous.lastCreation ?? previous.at);
+    const completedMissed = previous ? gaps.slice(1, -1).reduce((sum, gap) =>
+      sum + (utc(gap.to) > cursor ? gap.estimated : 0), 0) : 0;
+    const trailingMissed = gaps.at(-1).estimated;
+    const missed = completedMissed + trailingMissed;
     const interval = latest && scheduled.length > 1 ?
       utc(latest.created_at) - utc(scheduled.at(-2).created_at) : 0;
     const timely = interval >= hour / 2 && interval < 1.5 * hour;
     const status = missed ? 'overdue' : !timely ||
       (latest.run_attempt === 1 && latest.conclusion === null) ? 'pending' : 'healthy';
-    const report = { ...base, at, status, missed, lastCreation: latest?.created_at ?? null };
-    if (history === undefined && file) report.incident = persist(file, report);
+    const report = { ...base, at, status, missed, completedMissed, trailingMissed,
+      lastCreation: latest?.created_at ?? null };
+    if (history === undefined && file) report.incident = persist(file, report, previous ?? { open: false });
     return report;
   } catch {
     return { ...base, status: 'unavailable' };

@@ -26,7 +26,26 @@ node monitor/watchdog.mjs --dry-run /absolute/history.json
 node monitor/watchdog.mjs --live /absolute/private/official-master.json
 ```
 
-JSON exit 0 healthy means the last two creations were timely and the current original is no longer pending where known. Exit 1 overdue starts at one estimated miss, including empty coverage. Exit 2 pending covers insufficient cadence or unfinished original. Exit 3 unavailable covers invalid coverage, stale API Date, timeouts, rate limits and state errors. Retrieval always unknown. Latest-only retries preserve creation but obscure original conclusion. Run recovery separately. Dry runs never persist. Live checks query a rolling 24–25 hours, reject totals ≥1000 and atomically retain one open incident until healthy. Pending preserves it. Unavailable cannot clear it. State loss may duplicate alerts, a crash after persistence may lose delivery. Monitor poller health separately.
+### Batch 16.1 · Detect gaps between polls
+
+The first live poll seeds the last scheduled creation without alerting on completed historical gaps. It still alerts on current silence, including empty history. A dry run gives the same first-observation view at the export cutoff and never reads or writes incident state. Use the history tool for all historical intervals.
+
+After that, each live poll checks both kinds of gaps on the creation clock using the existing history estimates. Only distinct scheduled runs advance the creation clock. Manual runs are excluded and retries retain the original creation time.
+
+* `completedMissed` sums estimated misses between successive scheduled creations whose ending creation is newer than the saved one. The synthetic leading window is excluded.
+* `trailingMissed` measures current silence through poll time. For both measures the first miss starts at 90 minutes and another accrues each hour. Before any creation the first expected slot is :23 with the existing 30-minute tolerance.
+* `missed` sums both measures for this poll. Never add poll totals together. An overdue interval can appear first as trailing and later as completed within the same incident.
+
+|JSON status|Exit|Incident action|
+|---|---|---|
+|overdue|1|Any miss opens one incident or keeps it open. Multiple gaps coalesce even if a timely pair has already followed them.|
+|pending|2|Without a miss, keep state open or closed when a timely pair is absent or the latest original is unfinished.|
+|healthy|0|With no misses and a latest pair 30 to under 90 minutes apart, resolve once if open and no original is known pending for the latest creation.|
+|unavailable|3|API error, timeout, rate limit, stale or incomplete input, or invalid state. Leave the saved observation and incident untouched.|
+
+For 00:23, 01:23, 03:23 and 04:23 UTC creations, polls at 01:30 and 02:30 are healthy. At 03:30 the completed two-hour gap opens one incident even though the newest creation is seven minutes old. At 04:30 cadence resolves it. Later polls ignore that same completed gap. If a poll first discovers a gap after cadence has already resumed, resolution waits for a subsequent healthy poll. Latest-only retries obscure the original conclusion. Retrieval remains unknown in all states. Establish technical recovery separately with the artifact-backed procedure above.
+
+The private state file atomically stores workflow/branch key, open flag, last successful poll time and last scheduled creation (null on empty history). Use one serialized poller. A restart reuses that cursor. Live coverage spans 24–25 hours and rejects totals ≥1000. A missing creation inside coverage, a future or out-of-window poll time, or legacy state missing the creation field returns unavailable. If the saved creation ages out, only an already-open incident can continue across that boundary. After prolonged downtime or state corruption, preserve the old file, reconcile the uncovered period and open incident manually against counted exports, then seed a fresh path. Reinitializing loses deduplication. Poller failure or a crash after persistence may lose delivery. Monitor the poller separately.
 
 Proposed independent host timer hourly, 744 polls per 31 days, usually one GET each, cap ten pages per poll. Publisher chooses monitored inbox, backup and cost ceiling before enabling. Test empty, stale, outage, restart and one resolution against mocks, shadow live against counted exports, then test routing with owner approval. Disable timer, revoke credential and resume manual log to roll back. No notifications configured.
 
@@ -54,7 +73,7 @@ Escalate access and delayed notice review to publisher now. Editor and backup mu
 
 ## Release gates
 
-Node 24.22.3 and pnpm 11.25.0 (CI specifies major 11). Frozen install, typecheck, lint and production build passed. History 4, recovery 38, watchdog 5 and Vitest 509 including 60 monitor tests passed. Local Chromium 156 found 20 linked HTML pages with alias canonicals, robots and both sitemaps reachable, no external requests. All 14 placements disabled. Calculator restored 273, preserved draft and print, recalculated 266 with focus, copied, reloaded and traversed history. Reset suppressed pending copy and four presets matched. Production Vercel connector returned 200 for five requested pages and three discovery files. Direct browser tunnel failed. Repeat deployed browser checks including Firefox and WebKit. Keep review dates historical.
+Node 24.22.3 and pnpm 11.25.0 (CI specifies major 11). Frozen install, typecheck, lint and production build passed. History 4, recovery 38, watchdog 16 and Vitest 509 including 60 monitor tests passed. Local Chromium 156 found 20 linked HTML pages with alias canonicals, robots and both sitemaps reachable, no external requests. All 14 placements disabled. Calculator restored 273, preserved draft and print, recalculated 266 with focus, copied, reloaded and traversed history. Reset suppressed pending copy and four presets matched. Production Vercel connector returned 200 for five requested pages and three discovery files. Direct browser tunnel failed. Repeat deployed browser checks including Firefox and WebKit. Keep review dates historical.
 **Physical iPhone Safari pending.** Open /calculator?canExp=2&experienceBand=1.5&jobOffer=1&offerBand=2 and confirm 2× / 273. Edit to 1.3×, check disabled copy, unchanged URL and native print 2× / 273 without controls or profile link. Cancel, confirm draft, undo and redo. Calculate, verify focus, paste 266, print and reopen 1.3× / 266. Check rotation, history, Reset and presets above. Record model, OS, UTC and redacted evidence.
 
 28–31 December conditional. Require independent approval, final CI and preview, recovery, editorial sign-off and hardware check. Publisher owns identity, editor tests monitored corrections contact, site owner verifies permanent domain and redirects, infrastructure owner confirms hosting query logs and retention, privacy lead approves disclosures before launch. SEO owner verifies Search Console and sitemap before promotion. Later monetisation needs seller approval, ads.txt, privacy and consent tests, placement checks and rollback. Keep ads and analytics off.
