@@ -22,7 +22,7 @@ import type {
 
 import { educationLabels, wageBands } from '@/lib/calculator/types';
 import { Button, Card, Input, Select } from '@/components/ui';
-import { useEffect, useId, useRef, useState } from 'react';
+import { useLayoutEffect, useEffect, useId, useRef, useState } from 'react';
 import type { FormEvent, ReactNode } from 'react';
 
 // ---------------------------------------------------------------------------
@@ -334,18 +334,44 @@ function RadioGroup({ id, label, value, onChange, options }: RadioGroupProps) {
 // ---------------------------------------------------------------------------
 
 interface InputFormProps {
+  onDirtyChange?: (dirty: boolean) => void;
   /** Initial inputs (defaults used when omitted). */
   initialInputs?: Partial<CrsInputs>;
   /** Receives normalized inputs and, when hidden, the spouse draft for the form. */
   onSubmit: (inputs: CrsInputs, hiddenSpouse?: SpouseFactors) => void;
 }
 
-export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
+// Numeric controls may hold strings while editing. Keep blanks distinct from zero.
+// Explicit first-language results affect eligibility even when equal to defaults.
+function profileKey(inputs: CrsInputs, spouse: SpouseFactors) {
+  const number = (value: unknown) => value === '' ? null : Number(value);
+  const language = (levels: LanguageAbility) => LANGUAGE_ABILITIES.map(skill => number(levels[skill]));
+  return JSON.stringify([
+    number(inputs.age), inputs.maritalStatus, inputs.educationLevel, inputs.canadianStudy ?? 'none',
+    inputs.firstLanguageName ?? 'english', language(inputs.firstLanguage), inputs.defaultFirstLanguageAbilities ?? [],
+    language(inputs.secondLanguage), number(inputs.canadianWorkExperienceYears),
+    number(inputs.foreignWorkExperienceYears), inputs.certificateOfQualification,
+    inputs.experienceBand ?? 'none', inputs.hasValidJobOffer,
+    inputs.hasValidJobOffer ? inputs.offerBand ?? 'none' : null,
+    !!inputs.hasFswArrangedEmployment, inputs.hasProvincialNomination, inputs.hasSiblingInCanada,
+    inputs.maritalStatus === 'single' ? null : [
+      spouse.educationLevel, language(spouse.firstLanguage), number(spouse.canadianWorkExperienceYears),
+    ],
+  ]);
+}
+
+export function InputForm({ initialInputs, onSubmit, onDirtyChange }: InputFormProps) {
   const [inputs, setInputs] = useState<CrsInputs>(() => ({
     ...DEFAULT_INPUTS,
     ...initialInputs,
   }));
   const [spouse, setSpouse] = useState<SpouseFactors>(() => initialInputs?.spouse ?? DEFAULT_SPOUSE);
+  const [initialKey] = useState(() => profileKey(inputs, spouse));
+  const dirty = profileKey(inputs, spouse) !== initialKey;
+  useLayoutEffect(() => {
+    onDirtyChange?.(dirty);
+  }, [dirty, onDirtyChange]);
+
   const [failedSubmissions, setFailedSubmissions] = useState(0);
   const formRef = useRef<HTMLFormElement>(null);
   const errors = failedSubmissions ? validateForm(inputs) : {};

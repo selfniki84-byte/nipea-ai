@@ -86,9 +86,10 @@ const BOOSTERS: BoosterDef[] = [
 interface WhatIfBoosterProps {
   /** The calculator's current normalized inputs (read-only reference). */
   inputs: CrsInputs;
+  pending?: boolean;
 }
 
-export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
+export function WhatIfBooster({ inputs, pending = false }: WhatIfBoosterProps) {
   const [activeBoosterIds, setActiveBoosterIds] = useState<Set<string>>(
     new Set(),
   );
@@ -136,16 +137,18 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
       </h2>
 
       <p className="text-xs text-zinc-500 dark:text-zinc-400 mb-6 leading-relaxed">
-        Toggle hypothetical changes to see how they move your estimated CRS
+        {pending ? 'These projections use the previous profile. Calculate to include your edits.' : (
+          <>Toggle hypothetical changes to see how they move your estimated CRS
         total. <strong>This is a read-only view — your real inputs and URL-synced
-        score are not changed.</strong>
+        score are not changed.</strong></>
+        )}
       </p>
 
       {/* Base vs projected score */}
       <div className="mb-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 p-4">
           <p className="text-[10px] font-bold uppercase tracking-wider text-zinc-500 dark:text-zinc-400 mb-1">
-            Current score (real inputs)
+            {pending ? 'Previous score' : 'Current score (real inputs)'}
           </p>
           <p className="text-3xl font-black text-foreground tracking-tight">
             {baseResult.total}
@@ -153,7 +156,7 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
         </div>
         <div className="rounded-lg border border-blue-200 dark:border-blue-800/50 bg-blue-50 dark:bg-blue-900/10 p-4">
           <p className="text-[10px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 mb-1">
-            Projected score (with boosters)
+            {pending ? 'Projection from previous score' : 'Projected score (with boosters)'}
           </p>
           <p className="text-3xl font-black text-blue-700 dark:text-blue-300 tracking-tight">
             {boostedResult.total}
