@@ -105,3 +105,14 @@ it('renders one sourced CEC snapshot with a clean onward journey and no ad space
   expect(crumbs.itemListElement[1].item).toBe(article.url);
   expect(article.url).toMatch(/\/guides\/compare-crs-with-cec-draws$/);
 });
+
+it('connects the historical result to a reproducible CRS comparison', () => {
+  const journey = render(Cec).querySelector<HTMLAnchorElement>('a[href="/guides/crs-score-breakdown#improve"]')!;
+  const section = render(Crs).querySelector(journey.hash)!;
+  for (const href of ['/calculator', '/guides/clb-nclc-language-conversion-chart', '/guides/clb-9-crs-score-improvement'])
+    expect(section.querySelector(`a[href="${href}"]`)).toBeTruthy();
+  expect(section.textContent).toContain('367');
+  expect(section.textContent).toContain('370');
+  expect(section.textContent).toContain('398');
+  expect(section.textContent).toContain('28 points');
+});
