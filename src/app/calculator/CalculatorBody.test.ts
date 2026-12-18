@@ -93,6 +93,16 @@ it('keeps a restored profile out of navigation and web storage', () => {
   for (const link of links) {
     expect(link.href).not.toMatch(/age=37|spouseLangSpeaking|spouse-common-law/);
   }
+  for (const href of [
+    '/guides/crs-score-breakdown#after-estimate',
+    '/guides/express-entry-vs-pnp-levels-plan#canadian-work-periods',
+    '/guides/pr-document-checklist-gckey-eca#read-eca',
+  ]) {
+    const link = links.find(anchor => anchor.getAttribute('href') === href)!;
+    expect(link.target).toBe('_blank');
+    expect([...link.relList]).toEqual(expect.arrayContaining(['noopener', 'noreferrer']));
+    expect(link.textContent).toContain('opens in a new tab');
+  }
   expect(localStorage.length).toBe(0);
   expect(sessionStorage.length).toBe(0);
 });
