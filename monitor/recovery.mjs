@@ -10,19 +10,50 @@ function requireEvidence(ok, message) {
   if (!ok) throw new Error(message);
 }
 
-function validateRecords(state, report, prior) {
+function canonicalRecords(state) {
   const rounds = state.records.map(r => ({
     drawNumber: r.round, drawDate: r.date, drawName: r.category,
     drawSize: r.invitations, drawCRS: r.score, drawCutOff: r.tie,
   }));
   const records = parse(JSON.stringify({ rounds }), state.checked);
-  requireEvidence(isDeepStrictEqual(records, state.records) &&
+  requireEvidence(isDeepStrictEqual(records, state.records), 'Invalid record');
+  return records;
+}
+
+// The published reference can change between runs. Validate each reported
+// difference against the retrieved snapshot without substituting today's Git data.
+function validateDifferences(list, state, valid) {
+  requireEvidence(Array.isArray(list), 'Missing differences');
+  const seen = new Set();
+  function record(value) {
+    requireEvidence(value && typeof value === 'object' && !Array.isArray(value), 'Invalid difference record');
+    return canonicalRecords({ records:[value], checked:state.checked })[0];
+  }
+  for (const diff of list) {
+    const { kind, before, after } = diff ?? {};
+    requireEvidence(['new record','corrected record','missing record'].includes(kind) &&
+      (!valid || kind !== 'missing record'), 'Unexpected difference kind');
+    const previous = kind === 'new record' ? [] : [record(before)];
+    const current = kind === 'missing record' ? [] : [record(after)];
+    const round = (current[0] ?? previous[0]).round;
+    requireEvidence(!seen.has(round) && isDeepStrictEqual(compare(current,previous),[diff]) &&
+      (!valid || (current.length && isDeepStrictEqual(state.records.find(r => r.round === round),after))),
+      'Invalid difference');
+    seen.add(round);
+  }
+}
+
+function validateRecords(state, report, prior) {
+  const records = canonicalRecords(state);
+  requireEvidence(
     records.at(-1)?.round === 456 && records[0].round >= 461 &&
     records.every((r,i) => r.round === records[0].round - i) &&
-    /^[a-f0-9]{64}$/.test(state.sha256), 'Invalid snapshot');
-  requireEvidence(Array.isArray(report.changes) && Array.isArray(report.observed) &&
+    typeof state.sha256 === 'string' && /^[a-f0-9]{64}$/.test(state.sha256), 'Invalid snapshot');
+  validateDifferences(report.changes,state,true);
+  validateDifferences(report.observed,state,true);
+  requireEvidence(
     Boolean(report.changes.length || report.observed.length) === (report.outcome === 'editorial review required') &&
-    (!prior.records || isDeepStrictEqual(compare(records, prior.records), report.observed)),
+    isDeepStrictEqual(prior.records ? compare(records, prior.records) : report.changes, report.observed),
     'Inconsistent differences');
 }
 
@@ -32,14 +63,23 @@ export function assess(history, cutoff, load) {
     const end = utc(cutoff);
     const creation = diagnose(history, cutoff);
     result.creation = creation;
-    requireEvidence(history.runs.length === new Set(history.runs.map(r => r.id + "/" + r.run_attempt)).size, "Duplicate attempt");
+
     const seen = new Set();
     let prior = {};
     let clock;
     let baseline = false;
     let streak = 0;
     let lastCreation;
-    const rows = [...creation.events].sort((a,b) => utc(a.run_started_at) - utc(b.run_started_at));
+    // Check the full export before excluding later starts. A retry shares
+    // its original creation timestamp and must still have its predecessor.
+    const exported = new Set(history.runs.map(r => r.id + '/' + r.run_attempt));
+    requireEvidence(history.runs.length === exported.size, 'Duplicate attempt');
+    for (const row of creation.events) {
+      requireEvidence(row.run_attempt === 1 || exported.has(row.id + '/' + (row.run_attempt-1)),
+        'Incomplete attempt history');
+    }
+    const rows = creation.events.filter(row => utc(row.run_started_at) <= end)
+      .sort((a,b) => utc(a.run_started_at) - utc(b.run_started_at));
     for (const row of rows) {
       const { id, run_attempt: n, event, conclusion } = row;
       const key = id + '/' + n;
@@ -66,8 +106,13 @@ export function assess(history, cutoff, load) {
         validateRecords(s,r,prior);
         requireEvidence(r.delayedBeforeCheck === (gap >= 2), 'Delay mismatch');
       } else {
-        requireEvidence(['validation failure','source unavailable'].includes(r.outcome) && r.reason &&
+        requireEvidence(['validation failure','source unavailable'].includes(r.outcome) && typeof r.reason === 'string' && r.reason &&
           isDeepStrictEqual(s.records,prior.records) && s.sha256 === prior.sha256, 'Invalid failure evidence');
+        if ('changes' in r || 'observed' in r) {
+          requireEvidence(r.outcome === 'validation failure', 'Unexpected failure differences');
+          validateDifferences(r.changes,s,false);
+          validateDifferences(r.observed,s,false);
+        }
       }
       const expectedRed = !valid || gap >= 2 || r.outcome !== 'unchanged';
       requireEvidence(conclusion === (expectedRed ? "failure" : "success"), 'Unexpected conclusion');
