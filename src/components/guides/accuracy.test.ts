@@ -93,6 +93,7 @@ it('keeps the printable review private and the timeline free of credit totals', 
 
 it('maps completed ECA results and checks validity at both dates', () => {
   const section = article(Documents).querySelector('#read-eca')!;
+  expect(article(Documents).textContent?.match(/1 May 2022/g)).toHaveLength(1);
   for (const text of [educationLabels.bachelors, educationLabels.multiple, 'ask the assessing body',
     'Completion order does not matter', 'under five years old both when you complete your profile and when you apply',
     'too old for submission', 'Canadian credentials need no ECA']) {

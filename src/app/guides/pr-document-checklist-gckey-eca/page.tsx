@@ -171,7 +171,7 @@ export default function PrDocumentChecklistPage() {
               </li>
               <li>
                 Results must be less than <b className="text-me-fg">2 years</b>{' '}
-                from the test date both when you complete your profile and when you apply for permanent residence. For example, an assessment issued on 1 May 2022 passes the age check in April 2027 but is too old for submission in June 2027. Arrange a new assessment before relying on those points.
+                from the test date both when you complete your profile and when you apply for permanent residence.
               </li>
               <li>
                 Use the score fields requested in your profile and check each against your test report.
