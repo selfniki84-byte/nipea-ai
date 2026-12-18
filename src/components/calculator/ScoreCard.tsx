@@ -28,9 +28,8 @@ import {
 import {
   generateNextSteps,
   type NextStep,
-  type NextStepsMetadata,
 } from '@/lib/calculator/next-steps';
-import { Badge, Button, Card, type BadgeVariant } from '@/components/ui';
+import { Badge, Button, Card } from '@/components/ui';
 import { getOriginContext, getResidenceContext } from '@/data/country-context';
 
 import Link from 'next/link';
@@ -162,14 +161,14 @@ const NEXT_STEP_GUIDE_LINKS: Record<string, { label: string; href: string }> = {
 // Client-side copy/print report (pure, deterministic, zero server persistence)
 // ---------------------------------------------------------------------------
 
+const drawContext = 'Invitation cutoffs vary by round and category. Past cutoffs cannot guarantee an invitation.';
+
 interface ScoreChecklistData {
   total: number;
   breakdown: CrsBreakdown;
-  referenceCutoff?: number;
   assumptions: string[];
   flags: ExpressEntryFlags;
   steps: NextStep[];
-  metadata: NextStepsMetadata;
   inputs: CrsInputs;
   originCode?: string;
   residenceCode?: string;
@@ -184,16 +183,6 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   const lines: string[] = [];
   const push = (s: string) => lines.push(s);
   const ok = (b: boolean) => (b ? 'Yes' : 'No');
-
-  const cutoff = data.referenceCutoff ?? 500;
-  const band =
-    data.total >= cutoff
-      ? 'Strong'
-      : data.total >= cutoff - 50
-        ? 'Competitive'
-        : data.total >= cutoff - 100
-          ? 'Moderate'
-          : 'Low / Not competitive';
 
   push('CANADA PR / EXPRESS ENTRY — SCORE & CHECKLIST');
   push('==============================================');
@@ -212,7 +201,8 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push('1. ESTIMATED CRS SCORE');
   push('----------------------------------------------');
   push(`Estimated CRS score: ${data.total}`);
-  push(`Competitiveness: ${band} vs reference cutoff ~${cutoff}`);
+  push(drawContext);
+  push('Review verified historical rounds on MapleEntry at /draws.');
   push('');
 
   push('CRS BREAKDOWN');
@@ -397,18 +387,13 @@ export function ScoreCard({
   const eligibility = evaluateExpressEntryEligibility(inputs);
   const nextSteps = generateNextSteps(crsResult, inputs, eligibility.flags);
 
-  const { total, breakdown, referenceCutoff } = crsResult;
+  const { total, breakdown } = crsResult;
+  // The engine's illustrative comparison is not part of the public report.
+  const assumptions = crsResult.assumptions.filter(note => !note.startsWith('The comparison cutoff'));
   const { flags } = eligibility;
-  const { steps, metadata } = nextSteps;
+  const steps = nextSteps.steps.filter(step => step.category !== 'crs-score');
   const languageWarning = firstLanguageWarning(flags);
 
-  const cutoff = referenceCutoff ?? 500;
-  const scoreBand = ((): { label: string; variant: BadgeVariant } => {
-    if (total >= cutoff) return { label: 'Strong', variant: 'success' };
-    if (total >= cutoff - 50) return { label: 'Competitive', variant: 'warning' };
-    if (total >= cutoff - 100) return { label: 'Moderate', variant: 'neutral' };
-    return { label: 'Low / Not competitive', variant: 'error' };
-  })();
   const isPartialScore = inputs.educationLevel === 'post-secondary'
     || inputs.spouse?.educationLevel === 'post-secondary';
 
@@ -425,11 +410,9 @@ export function ScoreCard({
   const scoreChecklistText = buildScoreChecklistText({
     total,
     breakdown,
-    referenceCutoff,
-    assumptions: crsResult.assumptions,
+    assumptions,
     flags,
     steps,
-    metadata,
     inputs,
     originCode,
     residenceCode,
@@ -527,12 +510,6 @@ export function ScoreCard({
                   Select the exact credential to include education points.
                 </p>
               )}
-              <div className="space-y-1.5">
-                <Badge variant={scoreBand.variant}>{scoreBand.label}</Badge>
-                {referenceCutoff !== undefined && (
-                  <p className="text-xs text-me-fg-secondary">Reference cutoff ~{referenceCutoff}</p>
-                )}
-              </div>
             </Card>
           </section>
 
@@ -641,25 +618,18 @@ export function ScoreCard({
       </section>
 
       <Card padding="none" className="mb-8 p-4 sm:p-5">
-        <h3 className="text-heading-sm font-semibold">Competitiveness vs. reference cutoff</h3>
+        <h3 className="text-heading-sm font-semibold">How to interpret your CRS score</h3>
         <p className="mt-2 text-sm leading-relaxed text-me-fg-secondary">
-          {flags.cecAssessment.checkTeer && total < cutoff
-            ? `Your score of ${total} is below the reference cutoff (~${cutoff}). Check recent draws on Canada.ca for invitation scores.`
-            : total >= cutoff
-            ? `Your score of ${total} is at or above the reference cutoff (~${cutoff}), indicating a competitive profile. Draw cutoffs change every draw — verify the latest on Canada.ca.`
-            : total >= cutoff - 50
-            ? `Your score of ${total} is close to the reference cutoff (~${cutoff}). You are in the competitive band but not yet clearly above it — small improvements can help.`
-            : total >= cutoff - 100
-            ? `Your score of ${total} is below the competitive band (reference cutoff ~${cutoff}). Focus on high-impact gains (language, job offer, provincial nomination).`
-            : `Your score of ${total} is well below the reference cutoff (~${cutoff}) — not currently competitive. Prioritize eligibility and score-building steps before entering the pool.`}
+          {drawContext}{' '}
+          <Link className="underline" href="/draws">Review verified historical rounds</Link>.
         </p>
-        {crsResult.assumptions.length > 0 && (
+        {assumptions.length > 0 && (
           <details className="mt-3 text-xs text-zinc-500 dark:text-zinc-400">
             <summary className="cursor-pointer underline decoration-zinc-400/30 hover:decoration-zinc-600/60">
               Assumptions & verification notes
             </summary>
             <ul className="list-disc list-inside mt-1 space-y-0.5">
-              {crsResult.assumptions.map((a, i) => (
+              {assumptions.map((a, i) => (
                 <li key={i}>{a}</li>
               ))}
             </ul>
@@ -732,7 +702,7 @@ export function ScoreCard({
             Next-steps assumptions & verification notes
           </summary>
           <ul className="list-disc list-inside mt-1 space-y-0.5">
-            {metadata.assumptions.map((a, i) => (
+            {assumptions.map((a, i) => (
               <li key={i}>{a}</li>
             ))}
           </ul>

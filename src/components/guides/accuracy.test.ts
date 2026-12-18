@@ -49,3 +49,13 @@ it('separates study and citizenship without a blanket US exception', () => {
 it('keeps the police certificate reminder free of the stray fragment', () => {
   expect(article(Documents).textContent).not.toMatch(/ordering\.\s*required\./);
 });
+
+it('compares work and both funds conditions on the pathways guide', () => {
+  const table = article(Pathways).querySelector('table')!;
+  expect(table.querySelectorAll('th[scope="row"]')).toHaveLength(3);
+  expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(3);
+  expect(table.textContent).toContain('one continuous year');
+  expect(table.textContent).toContain('both authorized to work in Canada and have a valid job offer');
+  expect(table.textContent).toContain('Exempt under CEC');
+  expect(article(Pathways).querySelector('a[href$="/documents/proof-funds.html"]')).toBeTruthy();
+});

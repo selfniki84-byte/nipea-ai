@@ -92,3 +92,20 @@ it('keeps a restored profile out of navigation and web storage', () => {
   expect(localStorage.length).toBe(0);
   expect(sessionStorage.length).toBe(0);
 });
+
+it.each(['PGWP Graduate', 'PNP +600'])('keeps %s and copied steps free of cutoff predictions', async label => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  visit('');
+  const buttons = () => [...container.querySelectorAll('button')];
+  act(() => buttons().find(button => button.textContent === label)!.click());
+  await act(async () => buttons().find(button => button.textContent?.includes('Copy score'))!.click());
+  expect(writeText).toHaveBeenCalledOnce();
+  for (const text of [container.textContent, writeText.mock.calls[0][0]]) {
+    expect(text).toContain('Invitation cutoffs vary by round and category');
+    expect(text).toContain('Past cutoffs cannot guarantee an invitation');
+    expect(text).not.toMatch(/competitiv|reference cutoff|comparison cutoff|~500/i);
+  }
+  expect(container.querySelector('a[href="/draws"]')).toBeTruthy();
+  expect(writeText.mock.calls[0][0]).toContain('/draws');
+});
