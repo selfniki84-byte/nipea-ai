@@ -113,12 +113,23 @@ export default function PrDocumentChecklistPage() {
             </p>
           </div>
 
-          <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
+          <div id="read-eca" className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
             <h3 className="text-me-card-title text-me-fg mb-3">
               Educational Credential Assessment (ECA)
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              For Federal Skilled Worker (FSW) eligibility, provide a Canadian educational credential or your foreign credential with an assessment of authenticity and Canadian equivalency. Canadian credentials need no ECA. For foreign education, check that the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/education-assessed.html">immigration ECA</a> shows a completed Canadian equivalent. Usually assess your highest credential. To claim multiple foreign credentials, assess each one you claim. At least one program must last three years or more. Check whether your occupation requires a designated professional body.
+              Choosing <strong>Highest completed education</strong> in the <a className={guideLinkClass} href="/calculator">calculator</a>?
+              For foreign education points, use the completed Canadian equivalency on a valid <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/education-assessment.html">immigration ECA</a> from an IRCC-designated body. A foreign degree title alone cannot tell you which level to choose.
+              Canadian credentials need no ECA.
+            </p>
+            <p>Three fictional examples using the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">CRS education grid</a></p>
+            <ul className="list-disc pl-5 space-y-2 my-3">
+              <li>One completed Canadian bachelor’s equivalent → <strong>Bachelor’s degree or a program of three years or longer</strong>.</li>
+              <li>A recognized three-year diploma and a separate recognized one-year post-secondary certificate → <strong>Two or more credentials, including a program of three years or longer</strong>. Completion order does not matter.</li>
+              <li>“Two years of study” with no completed credential shown → pause and ask the assessing body for clarification before claiming a diploma.</li>
+            </ul>
+            <p className="mb-3">Enter an accompanying partner’s education separately using their own evidence. Check eligibility for Canadian study points separately from a foreign equivalency.</p>
+            <p className="mb-3">For Federal Skilled Worker (FSW) eligibility, provide a Canadian educational credential or your foreign credential with an assessment of authenticity and Canadian equivalency. Usually assess your highest credential. To claim multiple foreign credentials, assess each one you claim. For the multiple-credential choice, at least one program must last three years or more. Check whether your occupation requires a designated professional body.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
@@ -134,7 +145,7 @@ export default function PrDocumentChecklistPage() {
                 may ask for them, and you may need them again post-ITA.
               </li>
               <li>
-                The assessment must be under five years old both when you complete your profile and when you apply for permanent residence.
+                The assessment must be under five years old both when you complete your profile and when you apply for permanent residence. For example, an assessment issued on 1 May 2022 passes the age check in April 2027 but is too old for submission in June 2027. Arrange a new assessment before relying on those points.
               </li>
             </ul>
             <p className="mt-3 text-me-body text-me-fg-secondary">
@@ -160,7 +171,7 @@ export default function PrDocumentChecklistPage() {
               </li>
               <li>
                 Results must be less than <b className="text-me-fg">2 years</b>{' '}
-                from the test date both when you complete your profile and when you apply for permanent residence.
+                from the test date both when you complete your profile and when you apply for permanent residence. For example, an assessment issued on 1 May 2022 passes the age check in April 2027 but is too old for submission in June 2027. Arrange a new assessment before relying on those points.
               </li>
               <li>
                 Use the score fields requested in your profile and check each against your test report.

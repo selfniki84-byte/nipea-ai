@@ -507,6 +507,14 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
           options={EDUCATION_OPTIONS}
           hint="For education completed abroad, use the Canadian equivalency on your credential assessment."
         />
+        <a
+          className="inline-block py-2 text-sm underline print:hidden"
+          href="/guides/pr-document-checklist-gckey-eca#read-eca"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Read your ECA before choosing an education level (opens in a new tab)
+        </a>
         <SelectInput
           id="canadianStudy"
           label="Highest eligible Canadian study credential"
