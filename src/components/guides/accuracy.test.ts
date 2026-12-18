@@ -1,6 +1,6 @@
-import { computeCrs } from "@/lib/calculator/crs-engine";
-import { DEFAULT_INPUTS } from "@/components/calculator/InputForm";
 // @vitest-environment jsdom
+import { computeCrs } from '@/lib/calculator/crs-engine';
+import { DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';

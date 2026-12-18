@@ -104,7 +104,7 @@ interface NoteProps {
 
 function Note({ title, body, variant = 'info' }: NoteProps) {
   const base =
-    'rounded-me border p-3 text-sm print:break-inside-avoid-page';
+    'rounded-me border p-3 text-sm print:py-1 print:break-inside-avoid-page';
   const variants: Record<string, string> = {
     info:
       'border-me-info-border bg-me-info-bg text-me-info-fg',
@@ -709,7 +709,7 @@ export function ScoreCard({
       ) : null}
 
       {/* ---- Next Steps ---- */}
-      <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+      <section className="print:py-2 print:mb-1 mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
         <div className="flex items-center justify-between mb-4 print:break-after-avoid-page">
           <h3 className="text-sm font-bold text-foreground tracking-tight">
             Prioritized Next Steps
@@ -736,7 +736,7 @@ export function ScoreCard({
       </section>
 
       {/* ---- Disclaimer + badge (repeated for visibility) ---- */}
-      <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
+      <div className="print:mt-1 print:break-inside-avoid-page mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
         <p className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
           {DISCLAIMER}
         </p>
