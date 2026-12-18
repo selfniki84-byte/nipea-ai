@@ -45,7 +45,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // Only the tracker has an explicit editorial revision date.
   return ROUTES.map(({ path, priority }) => ({
     url: `${SITE_URL}${path}`,
-    ...(path === '/draws' ? { lastModified: '2026-12-13' } : {}),
+    ...(path === '/draws' ? { lastModified: '2026-12-18' } : {}),
     changeFrequency: 'monthly',
     priority,
   }));

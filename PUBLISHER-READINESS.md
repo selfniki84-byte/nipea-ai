@@ -79,3 +79,7 @@ These are reference links, not confirmation of current wording.
 - [Publisher policies](https://support.google.com/publisherpolicies/answer/10502938) and [placements](https://support.google.com/adsense/answer/1346295)
 - [CMP requirements](https://support.google.com/adsense/answer/13554116) and [EU consent policy](https://www.google.com/about/company/user-consent-policy/)
 - [ads.txt](https://support.google.com/adsense/answer/7584263)
+
+## Batch 9 · 18 December 2026 UTC
+
+Independent ChatGPT review supplied with the task confirmed the production alias on PR #44, 20 public canonical pages, both sitemaps, robots and comment-only ads.txt. This supersedes the earlier crawl count. The permanent domain decision, Search Console ownership and both sitemap submissions still require owner evidence. Verify the public contact route separately from hosting log access and retention. Keep analytics and all 14 placements off. Consent platform, AdSense account status, site approval and seller ID remain unverified. No account action taken. Physical iPhone Safari and VoiceOver checks remain separate release tasks.

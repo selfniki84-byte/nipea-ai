@@ -1,4 +1,6 @@
 // @vitest-environment jsdom
+import { computeCrs } from '@/lib/calculator/crs-engine';
+import { DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { createElement, type ComponentType } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { expect, it } from 'vitest';
@@ -52,10 +54,24 @@ it('keeps the police certificate reminder free of the stray fragment', () => {
 
 it('compares work and both funds conditions on the pathways guide', () => {
   const table = article(Pathways).querySelector('table')!;
-  expect(table.querySelectorAll('th[scope="row"]')).toHaveLength(3);
+  for (const row of table.querySelectorAll('tbody tr')) {
+    expect(row.querySelector('th[scope="row"]')).toBeTruthy();
+    expect(row.querySelectorAll('td')).toHaveLength(2);
+  }
+  for (const phrase of ['1,560 paid hours','30 hours per week','67 out of 100','TEER 2–3 requires 5','NOC 41200','No minimum.'])
+    expect(article(Pathways).textContent).toContain(phrase);
   expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(3);
   expect(table.textContent).toContain('one continuous year');
   expect(table.textContent).toContain('both authorized to work in Canada and have a valid job offer');
   expect(table.textContent).toContain('Exempt under CEC');
   expect(article(Pathways).querySelector('a[href$="/documents/proof-funds.html"]')).toBeTruthy();
+});
+
+it('isolates the foreign work subtotal before and after the language change', () => {
+  const subtotal = (writing: number, canadianWorkExperienceYears: number) => computeCrs({
+    ...DEFAULT_INPUTS, educationLevel: 'none', foreignWorkExperienceYears: 3, canadianWorkExperienceYears,
+    firstLanguage: { speaking: 9, listening: 9, reading: 9, writing },
+  }).breakdown.skillTransferability;
+  expect([subtotal(8, 0), subtotal(9, 0), subtotal(8, 2), subtotal(9, 2)]).toEqual([25, 50, 50, 50]);
+  expect(article(Crs).textContent).toContain('Both 25 + 50 and 50 + 50 stop at 50');
 });

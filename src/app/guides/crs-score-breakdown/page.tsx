@@ -122,7 +122,7 @@ export default function CrsScoreBreakdownPage() {
                   <tr>
                     <th scope="row" className="text-me-fg p-2 sm:p-3 text-left font-semibold sticky left-0 bg-me-surface border-r border-me-border">Age</th>
                     <td className="text-me-fg-secondary p-2 sm:p-3">
-                      Age peaks at 20–29 and declines from 30. At age 45 or older it earns zero.
+                      Age peaks at 20–29 and declines from 30. At age 45 or older it earns zero. FSW selection uses a separate age grid.
                     </td>
                     <td className="text-right font-mono font-semibold text-me-fg p-2 sm:p-3">
                       110
@@ -262,6 +262,9 @@ export default function CrsScoreBreakdownPage() {
             <p className="text-me-body text-me-fg-secondary mb-3">
               Bonus points for combinations of factors — e.g. strong language
               plus education, or foreign experience plus Canadian experience.
+              With three years of foreign work, the language pair earns 25 when every first-language ability reaches 7 but one falls below 9. At 9 or higher throughout it earns 50. The Canadian work pair uses separate bands for one year and two or more years. With two Canadian years it already earns 50. Both 25 + 50 and 50 + 50 stop at 50 for foreign work. Your overall CRS can still rise.
+            </p>
+            <p className="mt-3 text-me-body text-me-fg-secondary">
               Education combinations share a 50-point cap. Foreign work combinations share a separate 50-point cap. A qualifying trade certificate and language can earn up to 50.
             </p>
             <table className="w-full text-me-secondary border-collapse border border-me-border">
@@ -398,9 +401,9 @@ export default function CrsScoreBreakdownPage() {
               </table>
             </GuideTableScroll>
             <p className="mt-3 text-me-body text-me-fg-secondary">
-              If you have a provincial nomination, this site&apos;s simplified grid
+              If you accept a qualifying Express Entry nomination, the calculator
               treats additional points as <b className="text-me-fg">600</b>{' '}
-              (the nomination dominates). Otherwise Canadian study, French, and
+              (the nomination fills the entire allowance). Otherwise Canadian study, French, and
               sibling points stack additively. The calculator total is capped at 1,270.
               {' '}
               <CanadaCaReminder topic="additional-points rules and caps" />
@@ -484,7 +487,7 @@ export default function CrsScoreBreakdownPage() {
             <li>
               <span className="font-semibold text-me-fg">
                 Add a second official language.</span>{' '}
-              French NCLC 7 or higher in each ability may qualify for a bonus. The estimate depends on English results and the additional points cap.
+              With French at NCLC 7 or higher in every ability, no English test or CLB 4 or lower throughout gives 25 additional points. CLB 5 or higher throughout gives 50. Check mixed results against IRCC’s grid.
             </li>
             <li>
               <span className="font-semibold text-me-fg">

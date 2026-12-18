@@ -104,7 +104,7 @@ interface NoteProps {
 
 function Note({ title, body, variant = 'info' }: NoteProps) {
   const base =
-    'rounded-me border p-3 text-sm';
+    'rounded-me border p-3 text-sm print:py-1 print:break-inside-avoid-page';
   const variants: Record<string, string> = {
     info:
       'border-me-info-border bg-me-info-bg text-me-info-fg',
@@ -161,6 +161,34 @@ const NEXT_STEP_GUIDE_LINKS: Record<string, { label: string; href: string }> = {
 // Client-side copy/print report (pure, deterministic, zero server persistence)
 // ---------------------------------------------------------------------------
 
+function reportStep(step: NextStep, nominated: boolean): NextStep {
+  if (step.category === 'pathways') {
+    return nominated ? {
+      ...step,
+      title: 'Check your Express Entry account',
+      description: 'An accepted Express Entry nomination fills the 600-point additional factors allowance. Invitations still depend on the round. Check your account for an invitation and follow its instructions if invited.',
+    } : {
+      ...step,
+      description: 'Check which provincial streams use Express Entry. Only an accepted Express Entry nomination fills the 600-point additional factors allowance. Base provincial streams use a separate process.',
+    };
+  }
+  // The generator has no step IDs. Match whole titles within the category.
+  if (step.category === 'language' && step.title === 'Improve first-language results to CLB 7+ where possible') {
+    return { ...step, title: 'Check your first-language results',
+      description: 'FSW requires CLB or NCLC 7 in every ability. Compare estimates before deciding whether to retest. The score change depends on your other results.' };
+  }
+  if (step.category === 'documents') {
+    switch (step.title) {
+      case 'Obtain an Educational Credential Assessment (ECA)':
+        return { ...step, title: 'Check whether you need an ECA',
+          description: 'Canadian credentials need no assessment. For foreign credentials used for FSW eligibility or CRS education points, obtain an immigration ECA from a designated organization.' };
+      case 'Secure valid language test results':
+        return { ...step, description: 'Use IELTS General Training, CELPIP-General, PTE Core, TEF Canada or TCF Canada. Results for all four abilities must be under two years old both when you complete your profile and when you apply for permanent residence.' };
+    }
+  }
+  return step;
+}
+
 const drawContext = 'Invitation cutoffs vary by round and category. Past cutoffs cannot guarantee an invitation.';
 
 interface ScoreChecklistData {
@@ -202,7 +230,7 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push('----------------------------------------------');
   push(`Estimated CRS score: ${data.total}`);
   push(drawContext);
-  push('Review verified historical rounds on MapleEntry at /draws.');
+  push('Review verified historical rounds on MapleEntry: ' + (typeof window === 'undefined' ? '' : window.location.origin) + '/draws');
   push('');
 
   push('CRS BREAKDOWN');
@@ -391,7 +419,9 @@ export function ScoreCard({
   // The engine's illustrative comparison is not part of the public report.
   const assumptions = crsResult.assumptions.filter(note => !note.startsWith('The comparison cutoff'));
   const { flags } = eligibility;
-  const steps = nextSteps.steps.filter(step => step.category !== 'crs-score');
+  const steps = nextSteps.steps
+    .filter(step => step.category !== 'crs-score')
+    .map(step => reportStep(step, flags.pathways.pnpNomination600));
   const languageWarning = firstLanguageWarning(flags);
 
   const isPartialScore = inputs.educationLevel === 'post-secondary'
@@ -528,9 +558,9 @@ export function ScoreCard({
         </div>
       </div>
 
-      <section className="mb-4 print:break-inside-avoid-page" aria-labelledby="eligibility-heading">
+      <section className="mb-4" aria-labelledby="eligibility-heading">
         <Card padding="none" className="p-4 sm:p-5">
-          <h3 id="eligibility-heading" className="text-heading-base font-semibold">
+          <h3 id="eligibility-heading" className="print:break-after-avoid-page text-heading-base font-semibold">
             Program eligibility estimate
           </h3>
           <div className="my-3 space-y-2">
@@ -683,8 +713,8 @@ export function ScoreCard({
       ) : null}
 
       {/* ---- Next Steps ---- */}
-      <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
-        <div className="flex items-center justify-between mb-4">
+      <section className="print:py-2 print:mb-1 mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+        <div className="flex items-center justify-between mb-4 print:break-after-avoid-page">
           <h3 className="text-sm font-bold text-foreground tracking-tight">
             Prioritized Next Steps
           </h3>
@@ -710,7 +740,7 @@ export function ScoreCard({
       </section>
 
       {/* ---- Disclaimer + badge (repeated for visibility) ---- */}
-      <div className="mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
+      <div className="print:mt-1 print:break-inside-avoid-page mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
         <p className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
           {DISCLAIMER}
         </p>
