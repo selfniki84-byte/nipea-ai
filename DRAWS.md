@@ -61,3 +61,32 @@ Manual state preserved the exact 09:53 scheduled timestamp and zero failures, de
 Run creation and start coincide to the second at 02:31:51 and 09:53:08, 7h21m17s apart. Relative to the same hour's :23 UTC these are 8m51s and 30m08s later. Trigger attribution is unavailable. Check starts differ by 7h21m07.148s. Subtract 30 minutes and floor whole hours to obtain six. No intervening executions appear. There is no evidence of hours in the recorded queue or cancellation. Upstream deferral or dropped triggers remain hypotheses.
 
 Per-ref concurrency protects running work, though pending runs may be replaced. Restore searches 20 completed branch runs, including failures, with 30-day retention. A download error blocks checking. Expiry or exhaustion can lose continuity and reset estimates. Review the next day of creation times and artifacts manually, retain copies before expiry and escalate persistent gaps to GitHub with run IDs. This costs editor time but requires no integration. An independently approved heartbeat could detect silence sooner with added service, access and alert maintenance. Keep cadence acceptance open until repeated scheduled checks demonstrate timely continuity.
+
+## Checking a silent schedule (Node 24, Bash, gh and jq)
+
+Run from the repository with read access. Keep the export outside Git. Set from to an hour boundary and use a short interval under the 1,000-result search cap. Include a preceding scheduled run when possible. Stop on any export failure. Never substitute an empty list for an unavailable API.
+
+```bash
+set -euo pipefail
+from=2026-12-18T00:00:00Z
+through=$(date -u +%FT%TZ)
+gh api --paginate --slurp "repos/selfniki84-byte/nipea-ai/actions/workflows/official-sources.yml/runs?branch=master&created=$from..$through&per_page=100" |
+  jq -e --arg from "$from" --arg through "$through" '
+    if length > 0 and (map(.total_count)|unique|length)==1 then
+      {from:$from,through:$through,total:.[0].total_count,
+       runs:[.[].workflow_runs[]|{id,event,created_at,run_started_at,run_attempt,conclusion}]}
+    else error("unstable pages") end' >history.json
+node monitor/history.mjs history.json "$through"
+```
+
+Replay with an explicit UTC cutoff within the export, e.g. `node monitor/history.mjs history.json 2026-12-18T14:30:00Z` if covered. Run `node monitor/history.test.mjs` for offline fixtures. The envelope records inclusive bounds and API count. Each row gives run ID, event, creation and attempt start UTC, attempt number and conclusion. GitHub lists the latest attempt per run. Inspect earlier attempts via `gh api repos/selfniki84-byte/nipea-ai/actions/runs/ID/attempts/N` when needed. Queue seconds measure creation to first start only. Null means unavailable. Conclusions and retries reflect export time, even on earlier cutoffs.
+
+Each :23 window covers creations until the next :23 exclusive. Absence means no listed schedule creation in a complete window, never proof of a dropped trigger. Partial windows remain open. Separately, estimate elapsed misses between distinct scheduled creations and through cutoff using monitor/check.ts arithmetic (subtract 30 minutes then floor hours, minimum zero). Before the first observation assume the first :23 was due, with the same tolerance. Creation approximates check start. Do not add window counts to estimates. Two estimates in a gap flag delay. Assess combined misses and retrieval failures with state.json as above. Red conclusions alone cannot establish failed retrieval. Manual and repeated attempts never reset this clock.
+
+## Launch fallback
+
+Before launch and daily while delayed, the publisher must assign an editor and independent reviewer. Compare the index, feed and each affected numbered instruction against published Git records, including issuance, category, invitations, score and separate tie time. Keep changes on a separate candidate list. Maintain weekly and pre-publication checks of both WelcomeBC tables. Escalate a missed daily sign-off, unavailable evidence or conflict immediately to the publisher. Assign backup review, hold uncertain changes and use the reviewed delayed or unavailable notice procedure above. Keep the last trusted records. Exit only after at least two consecutive timely hourly scheduled validations within tolerance, proven state continuity across manual checks, reconciliation of pending evidence and independent sign-off.
+
+Log each pass as `UTC date/time | editor | URLs and access | published IDs compared | candidates/conflicts | reviewer and time | escalation, notice PR and next due`.
+
+18 December 2026 14:35 UTC read-only rehearsal · Cloud · index, feed, instructions 459–461 and WelcomeBC returned no HTTP response. Live comparison incomplete. The 13:04 artifact shows no differences for 456–461 against its Git snapshot. No new candidate established. Later federal and provincial changes unknown. Publisher assignment, independent review and notice decision outstanding. No public change.
