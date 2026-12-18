@@ -388,7 +388,8 @@ function CalculatorBody() {
   // to a different query state hides it automatically — no effect needed and it
   // can never stay stuck across navigations.
   const [submittedKey, setSubmittedKey] = useState<string | null>(null);
-  const showBanner = submittedKey !== null && submittedKey === urlKey;
+  const [dirty, setDirty] = useState(false);
+  const showBanner = !dirty && submittedKey !== null && submittedKey === urlKey;
 
   const [spouseDraft, setSpouseDraft] = useState<{
     currentKey: string;
@@ -455,6 +456,9 @@ function CalculatorBody() {
   );
 
   const calculate = (inputs: CrsInputs, hiddenSpouse?: SpouseFactors) => {
+    if (serializeInputsToUrl(inputs).toString() === urlKey) {
+      setFormRevision(revision => revision + 1);
+    }
     handleSubmit(inputs, hiddenSpouse, 'calculate');
   };
 
@@ -465,9 +469,9 @@ function CalculatorBody() {
     pendingResultFocus.current = null;
     setSubmittedKey(null);
     setSpouseDraft(null);
-    if (!urlKey) setFormRevision((revision) => revision + 1);
+    setFormRevision((revision) => revision + 1);
     router.replace(pathname, { scroll: false });
-  }, [pathname, router, urlKey]);
+  }, [pathname, router]);
 
   // Apply a quick-preset profile through the existing URL-sync flow.
   const applyPreset = useCallback(
@@ -540,7 +544,7 @@ function CalculatorBody() {
           <span aria-hidden="true">{countryGuidanceOpen ? '▾' : '▸'}</span>
           Country and document guidance
         </button>
-        <div id="country-guidance" className={countryGuidanceOpen ? 'block' : 'hidden print:block'}>
+        <div id="country-guidance" className={countryGuidanceOpen ? 'block print:hidden' : 'hidden'}>
           <CountryPicker
             originCode={originCode}
             onOriginChange={setOriginCode}
@@ -550,10 +554,10 @@ function CalculatorBody() {
         </div>
 
         {/* Mobile-first: stack form on top, scorecard below. On sm+ they sit side-by-side. */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 print:block">
           {/* Input form (left / top on mobile) */}
           <div
-            className="lg:col-span-5 space-y-8"
+            className="lg:col-span-5 space-y-8 print:hidden"
             aria-label="Calculator inputs"
             role="region"
           >
@@ -562,6 +566,7 @@ function CalculatorBody() {
               initialInputs={spouseDraft && spouseDraft.targetKey === urlKey
                 ? { ...urlInputs, spouse: spouseDraft.spouse }
                 : urlInputs}
+              onDirtyChange={setDirty}
               onSubmit={calculate}
             />
             {showBanner && (
@@ -573,7 +578,19 @@ function CalculatorBody() {
 
           {/* Scorecard + What-If boosters (right / bottom on mobile) */}
           <div className="lg:col-span-7 space-y-8">
+            <div role="status" className="empty:hidden print:hidden">
+              {dirty && (
+                <p id="pending-edits" className="rounded-lg border p-3 text-sm">
+                  <strong>{hasProfile ? 'Previous results and projections' : 'Example results and projections'}</strong>
+                  {' '}You have uncalculated changes. Select Calculate to update your results.
+                  Copying is disabled until you calculate or undo your edits. The link still shows the previous profile.
+                </p>
+              )}
+            </div>
+            <PrintProfile inputs={urlInputs} example={!hasProfile} />
             <ScoreCard
+              pending={dirty}
+              key={formRevision + ':' + urlKey}
               inputs={urlInputs}
               headingRef={resultHeading}
               isDefaultExample={!hasProfile}
@@ -581,7 +598,7 @@ function CalculatorBody() {
               originCode={originCode}
               residenceCode={residenceCode}
             />
-            <WhatIfBooster inputs={urlInputs} />
+            <WhatIfBooster inputs={urlInputs} pending={dirty} />
           </div>
         </div>
       </div>
@@ -590,3 +607,28 @@ function CalculatorBody() {
 }
 
 export { CalculatorBody };
+
+function PrintProfile({ inputs, example }: { inputs: CrsInputs; example: boolean }) {
+  const language = (levels: LanguageAbility) =>
+    [levels.speaking, levels.listening, levels.reading, levels.writing].join('/');
+  const tier = (band?: WageBand) => band && band !== 'none' ? band + '×' : 'none supplied';
+  const yesNo = (value?: boolean) => value ? 'yes' : 'no';
+  const spouse = inputs.spouse;
+  return (
+    <section className="print-profile hidden print:block print:break-inside-avoid-page text-sm">
+      <h2 className="font-bold">{example ? 'Default example only' : 'Last calculated result'}</h2>
+      <p>Age {inputs.age} · {spouse ? 'With spouse or partner' : 'Single'} · Education {educationLabels[inputs.educationLevel]}
+        {' '}· Years of education {inputs.yearsOfEducation} · Canadian study {inputs.canadianStudy}</p>
+      <p>Speaking/listening/reading/writing (CLB or NCLC) · {inputs.firstLanguageName === "french" ? "French" : "English"} {language(inputs.firstLanguage)}
+        {' '}· Second language {language(inputs.secondLanguage)}</p>
+      {!!inputs.defaultFirstLanguageAbilities?.length && <p>Default first-language values for {inputs.defaultFirstLanguageAbilities.join(', ')}</p>}
+      <p>Canadian work {inputs.canadianWorkExperienceYears} years · Experience tier {tier(inputs.experienceBand)}
+        {' '}· Foreign work {inputs.foreignWorkExperienceYears} years</p>
+      <p>Valid offer {yesNo(inputs.hasValidJobOffer)} {inputs.hasValidJobOffer && <>· Offer tier {tier(inputs.offerBand)}</>}
+        {' '}· FSW arranged employment {yesNo(inputs.hasFswArrangedEmployment)} · Certificate {inputs.certificateOfQualification}</p>
+      <p>Nomination {yesNo(inputs.hasProvincialNomination)} · Sibling in Canada {yesNo(inputs.hasSiblingInCanada)}</p>
+      {spouse && <p>Partner · {educationLabels[spouse.educationLevel]} · Language {language(spouse.firstLanguage)}
+        {' '}· Canadian work {spouse.canadianWorkExperienceYears} years</p>}
+    </section>
+  );
+}

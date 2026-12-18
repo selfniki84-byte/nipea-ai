@@ -33,7 +33,7 @@ import { Badge, Button, Card } from '@/components/ui';
 import { getOriginContext, getResidenceContext } from '@/data/country-context';
 
 import Link from 'next/link';
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -349,7 +349,7 @@ function NextStepItem({ step }: NextStepItemProps) {
   return (
     <div
       key={step.title}
-      className="flex gap-2 mb-2 print:break-inside-avoid-page"
+      className="flex gap-2 mb-2 print:mb-1 print:break-inside-avoid-page"
     >
       <span
         className={`min-w-[1.5rem] text-center rounded-lg px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-tighter ${step.priority <= 2 ? 'bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800' : step.priority === 3 ? 'bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800' : 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 border border-green-200 dark:border-green-800'}`}
@@ -384,6 +384,7 @@ function NextStepItem({ step }: NextStepItemProps) {
 // ---------------------------------------------------------------------------
 
 interface ScoreCardProps {
+  pending?: boolean;
   /** Normalized calculator inputs. */
   inputs: CrsInputs;
   headingRef?: React.Ref<HTMLHeadingElement>;
@@ -404,6 +405,7 @@ export function ScoreCard({
   headingRef,
   isDefaultExample,
   config,
+  pending = false,
   onReset,
   originCode,
   residenceCode,
@@ -431,12 +433,6 @@ export function ScoreCard({
     onReset?.();
   }, [onReset]);
 
-  // Client-side copy/print state + handlers (zero server persistence).
-  const [copied, setCopied] = useState(false);
-
-  // Re-computed every render; mirrored into a ref so the memoized copy handler
-  // can read the latest report without listing render-local values as deps
-  // (keeps the React Compiler's preserve-manual-memoization rule satisfied).
   const scoreChecklistText = buildScoreChecklistText({
     total,
     breakdown,
@@ -449,42 +445,6 @@ export function ScoreCard({
     lastReviewed: RULE_SET_LAST_REVIEWED,
     disclaimer: DISCLAIMER,
   });
-  const textRef = useRef(scoreChecklistText);
-  useEffect(() => {
-    textRef.current = scoreChecklistText;
-  });
-
-  const handleCopy = useCallback(async () => {
-    const text = textRef.current;
-    if (!text) return;
-    try {
-      if (
-        typeof navigator !== 'undefined' &&
-        typeof navigator.clipboard?.writeText === 'function'
-      ) {
-        await navigator.clipboard.writeText(text);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-        return;
-      }
-      // Fallback for older / non-secure contexts.
-      if (typeof document !== 'undefined') {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'absolute';
-        ta.style.left = '-9999px';
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        setCopied(true);
-        setTimeout(() => setCopied(false), 2000);
-      }
-    } catch {
-      // Clipboard unavailable (e.g., non-secure context); user can still print.
-    }
-  }, []);
 
   const handlePrint = useCallback(() => {
     if (typeof window !== 'undefined') {
@@ -507,13 +467,7 @@ export function ScoreCard({
       </div>
 
       <div className="mb-6 flex flex-wrap gap-3 print:hidden">
-        <Button
-          variant="secondary"
-          onClick={handleCopy}
-          aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
-        >
-          {copied ? 'Copied!' : 'Copy score & checklist'}
-        </Button>
+        <CopyButton key={JSON.stringify([pending, originCode, residenceCode])} pending={pending} text={scoreChecklistText} />
         <Button
           onClick={handlePrint}
           aria-label="Print your CRS score, eligibility, country context, and next steps"
@@ -713,7 +667,7 @@ export function ScoreCard({
       ) : null}
 
       {/* ---- Next Steps ---- */}
-      <section className="print:py-2 print:mb-1 mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
+      <section className="print:px-1 print:py-2 print:mb-1 mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
         <div className="flex items-center justify-between mb-4 print:break-after-avoid-page">
           <h3 className="text-sm font-bold text-foreground tracking-tight">
             Prioritized Next Steps
@@ -748,7 +702,7 @@ export function ScoreCard({
       </section>
 
       {/* ---- Disclaimer + badge (repeated for visibility) ---- */}
-      <div className="print:mt-1 print:break-inside-avoid-page mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
+      <div className="print:hidden mt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-amber-200 dark:border-amber-800 bg-amber-50 dark:bg-amber-900/20 p-3">
         <p className="text-xs text-amber-800 dark:text-amber-200 leading-relaxed">
           {DISCLAIMER}
         </p>
@@ -761,5 +715,66 @@ export function ScoreCard({
         <Button variant="ghost" onClick={handleReset}>Reset score</Button>
       </div>
     </section>
+  );
+}
+
+function CopyButton({ pending, text }: { pending: boolean; text: string }) {
+  const [copied, setCopied] = useState(false);
+  const generation = useRef(0);
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  useLayoutEffect(() => () => {
+    generation.current++;
+    clearTimeout(timer.current);
+  }, []);
+
+  async function handleCopy() {
+    if (pending || !text) return;
+    const request = ++generation.current;
+    clearTimeout(timer.current);
+    setCopied(false);
+    function confirm() {
+      if (generation.current !== request) return;
+      setCopied(true);
+      timer.current = setTimeout(() => setCopied(false), 2000);
+    }
+    try {
+      if (
+        typeof navigator !== 'undefined' &&
+        typeof navigator.clipboard?.writeText === 'function'
+      ) {
+        await navigator.clipboard.writeText(text);
+        confirm();
+        return;
+      }
+      // Fallback for older / non-secure contexts.
+      if (typeof document !== 'undefined') {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'absolute';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        try {
+          ta.select();
+          if (document.execCommand('copy')) confirm();
+        } finally {
+          ta.remove();
+        }
+      }
+    } catch {
+      // Clipboard unavailable (e.g., non-secure context); user can still print.
+    }
+  }
+
+  return (
+    <Button
+      disabled={pending}
+      aria-describedby={pending ? "pending-edits" : undefined}
+      variant="secondary"
+      onClick={handleCopy}
+      aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
+    >
+      {copied ? 'Copied!' : 'Copy score & checklist'}
+    </Button>
   );
 }

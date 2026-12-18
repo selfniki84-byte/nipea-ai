@@ -197,3 +197,138 @@ it('does not restore unrecognised occupation tiers', () => {
     expect(container.querySelector<HTMLSelectElement>('#' + id)!.value).toBe('none');
   }
 });
+
+const tierProfile = '?canExp=2&experienceBand=1.5&jobOffer=1&offerBand=2';
+const copyButton = () => container.querySelector<HTMLButtonElement>('[aria-label^="Copy your"]')!;
+const score = () => container.querySelector('#crs-total-heading + p')?.textContent;
+function edit(id: string, value: string) {
+  const field = container.querySelector<HTMLInputElement | HTMLSelectElement>('#' + id)!;
+  act(() => {
+    Object.getOwnPropertyDescriptor(Object.getPrototypeOf(field), 'value')!.set!.call(field, value);
+    field.dispatchEvent(new Event(field instanceof HTMLSelectElement ? 'change' : 'input', { bubbles: true }));
+  });
+}
+function click(selector: string) {
+  act(() => container.querySelector<HTMLElement>(selector)!.click());
+}
+
+it('keeps print and copy tied to the restored offer until Calculate', () => {
+  const writeText = vi.fn();
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  visit(tierProfile);
+  expect(score()).toBe('273');
+  edit('offerBand', '1.3');
+  expect(copyButton().disabled).toBe(true);
+  copyButton().click();
+  expect(writeText).not.toHaveBeenCalled();
+  expect(window.location.search).toBe(tierProfile);
+  expect(container.textContent).toContain('Projection from previous score');
+  expect(container.querySelector('[role=status]')?.textContent).toContain('uncalculated');
+  expect(container.querySelector('.print-profile')?.textContent).toContain('Offer tier 2×');
+  expect(score()).toBe('273');
+  edit('offerBand', '2');
+  expect(copyButton().disabled).toBe(false);
+  edit('offerBand', '1.3');
+  click('button[type=submit]');
+  expect(score()).toBe('266');
+  expect(container.querySelector('.print-profile')?.textContent).toContain('Offer tier 1.3×');
+  expect(copyButton().disabled).toBe(false);
+  visit(tierProfile);
+  expect(score()).toBe('273');
+});
+
+it('compares active fields including blanks, hidden tiers and spouse language', () => {
+  visit('?age=30&marital=spouse-common-law&offerBand=2');
+  edit('age', '030');
+  expect(copyButton().disabled).toBe(false);
+  for (const [id, value, original] of [
+    ['spouse-firstLanguage-speaking','2','1'], ['secondLanguage-writing','2','1'],
+    ['canadianWorkExperienceYears','','0'], ['firstLanguage-reading','8','7'],
+  ]) {
+    edit(id, value);
+    expect(copyButton().disabled).toBe(true);
+    edit(id, original);
+    // An explicitly supplied first-language result affects eligibility.
+    if (!id.startsWith('firstLanguage')) expect(copyButton().disabled).toBe(false);
+  }
+  visit('?offerBand=2');
+  click('#hasValidJobOffer');
+  edit('offerBand', '1.3');
+  click('#hasValidJobOffer');
+  expect(copyButton().disabled).toBe(false);
+  click('#hasValidJobOffer');
+  expect(copyButton().disabled).toBe(true);
+  click('#hasProvincialNomination');
+  edit('age','10');
+  vi.stubGlobal('scrollTo', vi.fn());
+  container.querySelector<HTMLInputElement>('#age')!.scrollIntoView = vi.fn();
+  click('button[type=submit]');
+  expect(document.activeElement?.id).toBe('age');
+  expect(copyButton().disabled).toBe(true);
+});
+
+it('expires only the latest copy and ignores late completion after reset', async () => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  const schedule = vi.spyOn(globalThis, 'setTimeout');
+  const cancel = vi.spyOn(globalThis, 'clearTimeout');
+  try {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    visit(tierProfile);
+    const copy = async () => act(async () => { copyButton().click(); });
+    await copy();
+    act(() => vi.advanceTimersByTime(1500));
+    await copy();
+    act(() => vi.advanceTimersByTime(1999));
+    expect(copyButton().textContent).toBe('Copied!');
+    act(() => vi.advanceTimersByTime(1));
+    expect(copyButton().textContent).toContain('Copy score');
+    await copy();
+    edit('offerBand','1.3');
+    expect(copyButton().textContent).toContain('Copy score');
+    edit('offerBand','2');
+    let finish!: () => void;
+    writeText.mockReturnValueOnce(new Promise<void>(resolve => { finish = resolve; }));
+    await copy();
+    const reset = [...container.querySelectorAll('button')].find(button => button.textContent === 'Reset score')!;
+    act(() => reset.click());
+    await act(async () => finish());
+    expect(copyButton().textContent).toContain('Copy score');
+    expect(container.textContent).toContain(example);
+    expect(writeText).toHaveBeenCalledTimes(4);
+    const confirmations = schedule.mock.results.filter((_, i) => schedule.mock.calls[i][1] === 2000);
+    expect(confirmations).toHaveLength(3);
+    expect(cancel).toHaveBeenCalledWith(confirmations[0].value);
+    expect(cancel).toHaveBeenCalledWith(confirmations[2].value);
+    // Next links schedule 1 ms idle callbacks on the reset render.
+    act(() => vi.advanceTimersByTime(1));
+    expect(vi.getTimerCount()).toBe(0);
+  } finally {
+    schedule.mockRestore();
+    cancel.mockRestore();
+    vi.useRealTimers();
+  }
+});
+
+it('clears edits on repeated presets, same-query Calculate and history restoration', () => {
+  visit('');
+  const preset = () => act(() => {
+    [...container.querySelectorAll('button')].find(button => button.textContent === 'PGWP Graduate')!.click();
+  });
+  preset();
+  const query = location.search;
+  click('#hasProvincialNomination');
+  expect(copyButton().disabled).toBe(true);
+  expect(container.textContent).not.toContain('synced to the URL');
+  preset();
+  expect(copyButton().disabled).toBe(false);
+  expect(score()).toBe('357');
+  click('button[type=submit]');
+  expect(location.search).toBe(query);
+  edit('age','40');
+  visit(tierProfile);
+  expect(copyButton().disabled).toBe(false);
+  visit(query);
+  expect(score()).toBe('357');
+  expect(copyButton().disabled).toBe(false);
+});
