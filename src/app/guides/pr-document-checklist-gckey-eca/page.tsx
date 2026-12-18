@@ -160,7 +160,7 @@ export default function PrDocumentChecklistPage() {
               </li>
               <li>
                 Results must be less than <b className="text-me-fg">2 years</b>{' '}
-                old both when you complete your profile and when you apply for permanent residence.
+                from the test date both when you complete your profile and when you apply for permanent residence.
               </li>
               <li>
                 Use the score fields requested in your profile and check each against your test report.
@@ -368,7 +368,7 @@ export default function PrDocumentChecklistPage() {
           <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
             <li>
               <span className="font-semibold text-me-fg">Expired language results:</span>{' '}
-              FSW results must be less than two years old when you apply.
+              Results must be less than two years old at profile completion and at permanent residence application.
               Schedule retests early enough to stay valid.
             </li>
             <li>

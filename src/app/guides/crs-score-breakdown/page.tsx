@@ -403,7 +403,7 @@ export default function CrsScoreBreakdownPage() {
             <p className="mt-3 text-me-body text-me-fg-secondary">
               If you accept a qualifying Express Entry nomination, the calculator
               treats additional points as <b className="text-me-fg">600</b>{' '}
-              (the entire allowance). Otherwise Canadian study, French, and
+              (the nomination fills the entire allowance). Otherwise Canadian study, French, and
               sibling points stack additively. The calculator total is capped at 1,270.
               {' '}
               <CanadaCaReminder topic="additional-points rules and caps" />

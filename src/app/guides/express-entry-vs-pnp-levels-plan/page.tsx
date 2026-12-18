@@ -11,6 +11,7 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
+import Link from 'next/link';
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
@@ -128,7 +129,7 @@ export default function ExpressEntryVsPnpPage() {
           </GuideTableScroll>
           <div className="my-6 space-y-3 text-me-body text-me-fg-secondary">
             <p>For either program, match the NOC lead statement and most main duties. A job title alone is insufficient. Count 1,560 paid hours over at least a year, with a combined limit of 30 hours per week across jobs. Even with overtime, six months can only give you six months of credit.</p>
-            <p>Exclude unpaid work. Certain non-wage compensation from Canadian entities can qualify for university professors and lecturers in NOC 41200. Check the <a className={guideLinkClass} href="/updates/express-entry-researcher-changes-2026">researcher update</a> before counting a payment. This exception does not cover researchers or students generally.</p>
+            <p>Exclude unpaid work. Certain non-wage compensation from Canadian entities can qualify for university professors and lecturers in NOC 41200. Check the <Link className={guideLinkClass} href="/updates/express-entry-researcher-changes-2026">researcher update</Link> before counting a payment. This exception does not cover researchers or students generally.</p>
             <p>Both programs require admissibility and intent to live outside Quebec. Quebec work can count for CEC if you can show you plan to settle elsewhere.</p>
             <p>
               Compare employer letters, pay records and permit dates. Seven months at one employer and five at another with a gap
