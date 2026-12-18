@@ -216,3 +216,14 @@ it('rejects a missing trusted round even without a prior snapshot', async () => 
     changes: [{ kind: 'missing record', before: { round: 461 } }],
   });
 });
+
+it('keeps scheduled delay open on a manual unchanged check', async () => {
+  mock(json());
+  const result = await check({ records: trusted, scheduled: now, failures: 0 },
+    '2026-12-18T03:10:00.000Z', false);
+  expect(result).toMatchObject({
+    outcome: 'unchanged', missed: 2, delayedBeforeCheck: true,
+    advisory: expect.stringContaining('scheduled'),
+    state: { scheduled: now, failures: 0 },
+  });
+});

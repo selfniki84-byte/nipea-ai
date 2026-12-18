@@ -646,10 +646,10 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
       <Section title="Additional CRS points">
         <ToggleInput
           id="hasProvincialNomination"
-          label="I have a provincial nomination certificate"
+          label="I accepted a provincial nomination through Express Entry"
           checked={inputs.hasProvincialNomination}
           onChange={(value) => setField('hasProvincialNomination', value)}
-          hint="A Provincial Nominee Program nomination adds 600 CRS points."
+          hint="An accepted Express Entry nomination fills the 600-point additional factors allowance. Your score increase depends on the additional points you already have. Base nominations do not add CRS points."
         />
         <ToggleInput
           id="hasSiblingInCanada"

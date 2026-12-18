@@ -49,6 +49,7 @@ export async function check(previous: State, now: string, scheduled: boolean, co
     if (scheduled) state.failures = 0;
     const review = changes.length || observed.length;
     return { state, changes, observed, missed, delayedBeforeCheck: gap >= 2,
+      ...(!scheduled && gap >= 2 ? { advisory: 'Manual retrieval valid. Await scheduled recovery.' } : {}),
       outcome: review ? 'editorial review required' : 'unchanged' };
   } catch (error) {
     if (error instanceof Backoff) state.retryAfter = error.until;

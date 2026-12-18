@@ -2,7 +2,7 @@
  * @fileoverview Client component: Interactive "What-If" score booster toggles
  * for the Canada PR calculator.
  *
- * Shows how hypothetical changes (e.g., +PNP nomination +600, French CLB 7+,
+ * Shows how hypothetical changes (e.g., PNP nomination, French CLB 7+,
  * sibling in Canada, +1 CLB band) move the estimated CRS total as a read-only
  * delta overlay. Booster toggles do NOT mutate the underlying CrsInputs, the
  * submitted/URL-synced score, or any server state.
@@ -30,18 +30,16 @@ interface BoosterDef {
   description: string;
   /** Apply the booster to a copy of inputs (never mutates original). */
   apply: (inputs: CrsInputs) => CrsInputs;
-  /** Static delta label (e.g., "+600", "+15"). The live delta is computed in
-   *  the component by re-running the engine on the boosted inputs. */
-  deltaLabel: string;
+  /** Omit to preview the computed standalone gain. */
+  deltaLabel?: string;
 }
 
 const BOOSTERS: BoosterDef[] = [
   {
     id: 'pnp',
-    label: 'Add provincial nomination (PNP +600)',
-    description: 'Models a provincial nomination certificate adding 600 CRS additional points.',
+    label: 'Add Express Entry nomination (PNP)',
+    description: 'Models an accepted Express Entry nomination that fills the 600-point additional factors allowance.',
     apply: (inputs) => ({ ...inputs, hasProvincialNomination: true }),
-    deltaLabel: '+600',
   },
   {
     id: 'french',
@@ -172,6 +170,7 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
           const active = isActive(def.id);
           const boostedSingle = computeCrs(def.apply(inputs), DEFAULT_CONFIG);
           const singleDelta = boostedSingle.total - baseResult.total;
+          const gain = def.id === 'pnp' && singleDelta === 0 ? '±0' : `+${singleDelta}`;
           return (
             <button
               key={def.id}
@@ -196,9 +195,7 @@ export function WhatIfBooster({ inputs }: WhatIfBoosterProps) {
                   {def.description}
                 </p>
                 <span className={`text-xs font-semibold block ${active ? 'text-blue-700 dark:text-blue-300' : 'text-zinc-600 dark:text-zinc-300'}`}>
-                  {active
-                    ? `+${singleDelta}`
-                    : `Try: ${def.deltaLabel}`}
+                  {active ? gain : `Try: ${def.deltaLabel ?? gain}`}
                 </span>
               </div>
               {active && (
