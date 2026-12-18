@@ -17,7 +17,7 @@ export const guides = {
   crs: {
     href: '/guides/crs-score-breakdown',
     title: 'CRS score breakdown',
-    description: 'See how education, work experience and language results contribute to your ranking.',
+    description: 'Check your points by factor and compare two ways to improve your CRS score.',
   },
   language: {
     href: '/guides/clb-nclc-language-conversion-chart',

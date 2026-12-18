@@ -34,7 +34,7 @@ import {
 export const metadata = pageMetadata(
   '/guides/crs-score-breakdown',
   'Express Entry CRS Score Breakdown',
-  'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes ways to explore changes to your score and guidance on reading admissions targets. Verify official rules on Canada.ca. Not legal advice.',
+  'See how Express Entry points add up. Compare two ways to improve your CRS score and check how work, education and spouse factors affect your estimate.',
 );
 
 // ---------------------------------------------------------------------------
@@ -57,7 +57,8 @@ export default function CrsScoreBreakdownPage() {
             the criteria and rank required in a particular round.
             See the{' '}
             <a href="/methodology#example" className={guideLinkClass}>worked graduate example</a>{' '}
-            for a step-by-step calculation.
+            for a step-by-step calculation. To improve your score,{' '}
+            <a className={guideLinkClass} href="#improve">compare two changes from the same starting score</a>.
           </p>
           <p className="text-me-body text-me-fg-secondary">
             This guide breaks down where points come from —{' '}
@@ -409,10 +410,62 @@ export default function CrsScoreBreakdownPage() {
 
         <GuideAdSlot id="guide-body-1" />
 
-        {/* How to boost */}
+        <section id="improve" className="mb-8 space-y-4 text-me-body text-me-fg-secondary">
+          <h2 className="text-me-section-title text-me-fg">How to improve your CRS score in Canada</h2>
+          <p>
+            Start with points you can document today. Then compare realistic changes by the points
+            they add, the time they take and the evidence you would need. Check your program
+            requirements first. A higher estimate cannot make an ineligible period of work count.
+          </p>
+          <h3 className="text-me-card-title text-me-fg">Make a baseline you can reproduce</h3>
+          <p>
+            Write down the date, your age, whether a partner will accompany you and the Canadian
+            equivalency on each education assessment. Enter Canadian and foreign work separately.
+            If two jobs overlap, flag those months for review before relying on the total.
+            Use the four results on your test report with the{' '}
+            <a className={guideLinkClass} href="/guides/clb-nclc-language-conversion-chart">language conversion chart</a>.
+            Record each block of your <a className={guideLinkClass} href="/calculator">calculator result</a>.
+          </p>
+          <h3 className="text-me-card-title text-me-fg">Which change is worth the effort?</h3>
+          <p>
+            Imagine the 27-year-old in <a className={guideLinkClass} href="/guides/clb-9-crs-score-improvement">example B of the CLB 9 guide</a>.
+            With an accompanying spouse, a bachelor’s equivalent and one year of foreign work,
+            the starting estimate is 367. Writing is CLB 8 and the other three abilities are 9.
+            Compare two possible outcomes from that same starting point.
+          </p>
+          <ul className="list-disc pl-5 space-y-me-compact">
+            <li><strong>Speaking rises to 10.</strong> Three extra language points bring the estimate to 370. Both transferability amounts stay put.</li>
+            <li><strong>Writing rises to 9.</strong> Seven language points plus 12 each from education and foreign work bring the estimate to 398.</li>
+          </ul>
+          <p>
+            The difference between those outcomes is 28 points. If writing practice takes longer,
+            weigh that difference against the next available test date. A real retest can also
+            lower another result. Replace all four scores when the report arrives.
+            These examples use the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">IRCC scoring grid</a> reviewed for these profiles on 17 December 2026.
+          </p>
+          <h3 className="text-me-card-title text-me-fg">Compare plans on the same date</h3>
+          <p>
+            If you expect another year of work in six months, run a second baseline for that date.
+            Update your age in both versions, then change only the work entry in one.
+            This separates the value of the experience from the effect of a birthday.
+            Repeat with a partner’s documented test results or an assessed credential.
+            Keep your actual family circumstances fixed.
+          </p>
+          <p>
+            For French or a possible nomination, compare the additional points block before
+            and after each change. Adding the advertised amounts by hand can miss a cap.
+            Keep provincial selection scores in a separate column. Only include a nomination
+            in your current estimate once you can document it.
+          </p>
+          <p>
+            Choose one next step you can verify, such as requesting a letter with dates,
+            duties and hours. Keep the expected gain in a separate row until the evidence
+            arrives. A past draw minimum cannot tell you how many points you will need.
+          </p>
+        </section>
         <section className="mb-8">
           <h2 className="text-me-section-title text-me-fg mb-4">
-            Practical ways to boost your CRS score
+            Which calculator inputs should you check?
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
             Compare one change at a time. Eligibility, the rest of your profile and existing caps can limit or eliminate any gain.
