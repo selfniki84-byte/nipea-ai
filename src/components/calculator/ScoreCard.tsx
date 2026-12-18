@@ -722,6 +722,14 @@ export function ScoreCard({
             {steps.length} step{steps.length !== 1 ? 's' : ''}
           </span>
         </div>
+        <a
+          className="inline-block py-2 text-sm underline print:hidden"
+          href="/guides/crs-score-breakdown#after-estimate"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Review your evidence and compare one CRS change (opens in a new tab)
+        </a>
         <div className="space-y-0">
           {steps.map((step) => (
             <NextStepItem key={step.title} step={step} />

@@ -12,12 +12,12 @@ export const guides = {
   pathways: {
     href: '/guides/express-entry-vs-pnp-levels-plan',
     title: 'Express Entry vs PNP',
-    description: 'Compare the federal programs and see where a provincial nomination fits into Express Entry.',
+    description: 'Compare federal programs, review Canadian work periods and check where nomination fits.',
   },
   crs: {
     href: '/guides/crs-score-breakdown',
     title: 'CRS score breakdown',
-    description: 'Check your points by factor and compare two ways to improve your CRS score.',
+    description: 'Review your estimate with a printable worksheet and compare two ways to improve your CRS score.',
   },
   language: {
     href: '/guides/clb-nclc-language-conversion-chart',

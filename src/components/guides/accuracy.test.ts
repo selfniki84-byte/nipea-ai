@@ -75,3 +75,17 @@ it('isolates the foreign work subtotal before and after the language change', ()
   expect([subtotal(8, 0), subtotal(9, 0), subtotal(8, 2), subtotal(9, 2)]).toEqual([25, 50, 50, 50]);
   expect(article(Crs).textContent).toContain('Both 25 + 50 and 50 + 50 stop at 50');
 });
+
+it('keeps the printable review private and the timeline free of credit totals', () => {
+  const review = article(Crs).querySelector('#after-estimate')!;
+  expect(review.querySelectorAll('h3')).toHaveLength(5);
+  for (const label of ['Before', 'After', 'Evidence available', 'Unresolved question']) {
+    expect(review.textContent).toContain(label);
+  }
+  expect(review.querySelector('form,input,textarea')).toBeNull();
+  const work = article(Pathways).querySelector('#canadian-work-periods')!;
+  const checks = [...work.querySelectorAll('li strong')].map(node => node.textContent);
+  expect(checks).toEqual(Array(4).fill(['CEC', 'FSW', 'CRS']).flat());
+  expect(work.textContent).toContain('application receipt');
+  expect(work.textContent).not.toMatch(/120|140|qualifying total/);
+});

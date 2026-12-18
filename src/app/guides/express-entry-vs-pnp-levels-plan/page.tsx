@@ -33,7 +33,7 @@ import {
 export const metadata = pageMetadata(
   '/guides/express-entry-vs-pnp-levels-plan',
   'Express Entry vs PNP and the Immigration Levels Plan',
-  'Compare CEC, FSW, FST and provincial nominations, explore a CRS example and distinguish admissions targets from invitation rounds.',
+  'Compare CEC, FSW, FST and provincial nominations, review a Canadian work timeline and distinguish admissions targets from invitation rounds.',
 );
 
 // ---------------------------------------------------------------------------
@@ -74,6 +74,7 @@ export default function ExpressEntryVsPnpPage() {
             </span>
             .
           </p>
+          <a className={guideLinkClass} href="#canadian-work-periods">Check Canadian work periods before entering years</a>
         </section>
 
         {/* CEC vs FSW vs FST vs PNP */}
@@ -189,6 +190,53 @@ export default function ExpressEntryVsPnpPage() {
               <CanadaCaReminder topic="provincial nominee program streams and nomination process" />
             </p>
           </div>
+        </section>
+
+        <section id="canadian-work-periods" className="mb-8 scroll-mt-24 space-y-4 text-me-body text-me-fg-secondary [&_h3]:font-semibold">
+          <h2 className="text-me-section-title text-me-fg">Which Canadian work periods should you check for Express Entry?</h2>
+          <p>Before entering years, draw a line each time your study status, work location, hours, duties or permission to work changed. Keep one calendar even if you have several employers.</p>
+          <p>Use the program comparison above for two separate questions. Which periods can support a Canadian Experience Class (CEC) application? Which could form a continuous stretch in your primary occupation for Federal Skilled Worker (FSW)? Then start a fresh column for Canadian work under the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html">CRS instructions</a>. Check the assessment window and weekly limit for each before carrying over any dates.</p>
+          <p>In this fictional example, Sam worked on site in Ottawa throughout 2025’s spring term and the following weeks. All jobs below paid hourly wages. Each question remains open until the records and applicable rules agree.</p>
+          <div className="break-inside-avoid space-y-2">
+            <h3>April 7 to May 4, 2025 · Full-time study</h3>
+            <p>At Cedar Desk, Sam tested software and logged defects for 15 hours a week. Sam has a study permit and class schedule but still needs to check the work conditions.</p>
+            <ul className="list-disc pl-5">
+              <li><strong>CEC</strong> — Flag the whole block for the full-time study exclusion above.</li>
+              <li><strong>FSW</strong> — Check student work rules and whether pay and duties continued across completion.</li>
+              <li><strong>CRS</strong> — Check the student provision independently against the enrolment record.</li>
+            </ul>
+          </div>
+          <div className="break-inside-avoid space-y-2">
+            <h3>May 5 to June 1 · After completion</h3>
+            <p>Same desk and testing duties, now 30 hours weekly. Sam has a completion letter dated May 4 and an open work permit covering May 5 through June 29.</p>
+            <ul className="list-disc pl-5">
+              <li><strong>CEC</strong> — Verify permit conditions and match the duties to the occupation’s lead statement and main duties.</li>
+              <li><strong>FSW</strong> — Request a letter confirming the change in hours and any break between shifts.</li>
+              <li><strong>CRS</strong> — Check the occupation’s TEER category and confirm the work location and dates with payroll.</li>
+            </ul>
+          </div>
+          <div className="break-inside-avoid space-y-2">
+            <h3>June 2 to 29 · Two employers</h3>
+            <p>Sam tested software for Cedar Desk for 20 hours and reproduced bugs for Birch Lab for 15 hours each week. Check both jobs against the same open permit.</p>
+            <ul className="list-disc pl-5">
+              <li><strong>CEC</strong> — Obtain both timesheets. Compare the combined hours each week with the program limit.</li>
+              <li><strong>FSW</strong> — Compare both sets of duties with the primary occupation before joining them.</li>
+              <li><strong>CRS</strong> — Mark each week once. Moving the Birch shifts to July instead would change the calendar and require a fresh authorization check.</li>
+            </ul>
+          </div>
+          <div className="break-inside-avoid space-y-2">
+            <h3>June 30 to July 27 · Evidence gap</h3>
+            <p>Only Cedar Desk remained. Sam kept the tester title but spent 30 hours weekly scheduling staff. The file contains only an application receipt for this interval.</p>
+            <ul className="list-disc pl-5">
+              <li><strong>CEC</strong> — Seek evidence of authorization for every date before relying on the period.</li>
+              <li><strong>FSW</strong> — Even with authorization confirmed, would scheduling still match the primary occupation?</li>
+              <li><strong>CRS</strong> — Hold this entry pending both a duties review and the missing status records.</li>
+            </ul>
+          </div>
+          <h3>Build the evidence file</h3>
+          <p>Gather employer letters with dates, responsibilities, weekly hours and pay. Cross-check pay slips or tax records, worksite logs, permits and study completion evidence. These are supporting examples. Follow your official application checklist for required documents. See the <a className={guideLinkClass} href="/guides/pr-document-checklist-gckey-eca">document guide</a> for letter details.</p>
+          <p>Never infer authorization from graduation, a first shift or an application receipt alone. If status is unclear, you worked for yourself or you may need a special measure, seek advice from an authorized immigration professional before relying on those weeks.</p>
+          <p>Review the <a className={guideLinkClass} href="/methodology">model limits</a>, then enter supported years in the <a className={guideLinkClass} href="/calculator">calculator</a>. Keep uncertain periods on your calendar for follow-up.</p>
         </section>
 
         <GuideAdSlot id="guide-body-1" />
