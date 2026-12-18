@@ -181,7 +181,7 @@ export default function PrDocumentChecklistPage() {
               Work experience reference letters & proof of work
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              Check the evidence required for each job you claim. Examples to discuss with your employer include the following.
+              Check the evidence required for each job you claim. Use the <a className={guideLinkClass} href="/guides/express-entry-vs-pnp-levels-plan#canadian-work-periods">Canadian work timeline</a> to identify gaps. Examples to discuss with your employer include the following.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
