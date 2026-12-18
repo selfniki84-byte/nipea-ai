@@ -34,7 +34,7 @@ import {
 export const metadata = pageMetadata(
   '/guides/crs-score-breakdown',
   'Express Entry CRS Score Breakdown',
-  'See how Express Entry points add up. Compare two ways to improve your CRS score and check how work, education and spouse factors affect your estimate.',
+  'See how Express Entry points add up. Check your evidence, compare one change at a time and interpret a past round with a printable worksheet.',
 );
 
 // ---------------------------------------------------------------------------
@@ -57,7 +57,7 @@ export default function CrsScoreBreakdownPage() {
             the criteria and rank required in a particular round.
             See the{' '}
             <a href="/methodology#example" className={guideLinkClass}>worked graduate example</a>{' '}
-            for a step-by-step calculation. To improve your score,{' '}
+            for a step-by-step calculation. <a className={guideLinkClass} href="#after-estimate">Review your estimate</a> or{' '}
             <a className={guideLinkClass} href="#improve">compare two changes from the same starting score</a>.
           </p>
           <p className="text-me-body text-me-fg-secondary">
@@ -412,6 +412,33 @@ export default function CrsScoreBreakdownPage() {
         </section>
 
         <GuideAdSlot id="guide-body-1" />
+
+        <section id="after-estimate" className="mb-8 scroll-mt-24 space-y-4 text-me-body text-me-fg-secondary [&_h3]:font-semibold">
+          <h2 className="text-me-section-title text-me-fg">After your CRS estimate, what should you check first?</h2>
+          <h3>1. Check your evidence</h3>
+          <p>Keep the original estimate and date it. Mark each answer as documented or assumed. A projected birthday or a credential entered at the wrong level can change your starting point.</p>
+          <ul className="list-disc space-y-2 pl-5">
+            <li>Recalculate age from your birth date on the date you want to model. Match the test name, version and date to your report. Check listening, reading, writing and speaking separately on the <a className={guideLinkClass} href="/guides/clb-nclc-language-conversion-chart">conversion chart</a>. An overall band can hide a weaker ability.</li>
+            <li>Compare foreign credentials with the Canadian equivalency on your assessment. Check Canadian study dates and completion records separately.</li>
+            <li>Line up Canadian and foreign work by date, location and duties. Flag overlapping weeks in your <a className={guideLinkClass} href="/guides/pr-document-checklist-gckey-eca">document checklist</a>.</li>
+            <li>Confirm whether your partner will accompany you and check their education, language and work entries. Compare your nomination answer with the stream and acceptance status in your account.</li>
+          </ul>
+          <h3>2. Check program fit</h3>
+          <p>Use the <a className={guideLinkClass} href="/guides/express-entry-vs-pnp-levels-plan">pathways comparison</a> to identify a program and check its entry requirements. Keep separate notes for program eligibility, CRS rank, any program or category restrictions on the round and whether you actually received an invitation to apply. Even a high estimate leaves those questions open. See the <a className={guideLinkClass} href="/methodology">limits of the calculator checks</a>.</p>
+          <h3>3. Change one input at a time</h3>
+          <p>In the <a className={guideLinkClass} href="/calculator">calculator</a>, try changing only writing as in the <a className={guideLinkClass} href="#improve">language comparison below</a>. Keep the other three abilities fixed. Compare core and transferability points separately before subtracting the old total from the new one. Check for caps if a block stays flat. Keep a target score hypothetical until you have the test report.</p>
+          <div className="break-inside-avoid">
+            <h3>One-change worksheet</h3>
+            <p>Print or copy these prompts once per scenario. Leave out document numbers.</p>
+            <ul>
+              {['Factor being checked', 'Before', 'After', 'Evidence available', 'Unresolved question'].map(label => (
+                <li key={label} className="min-h-12 border-b border-current pt-2">{label}</li>
+              ))}
+            </ul>
+          </div>
+          <h3>4. Choose a comparable historical round</h3>
+          <p>Find the invitation date and round type in the <a className={guideLinkClass} href="/draws">draw tracker</a>. Could you have met that round’s requirements on that date? If so, compare your estimate for that date with the historical cutoff. At equality, check the published tie-breaking timestamp against your profile submission time. Walk through the <a className={guideLinkClass} href="/guides/compare-crs-with-cec-draws">historical CEC comparison</a> before drawing conclusions. A past result cannot tell you when or at what score another invitation will come.</p>
+        </section>
 
         <section id="improve" className="mb-8 space-y-4 text-me-body text-me-fg-secondary">
           <h2 className="text-me-section-title text-me-fg">How to improve your CRS score in Canada</h2>
