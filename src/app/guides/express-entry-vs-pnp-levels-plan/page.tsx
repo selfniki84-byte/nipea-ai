@@ -84,46 +84,53 @@ export default function ExpressEntryVsPnpPage() {
             Express Entry ranks eligible candidates. Provincial programs can operate through Express Entry or through a separate application process.
           </p>
 
-          <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
-            <h3 className="text-me-card-title text-me-fg mb-3">
-              Canadian Experience Class (CEC)
-            </h3>
-            <p className="text-me-body text-me-fg-secondary mb-2">
-              For people with skilled Canadian work experience.
+          <h3 className="text-me-card-title text-me-fg mb-3">Canadian Experience Class or Federal Skilled Worker?</h3>
+          <p className="text-me-body text-me-fg-secondary mb-4">
+            Start with where you worked and whether there were gaps. CEC looks for recent skilled work in Canada.
+            FSW can count work abroad but requires a continuous stretch in your primary occupation.
+          </p>
+          <GuideTableScroll label="Compare CEC and FSW requirements">
+            <table className="w-full min-w-[34rem] text-me-secondary text-left [&_th]:p-3 [&_td]:p-3 [&_tr]:border-b [&_tr]:border-me-border">
+              <caption className="text-left font-semibold">What to check in your records</caption>
+              <thead><tr>
+                <th scope="col">Check</th>
+                <th scope="col"><a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html">Canadian Experience Class (CEC)</a></th>
+                <th scope="col"><a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html?wbdisable=true">Federal Skilled Worker (FSW)</a></th>
+              </tr></thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Skilled work (TEER 0–3)</th>
+                  <td>At least one year full-time or equivalent part-time in Canada in the past three years. Check duties, temporary resident status and work authorization.</td>
+                  <td>At least one continuous year full-time or equivalent part-time in your primary occupation within ten years, in Canada or abroad. Compare duties with the occupation description.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Study and credentials</th>
+                  <td>Exclude work during full-time study. Check self-employment rules and exceptions separately.</td>
+                  <td>Check your Canadian credential or the educational credential assessment (ECA) for foreign education.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Proof of funds</th>
+                  <td>Exempt under CEC.</td>
+                  <td>Generally required unless you are both authorized to work in Canada and have a valid job offer under IRCC rules.</td>
+                </tr>
+              </tbody>
+            </table>
+          </GuideTableScroll>
+          <div className="my-6 space-y-3 text-me-body text-me-fg-secondary">
+            <p>
+              Compare employer letters, pay records and permit dates. Seven months at one employer and five at another with a gap
+              do not make a continuous FSW year. Check each Canadian period separately for CEC and look for an earlier uninterrupted year abroad for FSW.
             </p>
-            <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>
-                At least one year of qualifying full-time Canadian work or its part-time equivalent in the past three years (TEER 0–3). Check duties, work authorization and temporary resident status.
-              </li>
-              <li>Work during full-time study is excluded. Check the language threshold for your occupation.</li>
-              <li>No job offer required.</li>
-              <li>Assessed through Express Entry using CRS.</li>
-            </ul>
-            <p className="mt-2 text-me-body text-me-fg-secondary">
-              Best for: temporary residents (students, workers) already in Canada.
-              Check the rules for self-employment and any applicable exemptions.
-              <CanadaCaReminder topic="CEC eligibility requirements" />
+            <p>
+              A continuous year in one skilled Canadian occupation after graduation could support both programs if you meet each set of requirements.
+              Check all four <a className={guideLinkClass} href="/guides/clb-nclc-language-conversion-chart">language benchmarks</a> against the applicable minimums.
+              Check the FSW selection pass mark separately from your <a className={guideLinkClass} href="/guides/crs-score-breakdown">CRS ranking score</a>.
+              A work permit alone does not establish the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html">proof of funds exception</a>.
             </p>
-          </div>
-
-          <div className="mb-8 bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card">
-            <h3 className="text-me-card-title text-me-fg mb-3">
-              Federal Skilled Worker (FSW)
-            </h3>
-            <p className="text-me-body text-me-fg-secondary mb-2">
-              Canadian or foreign experience can count.
-            </p>
-            <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
-              <li>At least one continuous year of full-time skilled work or the part-time equivalent in your primary occupation (TEER 0–3) within the past ten years. Check the required duties.</li>
-              <li>Check the minimum for all four abilities in one language (English CLB or French NCLC).</li>
-              <li>Education: Canadian credential or foreign credential + ECA.</li>
-              <li>Check the current FSW selection pass mark separately from CRS ranking.</li>
-              <li>An offer is optional. Qualifying arranged employment can earn 10 FSW selection points.</li>
-            </ul>
-            <p className="mt-2 text-me-body text-me-fg-secondary">
-              Best for: skilled workers applying from outside Canada or without
-              Canadian experience. {' '}
-              <CanadaCaReminder topic="FSW selection factors and pass mark" />
+            <p>
+              Once you’ve checked eligibility, try a <a className={guideLinkClass} href="/guides/clb-9-crs-score-improvement">CLB 9 scenario</a>.
+              Use the <a className={guideLinkClass} href="/guides/compare-crs-with-cec-draws">historical CEC example</a> to interpret the <a className={guideLinkClass} href="/draws">draw tracker</a>.
+              Past rounds cannot guarantee an invitation.
             </p>
           </div>
 
