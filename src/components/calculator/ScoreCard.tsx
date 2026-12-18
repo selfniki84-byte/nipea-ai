@@ -172,7 +172,11 @@ function reportStep(step: NextStep, nominated: boolean): NextStep {
       description: 'Check which provincial streams use Express Entry. Only an accepted Express Entry nomination fills the 600-point additional factors allowance. Base provincial streams use a separate process.',
     };
   }
-  // The generator has no document IDs. Match whole titles within the category.
+  // The generator has no step IDs. Match whole titles within the category.
+  if (step.category === 'language' && step.title === 'Improve first-language results to CLB 7+ where possible') {
+    return { ...step, title: 'Check your first-language results',
+      description: 'FSW requires CLB or NCLC 7 in every ability. Compare estimates before deciding whether to retest. The score change depends on your other results.' };
+  }
   if (step.category === 'documents') {
     switch (step.title) {
       case 'Obtain an Educational Credential Assessment (ECA)':

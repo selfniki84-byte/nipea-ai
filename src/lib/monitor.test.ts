@@ -208,3 +208,11 @@ it('simulates 462 records with synthetic historical identities and the official 
     kind:'new record', after:{round},
   })));
 });
+
+it('rejects a missing trusted round even without a prior snapshot', async () => {
+  mock(json(feed(rows.slice(1))));
+  expect(await check({}, now, true)).toMatchObject({
+    outcome: 'validation failure',
+    changes: [{ kind: 'missing record', before: { round: 461 } }],
+  });
+});
