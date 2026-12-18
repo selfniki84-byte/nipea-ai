@@ -3,6 +3,10 @@ import { act, createElement } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { CalculatorBody } from './CalculatorBody';
+import { WhatIfBooster } from '@/components/calculator/WhatIfBooster';
+import { computeCrs, DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
+import { pgwpGraduate } from '@/lib/calculator/pgwp-graduate';
+import type { CrsInputs } from '@/lib/calculator/types';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => window.location.pathname,
@@ -118,4 +122,37 @@ it('qualifies the nomination input and scenario before calculation', () => {
   expect(container.textContent).toContain('I accepted a provincial nomination through Express Entry');
   expect(container.textContent).toContain('Base nominations do not add CRS points.');
   expect(container.textContent).toContain('Models an accepted Express Entry nomination');
+  expect(container.textContent).toContain('An accepted Express Entry nomination fills the 600-point additional factors allowance. Your score increase depends on the additional points you already have.');
+  expect(container.textContent).toContain('Add Express Entry nomination (PNP)');
+  expect(container.textContent).not.toContain('Add Express Entry nomination (PNP +600)');
+  expect(container.textContent).toContain('Models an accepted Express Entry nomination that fills the 600-point additional factors allowance.');
+});
+
+it.each<[number, Partial<CrsInputs>, string]>([
+  [0, { canadianStudy: 'none' }, '+600'],
+  [15, {}, '+585'],
+  [30, { canadianStudy: 'long', educationLevel: 'bachelors', yearsOfEducation: 3 }, '+570'],
+  [50, {
+    canadianStudy: 'none',
+    secondLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
+    frenchLanguageBonus: true,
+  }, '+550'],
+  [600, { hasProvincialNomination: true }, '±0'],
+])('previews and applies the standalone nomination gain with %i additional points', (points, overrides, gain) => {
+  const inputs = structuredClone({ ...pgwpGraduate, ...overrides });
+  const original = structuredClone(inputs);
+  expect(computeCrs(inputs, DEFAULT_CONFIG).breakdown.additionalPoints).toBe(points);
+  act(() => root.render(createElement(WhatIfBooster, { inputs })));
+  const button = [...container.querySelectorAll('button')].find(item =>
+    item.textContent?.includes('Add Express Entry nomination'))!;
+  expect(button.getAttribute('aria-pressed')).toBe('false');
+  expect(button.textContent).toContain(`Try: ${gain}`);
+  act(() => button.click());
+  expect(button.getAttribute('aria-pressed')).toBe('true');
+  expect(button.textContent).not.toContain('Try:');
+  expect(button.textContent).toContain(gain);
+  const projected = [...container.querySelectorAll('p')].find(item =>
+    item.textContent === 'Projected score (with boosters)')!;
+  expect(projected.parentElement?.lastElementChild?.textContent).toBe(gain);
+  expect(inputs).toEqual(original);
 });
