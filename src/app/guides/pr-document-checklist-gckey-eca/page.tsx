@@ -118,7 +118,7 @@ export default function PrDocumentChecklistPage() {
               Educational Credential Assessment (ECA)
             </h3>
             <p className="text-me-body text-me-fg-secondary mb-3">
-              For Federal Skilled Worker (FSW) eligibility, provide a Canadian educational credential or your foreign credential with an assessment of authenticity and Canadian equivalency. Check whether your occupation requires a designated professional body.
+              For Federal Skilled Worker (FSW) eligibility, provide a Canadian educational credential or your foreign credential with an assessment of authenticity and Canadian equivalency. Canadian credentials need no ECA. For foreign education, check that the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/education-assessed.html">immigration ECA</a> shows a completed Canadian equivalent. Usually assess your highest credential. To claim multiple foreign credentials, assess each one you claim. At least one program must last three years or more. Check whether your occupation requires a designated professional body.
             </p>
             <ul className="list-disc pl-5 space-y-me-compact text-me-body text-me-fg-secondary">
               <li>
@@ -134,7 +134,7 @@ export default function PrDocumentChecklistPage() {
                 may ask for them, and you may need them again post-ITA.
               </li>
               <li>
-                For FSW, the assessment must be less than five years old when you apply for permanent residence. Check validity before creating your profile and again before submission.
+                The assessment must be under five years old both when you complete your profile and when you apply for permanent residence.
               </li>
             </ul>
             <p className="mt-3 text-me-body text-me-fg-secondary">
@@ -159,8 +159,8 @@ export default function PrDocumentChecklistPage() {
                 All four abilities matter: speaking, listening, reading, writing.
               </li>
               <li>
-                For FSW, results must be less than <b className="text-me-fg">2 years</b>{' '}
-                from the test date when you apply. Check validity when creating your profile and again before submission.
+                Results must be less than <b className="text-me-fg">2 years</b>{' '}
+                old both when you complete your profile and when you apply for permanent residence.
               </li>
               <li>
                 Use the score fields requested in your profile and check each against your test report.

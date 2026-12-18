@@ -103,13 +103,14 @@ export default function Methodology() {
             </p>
             <h3>Additional points</h3>
             <p>
-              A reported provincial nomination fills the entire 600-point category. Otherwise,
+              An accepted Express Entry nomination fills the entire 600-point category. Otherwise,
               the calculator adds 15 for a reported qualifying sibling, 15 or 30 for short or
               long Canadian study respectively, and any French bonus.
             </p>
             <p>
-              French at NCLC 7 or higher in every ability earns 25 extra points, rising to 50
-              if every English ability reaches CLB 5. This comparison works in either language order.
+              With NCLC 7 or higher throughout in French, no English test or CLB 4 or lower throughout gives 25 additional points.
+              CLB 5 or higher in all four English abilities gives 50. Check mixed results with IRCC.
+              See the <Link href="/guides/crs-score-breakdown">CRS breakdown</Link> and <Link href="/guides/express-entry-vs-pnp-levels-plan">program comparison</Link>.
             </p>
           </>,
         },
