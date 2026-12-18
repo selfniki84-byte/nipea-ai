@@ -104,7 +104,7 @@ interface NoteProps {
 
 function Note({ title, body, variant = 'info' }: NoteProps) {
   const base =
-    'rounded-me border p-3 text-sm';
+    'rounded-me border p-3 text-sm print:break-inside-avoid-page';
   const variants: Record<string, string> = {
     info:
       'border-me-info-border bg-me-info-bg text-me-info-fg',
@@ -554,9 +554,9 @@ export function ScoreCard({
         </div>
       </div>
 
-      <section className="mb-4 print:break-inside-avoid-page" aria-labelledby="eligibility-heading">
+      <section className="mb-4" aria-labelledby="eligibility-heading">
         <Card padding="none" className="p-4 sm:p-5">
-          <h3 id="eligibility-heading" className="text-heading-base font-semibold">
+          <h3 id="eligibility-heading" className="print:break-after-avoid-page text-heading-base font-semibold">
             Program eligibility estimate
           </h3>
           <div className="my-3 space-y-2">
@@ -710,7 +710,7 @@ export function ScoreCard({
 
       {/* ---- Next Steps ---- */}
       <section className="mb-8 bg-white dark:bg-zinc-900 rounded-xl border border-zinc-200 dark:border-zinc-800 p-5 sm:p-6">
-        <div className="flex items-center justify-between mb-4">
+        <div className="flex items-center justify-between mb-4 print:break-after-avoid-page">
           <h3 className="text-sm font-bold text-foreground tracking-tight">
             Prioritized Next Steps
           </h3>
