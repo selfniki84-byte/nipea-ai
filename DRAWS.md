@@ -94,3 +94,26 @@ Log each pass as `UTC date/time | editor | URLs and access | published IDs compa
 ### Unsent support draft · 18 December 2026 14:43:05 UTC
 
 Please investigate schedule delivery for [Official sources](https://github.com/selfniki84-byte/nipea-ai/actions/workflows/official-sources.yml) on master. Paginated history from midnight shows only [02:31:51](https://github.com/selfniki84-byte/nipea-ai/actions/runs/50210117715) and [09:53:08](https://github.com/selfniki84-byte/nipea-ai/actions/runs/50270484195) scheduled, with identical creation and start seconds. No schedule creation in 00:23–02:23, 03:23–09:23 or 10:23–14:23 UTC (end exclusive). The 14:23 window remains partial. No cancellations or retries listed. [Manual run](https://github.com/selfniki84-byte/nipea-ai/actions/runs/50301018078) retained the 09:53 scheduled state. All three retrieved valid records despite nonzero exits. Are trigger deferrals, drops or service incidents visible upstream? We cannot identify the intended slot of each run or establish the cause from queue times.
+
+## Offline recovery evidence (Node 24)
+
+Keep exports and evidence outside Git. Use the counted export above from the start of monitoring, including prior manual state. For long ranges split at UTC midnight (inclusive end one second before next start), re-query smaller windows if capped, verify every page count and contiguous bounds and retain originals. Merge only disjoint windows with distinct IDs, adding totals and keeping outer bounds. This checker rejects combined totals ≥1000. For retries replace each latest-only row with all attempt rows using the same six fields and keep total as distinct runs. Preserve the export-time conclusion. Use a fresh export at close.
+
+For each run inspect the attempt job and upload log. Match the official-evidence ID to that attempt, especially on reruns. If ambiguous leave it missing. Verify ZIP bytes against GitHub metadata before extracting. Example from the repository, with ID, N, ART and an absolute external DIR set by the reviewer.
+
+```sh
+set -euo pipefail
+api=repos/selfniki84-byte/nipea-ai/actions
+out="$DIR/$ID/$N"
+mkdir -p "$out"
+gh api "$api/runs/$ID/attempts/$N/jobs"
+digest=$(gh api --paginate "$api/runs/$ID/artifacts" |
+  jq -ser --arg id "$ART" '[.[].artifacts[]|select((.id|tostring)==$id and .name=="official-evidence" and (.expired|not))]|if length==1 then .[0].digest else error("artifact") end')
+gh api "$api/artifacts/$ART/zip" >"$out/evidence.zip"
+echo "${digest#sha256:}  $out/evidence.zip" | sha256sum -c -
+unzip -n "$out/evidence.zip" state.json report.json -d "$out"
+node monitor/recovery.mjs "$DIR/history.json" "$through" "$DIR"
+node monitor/recovery.test.mjs
+```
+
+Use empty output directories. The offline check trusts this provenance and requires the current snapshot schema (456 through at least 461). The timestamp is validation start, including conditional reuse. Creation windows are descriptive. Timely successive first attempts must be 30 to under 90 minutes apart on both creation and check clocks. One elapsed miss interrupts the streak even before the monitor's two-miss delay signal. Manual and retry state is checked against the writer but only original schedules advance the independent clock. Failure breaks continuity. Missing evidence yields insufficient and exit 1. Read technical explicitly even on exit 0. Reconciliation, reviewer approval and launch remain separate.
