@@ -161,6 +161,30 @@ const NEXT_STEP_GUIDE_LINKS: Record<string, { label: string; href: string }> = {
 // Client-side copy/print report (pure, deterministic, zero server persistence)
 // ---------------------------------------------------------------------------
 
+function reportStep(step: NextStep, nominated: boolean): NextStep {
+  if (step.category === 'pathways') {
+    return nominated ? {
+      ...step,
+      title: 'Check your Express Entry account',
+      description: 'An accepted Express Entry nomination fills the 600-point additional factors allowance. Invitations still depend on the round. Check your account for an invitation and follow its instructions if invited.',
+    } : {
+      ...step,
+      description: 'Check which provincial streams use Express Entry. Only an accepted Express Entry nomination fills the 600-point additional factors allowance. Base provincial streams use a separate process.',
+    };
+  }
+  // The generator has no document IDs. Match whole titles within the category.
+  if (step.category === 'documents') {
+    switch (step.title) {
+      case 'Obtain an Educational Credential Assessment (ECA)':
+        return { ...step, title: 'Check whether you need an ECA',
+          description: 'Canadian credentials need no assessment. For foreign credentials used for FSW eligibility or CRS education points, obtain an immigration ECA from a designated organization.' };
+      case 'Secure valid language test results':
+        return { ...step, description: 'Use IELTS General Training, CELPIP-General, PTE Core, TEF Canada or TCF Canada. Results for all four abilities must be under two years old both when you complete your profile and when you apply for permanent residence.' };
+    }
+  }
+  return step;
+}
+
 const drawContext = 'Invitation cutoffs vary by round and category. Past cutoffs cannot guarantee an invitation.';
 
 interface ScoreChecklistData {
@@ -202,7 +226,7 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   push('----------------------------------------------');
   push(`Estimated CRS score: ${data.total}`);
   push(drawContext);
-  push('Review verified historical rounds on MapleEntry at /draws.');
+  push('Review verified historical rounds on MapleEntry: ' + (typeof window === 'undefined' ? '' : window.location.origin) + '/draws');
   push('');
 
   push('CRS BREAKDOWN');
@@ -391,7 +415,9 @@ export function ScoreCard({
   // The engine's illustrative comparison is not part of the public report.
   const assumptions = crsResult.assumptions.filter(note => !note.startsWith('The comparison cutoff'));
   const { flags } = eligibility;
-  const steps = nextSteps.steps.filter(step => step.category !== 'crs-score');
+  const steps = nextSteps.steps
+    .filter(step => step.category !== 'crs-score')
+    .map(step => reportStep(step, flags.pathways.pnpNomination600));
   const languageWarning = firstLanguageWarning(flags);
 
   const isPartialScore = inputs.educationLevel === 'post-secondary'

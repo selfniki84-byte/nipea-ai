@@ -104,8 +104,11 @@ it.each(['PGWP Graduate', 'PNP +600'])('keeps %s and copied steps free of cutoff
   for (const text of [container.textContent, writeText.mock.calls[0][0]]) {
     expect(text).toContain('Invitation cutoffs vary by round and category');
     expect(text).toContain('Past cutoffs cannot guarantee an invitation');
-    expect(text).not.toMatch(/competitiv|reference cutoff|comparison cutoff|~500/i);
+    expect(text).toContain(label === 'PNP +600' ? 'Invitations still depend on the round' : 'Base provincial streams');
+    expect(text).toContain('PTE Core');
+    expect(text).toContain('under two years old');
+    expect(text).not.toMatch(/(?<!cannot )(?<!not )guarante(?:e[sd]?|eing) (?:an )?invitation|regional streams|competitiv|reference cutoff|comparison cutoff|~500/i);
   }
   expect(container.querySelector('a[href="/draws"]')).toBeTruthy();
-  expect(writeText.mock.calls[0][0]).toContain('/draws');
+  expect(writeText.mock.calls[0][0]).toContain(window.location.origin + '/draws');
 });
