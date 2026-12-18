@@ -195,15 +195,18 @@ export default function ExpressEntryVsPnpPage() {
         <section id="canadian-work-periods" className="mb-8 scroll-mt-24 space-y-4 text-me-body text-me-fg-secondary [&_h3]:font-semibold">
           <h2 className="text-me-section-title text-me-fg">Which Canadian work periods should you check for Express Entry?</h2>
           <p>Before entering years, draw a line each time your study status, work location, hours, duties or permission to work changed. Keep one calendar even if you have several employers.</p>
-          <p>Use the program comparison above for two separate questions. Which periods can support a Canadian Experience Class (CEC) application? Which could form a continuous stretch in your primary occupation for Federal Skilled Worker (FSW)? Then start a fresh column for Canadian work under the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html">CRS instructions</a>. Check the assessment window and weekly limit for each before carrying over any dates.</p>
+          <p>Keep three columns for the same dates. A week can matter differently in each.</p>
+          <p><a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html">Canadian Experience Class (CEC)</a> requires at least one year of qualifying work in Canada in the preceding three years. Count at most 30 hours per week across all jobs toward 1,560 hours. Exclude work during full-time study.</p>
+          <p>For <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/federal-skilled-workers.html?wbdisable=true">Federal Skilled Worker (FSW)</a>, paid student work may count if continuous and otherwise qualifying, including a match to the primary occupation. Check duties before assigning a NOC code. A title alone cannot establish it.</p>
+          <p>For Canadian work under <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html">CRS instructions, section 15.1</a>, look back ten years. Exclude unauthorized work and periods of full-time study. Extra hours cannot create extra calendar time. Duration alone does not establish high-wage points.</p>
           <p>In this fictional example, Sam worked on site in Ottawa throughout 2025’s spring term and the following weeks. All jobs below paid hourly wages. Each question remains open until the records and applicable rules agree.</p>
           <div className="break-inside-avoid space-y-2">
             <h3>April 7 to May 4, 2025 · Full-time study</h3>
             <p>At Cedar Desk, Sam tested software and logged defects for 15 hours a week. Sam has a study permit and class schedule but still needs to check the work conditions.</p>
             <ul className="list-disc pl-5">
-              <li><strong>CEC</strong> — Flag the whole block for the full-time study exclusion above.</li>
+              <li><strong>CEC</strong> — Exclude these weeks of full-time study.</li>
               <li><strong>FSW</strong> — Check student work rules and whether pay and duties continued across completion.</li>
-              <li><strong>CRS</strong> — Check the student provision independently against the enrolment record.</li>
+              <li><strong>CRS</strong> — Exclude these same weeks under the CRS full-time study rule.</li>
             </ul>
           </div>
           <div className="break-inside-avoid space-y-2">
@@ -219,14 +222,14 @@ export default function ExpressEntryVsPnpPage() {
             <h3>June 2 to 29 · Two employers</h3>
             <p>Sam tested software for Cedar Desk for 20 hours and reproduced bugs for Birch Lab for 15 hours each week. Check both jobs against the same open permit.</p>
             <ul className="list-disc pl-5">
-              <li><strong>CEC</strong> — Obtain both timesheets. Compare the combined hours each week with the program limit.</li>
+              <li><strong>CEC</strong> — Obtain both timesheets. In each of four weeks, 20 + 15 = 35 hours. At most 30 per week could count, subject to the other checks.</li>
               <li><strong>FSW</strong> — Compare both sets of duties with the primary occupation before joining them.</li>
               <li><strong>CRS</strong> — Mark each week once. Moving the Birch shifts to July instead would change the calendar and require a fresh authorization check.</li>
             </ul>
           </div>
           <div className="break-inside-avoid space-y-2">
             <h3>June 30 to July 27 · Evidence gap</h3>
-            <p>Only Cedar Desk remained. Sam kept the tester title but spent 30 hours weekly scheduling staff. The file contains only an application receipt for this interval.</p>
+            <p>Only Cedar Desk remained. Sam kept the tester title but spent 30 hours weekly scheduling staff. An application receipt is the only record for this interval. Authorization remains unresolved. Missing proof alone does not establish ineligibility.</p>
             <ul className="list-disc pl-5">
               <li><strong>CEC</strong> — Seek evidence of authorization for every date before relying on the period.</li>
               <li><strong>FSW</strong> — Even with authorization confirmed, would scheduling still match the primary occupation?</li>

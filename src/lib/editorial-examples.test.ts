@@ -28,3 +28,15 @@ it.each([
     coreHumanCapital, spouseCommonLaw, skillTransferability, additionalPoints: 0, total,
   });
 });
+
+it.each([[8, 109, 13], [9, 116, 25]])('isolates each contribution at writing CLB %i', (writing, language, pair) => {
+  const profile = { ...accompanied, firstLanguage: { ...all(9), writing } };
+  const score = (changes: Partial<CrsInputs>) => computeCrs({ ...profile, ...changes }).breakdown;
+  expect(score({ educationLevel: 'none', firstLanguage: all(1) }).coreHumanCapital).toBe(100);
+  expect(score({ firstLanguage: all(1) }).coreHumanCapital - 100).toBe(112);
+  expect(score({}).coreHumanCapital - 212).toBe(language);
+  expect(score({ spouse: { ...profile.spouse!, firstLanguage: all(1) } }).spouseCommonLaw).toBe(8);
+  expect(score({ spouse: { ...profile.spouse!, educationLevel: 'none' } }).spouseCommonLaw).toBe(12);
+  expect(score({ foreignWorkExperienceYears: 0 }).skillTransferability).toBe(pair);
+  expect(score({ educationLevel: 'none' }).skillTransferability).toBe(pair);
+});

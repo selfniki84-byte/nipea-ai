@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { educationLabels } from '@/lib/calculator/types';
 import { computeCrs } from '@/lib/calculator/crs-engine';
 import { DEFAULT_INPUTS } from '@/components/calculator/InputForm';
 import { createElement, type ComponentType } from 'react';
@@ -88,4 +89,24 @@ it('keeps the printable review private and the timeline free of credit totals', 
   expect(checks).toEqual(Array(4).fill(['CEC', 'FSW', 'CRS']).flat());
   expect(work.textContent).toContain('application receipt');
   expect(work.textContent).not.toMatch(/120|140|qualifying total/);
+});
+
+it('maps completed ECA results and checks validity at both dates', () => {
+  const section = article(Documents).querySelector('#read-eca')!;
+  expect(article(Documents).textContent?.match(/1 May 2022/g)).toHaveLength(1);
+  for (const text of [educationLabels.bachelors, educationLabels.multiple, 'ask the assessing body',
+    'Completion order does not matter', 'under five years old both when you complete your profile and when you apply',
+    'too old for submission', 'Canadian credentials need no ECA']) {
+    expect(section.textContent).toContain(text);
+  }
+  expect(section.querySelector('a[href="/calculator"]')).toBeTruthy();
+});
+
+it('separates program windows, overlap and unresolved authorization', () => {
+  const work = article(Pathways).querySelector('#canadian-work-periods')!;
+  for (const text of ['preceding three years', '1,560 hours', '20 + 15 = 35', 'At most 30 per week',
+    'paid student work may count if continuous', 'primary occupation', 'ten years',
+    'Exclude unauthorized work and periods of full-time study', 'Authorization remains unresolved']) {
+    expect(work.textContent).toContain(text);
+  }
 });

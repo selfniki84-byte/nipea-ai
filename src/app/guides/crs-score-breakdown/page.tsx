@@ -419,7 +419,7 @@ export default function CrsScoreBreakdownPage() {
           <p>Keep the original estimate and date it. Mark each answer as documented or assumed. A projected birthday or a credential entered at the wrong level can change your starting point.</p>
           <ul className="list-disc space-y-2 pl-5">
             <li>Recalculate age from your birth date on the date you want to model. Match the test name, version and date to your report. Check listening, reading, writing and speaking separately on the <a className={guideLinkClass} href="/guides/clb-nclc-language-conversion-chart">conversion chart</a>. An overall band can hide a weaker ability.</li>
-            <li>Compare foreign credentials with the Canadian equivalency on your assessment. Check Canadian study dates and completion records separately.</li>
+            <li>Use the <a className={guideLinkClass} href="/guides/pr-document-checklist-gckey-eca#read-eca">Canadian equivalency on your ECA</a> to choose an education level. Check Canadian study dates and completion records separately.</li>
             <li>Line up Canadian and foreign work by date, location and duties. Flag overlapping weeks in your <a className={guideLinkClass} href="/guides/pr-document-checklist-gckey-eca">document checklist</a>.</li>
             <li>Confirm whether your partner will accompany you and check their education, language and work entries. Compare your nomination answer with the stream and acceptance status in your account.</li>
           </ul>
@@ -459,14 +459,24 @@ export default function CrsScoreBreakdownPage() {
           <h3 className="text-me-card-title text-me-fg">Which change is worth the effort?</h3>
           <p>
             Imagine the 27-year-old in <a className={guideLinkClass} href="/guides/clb-9-crs-score-improvement">example B of the CLB 9 guide</a>.
-            With an accompanying spouse, a bachelor’s equivalent and one year of foreign work,
-            the starting estimate is 367. Writing is CLB 8 and the other three abilities are 9.
+            With an accompanying spouse, one recognized four-year bachelor’s degree and one qualifying year of foreign work,
+            the starting estimate is 367. English writing is CLB 8 and the other three abilities are 9.
+            Neither partner has Canadian work experience. The applicant has no Canadian study, second-language points,
+            trade certificate, qualifying offer, nomination, sibling in Canada or French bonus.
+            The spouse has a recognized bachelor’s degree and CLB 7 in all four abilities.
             Compare two possible outcomes from that same starting point.
           </p>
           <ul className="list-disc pl-5 space-y-me-compact">
             <li><strong>Speaking rises to 10.</strong> Three extra language points bring the estimate to 370. Both transferability amounts stay put.</li>
             <li><strong>Writing rises to 9.</strong> Seven language points plus 12 each from education and foreign work bring the estimate to 398.</li>
           </ul>
+          <h3 className="text-me-card-title text-me-fg">Why writing adds 31 points here</h3>
+          <p>Age (100) and education (112) stay fixed. English rises from 109 to 116, taking core points from 321 to 328.
+            Partner points stay at 20 (8 for education and 12 for language). Additional points stay at zero.</p>
+          <p>Writing was the only ability below CLB 9. Now all four reach 9, so both the education–language
+            and foreign work–language combinations rise from 13 to 25 each. Transferability goes from 26 to 50.
+            That makes 7 + 12 + 12 = 31. A second ability below 9, different credentials or work history,
+            or a cap already reached can change the gain. Check the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html">Ministerial Instructions</a>.</p>
           <p>
             The difference between those outcomes is 28 points. If writing practice takes longer,
             weigh that difference against the next available test date. A real retest can also
