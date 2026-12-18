@@ -278,6 +278,13 @@ hr {
 
 /* Keep site navigation and interactive projections out of calculator checklists. */
 @media print {
+  main:has(#scorecard-heading),
+  [aria-labelledby="scorecard-heading"] {
+    padding-bottom: 0;
+  }
+  [aria-labelledby="scorecard-heading"] .leading-relaxed {
+    line-height: 1.4;
+  }
   body:has(#scorecard-heading) footer,
   [aria-labelledby="whatif-heading"] {
     display: none;
