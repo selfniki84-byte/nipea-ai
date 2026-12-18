@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 
 const hour = 3600000;
 const iso = ms => new Date(ms).toISOString();
-function utc(value) {
+export function utc(value) {
   if (typeof value !== 'string' || !value.endsWith('Z') ||
       !Number.isFinite(Date.parse(value)) || ![iso(Date.parse(value)), iso(Date.parse(value)).replace('.000Z', 'Z')].includes(value)) {
     throw new Error('Expected UTC ISO timestamp');
