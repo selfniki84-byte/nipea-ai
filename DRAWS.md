@@ -70,8 +70,8 @@ Run from the repository with read access. Keep the export outside Git. Set from 
 set -euo pipefail
 from=2026-12-18T00:00:00Z
 through=$(date -u +%FT%TZ)
-gh api --paginate --slurp "repos/selfniki84-byte/nipea-ai/actions/workflows/official-sources.yml/runs?branch=master&created=$from..$through&per_page=100" |
-  jq -e --arg from "$from" --arg through "$through" '
+gh api --paginate "repos/selfniki84-byte/nipea-ai/actions/workflows/official-sources.yml/runs?branch=master&created=$from..$through&per_page=100" |
+  jq -se --arg from "$from" --arg through "$through" '
     if length > 0 and (map(.total_count)|unique|length)==1 then
       {from:$from,through:$through,total:.[0].total_count,
        runs:[.[].workflow_runs[]|{id,event,created_at,run_started_at,run_attempt,conclusion}]}
@@ -90,3 +90,7 @@ Before launch and daily while delayed, the publisher must assign an editor and i
 Log each pass as `UTC date/time | editor | URLs and access | published IDs compared | candidates/conflicts | reviewer and time | escalation, notice PR and next due`.
 
 18 December 2026 14:35 UTC read-only rehearsal · Cloud · index, feed, instructions 459–461 and WelcomeBC returned no HTTP response. Live comparison incomplete. The 13:04 artifact shows no differences for 456–461 against its Git snapshot. No new candidate established. Later federal and provincial changes unknown. Publisher assignment, independent review and notice decision outstanding. No public change.
+
+### Unsent support draft · 18 December 2026 14:43:05 UTC
+
+Please investigate schedule delivery for [Official sources](https://github.com/selfniki84-byte/nipea-ai/actions/workflows/official-sources.yml) on master. Paginated history from midnight shows only [02:31:51](https://github.com/selfniki84-byte/nipea-ai/actions/runs/50210117715) and [09:53:08](https://github.com/selfniki84-byte/nipea-ai/actions/runs/50270484195) scheduled, with identical creation and start seconds. No schedule creation in 00:23–02:23, 03:23–09:23 or 10:23–14:23 UTC (end exclusive). The 14:23 window remains partial. No cancellations or retries listed. [Manual run](https://github.com/selfniki84-byte/nipea-ai/actions/runs/50301018078) retained the 09:53 scheduled state. All three retrieved valid records despite nonzero exits. Are trigger deferrals, drops or service incidents visible upstream? We cannot identify the intended slot of each run or establish the cause from queue times.
