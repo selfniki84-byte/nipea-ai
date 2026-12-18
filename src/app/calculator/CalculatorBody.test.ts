@@ -96,6 +96,7 @@ it('keeps a restored profile out of navigation and web storage', () => {
   for (const href of [
     '/guides/crs-score-breakdown#after-estimate',
     '/guides/express-entry-vs-pnp-levels-plan#canadian-work-periods',
+    '/methodology#work',
     '/guides/pr-document-checklist-gckey-eca#read-eca',
   ]) {
     const link = links.find(anchor => anchor.getAttribute('href') === href)!;
@@ -171,4 +172,28 @@ it.each<[number, Partial<CrsInputs>, string]>([
     item.textContent === 'Projected score (with boosters)')!;
   expect(projected.parentElement?.lastElementChild?.textContent).toBe(gain);
   expect(inputs).toEqual(original);
+});
+
+it('restores tiers and ignores the hidden offer after submission and reload', () => {
+  visit('?canExp=2&experienceBand=1.5&jobOffer=1&offerBand=2');
+  const total = () => Number(container.querySelector('#crs-total-heading + p')!.textContent);
+  const initial = total();
+  expect(container.querySelector<HTMLSelectElement>('#experienceBand')!.value).toBe('1.5');
+  expect(container.querySelector<HTMLSelectElement>('#offerBand')!.value).toBe('2');
+  act(() => container.querySelector<HTMLElement>('#hasValidJobOffer')!.click());
+  expect(container.querySelector('#offerBand')).toBeNull();
+  act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
+  expect(total()).toBe(initial - 7);
+  const query = window.location.search;
+  act(() => root.unmount());
+  root = createRoot(container);
+  visit(query);
+  expect(total()).toBe(initial - 7);
+});
+
+it('does not restore unrecognised occupation tiers', () => {
+  visit('?canExp=2&experienceBand=old&jobOffer=1&offerBand=old');
+  for (const id of ['experienceBand', 'offerBand']) {
+    expect(container.querySelector<HTMLSelectElement>('#' + id)!.value).toBe('none');
+  }
 });

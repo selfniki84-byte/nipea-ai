@@ -119,18 +119,44 @@ export default function Methodology() {
           title: 'Work and job offers',
           body: <>
             <p>
-              For labour market integration, the calculator compares two amounts and keeps the higher.
-              Canadian experience earns up to 80 base points alone or 70 with a partner. With at least
-              one year, the 1.3×, 1.5× and 2× occupation tiers add 20, 40 and 70 respectively.
-              A reported valid job offer at those tiers is worth 50, 70 or 100. An unknown tier
-              contributes no premium or offer points.
+              For <strong>Years in Canada</strong>, check your dates and duties against the{' '}
+              <a href="/guides/express-entry-vs-pnp-levels-plan#canadian-work-periods">Canadian work timeline</a>.
+              Count qualifying duration once. The <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/crs-criteria.html">IRCC scoring grid</a>{' '}
+              gives up to 80 duration points without an accompanying partner or 70 with one.
             </p>
             <p>
-              For example, two Canadian years without a partner earn 53. A 1.5× experience tier
-              brings that to 93. A 2× offer wins the comparison at 100, so the core calculation
-              uses 100, never 193. Canadian years still count for transferability.
-              Check the <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">IRCC occupation list</a>{' '}
-              before selecting a tier.
+              Match each job’s duties to its National Occupational Classification (NOC) code.
+              Look up each code on the <a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">IRCC occupation list</a>{' '}
+              applicable when invited. A title or personal salary alone cannot establish a tier.
+              For <strong>Highest qualifying Canadian experience tier</strong>, check the highest
+              threshold where you can verify a qualifying year at or above it. For example,
+              time at 2× can count toward 1.5×, but time at 1.3× cannot. The calculator takes
+              one tier and cannot check your periods.
+            </p>
+            <p>
+              Under the <a href="https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/express-entry-application-management-system/current.html">Ministerial Instructions, sections 15–15.2</a>,
+              section 15.1(5) limits duration to elapsed time. Section 15.1(9) treats simultaneous
+              periods separately only for the tier test in (8). Do not extend that exception
+              to duration or Canadian Experience Class eligibility.
+            </p>
+            <p>
+              Check the offer separately under section 15.2 before selecting{' '}
+              <strong>I have a qualifying CRS job offer</strong>. Use the offered occupation for{' '}
+              <strong>Job offer occupation tier</strong>. Leave unverified tiers unselected
+              and recheck saved answers when the list changes. Verify Federal Skilled Worker
+              arranged employment and Federal Skilled Trades eligibility separately.
+            </p>
+            <p>
+              At 1.3×, 1.5× and 2× the experience premiums are 20, 40 and 70.
+              Qualifying offers score 50, 70 and 100 respectively. Only the higher of
+              experience and offer counts. Canadian years still count for transferability.
+            </p>
+            <h3 className="font-semibold">Labour market points only</h3>
+            <p>
+              With two qualifying years including a verified 1.5× year, a single applicant
+              gets 53 + 40 = 93 for experience. A qualifying 2× offer wins with 100.
+              With a qualifying 1.5× offer, experience wins 93 to 70. With an accompanying
+              partner, experience becomes 46 + 40 = 86, still above 70 and below 100.
             </p>
           </>,
         },
