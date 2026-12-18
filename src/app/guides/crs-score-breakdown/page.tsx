@@ -34,7 +34,7 @@ import {
 export const metadata = pageMetadata(
   '/guides/crs-score-breakdown',
   'Express Entry CRS Score Breakdown',
-  'Learn how Express Entry CRS points are calculated: Core/Human Capital, spouse factors, skill transferability, and additional points. Includes ways to explore changes to your score and guidance on reading admissions targets. Verify official rules on Canada.ca. Not legal advice.',
+  'See how Express Entry points add up. Compare two ways to improve your CRS score and check how work, education and spouse factors affect your estimate.',
 );
 
 // ---------------------------------------------------------------------------

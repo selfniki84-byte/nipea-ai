@@ -69,7 +69,7 @@ export default function CecComparison() {
           <li>Write one line per round with its number, date, invitation count, cutoff and your signed difference. For a zero, compare the profile submission timestamp in UTC. If you only know the day, mark the tie unresolved.</li>
           <li>Keep your observations separate from your next decision. A larger invitation count alone cannot tell you whether the cutoff will fall. The competing profiles can change too.</li>
         </ol>
-        <p>If the result surprises you, check the dates and inputs in your score breakdown before changing plans. No historical margin guarantees an invitation to apply.</p>
+        <p>If the result surprises you, check your dates and <a className={guideLinkClass} href="/guides/crs-score-breakdown#improve">compare possible score changes</a> before changing plans. No historical margin guarantees an invitation to apply.</p>
       </article>
       <RelatedGuides current="cec"><CalculatorCta nested /></RelatedGuides>
     </GuideMain>
