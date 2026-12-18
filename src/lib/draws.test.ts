@@ -99,3 +99,15 @@ it('server renders native filter targets and matching strip destinations', () =>
       document.querySelectorAll('[data-programme="' + programme + '"]'),
     ).toHaveLength(draws.filter((d) => d.programme === programme).length);
 });
+
+it('keeps both BC streams separate and leads a tied date with the federal round', () => {
+  expect(draws).toHaveLength(13);
+  expect(draws.filter(d => d.programme === 'Express Entry')).toHaveLength(6);
+  expect(draws.slice(0, 8).map(d => d.id)).toEqual([
+    'express-entry-461', 'bc-pnp-2026-12-17-childcare', 'bc-pnp-2026-12-17-construction',
+    'bc-pnp-2026-12-17-health', 'bc-pnp-2026-12-17-veterinary', 'express-entry-460',
+    'bc-pnp-2026-12-15-entrepreneur-base', 'express-entry-459',
+  ]);
+  expect(draws[4]).toMatchObject({invitations:'<5', score:85, criteria:expect.stringContaining('32104')});
+  expect(draws[6]).toMatchObject({stream:'Entrepreneur Immigration', score:124, invitations:6});
+});

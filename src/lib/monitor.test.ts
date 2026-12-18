@@ -7,8 +7,9 @@ import { draws } from './draws';
 
 const now = '2026-12-18T00:00:00.000Z';
 const later = '2026-12-18T01:00:00.000Z';
-const rows = rounds.slice(3);
-const synthetic = { ...rows[0], drawNumber: '459', drawDate: '2026-12-14', drawName: 'Synthetic test' };
+const rows = rounds;
+const historic = trusted.filter(record => [456,457,458].includes(record.round));
+const synthetic = { ...rows[0], drawNumber: '462', drawDate: '2026-12-17', drawName: 'Synthetic test' };
 const feed = (rounds = rows) => JSON.stringify({ rounds });
 const json = (body = feed()) => new Response(body, { headers: { 'content-type': 'application/json', etag: '"1"' } });
 function mock(...responses: Response[]) {
@@ -21,7 +22,7 @@ afterEach(() => { vi.unstubAllGlobals(); vi.useRealTimers(); });
 it('normalizes unordered feed, preserving verified history and provenance', () => {
   const records = parse(feed([...rows].reverse()), now);
   expect(compare(records)).toEqual([]);
-  expect(records[0]).toEqual({ round: 458, score: 550, invitations: 6000, date: '2026-12-09',
+  expect(records[3]).toEqual({ round: 458, score: 550, invitations: 6000, date: '2026-12-09',
     category: 'Canadian Experience Class', tie: '2026-11-30T07:58:29Z' });
   expect(draws.find(d => d.id === 'express-entry-458')).toMatchObject({ verified: '2026-12-13' });
 });
@@ -101,17 +102,19 @@ it('rejects HTML and oversized responses', async () => {
   for (const time of [now, later]) expect((await check({},time,true)).outcome).toBe('validation failure');
 });
 it('distinguishes failures, missed runs and successful unchanged recovery', async () => {
-  mock(new Response(null,{status:403}), json('{}'), json(), json());
+  mock(new Response(null,{status:403}), json('{}'), json(), json(), json());
   const first = await check({records:trusted}, now, true);
   const second = await check(first.state, later, true);
   expect(second).toMatchObject({advisory:expect.stringContaining('delayed'), state:{records:trusted,failures:2}});
-  const good = await check(second.state, '2026-12-18T02:00:00.000Z', true);
+  const manual = await check(second.state, '2026-12-18T01:30:00.000Z', false);
+  expect(manual.state).toMatchObject({failures:2, scheduled:later});
+  const good = await check(manual.state, '2026-12-18T02:00:00.000Z', true);
   expect(good).toMatchObject({outcome:'unchanged',state:{failures:0,success:good.state.checked}});
   expect(await check(good.state, '2026-12-18T05:00:00.000Z', true)).toMatchObject({missed:2,delayedBeforeCheck:true});
 });
 
 it('holds an otherwise valid feed missing independently observed dates', async () => {
-  mock(json());
+  mock(json(feed(rows.slice(3))));
   expect(await check({}, now, true, sources.feed.confirmedDates)).toMatchObject({
     outcome: 'validation failure', absentDates: sources.feed.confirmedDates,
   });
@@ -126,12 +129,14 @@ it('rejects older revisions even if round IDs match', async () => {
 });
 
 // Independent IRCC evidence supplied on 17 December 2026. Keep cutoff spaces intact.
-it('stages only the three pending rounds across identical responses and conditional reuse', async () => {
+it('reconciles the three historic additions across identical responses and conditional reuse', async () => {
   const body = feed(rounds);
   const fetch = mock(json(body), json(body), new Response(null, {status:304}));
   const first = await check({}, now, true, sources.feed.confirmedDates);
   const changes = [461, 460, 459].map(round => ({kind:'new record', after:{round}}));
-  expect(first).toMatchObject({outcome:'editorial review required', changes, observed:changes});
+  expect(historic).toHaveLength(3);
+  expect(compare(parse(body, now), historic)).toMatchObject(changes);
+  expect(first).toMatchObject({outcome:'unchanged', changes:[], observed:[]});
   expect(first.state.records).toHaveLength(6);
   expect(first.state.records?.slice(0,3)).toMatchObject([
     {tie:'2026-10-06T16:31:49Z', invitations:500},
@@ -141,7 +146,7 @@ it('stages only the three pending rounds across identical responses and conditio
   const second = await check(first.state, later, true, sources.feed.confirmedDates);
   const third = await check(second.state, '2026-12-18T02:00:00.000Z', true, sources.feed.confirmedDates);
   for (const result of [second, third])
-    expect(result).toMatchObject({outcome:'editorial review required', changes, observed:[], state:{records:first.state.records}});
+    expect(result).toMatchObject({outcome:'unchanged', changes:[], observed:[], state:{records:first.state.records}});
   expect(fetch).toHaveBeenLastCalledWith(sources.feed.url, expect.objectContaining({headers:{'If-None-Match':'"1"'}}));
 });
 
@@ -198,7 +203,8 @@ it('simulates 462 records with synthetic historical identities and the official 
   expect(history.length + rounds.length).toBe(462);
   const records = parse(withHistory(...history), now);
   expect(records).toHaveLength(6);
-  expect(compare(records)).toMatchObject([461, 460, 459].map(round => ({
+  expect(compare(records)).toEqual([]);
+  expect(compare(records, historic)).toMatchObject([461, 460, 459].map(round => ({
     kind:'new record', after:{round},
   })));
 });

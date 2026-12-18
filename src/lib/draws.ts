@@ -36,7 +36,54 @@ const bc = {
   date: '2026-12-10',
 } as const;
 const ee = { ...review, programme: 'Express Entry' } as const;
+const reviewed = { status: 'verified', verified: '2026-12-18' } as const;
+const skills = {
+  ...reviewed, programme: 'BC PNP', stream: 'Skills Immigration', date: '2026-12-17',
+} as const;
 const records: Draw[] = [
+  {
+    ...reviewed, programme: 'Express Entry', round: 461,
+    category: 'Researchers with Canadian Work Experience, 2026-Version 2', short: 'Researchers',
+    date: '2026-12-17', time: '11:58:56', tie: '2026-10-06T16:31:49Z',
+    score: 518, invitations: 500,
+  },
+  {
+    ...reviewed, programme: 'Express Entry', round: 460,
+    category: 'French-Language proficiency 2026-Version 2', short: 'French',
+    date: '2026-12-16', time: '11:26:29', tie: '2026-11-30T16:33:44Z',
+    score: 424, invitations: 3000,
+  },
+  {
+    ...reviewed, programme: 'Express Entry', round: 459,
+    category: 'Skilled Military Recruits, 2026-Version 1', short: 'Military recruits',
+    date: '2026-12-14', time: '11:28:13', tie: '2026-08-08T17:04:31Z',
+    score: 367, invitations: 2,
+  },
+  {
+    ...skills, category: 'Care', group: 'Childcare', slug: 'childcare',
+    short: 'Care · Childcare', score: 87, invitations: 106,
+    criteria: 'Early childhood educators only.',
+  },
+  {
+    ...skills, category: 'Care', group: 'Health', slug: 'health',
+    short: 'Care · Health', score: 72, invitations: 41,
+    criteria: 'Priority health care occupations.',
+  },
+  {
+    ...skills, category: 'Care', group: 'Veterinary Care', slug: 'veterinary',
+    short: 'Care · Veterinary Care', score: 85, invitations: '<5',
+    criteria: 'Priority veterinary occupations. NOC 32104 requires a valid professional designation.',
+  },
+  {
+    ...skills, category: 'Build', group: 'Construction Trades', slug: 'construction',
+    short: 'Build · Construction Trades', score: 87, invitations: 126,
+    criteria: 'Priority construction occupations.',
+  },
+  {
+    ...reviewed, programme: 'BC PNP', stream: 'Entrepreneur Immigration',
+    category: 'Entrepreneur', group: 'Base', slug: 'entrepreneur-base',
+    short: 'Entrepreneur Immigration · Base', date: '2026-12-15', score: 124, invitations: 6,
+  },
   {
     ...ee,
     round: 458,
@@ -112,7 +159,9 @@ export function publish(input: readonly Draw[]) {
       keys.add(key);
       return { ...d, source, id };
     })
-    .sort((a, b) => b.date.localeCompare(a.date) || a.id.localeCompare(b.id));
+    .sort((a, b) => b.date.localeCompare(a.date) ||
+      Number(b.programme === 'Express Entry') - Number(a.programme === 'Express Entry') ||
+      a.id.localeCompare(b.id));
 }
 export const draws = publish(records);
 

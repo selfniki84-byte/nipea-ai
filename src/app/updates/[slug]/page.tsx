@@ -97,6 +97,7 @@ export default async function ArticlePage(props: Props) {
               <>
                 <h2>{story.example.title}</h2>
                 {story.example.paragraphs.map(text => <p key={text}>{text}</p>)}
+                {researcher && <p>See the <Link className={resourceLink} href="/draws#express-entry-461">historical result for round 461</Link>. Its cutoff does not establish category eligibility.</p>}
                 {researcher && <AdvertisingSlot id="update-end-1" template="update" className="my-8!" />}
               </>
             )}
