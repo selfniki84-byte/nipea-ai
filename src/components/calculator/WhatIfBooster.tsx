@@ -38,8 +38,8 @@ interface BoosterDef {
 const BOOSTERS: BoosterDef[] = [
   {
     id: 'pnp',
-    label: 'Add provincial nomination (PNP +600)',
-    description: 'Models a provincial nomination certificate adding 600 CRS additional points.',
+    label: 'Add Express Entry nomination (PNP +600)',
+    description: 'Models an accepted Express Entry nomination adding 600 CRS additional points.',
     apply: (inputs) => ({ ...inputs, hasProvincialNomination: true }),
     deltaLabel: '+600',
   },

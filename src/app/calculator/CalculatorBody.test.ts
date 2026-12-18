@@ -112,3 +112,10 @@ it.each(['PGWP Graduate', 'PNP +600'])('keeps %s and copied steps free of cutoff
   expect(container.querySelector('a[href="/draws"]')).toBeTruthy();
   expect(writeText.mock.calls[0][0]).toContain(window.location.origin + '/draws');
 });
+
+it('qualifies the nomination input and scenario before calculation', () => {
+  visit('');
+  expect(container.textContent).toContain('I accepted a provincial nomination through Express Entry');
+  expect(container.textContent).toContain('Base nominations do not add CRS points.');
+  expect(container.textContent).toContain('Models an accepted Express Entry nomination');
+});
