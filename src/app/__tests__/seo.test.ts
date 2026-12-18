@@ -94,7 +94,7 @@ it('lists each clean canonical exactly once without inferred modification dates'
     Object.keys(pages).map(path => origin + path).sort(),
   );
   for (const entry of entries) {
-    expect(entry.lastModified).toBe(entry.url === origin + '/draws' ? '2026-12-13' : undefined);
+    expect(entry.lastModified).toBe(entry.url === origin + '/draws' ? '2026-12-18' : undefined);
   }
 });
 
