@@ -87,7 +87,7 @@ export default function ExpressEntryVsPnpPage() {
           <h3 className="text-me-card-title text-me-fg mb-3">Canadian Experience Class or Federal Skilled Worker?</h3>
           <p className="text-me-body text-me-fg-secondary mb-4">
             Start with where you worked and whether there were gaps. CEC looks for recent skilled work in Canada.
-            FSW can count work abroad but requires a continuous stretch in your primary occupation.
+            FSW can count work abroad but requires a continuous stretch in the same primary NOC.
           </p>
           <GuideTableScroll label="Compare CEC and FSW requirements">
             <table className="w-full min-w-[34rem] text-me-secondary text-left [&_th]:p-3 [&_td]:p-3 [&_tr]:border-b [&_tr]:border-me-border">
@@ -100,13 +100,23 @@ export default function ExpressEntryVsPnpPage() {
               <tbody>
                 <tr>
                   <th scope="row">Skilled work (TEER 0–3)</th>
-                  <td>At least one year full-time or equivalent part-time in Canada in the past three years. Check duties, temporary resident status and work authorization.</td>
-                  <td>At least one continuous year full-time or equivalent part-time in your primary occupation within ten years, in Canada or abroad. Compare duties with the occupation description.</td>
+                  <td>At least one year full-time or equivalent part-time in Canada in the past three years. Work must be authorized under temporary resident status. You can combine eligible jobs across NOCs. For remote work you must be physically in Canada working for a Canadian employer.</td>
+                  <td>At least one continuous year full-time or equivalent part-time in the same primary NOC within ten years, in Canada or abroad.</td>
                 </tr>
                 <tr>
-                  <th scope="row">Study and credentials</th>
-                  <td>Exclude work during full-time study. Check self-employment rules and exceptions separately.</td>
-                  <td>Check your Canadian credential or the educational credential assessment (ECA) for foreign education.</td>
+                  <th scope="row">Student work and exclusions</th>
+                  <td>Exclude full-time study work including co-op and ordinarily self-employment. Check IRCC’s <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/who-can-apply/canadian-experience-class.html">limited exception for physicians providing publicly funded services</a>.</td>
+                  <td>Paid, continuous student work can count if it meets all other conditions.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Each language ability</th>
+                  <td>TEER 0–1 requires CLB or NCLC 7. TEER 2–3 requires 5.</td>
+                  <td>CLB or NCLC 7 in your first official language.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Education</th>
+                  <td>No minimum.</td>
+                  <td>Canadian secondary school credential or higher, or a completed foreign equivalent with an immigration ECA. See the <a className={guideLinkClass} href="/guides/pr-document-checklist-gckey-eca">document checklist</a>.</td>
                 </tr>
                 <tr>
                   <th scope="row">Proof of funds</th>
@@ -117,6 +127,9 @@ export default function ExpressEntryVsPnpPage() {
             </table>
           </GuideTableScroll>
           <div className="my-6 space-y-3 text-me-body text-me-fg-secondary">
+            <p>For either program, match the NOC lead statement and most main duties. A job title alone is insufficient. Count 1,560 paid hours over at least a year, with a combined limit of 30 hours per week across jobs. Even with overtime, six months can only give you six months of credit.</p>
+            <p>Exclude unpaid work. Certain non-wage compensation from Canadian entities can qualify for university professors and lecturers in NOC 41200. Check the <a className={guideLinkClass} href="/updates/express-entry-researcher-changes-2026">researcher update</a> before counting a payment. This exception does not cover researchers or students generally.</p>
+            <p>Both programs require admissibility and intent to live outside Quebec. Quebec work can count for CEC if you can show you plan to settle elsewhere.</p>
             <p>
               Compare employer letters, pay records and permit dates. Seven months at one employer and five at another with a gap
               do not make a continuous FSW year. Check each Canadian period separately for CEC and look for an earlier uninterrupted year abroad for FSW.
@@ -124,8 +137,9 @@ export default function ExpressEntryVsPnpPage() {
             <p>
               A continuous year in one skilled Canadian occupation after graduation could support both programs if you meet each set of requirements.
               Check all four <a className={guideLinkClass} href="/guides/clb-nclc-language-conversion-chart">language benchmarks</a> against the applicable minimums.
-              Check the FSW selection pass mark separately from your <a className={guideLinkClass} href="/guides/crs-score-breakdown">CRS ranking score</a>.
-              A work permit alone does not establish the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html">proof of funds exception</a>.
+              Use CLB for English and NCLC for French in speaking, listening, reading and writing.
+              After meeting FSW minimums, you need at least 67 out of 100 selection points across language, education, work experience, age, arranged employment and adaptability. This is separate from your <a className={guideLinkClass} href="/guides/crs-score-breakdown">CRS ranking score</a>.
+              A work permit alone does not establish the <a className={guideLinkClass} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/documents/proof-funds.html">proof of funds exception</a>. Use that page for current family-size amounts. If exempt and prompted to upload proof, submit a letter explaining your CEC application or both grounds for the FSW exemption.
             </p>
             <p>
               Once you’ve checked eligibility, try a <a className={guideLinkClass} href="/guides/clb-9-crs-score-improvement">CLB 9 scenario</a>.

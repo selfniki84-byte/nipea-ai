@@ -52,7 +52,12 @@ it('keeps the police certificate reminder free of the stray fragment', () => {
 
 it('compares work and both funds conditions on the pathways guide', () => {
   const table = article(Pathways).querySelector('table')!;
-  expect(table.querySelectorAll('th[scope="row"]')).toHaveLength(3);
+  for (const row of table.querySelectorAll('tbody tr')) {
+    expect(row.querySelector('th[scope="row"]')).toBeTruthy();
+    expect(row.querySelectorAll('td')).toHaveLength(2);
+  }
+  for (const phrase of ['1,560 paid hours','30 hours per week','67 out of 100','TEER 2–3 requires 5','NOC 41200','No minimum.'])
+    expect(article(Pathways).textContent).toContain(phrase);
   expect(table.querySelectorAll('th[scope="col"]')).toHaveLength(3);
   expect(table.textContent).toContain('one continuous year');
   expect(table.textContent).toContain('both authorized to work in Canada and have a valid job offer');
