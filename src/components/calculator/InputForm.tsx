@@ -590,6 +590,14 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
             max={WORK_EXP_MAX}
           />
         </div>
+        <a
+          className="inline-block py-2 text-sm underline print:hidden"
+          href="/guides/express-entry-vs-pnp-levels-plan#canadian-work-periods"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Check Canadian work periods before entering years (opens in a new tab)
+        </a>
         <ToggleInput
           id="certificateOfQualification"
           label="I have a Canadian certificate of qualification in a trade"

@@ -105,6 +105,12 @@ it.each(['PGWP Graduate', 'PNP +600'])('keeps %s and copied steps free of cutoff
   act(() => buttons().find(button => button.textContent === label)!.click());
   await act(async () => buttons().find(button => button.textContent?.includes('Copy score'))!.click());
   expect(writeText).toHaveBeenCalledOnce();
+  for (const href of [
+    "/guides/crs-score-breakdown#after-estimate",
+    "/guides/express-entry-vs-pnp-levels-plan#canadian-work-periods",
+  ]) {
+    expect(container.querySelector(`a[href="${href}"]`)?.getAttribute("rel")).toContain("noreferrer");
+  }
   for (const text of [container.textContent, writeText.mock.calls[0][0]]) {
     expect(text).toContain('Invitation cutoffs vary by round and category');
     expect(text).toContain('Past cutoffs cannot guarantee an invitation');
