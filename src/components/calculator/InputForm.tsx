@@ -616,6 +616,9 @@ export function InputForm({ initialInputs, onSubmit }: InputFormProps) {
       </Section>
 
       <Section title="Labour market integration" description="For CRS, IRCC uses the higher of your Canadian experience points and qualifying offer points.">
+        <a className="block py-2 text-sm underline print:hidden" href="/methodology#work" target="_blank" rel="noopener noreferrer">
+          Compare experience and offer tiers (opens in a new tab)
+        </a>
         <a className={REFERENCE_LINK} href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/check-score/high-wage.html">
           Check the IRCC high-wage occupation list
         </a>
