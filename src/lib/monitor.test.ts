@@ -30,10 +30,13 @@ it.each(['', '{', '<html>', '{}', feed([]), feed([...rows, rows[0]]),
   feed([...rows, { ...rows[0], drawCRS: '450' }])])('rejects incomplete, malformed or duplicate input %#', body => {
   expect(() => parse(body, now)).toThrow();
 });
-it.each([{drawDate:'2026-02-30'}, {drawDate:'2027-01-01'}, {drawCRS:'1201'}, {drawCRS:undefined},
+it.each([{drawDate:'2026-02-30'}, {drawDate:'2027-01-01'}, {drawCRS:'1271'}, {drawCRS:'0'}, {drawCRS:'1.5'}, {drawCRS:'12x'}, {drawCRS:undefined},
   {drawCRS:''}, {drawSize:'0'}, {drawSize:'5,0'}, {drawCutOff:'bad'}, {drawName:'<html>'},
   {drawNumber:undefined}])('rejects invalid fields %#', patch => {
   expect(() => parse(JSON.stringify({rounds:[{...rows[0], ...patch}]}), now)).toThrow();
+});
+it.each([1200,1201,1270])('accepts federal CRS %i', score => {
+  expect(parse(feed([{...rows[0], drawCRS:String(score)}]), now)[0].score).toBe(score);
 });
 it('keeps BC ranges, missing scores and suppression distinct', () => {
   expect(invitations('<5')).toBe('<5');

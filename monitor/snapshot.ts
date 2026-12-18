@@ -42,9 +42,11 @@ function timestamp(value: unknown) {
   return iso;
 }
 
+// Ministerial Instructions, CRS total, section 8(2). Applies only to federal scores.
+const federalMaximum = 1270;
 export const trusted = draws.filter(d => d.programme === 'Express Entry').map(d => ({
   round: d.round, date: d.date, category: d.category, invitations: d.invitations,
-  score: integer(d.score, 1200), tie: timestamp(d.tie),
+  score: integer(d.score, federalMaximum), tie: timestamp(d.tie),
 }));
 export type Round = Omit<typeof trusted[number], 'invitations'> & { invitations: number | string };
 
@@ -65,7 +67,7 @@ export function parse(body: string, now: string): Round[] {
     check(typeof date === 'string' && /^\d{4}-\d\d-\d\d$/.test(date) && timestamp(date + 'T00:00:00Z') <= now && date >= '2015-01-01', 'Draw date');
     const category = row.drawName;
     check(typeof category === 'string' && /^[\p{L}][\p{L}\p{N}\p{M} &.,'’():/–-]{1,179}$/u.test(category), 'Category');
-    const score = integer(row.drawCRS, 1200);
+    const score = integer(row.drawCRS, federalMaximum);
     const count = invitations(row.drawSize);
     const tie = timestamp(row.drawCutOff);
     check(tie.slice(0, 10) <= date, 'Late tie');
