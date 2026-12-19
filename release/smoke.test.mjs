@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { smoke } from './smoke.mjs';
 
-const host = 'https://nipea-ai.vercel.app';
+const host = 'https://mapleentry.com';
 const routes = ['/', '/calculator', '/draws', '/guides', '/privacy', '/guides/crs-score-breakdown',
   '/updates', '/updates/express-entry-researcher-changes-2026'];
 
@@ -33,10 +33,10 @@ async function fixture(change = () => {}) {
 }
 
 test('healthy sample', async () => assert.deepEqual(await fixture(), []));
-test('separate discovery warning', async () => {
+test('missing updates sitemap blocks release', async () => {
   assert.deepEqual(await fixture((path, data) => {
     if (path === '/robots.txt') data.body = data.body.split('\n').slice(0, 3).join('\n');
-  }), ['warning: robots omits updates sitemap']);
+  }), ['/robots.txt: crawl rules or sitemap discovery']);
 });
 
 for (const [name, change, expected] of [
