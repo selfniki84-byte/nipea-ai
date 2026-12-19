@@ -89,6 +89,7 @@ it('explains profile sharing and the limits of resetting the URL', () => {
   expect(notice).toContain('Anyone with the link');
   expect(notice).toContain('Reset score');
   expect(notice).toContain('access logs');
+  expect(notice).toContain('send profile details to Cloudflare');
 });
 
 it('keeps the Terms measure independent of the loaded zero glyph', () => {
