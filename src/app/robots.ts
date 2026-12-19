@@ -3,7 +3,7 @@
  *
  * Generated at build time (static by default in Next.js 15+) so it works with
  * static export / prerendering. Allows crawling of /calculator and all guide
- * routes and points crawlers at the sitemap.
+ * routes and points crawlers at both sitemaps.
  *
  * Base URL: NEXT_PUBLIC_SITE_URL env var (via src/lib/site-url) validated
  * at build time. No secrets, no personal data.
@@ -30,6 +30,6 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/',
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [`${SITE_URL}/sitemap.xml`, `${SITE_URL}/updates/sitemap.xml`],
   };
 }

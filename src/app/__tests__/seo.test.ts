@@ -8,7 +8,6 @@ import { metadata as methodology } from '@/app/methodology/page';
 import { metadata as draws } from '@/app/draws/page';
 import { afterAll, expect, it, vi } from 'vitest';
 
-import robots from '@/app/robots';
 import sitemap from '@/app/sitemap';
 import { metadata as layout } from '@/app/layout';
 import { metadata as home } from '@/app/page';
@@ -98,9 +97,16 @@ it('lists each clean canonical exactly once without inferred modification dates'
   }
 });
 
-it('allows public crawling and advertises the canonical sitemap', () => {
-  expect(robots()).toEqual({
-    rules: [{ userAgent: '*', allow: '/' }],
-    sitemap: origin + '/sitemap.xml',
-  });
-});
+it.each(['https://nipea-ai.vercel.app', 'https://mapleentry.com'])(
+  'allows public crawling and advertises both maps exactly once on %s',
+  async site => {
+    vi.resetModules();
+    vi.stubEnv('NEXT_PUBLIC_SITE_URL', site + '/');
+    vi.stubEnv('VERCEL_PROJECT_PRODUCTION_URL', 'nipea-ai.vercel.app');
+    const { default: robots } = await import('@/app/robots');
+    expect(robots()).toEqual({
+      rules: [{ userAgent: '*', allow: '/' }],
+      sitemap: [site + '/sitemap.xml', site + '/updates/sitemap.xml'],
+    });
+  },
+);
