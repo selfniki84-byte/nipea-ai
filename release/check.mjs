@@ -13,43 +13,58 @@ export function checkPage(html, origin, path) {
   const check = (ok, detail) => requireCheck(ok, path + ': ' + detail);
   for (const [selector, attr] of [
     ['link[rel~="canonical" i]', 'href'],
-    ['meta[property="og:url"]', 'content'],
+    ['meta[property="og:url" i]', 'content'],
   ]) {
     const tags = document.querySelectorAll(selector);
     check(tags.length === 1 && tags[0].getAttribute(attr) === expected,
       selector + ' must occur once with the clean page URL');
   }
+  for (const alternate of document.querySelectorAll('link[rel~="alternate" i]')) {
+    const href = alternate.getAttribute('href');
+    check(href?.trim() && URL.canParse(href, expected), 'invalid alternate URL');
+    const url = new URL(href, expected);
+    check(url.origin === origin && !url.username && !url.password && !/[?#]/.test(url.href),
+      'alternate must use a clean same-origin URL');
+  }
   for (const meta of document.querySelectorAll('meta[content]')) {
-    const key = meta.name || meta.getAttribute('property');
-    check(key !== 'robots' || !/noindex/i.test(meta.content), 'noindex in sitemap');
+    const key = (meta.name || meta.getAttribute('property') || '').trim().toLowerCase();
+    check(key !== 'robots' || !/\b(noindex|none)\b/i.test(meta.content), 'noindex in sitemap');
     check(!/(?:calculator\?|[?&]\w+=)/i.test(meta.content), key === 'og:url' ? 'query in og:url' : 'query in metadata');
-    if (/^(og|twitter):image(:url)?$/.test(key)) {
-      check(meta.content.startsWith(origin + '/'), 'social image origin');
+    if (/^(og|twitter):image(:(secure_)?url)?$/.test(key)) {
+      check(meta.content.startsWith(origin + '/') && !/[?#]/.test(meta.content), 'social image origin or query');
     }
     if (key === 'twitter:url') check(meta.content === expected, 'twitter:url mismatch');
   }
-  for (const script of document.querySelectorAll('script[type="application/ld+json"]')) {
-    check(!/calculator\?/i.test(script.textContent), 'calculator state in JSON-LD');
-    let data;
-    try { data = JSON.parse(script.textContent); }
-    catch { check(false, 'invalid JSON-LD'); }
-    for (const node of data['@graph'] ?? [data]) {
+  function checkNodes(data) {
+    for (const node of Array.isArray(data) ? data : [data]) {
+      check(node && typeof node === 'object' && !Array.isArray(node), 'invalid JSON-LD node');
+      if ('@graph' in node) checkNodes(node['@graph']);
       for (const field of ['url', 'mainEntityOfPage']) {
         if (field in node) check(node[field] === expected, 'JSON-LD ' + field);
       }
       for (const party of [node.publisher, node.author]) {
         if (party?.url !== undefined) check(party.url === origin || party.url === origin + '/', 'publisher/author origin');
       }
-      for (const { item } of node.itemListElement ?? []) {
+      const entries = node.itemListElement ?? [];
+      check(Array.isArray(entries), 'invalid JSON-LD breadcrumb list');
+      for (const entry of entries) {
+        const item = entry?.item;
         check(typeof item === 'string' && item.startsWith(origin + '/') && !/[?#]/.test(item), 'breadcrumb URL');
       }
     }
   }
+  for (const script of document.querySelectorAll('script[type="application/ld+json" i]')) {
+    let data;
+    try { data = JSON.parse(script.textContent); }
+    catch { check(false, 'invalid JSON-LD'); }
+    // Inspect decoded strings too, including escaped question marks.
+    check(!/calculator\?/i.test(JSON.stringify(data)), 'calculator state in JSON-LD');
+    checkNodes(data);
+  }
   for (const link of document.links) {
     const href = link.getAttribute('href');
-    if (!/^(https?:)?\/\//i.test(href)) continue;
-    check(URL.canParse(href, origin), 'invalid link');
-    const url = new URL(href, origin);
+    check(URL.canParse(href, expected), 'invalid link');
+    const url = new URL(href, expected);
     if (/(^|\.)(mapleentry\.com|vercel\.app|localhost)$|^127\.0\.0\.1$/i.test(url.hostname)) {
       check(url.origin === origin, 'stale first-party link');
     }
