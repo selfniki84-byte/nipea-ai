@@ -1,4 +1,5 @@
 // Node 24. The only network entry point is the explicit CLI invocation below.
+import { queryProbe, secure } from './query.mjs';
 import { JSDOM } from 'jsdom';
 import { checkMap, checkPage } from './check.mjs';
 
@@ -8,7 +9,7 @@ const pages = ['/', '/calculator', '/draws', '/privacy', '/guides',
 const maps = ['/sitemap.xml', '/updates/sitemap.xml'];
 const blocked = /\b(noindex|none)\b/i;
 
-export async function smoke(request) {
+export async function smoke(request, mode = 'production') {
   const issues = [];
   // Exactly one attempt per fixed path. Even same-site redirects fail a canonical probe.
   for (const path of ['/robots.txt', ...maps, ...pages]) {
@@ -35,7 +36,10 @@ export async function smoke(request) {
         throw new Error();
       }
       stage = 'robots header';
-      if (blocked.test(headers.get('x-robots-tag') || '')) throw new Error();
+      const robots = headers.get('x-robots-tag');
+      if (mode === 'production' ? robots !== null : robots !== 'noindex') throw new Error();
+      stage = 'security headers';
+      if (!secure(headers)) throw new Error();
       stage = 'content type';
       const type = headers.get('content-type')?.split(';')[0].trim().toLowerCase();
       const valid = pages.includes(path) ? type === 'text/html'
@@ -96,13 +100,15 @@ export async function smoke(request) {
 }
 
 if (import.meta.main) {
-  if (process.argv.length !== 3 || process.argv[2] !== '--production') {
-    console.error('Usage: node release/smoke.mjs --production');
+  if (process.argv.length !== 3 || !['--production', '--hold', '--protected-hold'].includes(process.argv[2])) {
+    console.error('Usage: node release/smoke.mjs --production|--hold|--protected-hold');
     process.exitCode = 2;
   } else {
-    const issues = await smoke(fetch);
+    const mode = process.argv[2].slice(2);
+    const issues = await smoke(fetch, mode);
+    issues.push(...await queryProbe(fetch, mode));
     for (const issue of issues) console.error(issue);
     if (issues.length) process.exitCode = 1;
-    else console.log('Eight sampled pages, robots and both maps passed.');
+    else console.log(mode, 'passed sampled pages, robots, both maps and calculator probes.');
   }
 }
