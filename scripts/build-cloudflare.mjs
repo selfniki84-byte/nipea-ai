@@ -1,4 +1,5 @@
-// Preview only. Keep the normal Next server, proxy and Vercel build untouched.
+// Private by default for search. Keep the normal Next server, proxy and Vercel build untouched.
+import { pagesHeaders } from '../release/pages-headers.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { cpSync, existsSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,6 +8,7 @@ import { join } from 'node:path';
 const origin = 'https://mapleentry.com';
 assert.equal(process.env.NEXT_PUBLIC_SITE_URL, origin, 'Set the rehearsal origin to https://mapleentry.com');
 assert(!existsSync('out'), 'Run in a clean checkout without an existing out directory');
+const headers = pagesHeaders(process.env);
 const stage = mkdtempSync('pages-stage-');
 const output = join(stage, 'out');
 const read = file => readFileSync(join(output, file), 'utf8');
@@ -65,12 +67,7 @@ export default {
   }
   for (const path of ['/', '/calculator', '/guides', '/draws', '/updates']) assert(paths.has(path), path);
   assert([...paths].some(path => path.startsWith('/updates/')));
-  writeFileSync(join(output, '_headers'), `/*
-  X-Robots-Tag: noindex
-  X-Content-Type-Options: nosniff
-  Referrer-Policy: no-referrer
-  X-Frame-Options: DENY
-`, { flag: 'wx' });
+  writeFileSync(join(output, '_headers'), headers, { flag: 'wx' });
   renameSync(output, 'out');
   console.log('Verified both sitemaps and', paths.size, 'exported pages.');
 } finally {
