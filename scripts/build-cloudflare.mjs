@@ -22,6 +22,10 @@ try {
         !/\.test\.tsx?$/.test(path) && !path.split('/').includes('__tests__'),
     });
   }
+  // Next requires explicit static metadata in export mode only.
+  for (const file of ['robots.ts', 'sitemap.ts', 'updates/sitemap.ts']) {
+    writeFileSync(join(stage, 'src/app', file), "\\nexport const dynamic = 'force-static';\\n", { flag: 'a' });
+  }
   // The static host supplies 404 handling and response headers.
   cpSync('next.config.ts', join(stage, 'server-config.ts'));
   writeFileSync(join(stage, 'next.config.ts'), `
