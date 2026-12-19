@@ -16,7 +16,10 @@ try {
     if (item === 'public' && !existsSync(item)) continue;
     cpSync(item, join(stage, item), {
       recursive: true,
-      filter: path => path !== join('src', 'proxy.ts'),
+      // Tests run against the full checkout in CI. Some import the server
+      // proxy and monitoring tools that are intentionally absent here.
+      filter: path => path !== join('src', 'proxy.ts') &&
+        !/\.test\.tsx?$/.test(path) && !path.split('/').includes('__tests__'),
     });
   }
   // The static host supplies 404 handling and response headers.
