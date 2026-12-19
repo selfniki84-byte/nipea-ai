@@ -89,6 +89,7 @@ it('explains profile sharing and the limits of resetting the URL', () => {
   expect(notice).toContain('Anyone with the link');
   expect(notice).toContain('Reset score');
   expect(notice).toContain('access logs');
+  expect(notice).toContain('send profile details to Cloudflare');
 });
 
 it('keeps the Terms measure independent of the loaded zero glyph', () => {
@@ -102,6 +103,13 @@ it('identifies the operator on publisher pages and explains the live host', () =
   const privacy = render(Privacy);
   expect(privacy.body.textContent).toContain('Cloudflare Pages');
   expect(privacy.querySelector('time')?.dateTime).toBe('2026-12-19');
-  expect(render(About).querySelector('time')?.dateTime).toBe('2026-12-14');
+  expect(render(About).querySelector('time')?.dateTime).toBe('2026-12-19');
   expect(render(SiteFooter).body.textContent).not.toContain('JHD Enterprise');
+});
+
+it.each([About, Privacy])('dates the publisher revision separately from rule reviews', Page => {
+  const doc = render(Page);
+  expect(doc.querySelector('article header p')?.textContent).toBe('MapleEntry · Updated 19 December 2026');
+  expect(doc.querySelector('article time')?.getAttribute('datetime')).toBe('2026-12-19');
+  expect(doc.body.textContent).toMatch(/JHD Enterprise Ltd.*United Kingdom/);
 });

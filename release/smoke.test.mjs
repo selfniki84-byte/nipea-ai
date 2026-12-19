@@ -6,7 +6,7 @@ const host = 'https://mapleentry.com';
 const routes = ['/', '/calculator', '/draws', '/guides', '/privacy', '/guides/crs-score-breakdown',
   '/updates', '/updates/express-entry-researcher-changes-2026'];
 
-async function fixture(change = () => {}) {
+async function fixture(change = () => {}, mode = 'production') {
   const seen = [];
   const issues = await smoke(async (url, options) => {
     const path = url.slice(host.length);
@@ -14,7 +14,8 @@ async function fixture(change = () => {}) {
     assert.equal(options.redirect, 'manual');
     assert.equal(options.credentials, 'omit');
     assert.ok(options.signal instanceof AbortSignal);
-    const data = { headers: { 'content-type': 'text/html' },
+    const data = { headers: { 'content-type': 'text/html', 'referrer-policy': 'no-referrer',
+      'x-frame-options': 'DENY', 'x-content-type-options': 'nosniff' },
       body: `<link rel="canonical" href="${url}"><meta property="og:url" content="${url}">` };
     if (path.endsWith('.xml')) {
       data.headers['content-type'] = 'application/xml';
@@ -26,7 +27,7 @@ async function fixture(change = () => {}) {
     }
     change(path, data);
     return new Response(data.body, data);
-  });
+  }, mode);
   assert.deepEqual(seen.sort(), ['/robots.txt', '/sitemap.xml', '/updates/sitemap.xml', ...routes]
     .map(route => host + route).sort());
   return issues;
@@ -82,3 +83,10 @@ for (const [name, change, expected] of [
     assert.deepEqual(issues, expected);
   });
 }
+
+test('require exactly one noindex on every hold resource', async () => {
+  const hold = (_, data) => { data.headers['x-robots-tag'] = 'noindex'; };
+  assert.deepEqual(await fixture(hold, 'hold'), []);
+  assert.equal((await fixture(hold)).length, 11);
+  assert.equal((await fixture(undefined, 'hold')).length, 11);
+});

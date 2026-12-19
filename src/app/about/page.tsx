@@ -12,6 +12,7 @@ export const metadata = pageMetadata(
 export default function About() {
   return (
     <PublisherArticle
+      updated={{ date: '2026-12-19', label: '19 December 2026' }}
       title="About MapleEntry"
       intro="MapleEntry publishes independent information about Canadian immigration. We help international students, graduates and skilled workers in Canada and abroad compare routes to permanent residence."
       sections={[

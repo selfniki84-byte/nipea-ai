@@ -68,8 +68,10 @@ export default function Privacy() {
           body: <>
             <p>
               Cloudflare Pages hosts mapleentry.com. Opening or reloading a calculator link sends
-              the path and query, including the profile details, to Cloudflare. A redirect from
-              www.mapleentry.com preserves those details. MapleEntry asks browsers to omit the referring
+              the path and query, including the profile details, to Cloudflare. Choosing a sample or calculating
+              can also send profile details to Cloudflare when your browser requests site files.
+              A redirect from www.mapleentry.com can preserve those details. Keeping a page out
+              of search does not restrict access or erase logs. MapleEntry asks browsers to omit the referring
               address when requesting other pages or files, including on this site.
             </p>
             <p>
