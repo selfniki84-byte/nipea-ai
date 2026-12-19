@@ -94,3 +94,14 @@ it('explains profile sharing and the limits of resetting the URL', () => {
 it('keeps the Terms measure independent of the loaded zero glyph', () => {
   expect(render(Terms).querySelector('article')?.classList.contains('max-w-[46.5rem]')).toBe(true);
 });
+
+it('identifies the operator on publisher pages and explains the live host', () => {
+  for (const Page of [About, Terms, Privacy]) {
+    expect(render(Page).body.textContent).toContain('JHD Enterprise Ltd');
+  }
+  const privacy = render(Privacy);
+  expect(privacy.body.textContent).toContain('Cloudflare Pages');
+  expect(privacy.querySelector('time')?.dateTime).toBe('2026-12-19');
+  expect(render(About).querySelector('time')?.dateTime).toBe('2026-12-14');
+  expect(render(SiteFooter).body.textContent).not.toContain('JHD Enterprise');
+});
