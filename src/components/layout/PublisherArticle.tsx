@@ -3,8 +3,9 @@ import { GuideMain } from '@/components/guides/GuideShell';
 
 type Section = { id: string; title: string; body: ReactNode };
 
-export function PublisherArticle({ title, intro, sections, reviewed }: {
+export function PublisherArticle({ title, intro, sections, reviewed, updated }: {
   reviewed?: boolean;
+  updated?: { date: string; label: string };
   title: string;
   intro: ReactNode;
   sections: Section[];
@@ -14,7 +15,8 @@ export function PublisherArticle({ title, intro, sections, reviewed }: {
       <article className="mx-auto max-w-[46.5rem] leading-7 [&_a]:font-medium [&_a]:text-me-primary [&_a]:underline [&_a]:underline-offset-4 [&_a:hover]:decoration-2">
         <header className="border-b-2 border-me-fg pb-5">
           <p className="text-me-secondary text-me-fg-secondary">
-            MapleEntry · {reviewed ? 'Reviewed' : 'Published'} <time dateTime="2026-12-14">14 December 2026</time>
+            MapleEntry · {updated ? 'Updated' : reviewed ? 'Reviewed' : 'Published'}{' '}
+            <time dateTime={updated?.date ?? '2026-12-14'}>{updated?.label ?? '14 December 2026'}</time>
           </p>
           <h1 className="my-4 font-serif text-4xl font-bold tracking-tight text-balance sm:text-5xl">{title}</h1>
           <p className="text-lg leading-7 text-me-fg-secondary">{intro}</p>

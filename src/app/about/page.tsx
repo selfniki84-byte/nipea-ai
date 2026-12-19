@@ -16,6 +16,16 @@ export default function About() {
       intro="MapleEntry publishes independent information about Canadian immigration. We help international students, graduates and skilled workers in Canada and abroad compare routes to permanent residence."
       sections={[
         {
+          id: 'publisher',
+          title: 'Who publishes MapleEntry?',
+          body: <p>
+            JHD Enterprise Ltd publishes MapleEntry from the United Kingdom for readers worldwide.
+            Our <Link href="/editorial-policy">editorial policy</Link> explains how we check sources
+            and handle corrections. See <Link href="/privacy">Privacy and cookies</Link> before
+            sharing a calculator link.
+          </p>,
+        },
+        {
           id: 'coverage',
           title: 'Where to start',
           body: <>

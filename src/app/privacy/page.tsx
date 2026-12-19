@@ -11,9 +11,9 @@ export const metadata = pageMetadata(
 export default function Privacy() {
   return (
     <PublisherArticle
-      reviewed
+      updated={{ date: '2026-12-19', label: '19 December 2026' }}
       title="Privacy & cookies"
-      intro="Your browser calculates your score. When you calculate, the address bar also changes to include personal profile details, even if you never share the link."
+      intro="JHD Enterprise Ltd operates MapleEntry in the United Kingdom. Your browser calculates your score. When you calculate, the address bar also changes to include personal profile details, even if you never share the link."
       sections={[
         {
           id: 'calculator',
@@ -67,15 +67,18 @@ export default function Privacy() {
           title: 'Hosting and access logs',
           body: <>
             <p>
-              Opening or reloading a calculator link sends the path and query, including the
-              profile details, to the hosting service. MapleEntry asks browsers to omit the referring
+              Cloudflare Pages hosts mapleentry.com. Opening or reloading a calculator link sends
+              the path and query, including the profile details, to Cloudflare. A redirect from
+              www.mapleentry.com preserves those details. MapleEntry asks browsers to omit the referring
               address when requesting other pages or files, including on this site.
             </p>
             <p>
               To deliver and protect the site, the host may process your IP address, browser
               information, request time, requested address and referrer. These details may appear
               in access logs. We have not verified which fields the host keeps, how long it keeps
-              them or whether it sets additional cookies.
+              them or whether it sets additional cookies. Read{' '}
+              <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare’s privacy policy</a>
+              {' '}for more information.
             </p>
           </>,
         },

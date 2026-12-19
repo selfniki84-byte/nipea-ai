@@ -12,9 +12,9 @@ export const metadata = pageMetadata(
 export default function Terms() {
   return (
     <PublisherArticle
-      reviewed
+      updated={{ date: '2026-12-19', label: '19 December 2026' }}
       title="Terms of use"
-      intro="Use MapleEntry to explore Canadian immigration pathways, compare sample profiles and prepare questions about your own circumstances."
+      intro="JHD Enterprise Ltd publishes MapleEntry. Use the site to explore Canadian immigration pathways, compare sample profiles and prepare questions about your own circumstances."
       sections={[
         {
           id: 'use',
@@ -31,7 +31,7 @@ export default function Terms() {
           title: 'Disclaimer',
           body: <>
             <p>
-              <Link href="/about">MapleEntry</Link> is an independent publisher with no affiliation
+              <Link href="/about">MapleEntry</Link> is an independent publication with no affiliation
               with Immigration, Refugees and Citizenship Canada (IRCC) or the Government of Canada.
               Our content is for education and general information. We do not provide legal or
               immigration advice, represent applicants or submit applications.

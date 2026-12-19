@@ -37,6 +37,9 @@ jobs:
       - name: Unit tests (vitest)
         run: pnpm test
 
+      - name: Release checks and indexing safeguards
+        run: node --test release/*.test.mjs
+
       - name: Production build
         run: pnpm build
 

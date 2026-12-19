@@ -2,7 +2,7 @@
 import { JSDOM } from 'jsdom';
 import { checkMap, checkPage } from './check.mjs';
 
-const origin = 'https://nipea-ai.vercel.app';
+const origin = 'https://mapleentry.com';
 const pages = ['/', '/calculator', '/draws', '/privacy', '/guides',
   '/guides/crs-score-breakdown', '/updates', '/updates/express-entry-researcher-changes-2026'];
 const maps = ['/sitemap.xml', '/updates/sitemap.xml'];
@@ -61,7 +61,7 @@ export async function smoke(request) {
             directives.some(d => d.name === 'disallow' && d.value !== '') ||
             !listed.includes(origin + maps[0]) || listed.length !== new Set(listed).size ||
             listed.some(link => !maps.some(map => link === origin + map))) throw new Error();
-        if (!listed.includes(origin + maps[1])) issues.push('warning: robots omits updates sitemap');
+        if (!listed.includes(origin + maps[1])) throw new Error();
       } else if (maps.includes(path)) {
         stage = 'sitemap';
         const paths = new Set();
@@ -102,7 +102,7 @@ if (import.meta.main) {
   } else {
     const issues = await smoke(fetch);
     for (const issue of issues) console.error(issue);
-    if (issues.some(issue => !issue.startsWith('warning:'))) process.exitCode = 1;
+    if (issues.length) process.exitCode = 1;
     else console.log('Eight sampled pages, robots and both maps passed.');
   }
 }
