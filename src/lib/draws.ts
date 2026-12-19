@@ -192,4 +192,4 @@ export function notice(state: 'reviewed' | 'delayed' | 'unavailable') {
   if (state === 'unavailable')
     return 'An official source is temporarily unavailable. Earlier results remain listed with their verification dates.';
 }
-export const advisory = notice('reviewed');
+export const advisory = notice('delayed');
