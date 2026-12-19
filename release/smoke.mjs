@@ -45,10 +45,20 @@ export async function smoke(request) {
       const body = await response.text();
       if (path === '/robots.txt') {
         stage = 'crawl rules or sitemap discovery';
-        const lines = body.split(/\r?\n/).map(line => line.split('#')[0].trim()).filter(Boolean);
-        const listed = lines.filter(line => /^sitemap:/i.test(line)).map(line => line.slice(8).trim());
-        if (!lines.some(line => /^user-agent:\s*\*$/i.test(line)) ||
-            lines.some(line => /^disallow:\s*\S/i.test(line)) ||
+        const directives = [];
+        for (const line of body.split(/\r?\n/)) {
+          const rule = line.split('#', 1)[0];
+          const colon = rule.indexOf(':');
+          if (colon < 0) continue;
+          directives.push({
+            name: rule.slice(0, colon).trim().toLowerCase(),
+            value: rule.slice(colon + 1).trim(),
+          });
+        }
+        const listed = directives.filter(d => d.name === 'sitemap').map(d => d.value);
+        // Allow never overrides a nonempty Disallow in this launch check.
+        if (!directives.some(d => d.name === 'user-agent' && d.value === '*') ||
+            directives.some(d => d.name === 'disallow' && d.value !== '') ||
             !listed.includes(origin + maps[0]) || listed.length !== new Set(listed).size ||
             listed.some(link => !maps.some(map => link === origin + map))) throw new Error();
         if (!listed.includes(origin + maps[1])) issues.push('warning: robots omits updates sitemap');

@@ -61,3 +61,24 @@ for (const replacement of ['//bad', '/draws', '/other', '/bad?q=secret']) {
     assert.deepEqual(issues, [replacement === '/other' ? '/privacy: missing sitemap entry' : '/sitemap.xml: sitemap']);
   });
 }
+
+const crawlError = ['/robots.txt: crawl rules or sitemap discovery'];
+for (const [name, change, expected] of [
+  ['space before colon', body => body + '\nDisallow : /', crawlError],
+  ['tab before colon', body => body + '\nDisallow\t: /', crawlError],
+  ['blocked calculator', body => body + '\nDisallow : /calculator', crawlError],
+  ['spaced wildcard', body => body.replace('User-agent:', 'User-agent :'), []],
+  ['mixed case', body => body.replace('User-agent:', 'uSeR-AgEnT :').replace('Allow:', 'aLLoW :'), []],
+  ['mixed case block despite allow', body => body + '\ndIsAlLoW :\t/', crawlError],
+  ['empty rule', body => body + '\nDisallow : \t # /ignored', []],
+  ['spaced HTTPS maps', body => body.replaceAll('Sitemap: ', 'sItEmAp \t:\t'), []],
+  ['duplicate map', body => body + '\nSitemap : ' + host + '/sitemap.xml # duplicate', crawlError],
+  ['stale map', body => body + '\nSitemap : https://stale.invalid/sitemap.xml', crawlError],
+]) {
+  test('robots ' + name, async () => {
+    const issues = await fixture((path, data) => {
+      if (path === '/robots.txt') data.body = change(data.body);
+    });
+    assert.deepEqual(issues, expected);
+  });
+}
