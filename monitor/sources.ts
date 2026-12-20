@@ -1,4 +1,4 @@
-import { setTimeout as sleep } from 'node:timers/promises';
+import { Buffer } from 'node:buffer';
 import { ircc, welcomeBC } from '../src/lib/draws.ts';
 
 const federal = { publisher: 'IRCC', programme: 'Express Entry' };
@@ -50,10 +50,10 @@ async function read(response: Response) {
 }
 
 // Only the exact feed is approved. Even same-host redirects need review.
-export async function retrieve(etag?: string) {
+export async function retrieve(etag?: string, request: typeof fetch = fetch) {
   for (let attempt = 0; ; attempt++) {
     const signal = AbortSignal.timeout(15000);
-    const response = await fetch(sources.feed.url, {
+    const response = await request(sources.feed.url, {
       redirect: 'manual', signal, headers: etag ? { 'If-None-Match': etag } : {},
     }).catch(() => undefined);
     if (response?.status === 304 && etag) return null;
@@ -69,6 +69,6 @@ export async function retrieve(etag?: string) {
     if (response && delay) throw new Backoff(response.status, delay);
     if (attempt || (response && (response.status < 500 || response.headers.has('retry-after'))))
       throw new Error(response ? 'HTTP ' + response.status : signal.aborted ? 'Timeout' : 'Network failure');
-    await sleep(1000);
+    await new Promise(resolve => setTimeout(resolve, 1000));
   }
 }

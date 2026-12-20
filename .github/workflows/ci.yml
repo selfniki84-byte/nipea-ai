@@ -70,3 +70,9 @@ jobs:
           node --test --test-isolation=none monitor/history.test.mjs
           node --test --test-isolation=none monitor/recovery.test.mjs
           node --test --test-isolation=none monitor/watchdog.test.mjs
+          node --test --test-isolation=none backup/offline.test.mjs
+
+      - name: Local scheduled Worker and SQLite Durable Objects
+        run: |
+          npm ci --prefix backup/local --ignore-scripts --no-audit --no-fund
+          node backup/simulate.mjs backup/local

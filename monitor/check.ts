@@ -15,7 +15,7 @@ export type State = {
   retryAfter?: string;
 };
 
-export async function check(previous: State, now: string, scheduled: boolean, confirmedDates: readonly string[] = []) {
+export async function check(previous: State, now: string, scheduled: boolean, confirmedDates: readonly string[] = [], request: typeof fetch = fetch) {
   if (previous.checked && now <= previous.checked) throw new Invalid('Older execution');
   const state = { ...previous, checked: now };
   const elapsed = previous.scheduled ? Date.parse(now) - Date.parse(previous.scheduled) : 0;
@@ -25,7 +25,7 @@ export async function check(previous: State, now: string, scheduled: boolean, co
   if (scheduled) state.scheduled = now;
   try {
     if (previous.retryAfter && previous.retryAfter > now) throw new Error('Rate limited');
-    const result = await retrieve(previous.records ? previous.etag : undefined);
+    const result = await retrieve(previous.records ? previous.etag : undefined, request);
     const records = result ? parse(result.body, now) : previous.records!;
     const modified = result?.modified ? Date.parse(result.modified) : undefined;
     if (modified !== undefined && (!Number.isFinite(modified) || modified < (previous.modified ?? 0)))
