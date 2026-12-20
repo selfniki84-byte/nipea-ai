@@ -143,10 +143,18 @@ test('overlap, duplicate, delayed delivery, missed slots, retention', async () =
   assert.equal(store.events.size, 1);
 });
 
-function database(file) {
+function database(file, counts) {
   const db = new DatabaseSync(file);
   const store = sqlite({
-    sql: { exec: (sql, ...args) => db.prepare(sql).all(...args) },
+    sql: { exec(sql, ...args) {
+      const rows = db.prepare(sql).all(...args);
+      if (counts) {
+        counts.returned += rows.length;
+        if (/^(INSERT|UPDATE|DELETE)/.test(sql))
+          counts.changed += db.prepare('SELECT changes() AS n').get().n;
+      }
+      return rows;
+    } },
     transactionSync(fn) {
       db.exec('BEGIN IMMEDIATE');
       try { fn(); db.exec('COMMIT'); }
@@ -329,4 +337,105 @@ test('SQLite keeps shadow heartbeat identity through restart, retry and acknowle
   } finally {
     db.close();
   }
+});
+
+// Count returned and changed rows, not Cloudflare billing units.
+test('observer capacity at one and ten pages, duplicate and throttle reset', async t => {
+  const outbound = t.mock.method(globalThis, 'fetch', async () => { throw Error('Offline'); });
+  for (const size of [25, 999, 1000]) {
+    const counts = { returned: 0, changed: 0 };
+    const { db, store } = database(':memory:', counts);
+    store.initialize();
+    const rows = Array.from({ length: size }, (_, i) => row(size === 25 ? i * 60 : i));
+    let pages = 0;
+    const run = simulation('observer', store);
+    const request = async url => {
+      const offset = (Number(new URL(url).searchParams.get('page')) - 1) * 100;
+      pages++;
+      return history(time(1440), rows.slice(offset, offset + 100), size);
+    };
+    const event = await run(1440, request);
+    assert.equal(event.report.status, size === 25 ? 'healthy' : size === 999 ? 'overdue' : 'unavailable');
+    assert.equal((await run(1440, request)).status, 'duplicate');
+    assert.equal(pages, size === 999 ? 10 : 1);
+    assert.deepEqual(counts, { returned: 4, changed: 3 }); // includes initialization
+    if (size === 25) {
+      counts.returned = counts.changed = 0;
+      for (let i = 1; i <= 144; i++) {
+        const n = 1440 + 10 * i;
+        const start = Math.floor(n / 60) * 60 - 1440;
+        const runs = Array.from({ length: 25 }, (_, j) => row(start + 60 * j));
+        const result = await run(n, async () => history(time(n), runs));
+        assert.equal(result.report.status, 'healthy');
+      }
+      assert.deepEqual(counts, { returned: 576, changed: 288 }); // no sink
+    }
+    const cursor = store.read().value.state;
+    let calls = 0;
+    const throttle = async () => {
+      calls++;
+      return new Response(null, { status: 429, headers: {
+        'retry-after': '600', 'x-ratelimit-reset': String(time(2920) / 1000),
+      } });
+    };
+    for (const n of [2890, 2900, 2910, 2920]) {
+      assert.equal((await run(n, throttle)).report.status, 'unavailable');
+      assert.equal(calls, n < 2920 ? 1 : 2);
+      assert.deepEqual(store.read().value.state, cursor);
+    }
+    db.close();
+  }
+  assert.equal(outbound.mock.callCount(), 0);
+});
+
+test('observer SQLite retention during receiver outage and full FIFO refusal', async t => {
+  const outbound = t.mock.method(globalThis, 'fetch', async () => { throw Error('Offline'); });
+  const counts = { returned: 0, changed: 0 };
+  const { db, store } = database(':memory:', counts);
+  store.initialize();
+  let now, sends = 0, failing = false;
+  const run = runner('observer', store, {
+    enabled: true, clock: () => now,
+    request: async () => failing ? Response.error() : history(now),
+    sink: async () => { sends++; throw Error('Offline'); },
+  });
+  const step = i => {
+    now = time(i * 10);
+    return run(tick(i * 10));
+  };
+  const audit = () => ({ ...db.prepare('SELECT count(*) AS n, min(slot) AS first FROM evidence').get() });
+  await step(0);
+  const key = store.read().value.pending[0].key;
+  counts.returned = counts.changed = 0;
+  for (let i = 1; i < 4320; i++) await step(i);
+  assert.deepEqual(audit(), { n: 4320, first: time(0) });
+  await step(4320);
+  assert.deepEqual(audit(), { n: 4320, first: time(10) });
+  const retries = sends - 1;
+  assert.deepEqual(counts, { returned: 4320 * 8 + retries * 2, changed: 4320 * 2 + retries + 1 });
+  t.diagnostic(JSON.stringify({ retries, ...counts, ...db.prepare(
+    'SELECT sum(length(cast(body AS blob))) AS eventBytes FROM evidence').get() }));
+  assert.equal(store.read().value.pending[0].key, key);
+  for (let i = 1; i <= 255; i++) {
+    failing = !failing;
+    await step(4320 + i);
+  }
+  const pending = () => store.read().value.pending.map(({ key, action }) => [key, action]);
+  const full = pending();
+  assert.equal(new Set(full.map(JSON.stringify)).size, 256);
+  assert.equal(full[0][0], key);
+  const previous = store.read().value.previous;
+  failing = false;
+  await assert.rejects(step(4576), /Outbox full/);
+  assert.deepEqual(store.read().value.previous, previous);
+  assert.deepEqual(pending(), full);
+  // A duplicate can still deliver the oldest item before slot rejection.
+  const resume = runner('observer', store, {
+    enabled: true, clock: () => now + 3600000, request: assert.fail, sink: async item => item,
+  });
+  assert.equal((await resume(tick(45750))).status, 'duplicate');
+  assert.deepEqual(pending(), full.slice(1));
+  assert.deepEqual(store.read().value.previous, previous);
+  assert.equal(outbound.mock.callCount(), 0);
+  db.close();
 });
