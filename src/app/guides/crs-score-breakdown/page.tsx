@@ -13,6 +13,7 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
+import { FrenchBonus } from '@/components/guides/FrenchBonus';
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
@@ -524,7 +525,7 @@ export default function CrsScoreBreakdownPage() {
             <li>
               <span className="font-semibold text-me-fg">
                 Add a second official language.</span>{' '}
-              With French at NCLC 7 or higher in every ability, no English test or CLB 4 or lower throughout gives 25 additional points. CLB 5 or higher throughout gives 50. Check mixed results against IRCC’s grid.
+              <FrenchBonus showCorrection />
             </li>
             <li>
               <span className="font-semibold text-me-fg">

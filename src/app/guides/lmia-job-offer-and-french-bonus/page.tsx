@@ -1,4 +1,4 @@
-
+import { FrenchBonus } from '@/components/guides/FrenchBonus';
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
@@ -51,13 +51,8 @@ export default function LmiaJobOfferFrenchBonusPage() {
             Francophone / French-language bonus mechanics
           </h2>
           <p className="text-me-body text-me-fg-secondary mb-4">
-            Check French-language draw criteria separately from ranking points. In the simplified
-            grid used here, French-language proficiency across all four
-            abilities (speaking, listening, reading, writing) can add up to{' '}
-            <span className="font-semibold text-me-fg">
-              50 additional points
-            </span>
-            .
+            Check French-language draw criteria separately from ranking points.{' '}
+            <FrenchBonus />
           </p>
           <div className="bg-me-surface-elevated rounded-me-lg border border-me-border p-me-standard sm:p-me-card mb-4">
             <h3 className="text-me-card-title text-me-fg mb-3">

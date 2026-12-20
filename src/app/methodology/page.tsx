@@ -1,3 +1,4 @@
+import { FrenchBonus } from '@/components/guides/FrenchBonus';
 import Link from 'next/link';
 import { PublisherArticle } from '@/components/layout/PublisherArticle';
 import { CEC_RULES_URL } from '@/lib/calculator/cec';
@@ -108,8 +109,7 @@ export default function Methodology() {
               long Canadian study respectively, and any French bonus.
             </p>
             <p>
-              With NCLC 7 or higher throughout in French, no English test or CLB 4 or lower throughout gives 25 additional points.
-              CLB 5 or higher in all four English abilities gives 50. Check mixed results with IRCC.
+              <FrenchBonus showCorrection />{' '}
               See the <Link href="/guides/crs-score-breakdown">CRS breakdown</Link> and <Link href="/guides/express-entry-vs-pnp-levels-plan">program comparison</Link>.
             </p>
           </>,
