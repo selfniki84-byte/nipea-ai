@@ -8,7 +8,7 @@ npm ci --prefix backup/local --ignore-scripts --no-audit --no-fund
 node backup/simulate.mjs backup/local
 ```
 
-Expect 24 passing tests. The simulator checks that both modes remain disabled outside fixture mode, runs the scheduled fixtures against two SQLite ledgers and asserts zero outbound requests. Only dependency installation needs registry access. Miniflare 5.20261216.0, workerd 1.20261216.1 and esbuild 0.28.2 locked separately. Miniflare needs loopback. In-memory fixtures and real Node SQLite exercise the same engine as workerd. The outage opens one cadence incident across two polls, shadow validates, native streak stays zero, published data unchanged. Independent fixtures use original checks with 29/30/89/90 minute boundaries on each clock.
+Expect 26 passing tests. See [Batch 25.5](../docs/BATCH25-5.md) for the creation-only capacity assessment and activation blockers. The simulator checks that both modes remain disabled outside fixture mode, runs the scheduled fixtures against two SQLite ledgers and asserts zero outbound requests. Only dependency installation needs registry access. Miniflare 5.20261216.0, workerd 1.20261216.1 and esbuild 0.28.2 locked separately. Miniflare needs loopback. In-memory fixtures and real Node SQLite exercise the same engine as workerd. The outage opens one cadence incident across two polls, shadow validates, native streak stays zero, published data unchanged. Independent fixtures use original checks with 29/30/89/90 minute boundaries on each clock.
 
 ## Shadow heartbeat · Batch 25.1.1
 
