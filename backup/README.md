@@ -8,7 +8,15 @@ npm ci --prefix backup/local --ignore-scripts --no-audit --no-fund
 node backup/simulate.mjs backup/local
 ```
 
-Expect 17 passes then scheduled simulation and both SQLite ledgers passed. Only dependency installation needs registry access. Miniflare 5.20261216.0, workerd 1.20261216.1 and esbuild 0.28.2 locked separately. Miniflare needs loopback. In-memory fixtures and real Node SQLite exercise the same engine as workerd. The outage opens one cadence incident across two polls, shadow validates, native streak stays zero, published data unchanged. Independent fixtures use original checks with 29/30/89/90 minute boundaries on each clock.
+Expect 24 passing tests. The simulator checks that both modes remain disabled outside fixture mode, runs the scheduled fixtures against two SQLite ledgers and asserts zero outbound requests. Only dependency installation needs registry access. Miniflare 5.20261216.0, workerd 1.20261216.1 and esbuild 0.28.2 locked separately. Miniflare needs loopback. In-memory fixtures and real Node SQLite exercise the same engine as workerd. The outage opens one cadence incident across two polls, shadow validates, native streak stays zero, published data unchanged. Independent fixtures use original checks with 29/30/89/90 minute boundaries on each clock.
+
+## Shadow heartbeat · Batch 25.1.1
+
+A shadow tick opens one heartbeat incident if it skipped a slot, arrived at least one slot late or the checker reports an elapsed miss (90 minutes or more between actual check starts). These conditions share one transition per tick. A successful feed can still arrive after a gap.
+
+Close the incident only when the current retrieval validates, the interval from the previous committed check start is at least 30 and under 90 minutes, and no gap condition applies. A failure, a duplicate or an interval under 30 minutes leaves the heartbeat open. Acknowledging delivery removes that outbox entry while the incident key persists until resolution. Retrieval failures have a separate incident.
+
+After a valid 00:00 UTC check, the 01:00 slot checked at 01:59 opens the heartbeat, 02:00 leaves it open and a valid 03:00 check resolves the same key. This single-interval rule applies only to the shadow alert. [Native recovery](../DRAWS.md) still requires a verified original baseline and two consecutive timely original schedules on both clocks with reconciliation and no later miss. Shadow checks never earn recovery credit.
 
 ## Limits and provenance
 

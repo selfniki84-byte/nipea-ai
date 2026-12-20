@@ -75,8 +75,8 @@ export function runner(mode, store, { enabled = false, request, sink, clock = Da
     const event = { provider, mode, slot, expected: iso(slot), invocation, attempt,
       start: iso(start), checked: iso(now), prior: prior?.digest ?? null,
       missedSlots: prior ? (slot - prior.slot) / period - 1 : 0, late: now >= slot + period };
-    transition(value, mode, 'heartbeat', event.late || event.missedSlots > 0, now);
     if (mode === 'observer') {
+      transition(value, mode, 'heartbeat', event.late || event.missedSlots > 0, now);
       const report = await observe({ now, request: publicHistory(value, now, request),
         load: () => value.state, save: state => { value.state = state; } });
       event.report = report;
@@ -86,6 +86,12 @@ export function runner(mode, store, { enabled = false, request, sink, clock = Da
       const old = value.state ?? {};
       if (old.records && (!old.sha256 || !old.success)) throw Error('Missing retained evidence');
       const { state, ...report } = await check(old, event.checked, true, sources.feed.confirmedDates, request);
+      // A valid feed can arrive after a missed interval even in adjacent slots.
+      const elapsed = prior ? now - prior.checked : 0;
+      const timely = prior && elapsed >= 30 * minute && elapsed < 90 * minute;
+      const gap = report.missed > 0 || event.missedSlots > 0 || event.late;
+      transition(value, mode, 'heartbeat', gap ? true :
+        timely && state.success === event.checked ? false : null, now);
       delete report.reason; // Never persist transport error text.
       value.state = state;
       event.report = report;

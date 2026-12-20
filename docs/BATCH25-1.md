@@ -2,6 +2,14 @@
 
 Base 541fe0749477b8837ecff6d20b9e96c024b97ec7 equals #60. Only #14 open at intake. No change to publication, calculator, reviews, site configuration, native workflow or indexing. Keep [Batch 24 sequence and rollback](BATCH24.md) intact. The 28–31 December window remains conditional. Defer Batch 26.
 
+## Batch 25.1.1 · shadow heartbeat correction
+
+On reviewed head `7003b55190f1e8c089930895947bddf34701a7fe`, the added regression produced 17 passes and one failure. Adjacent hourly slots hid a 90-minute gap between actual check starts. After the fix all 18 passed. Six further tests cover 29/30-minute closure, failed retrieval, overlapping duplicates, repeated simultaneous slot and elapsed gaps, and SQLite restart with acknowledgement. All 24 pass locally.
+
+A valid 01:59 retrieval after 00:00 now opens one shadow heartbeat even when assigned to 01:00. The one-minute interval to 02:00 cannot resolve it. A successful 03:00 check resolves the original key. One valid interval of 30 to under 90 minutes without a slot gap or late tick suffices for shadow closure. Observer behavior and the separate native two-interval requirement below are unchanged.
+
+The simulator verified disabled modes and fixture-only operation with zero outbound requests. No live alert, deployment or trial time. Detection still needs a later tick or an independent heartbeat monitor. The native evidence below is historical. Verify new-head CI and the matching automatic Pages preview separately before approval.
+
 ## Native evidence · unmet
 
 Repeated [DRAWS](../DRAWS.md) inclusive counted REST export with head_sha, all master heads and events from 18 December 00:00 through 20 December 00:40:09 and 00:47:49. One page each, 12 unique runs over nine SHAs. Exact match on ID, event, attempt, SHA, creation, workflow start and conclusion against [prior checked jobs and ZIPs](batch25/attempts.csv). No additions or reruns to associate. Rechecked unexpired artifact 17333850811 metadata digest against prior ledger. Carry forward Batch 25 byte verification and state chain for unchanged attempts. No new downloads or inference from conclusion.
@@ -12,7 +20,7 @@ Recovery 0/2. Require continuous verified original baseline plus two consecutive
 
 ## Engineering · offline only
 
-Run [backup simulation and operating checklist](../backup/README.md). No live role or receiver. Node 24.22.3, pnpm 11.25.0 following Batch 25. CI retains Node 22 and pnpm 11 for site, Node 24 for monitoring. Frozen install, pnpm tsc --noEmit, lint, pnpm test 513/32 including 60 production monitor tests. History 4, recovery 38, watchdog 16 unchanged. 17 additional offline tests and one workerd simulation. Release 52 including four additional transform tests. Repeat with Node 24 using node --test --test-isolation=none release/*.test.mjs and each monitor/*.test.mjs separately. With indexing absent and NEXT_PUBLIC_SITE_URL=https://mapleentry.com, pnpm build, node release/check.mjs https://mapleentry.com .next/server/app and pnpm build:cloudflare verified 20 routes and both maps. Wildcard noindex and no-referrer. Staging copies site inputs only. No backup identifiers, Worker entry, configuration or database in out.
+Run [backup simulation and operating checklist](../backup/README.md). No live role or receiver. Node 24.22.3, pnpm 11.25.0 following Batch 25. CI retains Node 22 and pnpm 11 for site, Node 24 for monitoring. Frozen install, pnpm tsc --noEmit, lint, pnpm test 513/32 including 60 production monitor tests. History 4, recovery 38, watchdog 16 unchanged. 24 backup tests and one workerd simulation. Release 52 including four additional transform tests. Repeat with Node 24 using node --test --test-isolation=none release/*.test.mjs and each monitor/*.test.mjs separately. With indexing absent and NEXT_PUBLIC_SITE_URL=https://mapleentry.com, pnpm build, node release/check.mjs https://mapleentry.com .next/server/app and pnpm build:cloudflare verified 20 routes and both maps. Wildcard noindex and no-referrer. Staging copies site inputs only. No backup identifiers, Worker entry, configuration or database in out.
 
 ## Editorial queue · independent review required
 

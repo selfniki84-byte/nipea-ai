@@ -208,3 +208,125 @@ test('failure in one namespace does not block another or consume a slot', async 
   assert.equal((await simulation('observer', observer)(60, async () => history(time(60)))).report.status, 'overdue');
   assert.equal((await run(60, async () => feed())).report.outcome, 'unchanged');
 });
+
+test('shadow detects actual check gaps across consecutive slots and restarts', async () => {
+  for (const delta of [89, 90, 119]) {
+    const store = memory();
+    const run = simulation('shadow', store);
+    await run(0, async () => feed());
+    const event = await run(60, async () => feed(), delta);
+    assert.equal(event.missedSlots, 0);
+    assert.equal(event.report.missed, delta >= 90 ? 1 : 0);
+    const alerts = () => store.read().value.pending.map(p => p.action);
+    assert.deepEqual(alerts(), delta >= 90 ? ['opened'] : []);
+    if (delta === 119) {
+      await run(120, async () => feed());
+      assert.deepEqual(alerts(), ['opened']);
+      await run(180, async () => feed());
+      assert.deepEqual(alerts(), ['opened', 'resolved']);
+      const [a, b] = store.read().value.pending;
+      assert.equal(a.key, b.key);
+    }
+  }
+});
+
+const validFeed = async () => feed();
+
+for (const interval of [29, 30]) {
+  test('shadow heartbeat closure after ' + interval + ' minutes', async () => {
+    const store = memory();
+    const run = simulation('shadow', store);
+    await run(0, validFeed);
+    await run(60, validFeed, 91);
+    await run(120, validFeed, 91 + interval);
+    const { pending, issues } = store.read().value;
+    assert.deepEqual(pending.map(p => p.action), interval === 29 ? ['opened'] : ['opened', 'resolved']);
+    assert.equal(issues.heartbeat, interval === 29 ? pending[0].key : undefined);
+  });
+}
+
+test('failed shadow retrieval keeps the heartbeat open through a timely interval', async () => {
+  const store = memory();
+  const run = simulation('shadow', store);
+  await run(0, validFeed);
+  await run(60, validFeed, 90);
+  const key = store.read().value.issues.heartbeat;
+  const failed = await run(120, async () => new Response(null, { status: 403 }), 150);
+  assert.equal(failed.report.outcome, 'source unavailable');
+  const { issues, pending } = store.read().value;
+  assert.equal(issues.heartbeat, key);
+  assert.ok(issues.retrieval);
+  assert.deepEqual(pending.map(p => p.action), ['opened', 'opened']);
+  await run(180, validFeed);
+  const after = store.read().value;
+  assert.deepEqual(after.issues, {});
+  assert.deepEqual(after.pending.filter(p => p.key === key).map(p => p.action), ['opened', 'resolved']);
+});
+
+test('overlapping shadow attempts and duplicate deliveries cannot open or close twice', async () => {
+  const store = memory();
+  await simulation('shadow', store)(0, validFeed);
+  let now = time(119);
+  let calls = 0;
+  const run = runner('shadow', store, { enabled: true, clock: () => now,
+    request: async () => { calls++; return feed(); } });
+  for (const [slot, start] of [[60,119], [120,120], [180,180]]) {
+    now = time(start);
+    const [first, second] = await Promise.all([run(tick(slot)), run({ ...tick(slot), attempt: 2 })]);
+    assert.equal(first.attempt, 1);
+    assert.equal(second.status, 'duplicate');
+    assert.equal((await run(tick(slot))).status, 'duplicate');
+    assert.deepEqual(store.read().value.pending.map(p => p.action),
+      slot === 180 ? ['opened', 'resolved'] : ['opened']);
+  }
+  assert.equal(calls, 3);
+});
+
+test('consecutive elapsed gaps with skipped slots open one shadow heartbeat', async () => {
+  const store = memory();
+  const run = simulation('shadow', store);
+  await run(0, validFeed);
+  for (const slot of [120, 240]) {
+    const event = await run(slot, validFeed);
+    assert.equal(event.missedSlots, 1);
+    assert.equal(event.report.missed, 1);
+  }
+  const { pending, issues } = store.read().value;
+  assert.deepEqual(pending.map(p => p.action), ['opened']);
+  assert.equal(issues.heartbeat, pending[0].key);
+  assert.equal(pending[0].due, time(120));
+});
+
+test('SQLite keeps shadow heartbeat identity through restart, retry and acknowledgement', async () => {
+  const file = mkdtempSync(tmpdir() + '/shadow-') + '/ledger';
+  const first = database(file);
+  first.store.initialize();
+  const run = simulation('shadow', first.store);
+  await run(0, validFeed);
+  await run(60, validFeed, 119);
+  const key = first.store.read().value.issues.heartbeat;
+  assert.match(key, /\/shadow\/heartbeat\//);
+  await flush(first.store, async () => ({ key, action: 'resolved' }), time(119));
+  first.db.close();
+
+  const { db, store } = database(file);
+  try {
+    const resumed = simulation('shadow', store);
+    await resumed(120, validFeed);
+    const delivered = [];
+    const acknowledge = async item => {
+      delivered.push([item.key, item.action, item.tries]);
+      return item;
+    };
+    await flush(store, acknowledge, time(121));
+    assert.equal(store.read().value.pending.length, 0);
+    assert.equal(store.read().value.issues.heartbeat, key);
+    await resumed(180, validFeed);
+    await flush(store, acknowledge, time(180));
+    assert.deepEqual(delivered, [[key, 'opened', 1], [key, 'resolved', 0]]);
+    assert.deepEqual(store.read().value.issues, {});
+    assert.equal(store.read().value.pending.length, 0);
+  } finally {
+    db.close();
+  }
+});
