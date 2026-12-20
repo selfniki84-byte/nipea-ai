@@ -2,7 +2,7 @@
 
 The independent project reviewer checked rounds 456–458 and both 10 December BC groups on 13 December 2026 against [IRCC data](https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json) and [WelcomeBC](https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply). Cloud could not independently access these sources.
 
-1. Check the [round index](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html), structured data and numbered instructions or the WelcomeBC selection rows. Hold conflicts for review. Record evidence in the PR.
+1. Check the [round index](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html), structured data and numbered instructions or the WelcomeBC selection rows. Hold conflicts for review. Cite public sources and summarize the decision in the PR. Keep private logs and evidence outside Git and the export.
 2. In src/lib/draws.ts add each group separately with its own actual verification date. Leave the seed review constant unchanged. Use ISO dates, UTC times, a stable BC slug, null for an unpublished minimum, a pair for ranges and strings for suppressed counts. Check programme units, short labels, selection criteria and links.
 3. Replace a corrected entry in place with status corrected, a correction note and the new verification date. Keep IDs stable. Set withdrawn or pending to exclude a record. On a missed check or outage, change the notice argument to delayed or unavailable. Retain previous verification dates and restore reviewed only after checking sources.
 4. Update the /draws revision in src/app/sitemap.ts and its SEO expectation only for actual editorial changes. Run typecheck, lint, tests and build. Check both strips, filters and fragments with and without scripts before review.
@@ -21,9 +21,9 @@ The Git snapshot in src/lib/draws.ts is the public source of truth. Production u
 
 ### Activation and recovery
 
-1. After independent approval and merge, check Actions is enabled and select Official sources → Run workflow on master. A manual check exercises the job but cannot establish scheduled success. The hourly target is minute 23 UTC. Scheduling can slip or stop. Editors should enable GitHub Actions failure notifications and check the Actions history if no run appears. No delivery settings were changed.
+1. Check Actions → Official sources on master for original scheduled runs. A separately authorized dispatch can exercise the job but cannot establish scheduled success. The hourly target is minute 23 UTC. Scheduling can slip or stop. Editors should enable GitHub Actions failure notifications and check the Actions history if no run appears. No delivery settings were changed.
 2. Inspect the summary and download official-evidence. report.json lists differences against Git (changes) and the prior valid observation (observed). state.json retains the last valid normalized window, response digest, optional validators, attempt time, last valid check and schedule counters. A valid observation can still be pending review. A 304 reuses the prior observation and rechecks it against Git. Check failures retain earlier evidence. Retry-After defers further access. No raw response pages or visitor data are logged.
-3. A failed job can mean review required, validation failure, outage or recovered schedule gap. Compare the outcome and success timestamp. Unresolved differences continue to flag until reviewed. The job restores the most recent available artifact among 20 completed runs on the same workflow and branch, including failed runs. After expiry (30 days or repository limit) or loss of that history, resume from Git with unknown check history. Preserve reviewed evidence in Git with the editorial PR.
+3. A failed job can mean review required, validation failure, outage or recovered schedule gap. Compare the outcome and success timestamp. Unresolved differences continue to flag until reviewed. The job restores the most recent available artifact among 20 completed runs on the same workflow and branch, including failed runs. After expiry (30 days or repository limit) or loss of that history, resume from Git with unknown check history. Preserve public citations and the reviewed decision with the editorial PR.
 4. Two failed or missed scheduled checks indicate delay. Gaps are estimated on the next run with 30 minutes of tolerance. Manual checks do not clear the scheduled failure counter. A stopped scheduler cannot alert by itself. Use the manual notice procedure above when evidence supports a delay. Recheck after recovery before clearing. Public notice changes require review and deployment.
 5. Confirm each proposed change independently. Treat new or changed rows as pending. Missing rows never imply withdrawal. Apply the verified, corrected or withdrawn procedure above in a reviewed PR, keeping prior evidence and IDs. Revisit dependent examples including CEC 458 before changing a referenced record. Never promote a report directly.
 6. First valid scheduled retrieval confirmed below. Hourly reliability remains open. The simulated new round and correction in src/lib/monitor.test.ts are synthetic. Public automatic refresh is disabled.
@@ -68,6 +68,9 @@ Run from the repository with read access. Keep the export outside Git. Set from 
 
 ```bash
 set -euo pipefail
+# DIR must be a private directory outside the checkout and public folders.
+umask 077
+: "${DIR:?Set a private evidence directory}"
 from=2026-12-18T00:00:00Z
 through=$(date -u +%FT%TZ)
 gh api --paginate "repos/selfniki84-byte/nipea-ai/actions/workflows/official-sources.yml/runs?branch=master&created=$from..$through&per_page=100" |
@@ -75,8 +78,8 @@ gh api --paginate "repos/selfniki84-byte/nipea-ai/actions/workflows/official-sou
     if length > 0 and (map(.total_count)|unique|length)==1 then
       {from:$from,through:$through,total:.[0].total_count,
        runs:[.[].workflow_runs[]|{id,event,created_at,run_started_at,run_attempt,conclusion}]}
-    else error("unstable pages") end' >history.json
-node monitor/history.mjs history.json "$through"
+    else error("unstable pages") end' >"$DIR/history.json"
+node monitor/history.mjs "$DIR/history.json" "$through"
 ```
 
 Replay with an explicit UTC cutoff within the export, e.g. `node monitor/history.mjs history.json 2026-12-18T14:30:00Z` if covered. Run `node monitor/history.test.mjs` for offline fixtures. The envelope records inclusive bounds and API count. Each row gives run ID, event, creation and attempt start UTC, attempt number and conclusion. GitHub lists the latest attempt per run. Inspect earlier attempts via `gh api repos/selfniki84-byte/nipea-ai/actions/runs/ID/attempts/N` when needed. Queue seconds measure creation to first start only. Null means unavailable. Conclusions and retries reflect export time, even on earlier cutoffs.
@@ -85,9 +88,28 @@ Each :23 window covers creations until the next :23 exclusive. Absence means no 
 
 ## Launch fallback
 
-Before launch and daily while delayed, the publisher must assign an editor and independent reviewer. Compare the index, feed and each affected numbered instruction against published Git records, including issuance, category, invitations, score and separate tie time. Keep changes on a separate candidate list. Maintain weekly and pre-publication checks of both WelcomeBC tables. Escalate a missed daily sign-off, unavailable evidence or conflict immediately to the publisher. Assign backup review, hold uncertain changes and use the reviewed delayed or unavailable notice procedure above. Keep the last trusted records. Exit only after at least two consecutive timely hourly scheduled validations within tolerance, proven state continuity across manual checks, reconciliation of pending evidence and independent sign-off.
+### Phase 1 daily checklist
 
-Log each pass as `UTC date/time | editor | URLs and access | published IDs compared | candidates/conflicts | reviewer and time | escalation, notice PR and next due`.
+Follow the [20 December decision and worked examples](docs/BATCH25-6.md). Before launch and every UTC day, including weekends, the publisher assigns an editor, named absence cover, a review time and an independent reviewer. Confirm handover before an absence. Keep this routine even after native recovery.
+
+1. Check Official sources on master. Record the latest run, attempt, result and last valid scheduled check. Compare history since the last pass, including missing :23 windows. For new attempts follow [offline recovery evidence](#offline-recovery-evidence-node-24). Check both clocks, restore continuity, validation and differences even on red jobs. Escalate silence immediately and check sources directly. A missing run may send no email.
+2. Compare the [IRCC index](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations.html), [feed](https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_123_en.json) and populated numbered instructions with published records. Look for later rounds, corrections and removals. Use the [worksheet](docs/batch25/editorial.md) for each affected number, including category/version, restrictions, date, invitations, minimum rank separately, CRS, issuance UTC and distinct tie UTC. Repeat before relevant publication.
+3. Weekly and before relevant publication, check both [WelcomeBC tables](https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply), linked eligibility lists and official scoring rules in monitor/sources.ts against published claims. Log the review and next due date.
+4. Record action, independent sign-off and next review. Run the [manual availability check](docs/BATCH25-6.md#manual-availability-check). Keep this blank template here and completed copies in restricted storage outside Git and the site. CI and empty forms cannot establish coverage.
+
+```text
+UTC date/time | responsible editor | absence cover and handover:
+Latest Actions run/attempt and outcome | scheduled creation and validation UTC | gaps:
+IRCC index, feed and numbered instruction URLs, access UTC | published IDs compared:
+WelcomeBC and scoring checks or next due:
+Candidates, corrections, discrepancies or inaccessible evidence:
+Action, escalation and notice decision | reviewer and sign-off UTC:
+Availability result | next review UTC and owner:
+```
+
+**Missed day or sign-off.** Mark coverage incomplete and tell the publisher immediately. Activate cover, check every change since the last verified pass and obtain independent review before reassessing readiness. Record the real interval and completion time. Never backdate or fill gaps from CI.
+
+**Outage or conflict.** Notify the publisher, retain the trusted snapshot and original verification dates, respect retry limits and hold disputed changes for independent resolution. Keep candidates private until verified. Use the reviewed delayed or unavailable notice procedure above. Keep the current delay advisory during degraded cadence. After service returns, reconcile the gap, recheck official sources and confirm continuity and native recovery before clearing a schedule delay. Restore reviewed status only after verification, independent sign-off and a reviewed notice change. Daily coverage alone cannot clear the delay or advance recovery.
 
 18 December 2026 14:35 UTC read-only rehearsal · Cloud · index, feed, instructions 459–461 and WelcomeBC returned no HTTP response. Live comparison incomplete. The 13:04 artifact shows no differences for 456–461 against its Git snapshot. No new candidate established. Later federal and provincial changes unknown. Publisher assignment, independent review and notice decision outstanding. No public change.
 

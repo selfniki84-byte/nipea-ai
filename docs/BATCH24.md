@@ -5,6 +5,12 @@ No rule was installed. Without the external control the enabled export still
 drops noindex across the apex. The preflight is an operator gate, not a build
 attestation. A missing result blocks release.
 
+## Phase 1 launch checklist
+
+- [ ] Verify functioning Official sources automation, documented [daily editorial coverage](../DRAWS.md#phase-1-daily-checklist) and resolution of all material differences. Record native recovery separately. Under the [Batch 25.6 decision](BATCH25-6.md), editorial coverage with degraded cadence can satisfy monitoring below 2/2. No observer trial or trial deadline applies.
+- [ ] Recheck calculator accuracy, official editorial evidence and manual held-site availability. Complete the domain, deployment, query protection, privacy, publisher and physical device checks below.
+- [ ] Require passing CI, independent release review and explicit owner approval. Keep indexing, ads and analytics off. No automatic launch.
+
 ## P0 · protect query responses before enabling indexing
 
 Pages serves calculator.html at /calculator. The staged export excludes the
@@ -58,7 +64,7 @@ from Pages noindex alone. Verify both actions in configuration too.
    real 404 for a missing path, ads.txt, JS and CSS MIME types, publisher pages,
    internal links, robots and both maps. Compare all 20 exported routes with
    live maps, checking uniqueness, clean apex URLs and no old host.
-2. Complete privacy, editorial, recovery and device checks below. After approved
+2. Complete Phase 1 monitoring, privacy, editorial and device checks. After approved
    rule activation run `node release/smoke.mjs --protected-hold`. Check GET
    and HEAD, cold and repeated hits in both orders. Record only status, cache
    category and policy results. Require clean canonical and og:url on final
@@ -112,8 +118,8 @@ Before release JHD Enterprise Ltd (United Kingdom) should
   No account settings, deletion or retention periods verified. Block release
   if profile exposure cannot be acceptably minimized and disclosed.
 - Test real iPhone Safari, native clipboard, printing and PDF, keyboard and
-  screen reader. Complete Batch 20 and 22 editorial review and DRAWS.md
-  recovery evidence. No schedule or publication waiver.
+  screen reader. Complete Batch 20 and 22 editorial review and record
+  DRAWS.md recovery evidence under the Phase 1 checklist. Human publication approval remains mandatory.
 
 ## Evidence and reproduction
 
