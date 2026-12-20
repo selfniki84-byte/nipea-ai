@@ -4,12 +4,13 @@ import { JSDOM } from 'jsdom';
 import { checkMap, checkPage } from './check.mjs';
 
 const origin = 'https://mapleentry.com';
-const pages = ['/', '/calculator', '/draws', '/privacy', '/guides',
+const sample = ['/', '/calculator', '/draws', '/privacy', '/guides',
   '/guides/crs-score-breakdown', '/updates', '/updates/express-entry-researcher-changes-2026'];
 const maps = ['/sitemap.xml', '/updates/sitemap.xml'];
 const blocked = /\b(noindex|none)\b/i;
 
-export async function smoke(request, mode = 'production') {
+export async function smoke(request, mode = 'production', { extra = [], inspect } = {}) {
+  const pages = [...sample, ...extra];
   const issues = [];
   // Exactly one attempt per fixed path. Even same-site redirects fail a canonical probe.
   for (const path of ['/robots.txt', ...maps, ...pages]) {
@@ -78,6 +79,7 @@ export async function smoke(request, mode = 'production') {
         for (const route of paths) {
           if (!/^\/(?:[a-z0-9-]+(?:\/[a-z0-9-]+)*)?$/.test(route)) throw new Error();
         }
+        if (extra.length && [...paths].some(route => !pages.includes(route))) throw new Error();
         for (const page of pages) {
           if (page.startsWith('/updates') === (path === maps[1]) && !paths.has(page)) {
             issues.push(page + ': missing sitemap entry');
@@ -85,8 +87,10 @@ export async function smoke(request, mode = 'production') {
         }
       } else {
         stage = 'metadata or links';
-        checkPage(body, origin, path);
-        const { document } = new JSDOM(body).window;
+        const document = checkPage(body, origin, path);
+        stage = 'content';
+        inspect?.(path, document);
+        stage = 'metadata or links';
         for (const meta of document.querySelectorAll('meta[name]')) {
           if (/bot/i.test(meta.name) && blocked.test(meta.content)) throw new Error();
         }

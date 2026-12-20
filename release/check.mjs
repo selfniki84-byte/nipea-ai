@@ -1,14 +1,14 @@
 // Inspect Next's prerendered files only. Never resolve a discovered URL to a file or request.
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { JSDOM } from 'jsdom';
+import { JSDOM, VirtualConsole } from 'jsdom';
 
 function requireCheck(ok, detail) {
   if (!ok) throw new Error(detail);
 }
 
 export function checkPage(html, origin, path) {
-  const { document } = new JSDOM(html).window;
+  const { document } = new JSDOM(html, { virtualConsole: new VirtualConsole() }).window;
   const expected = origin + path;
   const check = (ok, detail) => requireCheck(ok, path + ': ' + detail);
   for (const [selector, attr] of [
@@ -69,6 +69,7 @@ export function checkPage(html, origin, path) {
       check(url.origin === origin, 'stale first-party link');
     }
   }
+  return document;
 }
 
 export function checkMap(xml, origin, paths, updates) {

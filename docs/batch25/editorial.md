@@ -57,3 +57,21 @@ This dated addendum supersedes only the two open questions below. No local sourc
 **Home care · 21 December checkpoint.** [Programme status](https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada/caregivers/home-care-worker-immigration-pilots/child-care-home-support.html) confirms Child Care and Home Support closed to new applications in both streams. Existing files continue in processing. The [intake notice](https://www.canada.ca/en/immigration-refugees-citizenship/news/notices/pausing-home-care-worker-immigration-pilots-application-intake.html) announced the pause on 19 December 2025. [Replacement processing instructions, MI91](https://www.canada.ca/en/immigration-refugees-citizenship/corporate/mandate/policies-operational-instructions-agreements/ministerial-instructions/other-goals/mi86-87-88.html) apply from 31 March 2026 through 30 March 2030 unless repealed earlier. No reopening date is promised.
 
 The home-care article distinguishes both events and explains the impact inside and outside Canada. Homepage and updates cards, article description, Open Graph and Article JSON-LD agree on closure and continued processing. Landing descriptions are general. Retain the 14 December publication, modification and verification dates. Human confirmation of this comparison remains due.
+
+## Batch 25.4 · external evidence supplied for 20 December 2026
+
+[WelcomeBC](https://www.welcomebc.ca/immigrate-to-b-c/about-the-bc-provincial-nominee-program/invitations-to-apply) invitation tables showed a 17 December update. Latest listed Skills Immigration was 17 December and Entrepreneur Immigration 15 December. External review supplied with the task, without reviewer identity or precise access time. No local WelcomeBC fetch. Compared the seven worksheet IDs above to [stored records](../../src/lib/draws.ts) and their rendered /draws cards in the held export. All dates, streams, counts and numeric minimums match. Scores below are BC PNP points, separate from federal CRS.
+
+|December |Rendered group|Invitations|Source minimum|Criterion or review note|
+|---|---|---:|---:|---|
+|17|Care · Childcare|106|87|Early childhood educators only|
+|17|Care · Health|41|72|Priority health care occupations|
+|17|Care · Veterinary Care|<5|85|Suppression retained as a string. NOC 32104 requires valid professional designation|
+|17|Build · Construction Trades|126|87|Source says priority construction trades. Card criterion says “Priority construction occupations.” Confirm scope against the linked list before relying on that paraphrase|
+|15|Entrepreneur · Base|6|124|Entrepreneur Immigration|
+|10|Innovate: High Economic Impact · Points|395|123|Points route|
+|10|Innovate: High Economic Impact · Wage and occupation criteria|332|N/A|Both CAD 47/hour and CAD 92,000/year minimums plus NOC 0, 1, 2 or 3|
+
+**Wording for review.** Wage score is stored as null. “No published score” on the card and “unpublished” in the worksheet lose the distinction between N/A and an unknown numeric minimum. Do not infer zero or a withheld cutoff. Keep the suppressed veterinary count distinct from a precise count. No confirmed numeric conflict, public changes, review-date refresh or approval. Independent human sign-off, linked occupational lists, weekly and pre-publication checks still required.
+
+**Federal 456–461.** External static instruction reads showed empty fields. A rendered Chromium attempt on 461 returned no DOM within 25 seconds. Stopped there. The [index and both feeds](../batch25-2/access.txt) (16, 24 and 25) each failed at proxy CONNECT 403 before origin HTTP. For every federal row above, still verify round number and date, exact category and version, restrictions, invitation count, minimum rank invited (absent from worksheet, do not infer from count), CRS, issuance UTC and distinct tie UTC against the populated numbered instructions, index and applicable feed fields. Check for later rounds and amendments. The retained normalized snapshot supports only number, date, category, invitations, CRS and tie agreement with Git. It cannot establish current independent agreement, rank, restrictions or issuance. Use the six scope questions above and record discrepancies separately before publication. Daily fallback and reviewer sign-off remain open.
