@@ -52,6 +52,7 @@ test('confirmed hold and transform pass with isolated queried markers', async ()
   const result = await sample();
   assert.equal(result.result, 'pass');
   assert.equal(result.version, 1);
+  assert.equal(result.checks.length, 95);
   assert.match(result.toolRevision, /^[a-f0-9]{64}$/);
   assert.equal(result.checks.filter(c => c.reason.includes('mixed example')).length, 9);
   assert.deepEqual(result.checks.filter(c => c.target === 'apex' && c.marker && c.check.startsWith('/draws '))
@@ -69,6 +70,7 @@ test('unapproved checks stay pending even with global hold', async () => {
   const result = await sample(d => { delete d.headers['x-mapleentry-query']; }, {});
   assert.equal(result.result, 'incomplete');
   assert.deepEqual(result.checks.filter(c => c.status !== 'pass').map(c => c.status), Array(4).fill('pending'));
+  assert.equal(result.checks.filter(c => c.status === 'pass').length, 91);
   assert.ok(!result.calls.some(c => c.path === '/draws' && c.init.method === 'HEAD'));
   assert.equal(result.calls.filter(c => c.search === '?unknown').length, 2);
 });
@@ -106,4 +108,47 @@ test('observed marker cannot bypass either opt-in', async () => {
   assert.equal(result.result, 'incomplete');
   assert.deepEqual(result.checks.filter(c => c.status === 'pending').map(c => c.check),
     ['protected hold','full transform']);
+});
+
+function interruptedBody(error) {
+  return new ReadableStream({
+    start(controller) { controller.enqueue(new TextEncoder().encode('secret fragment')); },
+    pull(controller) { controller.error(error); },
+  });
+}
+
+test('calculator timeout after valid headers blocks transport and stops apex requests', async () => {
+  const result = await sample((data, { origin, search }) => {
+    if (origin === apex && search === '?unknown') {
+      data.body = interruptedBody(new DOMException('secret https://127.0.0.1', 'TimeoutError'));
+    }
+  });
+  assert.equal(result.result, 'incomplete');
+  assert.deepEqual(result.checks.filter(c => c.check === 'calculator hold').map(c => c.status), ['blocked']);
+  assert.equal(result.calls.filter(c => c.origin === apex).at(-1).search, '?unknown');
+  assert.ok(result.checks.some(c => c.check === 'full transform' && c.status === 'blocked'));
+});
+
+for (const [path, search, check] of [
+  ['/robots.txt', '', '/robots.txt'], ['/calculator', '?probe=1', '/calculator queried'],
+]) {
+  test('interrupted ' + check + ' body suppresses only the affected origin', async () => {
+    const result = await sample((data, call) => {
+      if (call.origin === apex && call.path === path && call.search === search)
+        data.body = interruptedBody(Error('secret connection reset'));
+    });
+    assert.ok(result.checks.some(c => c.target === 'apex' && c.check === check && c.status === 'blocked'));
+    const last = result.calls.filter(c => c.origin === apex).at(-1);
+    assert.equal(last.path + last.search, path + search);
+    for (const target of ['project', 'deployment63'])
+      assert.ok(result.checks.some(c => c.target === target && c.check === '/draws clean-again' && c.status === 'pass'));
+  });
+}
+
+test('invalid calculator metadata fails without suppressing subsequent checks', async () => {
+  const result = await sample((data, { origin, search }) => {
+    if (origin === apex && search === '?unknown') data.body = '<p>secret</p>';
+  });
+  assert.deepEqual(result.checks.filter(c => c.check === 'calculator hold').map(c => c.status), ['fail']);
+  assert.ok(result.checks.some(c => c.check === 'full transform' && c.status === 'pass'));
 });

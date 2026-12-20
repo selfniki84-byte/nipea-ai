@@ -44,16 +44,27 @@ export async function held(request, { protectedHold = false, fullTransform = fal
     checks.push({ target, check, status, reason, ...observed });
   }
   // Stop hitting an origin after transport denial. Never serialize exception details.
-  async function get(url, init = {}) {
-    const { origin } = new URL(url);
+  async function transport(origin, operation) {
     if (unavailable.has(origin)) throw Error();
     try {
-      return await request(url, { method: init.method ?? 'GET', credentials: 'omit', redirect: 'manual',
-        referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(10000) });
+      return await operation();
     } catch (error) {
       unavailable.set(origin, error?.name === 'TimeoutError' ? 'timeout' : 'transport unavailable');
       throw Error();
     }
+  }
+
+  async function get(url, init = {}) {
+    const { origin } = new URL(url);
+    const response = await transport(origin, () => request(url, {
+      method: init.method ?? 'GET', credentials: 'omit', redirect: 'manual',
+      referrerPolicy: 'no-referrer', signal: AbortSignal.timeout(10000),
+    }));
+    // Fetch resolves at headers. Guard the later body read, leaving assertions outside.
+    return {
+      status: response.status, headers: response.headers, body: response.body,
+      text: () => transport(origin, () => response.text()),
+    };
   }
 
   // Require exactly one permanent hop. The destination is independently sampled below.

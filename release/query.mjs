@@ -49,8 +49,10 @@ export async function queryProbe(request, mode) {
         const tag = headers.get(marker);
         if (queried ? (mode !== 'hold' && tag !== 'v1') : tag !== null) throw new Error();
         if (method === 'GET') {
-          stage = 'body or metadata';
-          checkPage(await response.text(), origin, '/calculator');
+          stage = 'transport';
+          const body = await response.text();
+          stage = 'metadata or links';
+          checkPage(body, origin, '/calculator');
         }
       } catch {
         issues.push(method + ' calculator case ' + index + ': ' + stage);
