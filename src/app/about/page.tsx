@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PublisherEmail } from '@/components/layout/PublisherEmail';
 import { PublisherArticle } from '@/components/layout/PublisherArticle';
 import { pageMetadata } from '@/lib/page-metadata';
 import { CANADA_CA_URL } from '@/lib/site-constants';
@@ -12,7 +13,7 @@ export const metadata = pageMetadata(
 export default function About() {
   return (
     <PublisherArticle
-      updated={{ date: '2026-12-19', label: '19 December 2026' }}
+      updated={{ date: '2026-12-21', label: '21 December 2026' }}
       title="About MapleEntry"
       intro="MapleEntry publishes independent information about Canadian immigration. We help international students, graduates and skilled workers in Canada and abroad compare routes to permanent residence."
       sections={[
@@ -25,6 +26,21 @@ export default function About() {
             and handle corrections. See <Link href="/privacy">Privacy and cookies</Link> before
             sharing a calculator link.
           </p>,
+        },
+        {
+          id: 'contact',
+          title: 'Contact MapleEntry',
+          body: <>
+            <p>
+              Email <PublisherEmail /> for general enquiries, corrections or accessibility issues.
+              For a correction, include the page title and the wording you want us to check.
+            </p>
+            <p>
+              Do not send calculator links, application numbers, passports or immigration documents.
+              We cannot review individual cases or check application status. See{' '}
+              <Link href="/privacy#enquiries">how to make a privacy request</Link>.
+            </p>
+          </>,
         },
         {
           id: 'coverage',

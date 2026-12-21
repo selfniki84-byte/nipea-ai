@@ -12,6 +12,7 @@ export const metadata = pageMetadata(
 export default function EditorialPolicy() {
   return (
     <PublisherArticle
+      updated={{ date: '2026-12-21', label: '21 December 2026' }}
       title="Editorial policy"
       intro="We write for people planning a move to Canada or looking at permanent residence from inside Canada. Our aim is to help you identify which information applies to your situation and what still needs checking."
       sections={[
@@ -75,6 +76,10 @@ export default function EditorialPolicy() {
           id: 'corrections',
           title: 'Corrections and revisions',
           body: <>
+            <p>
+              To report an error, <Link href="/about#contact">contact MapleEntry</Link> with the
+              page title, the wording you think is wrong and a link to the official source if available.
+            </p>
             <p>
               Our standard is to recheck a suspected error against the source in force at the time.
               If a material fact was wrong, we aim to correct the affected text, explain what changed
