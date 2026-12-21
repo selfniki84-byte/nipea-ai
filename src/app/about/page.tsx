@@ -19,9 +19,10 @@ export default function About() {
       sections={[
         {
           id: 'publisher',
-          title: 'Who publishes MapleEntry?',
+          title: 'What we provide',
           body: <p>
-            JHD Enterprise Ltd publishes MapleEntry from the United Kingdom for readers worldwide.
+            We provide general information only. We do not give legal or immigration advice.
+            Calculator results are estimates and cannot guarantee eligibility, an invitation or approval.
             Our <Link href="/editorial-policy">editorial policy</Link> explains how we check sources
             and handle corrections. See <Link href="/privacy">Privacy and cookies</Link> before
             sharing a calculator link.
@@ -32,7 +33,7 @@ export default function About() {
           title: 'Contact MapleEntry',
           body: <>
             <p>
-              Email <PublisherEmail /> for general enquiries, corrections or accessibility issues.
+              Email <PublisherEmail /> to report an error, suggest a topic or tell us about an accessibility issue.
               For a correction, include the page title and the wording you want us to check.
             </p>
             <p>

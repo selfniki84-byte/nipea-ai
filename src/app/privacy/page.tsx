@@ -14,7 +14,7 @@ export default function Privacy() {
     <PublisherArticle
       updated={{ date: '2026-12-21', label: '21 December 2026' }}
       title="Privacy & cookies"
-      intro="JHD Enterprise Ltd operates MapleEntry in the United Kingdom. Your browser calculates your score. When you calculate, the address bar also changes to include personal profile details, even if you never share the link."
+      intro="Your browser calculates your score. When you calculate, the address bar also changes to include personal profile details, even if you never share the link."
       sections={[
         {
           id: 'calculator',
@@ -120,7 +120,8 @@ export default function Privacy() {
           title: 'Privacy requests and complaints',
           body: <>
             <p>
-              Email <PublisherEmail /> to ask JHD Enterprise Ltd about your personal information
+              JHD Enterprise Ltd operates MapleEntry in the United Kingdom.
+              Email <PublisherEmail /> to ask about your personal information
               or raise a complaint. Describe the issue and when it happened. Do not send a calculator
               link, identity documents or immigration records.
             </p>
