@@ -267,6 +267,29 @@ it('compares active fields including blanks, hidden tiers and spouse language', 
   expect(copyButton().disabled).toBe(true);
 });
 
+it.each(['denied', 'fallback refused'])('reports copy failure (%s) and clears it on retry', async (mode) => {
+  const writeText = vi.fn().mockRejectedValueOnce(new Error('denied')).mockResolvedValue(undefined);
+  const execCommand = vi.fn().mockReturnValueOnce(false).mockReturnValue(true);
+  vi.stubGlobal('navigator', mode === 'denied' ? { clipboard: { writeText } } : {});
+  if (mode !== 'denied') Object.defineProperty(document, 'execCommand', { configurable: true, value: execCommand });
+  try {
+    visit(tierProfile);
+    const copy = async () => act(async () => { copyButton().click(); });
+    const status = () => copyButton().parentElement!.querySelector('[role="status"]')?.textContent;
+    await copy();
+    expect(status()).toContain('Copy failed');
+    expect(status()).toContain('Print checklist');
+    expect(document.querySelector('textarea')).toBeNull();
+    await copy();
+    expect(status()).toBe('Copied!');
+    edit('offerBand', '1.3');
+    expect(status()).toBe('');
+    expect(copyButton().disabled).toBe(true);
+  } finally {
+    if (mode !== 'denied') Reflect.deleteProperty(document, 'execCommand');
+  }
+});
+
 it('expires only the latest copy and ignores late completion after reset', async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   const schedule = vi.spyOn(globalThis, 'setTimeout');

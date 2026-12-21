@@ -719,7 +719,7 @@ export function ScoreCard({
 }
 
 function CopyButton({ pending, text }: { pending: boolean; text: string }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const generation = useRef(0);
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   useLayoutEffect(() => () => {
@@ -731,11 +731,11 @@ function CopyButton({ pending, text }: { pending: boolean; text: string }) {
     if (pending || !text) return;
     const request = ++generation.current;
     clearTimeout(timer.current);
-    setCopied(false);
+    setStatus('idle');
     function confirm() {
       if (generation.current !== request) return;
-      setCopied(true);
-      timer.current = setTimeout(() => setCopied(false), 2000);
+      setStatus('copied');
+      timer.current = setTimeout(() => setStatus('idle'), 2000);
     }
     try {
       if (
@@ -756,25 +756,32 @@ function CopyButton({ pending, text }: { pending: boolean; text: string }) {
         document.body.appendChild(ta);
         try {
           ta.select();
-          if (document.execCommand('copy')) confirm();
+          if (document.execCommand('copy')) return confirm();
         } finally {
           ta.remove();
         }
       }
     } catch {
-      // Clipboard unavailable (e.g., non-secure context); user can still print.
+      // A denied permission and an unsuccessful fallback need the same feedback.
     }
+    if (generation.current === request) setStatus('failed');
   }
 
   return (
-    <Button
-      disabled={pending}
-      aria-describedby={pending ? "pending-edits" : undefined}
-      variant="secondary"
-      onClick={handleCopy}
-      aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
-    >
-      {copied ? 'Copied!' : 'Copy score & checklist'}
-    </Button>
+    <>
+      <Button
+        disabled={pending}
+        aria-describedby={pending ? "pending-edits" : undefined}
+        variant="secondary"
+        onClick={handleCopy}
+        aria-label="Copy your CRS score, eligibility, country context, and next steps to the clipboard"
+      >
+        {status === 'copied' ? 'Copied!' : 'Copy score & checklist'}
+      </Button>
+      <span role="status" className={status === 'failed' ? 'order-last basis-full text-sm' : 'sr-only'}>
+        {status === 'failed' && 'Copy failed. Try again or select Print checklist.'}
+        {status === 'copied' && 'Copied!'}
+      </span>
+    </>
   );
 }
