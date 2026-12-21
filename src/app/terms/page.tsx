@@ -93,8 +93,10 @@ export default function Terms() {
           id: 'publisher',
           title: 'Publisher',
           body: <p>
-            MapleEntry is published by JHD Enterprise Ltd in the United Kingdom. For questions
-            about this website, <Link href="/about#contact">contact MapleEntry by email</Link>.
+            MapleEntry is published by JHD Enterprise Limited, registered in England and Wales
+            under company number 15091925.<br />
+            Registered office: 41 Gilliver Road, Shirley, Solihull, England, B90 2DD.<br />
+            <Link href="/about#contact">Contact MapleEntry by email</Link>.
           </p>,
         },
       ]}

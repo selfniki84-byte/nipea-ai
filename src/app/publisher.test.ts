@@ -103,9 +103,16 @@ it('keeps the Terms measure independent of the loaded zero glyph', () => {
 it('identifies the operator on publisher pages and explains the live host', () => {
   for (const Page of [Terms, Privacy]) {
     const doc = render(Page);
-    expect(doc.body.textContent.match(/JHD Enterprise Ltd/g)).toHaveLength(1);
+    expect(doc.body.textContent.match(/JHD Enterprise (?:Ltd|Limited)/g)).toHaveLength(1);
     expect(doc.querySelector('article header')?.textContent).not.toContain('JHD Enterprise');
-    expect(doc.body.textContent).toMatch(/JHD Enterprise Ltd.*United Kingdom/);
+  }
+  expect(render(Privacy).body.textContent).toMatch(/JHD Enterprise Ltd.*United Kingdom/);
+  const publisher = render(Terms).querySelector('h2#publisher')?.parentElement?.textContent;
+  expect(publisher).toContain('JHD Enterprise Limited, registered in England and Wales');
+  expect(publisher).toContain('company number 15091925');
+  expect(publisher).toMatch(/Registered office: .+B90 2DD/);
+  for (const Page of [SiteFooter, About, Privacy, Editorial, Methodology]) {
+    expect(render(Page).body.textContent).not.toMatch(/Registered office|15091925|B90 2DD/);
   }
   const about = render(About).body.textContent;
   expect(about).not.toContain('JHD Enterprise');
