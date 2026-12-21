@@ -290,6 +290,32 @@ it.each(['denied', 'fallback refused'])('reports copy failure (%s) and clears it
   }
 });
 
+it.each(['newer success', 'profile edit'])('ignores a late clipboard rejection after a %s', async (scenario) => {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+  try {
+    let rejectFirst!: (reason: Error) => void;
+    const first = new Promise<void>((_, reject) => { rejectFirst = reject; });
+    const writeText = vi.fn().mockReturnValueOnce(first).mockResolvedValue(undefined);
+    vi.stubGlobal('navigator', { clipboard: { writeText } });
+    visit(tierProfile);
+    const copy = async () => act(async () => { copyButton().click(); });
+    const status = () => copyButton().parentElement!.querySelector('[role="status"]')?.textContent;
+
+    await copy();
+    expect(writeText).toHaveBeenCalledTimes(1);
+    if (scenario === 'newer success') await copy();
+    else edit('offerBand', '1.3');
+
+    const expected = scenario === 'newer success' ? 'Copied!' : '';
+    expect(status()).toBe(expected);
+    await act(async () => rejectFirst(new Error('denied')));
+    expect(status()).toBe(expected);
+    expect(copyButton().disabled).toBe(scenario === 'profile edit');
+  } finally {
+    vi.useRealTimers();
+  }
+});
+
 it('expires only the latest copy and ignores late completion after reset', async () => {
   vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
   const schedule = vi.spyOn(globalThis, 'setTimeout');
