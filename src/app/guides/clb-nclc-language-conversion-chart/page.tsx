@@ -13,6 +13,7 @@
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
+import Link from 'next/link';
 import { RelatedGuides } from '@/components/guides/GuideDiscovery';
 import { pageMetadata } from '@/lib/page-metadata';
 import {
@@ -294,6 +295,10 @@ export default function ClbNclcConversionChartPage() {
             </h3>
             <p className="text-me-body text-me-warning-fg mb-3">
               The calculator models 25 additional points for French NCLC 7 or higher in every ability, rising to 50 with English CLB 5 or higher in every ability. A nomination can fill the entire additional block. Second-language points are calculated separately.
+            </p>
+            <p className="mb-3 text-me-body text-me-warning-fg">
+              <Link className="underline" href="/calculator">Try the French NCLC 7+ scenario in the calculator</Link>.
+              {' '}Calculate your current score, then select the scenario under What-If Score Boosters to compare totals.
             </p>
             <CanadaCaReminder topic="French-language bonus and Francophone stream requirements" />
           </div>

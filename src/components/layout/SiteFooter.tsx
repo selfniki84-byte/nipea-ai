@@ -91,7 +91,7 @@ export function SiteFooter() {
           </p>
           <div className="mt-2 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <p className="text-me-caption font-semibold text-me-warning-fg">
-              Rules last reviewed: {RULE_SET_LAST_REVIEWED}
+              General guidance · Rules last reviewed: {RULE_SET_LAST_REVIEWED}
             </p>
             <Link
               href={CANADA_CA_URL}

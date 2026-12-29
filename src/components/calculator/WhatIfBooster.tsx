@@ -2,7 +2,7 @@
  * @fileoverview Client component: Interactive "What-If" score booster toggles
  * for the Canada PR calculator.
  *
- * Shows how hypothetical changes (e.g., PNP nomination, French CLB 7+,
+ * Shows how hypothetical changes (e.g., PNP nomination, French NCLC 7+,
  * sibling in Canada, +1 CLB band) move the estimated CRS total as a read-only
  * delta overlay. Booster toggles do NOT mutate the underlying CrsInputs, the
  * submitted/URL-synced score, or any server state.
@@ -43,8 +43,8 @@ const BOOSTERS: BoosterDef[] = [
   },
   {
     id: 'french',
-    label: 'French CLB 7+ bonus',
-    description: 'Models strong French (CLB/NCLC 7+ across all four second-language abilities) for up to 50 CRS French-language points.',
+    label: 'French NCLC 7+',
+    description: 'Raises all four French skills to at least NCLC 7. The total change can include language points as well as the French bonus.',
     apply: (inputs) => ({
       ...inputs,
       [inputs.firstLanguageName === 'french' ? 'firstLanguage' : 'secondLanguage']: Object.fromEntries(
@@ -53,7 +53,6 @@ const BOOSTERS: BoosterDef[] = [
       ),
       frenchLanguageBonus: true,
     }),
-    deltaLabel: '+50 (max)',
   },
   {
     id: 'sibling',
@@ -173,7 +172,7 @@ export function WhatIfBooster({ inputs, pending = false }: WhatIfBoosterProps) {
           const active = isActive(def.id);
           const boostedSingle = computeCrs(def.apply(inputs), DEFAULT_CONFIG);
           const singleDelta = boostedSingle.total - baseResult.total;
-          const gain = def.id === 'pnp' && singleDelta === 0 ? '±0' : `+${singleDelta}`;
+          const gain = singleDelta === 0 ? '±0' : singleDelta > 0 ? `+${singleDelta}` : String(singleDelta);
           return (
             <button
               key={def.id}

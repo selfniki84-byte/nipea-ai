@@ -12,12 +12,13 @@ export function DrawScroller() {
   return (
     <section
       aria-labelledby="draw-heading"
+      aria-describedby={advisory ? 'draw-notice' : undefined}
       className="border-b border-me-border bg-me-surface text-me-fg print:hidden"
     >
       <div className="mx-auto max-w-6xl px-me-gutter pb-3 text-sm">
         <div className="flex items-center gap-2 max-sm:text-xs">
           <h2 id="draw-heading" className="mr-auto font-bold">
-            {advisory ? 'Check for delays' : 'Selected draws'}
+            Selected draws
           </h2>
           <a
             className="flex min-h-[var(--me-target-min)] shrink-0 items-center font-semibold text-me-primary hover:underline"
@@ -27,6 +28,11 @@ export function DrawScroller() {
           </a>
           <Controls />
         </div>
+        {advisory && (
+          <p id="draw-notice" className="mb-2 text-me-caption text-me-fg-secondary">
+            {advisory}
+          </p>
+        )}
         <div
           id="draw-rail"
           className="flex snap-x snap-mandatory divide-x divide-me-border overflow-x-auto motion-safe:scroll-smooth [scrollbar-width:thin]"

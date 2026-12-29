@@ -11,11 +11,12 @@
  * Stateless URL query parameter synchronization. Safe parsing/clamping ensures
  * malformed or missing query params never crash or cause hydration mismatch.
  *
- * Displays the non-legal disclaimer and rule-review badge (2026-12-03) clearly.
+ * Displays the non-legal disclaimer and calculator rule-review badge clearly.
  *
  * NOT legal or immigration advice — verify rules on Canada.ca.
  */
 
+import Link from 'next/link';
 import { Suspense } from 'react';
 
 import { pageMetadata } from '@/lib/page-metadata';
@@ -44,27 +45,59 @@ export default function CalculatorPage() {
       tabIndex={-1}
       className="w-full max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 focus:outline-none"
     >
-      <Suspense fallback={
-        <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900 font-sans">
-          <div className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
-            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
-              <h1 className="text-heading-lg font-bold text-foreground tracking-tight">
-                Canada PR Points Calculator
-              </h1>
-              <span className="mt-2 inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
-                Rules last reviewed: {RULE_SET_LAST_REVIEWED}
-              </span>
+      <div>
+        <Suspense fallback={
+          <div className="min-h-screen bg-zinc-50 dark:bg-zinc-900 font-sans">
+            <div className="bg-white dark:bg-zinc-800 border-b border-zinc-200 dark:border-zinc-700 sticky top-0 z-10">
+              <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <h1 className="text-heading-lg font-bold text-foreground tracking-tight">
+                  Canada PR Points Calculator
+                </h1>
+                <span className="mt-2 inline-flex items-center gap-1 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-900/50 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-600 dark:text-zinc-300">
+                  Rules last reviewed: {RULE_SET_LAST_REVIEWED}
+                </span>
+              </div>
+            </div>
+            <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+              <div className="animate-pulse text-zinc-500 dark:text-zinc-400">
+                Loading calculator…
+              </div>
             </div>
           </div>
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-            <div className="animate-pulse text-zinc-500 dark:text-zinc-400">
-              Loading calculator…
-            </div>
-          </div>
-        </div>
-      }>
-        <CalculatorBody />
-      </Suspense>
+        }>
+          <CalculatorBody />
+        </Suspense>
+        <section
+          id="understanding-crs"
+          aria-labelledby="crs-help-heading"
+          className="mt-8 space-y-4 border-t border-me-border pt-6 text-me-body text-me-fg-secondary print:hidden"
+        >
+          <h2 id="crs-help-heading" className="text-me-section-title text-me-fg">
+            How to read your CRS estimate
+          </h2>
+          <p>
+            Canada uses the Comprehensive Ranking System (CRS) to rank profiles in the Express Entry pool.
+            Your estimate combines several factors, including education, work experience and language results.
+            A score alone cannot tell you whether you qualify for a particular draw.
+            {' '}<Link className="text-me-primary underline" href="/methodology">See how we calculate points</Link>.
+          </p>
+          <h3 className="text-me-card-title text-me-fg">How can I compare language results?</h3>
+          <p>
+            Use the{' '}
+            <Link className="text-me-primary underline" href="/guides/clb-nclc-language-conversion-chart">
+              language conversion chart
+            </Link>{' '}
+            to look up each skill separately. For example, if only your writing score improved,
+            change that skill and calculate again. Compare the new breakdown with your earlier result.
+          </p>
+          <h3 className="text-me-card-title text-me-fg">Can I share the calculator without my answers?</h3>
+          <p>
+            Send the plain address mapleentry.com/calculator. Calculating puts profile details in the
+            address bar. Anyone with that longer link can see those details.
+            {' '}<Link className="text-me-primary underline" href="/privacy#links">Read about sharing and browser history</Link>.
+          </p>
+        </section>
+      </div>
       <AdvertisingSlot id="calculator-end-1" template="calculator" />
     </main>
   );
