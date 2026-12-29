@@ -71,7 +71,7 @@ it('hides the example for submitted and shared defaults until reset', () => {
 it.each([
   ['PGWP Graduate', '357'],
   ['Skilled Worker Abroad', '320'],
-  ['Francophone CLB 7+', '322'],
+  ['Francophone NCLC 7+', '322'],
   ['PNP +600', '963'],
 ])('reproduces %s from its shared URL', (label, total) => {
   visit('');
@@ -380,4 +380,77 @@ it('clears edits on repeated presets, same-query Calculate and history restorati
   visit(query);
   expect(score()).toBe('357');
   expect(copyButton().disabled).toBe(false);
+});
+
+function calculatorButton(label: string) {
+  return [...container.querySelectorAll('button')].find(button => button.textContent.includes(label))!;
+}
+
+function projection() {
+  const heading = [...container.querySelectorAll('p')].find(p => p.textContent === 'Projected score (with boosters)')!;
+  return [heading.nextElementSibling?.textContent, heading.parentElement?.lastElementChild?.textContent];
+}
+
+it('previews no sibling gain on the PNP preset and leaves the profile intact', () => {
+  visit('');
+  act(() => calculatorButton('PNP +600').click());
+  const url = window.location.href;
+  const sibling = calculatorButton('Sibling in Canada');
+  const preview = sibling.textContent;
+  act(() => sibling.click());
+  expect([preview, ...projection()]).toEqual([expect.stringContaining('Try: ±0'), '963', '±0']);
+  expect(preview).toContain('600-point cap');
+  expect(preview).not.toMatch(/\+15|adaptability/);
+  expect(window.location.href).toBe(url);
+});
+
+it.each<[Partial<CrsInputs>, number, string]>([
+  [{ canadianStudy: 'none' }, 0, '+15'],
+  [{ hasSiblingInCanada: true }, 30, '±0'],
+  [{ canadianStudy: 'long', educationLevel: 'bachelors', yearsOfEducation: 3,
+    secondLanguage: { speaking: 7, listening: 7, reading: 7, writing: 7 },
+    frenchLanguageBonus: true }, 80, '+15'],
+])('projects a standalone sibling gain for %o', (overrides, points, gain) => {
+  const inputs = { ...pgwpGraduate, ...overrides };
+  expect(computeCrs(inputs, DEFAULT_CONFIG).breakdown.additionalPoints).toBe(points);
+  act(() => root.render(createElement(WhatIfBooster, { inputs })));
+  const sibling = calculatorButton('Sibling in Canada');
+  expect(sibling.textContent).toContain(`Try: ${gain} (alone)`);
+  act(() => sibling.click());
+  expect(projection()[1]).toBe(gain);
+});
+
+it('distinguishes standalone sibling points from a combined nomination projection', () => {
+  act(() => root.render(createElement(WhatIfBooster, { inputs: pgwpGraduate })));
+  const nomination = calculatorButton('Add Express Entry nomination');
+  act(() => nomination.click());
+  const sibling = calculatorButton('Sibling in Canada');
+  expect(sibling.textContent).toContain('Try: +15 (alone)');
+  act(() => sibling.click());
+  expect(sibling.textContent).toContain('+15 (alone)');
+  expect(projection()[1]).toBe('+585');
+  act(() => nomination.click());
+  expect(projection()[1]).toBe('+15');
+  act(() => calculatorButton('Clear all boosters').click());
+  expect(projection()[1]).toBe('±0');
+});
+
+it('uses the selected first-language benchmark and reports French results in NCLC', async () => {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  visit('');
+  expect(calculatorButton('+1 CLB').textContent).toContain('CLB 12');
+  act(() => calculatorButton('Francophone NCLC 7+').click());
+  const profile = container.querySelector('.print-profile')!.textContent;
+  expect(profile).toContain('French (NCLC) 7');
+  expect(profile).toContain('English (CLB) 1');
+  const booster = calculatorButton('+1 NCLC');
+  expect(booster.textContent).toContain('NCLC 12');
+  expect(booster.textContent).not.toContain('CLB');
+  await act(async () => calculatorButton('Copy score').click());
+  for (const text of [container.textContent, writeText.mock.calls[0][0]]) {
+    expect(text).toContain('Strong French (NCLC 7+');
+    expect(text).toContain('Your French shows NCLC 7+');
+    expect(text).not.toMatch(/French (?:shows |\()?CLB|Francophone CLB/);
+  }
 });

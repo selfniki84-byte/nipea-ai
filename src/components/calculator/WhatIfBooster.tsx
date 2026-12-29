@@ -3,7 +3,7 @@
  * for the Canada PR calculator.
  *
  * Shows how hypothetical changes (e.g., PNP nomination, French NCLC 7+,
- * sibling in Canada, +1 CLB band) move the estimated CRS total as a read-only
+ * sibling in Canada, +1 CLB or NCLC level) move the estimated CRS total as a read-only
  * delta overlay. Booster toggles do NOT mutate the underlying CrsInputs, the
  * submitted/URL-synced score, or any server state.
  *
@@ -23,15 +23,14 @@ import React, { useCallback, useMemo, useState } from 'react';
 // Constants
 // ---------------------------------------------------------------------------
 
-/** Booster definition: id, label, description, and a pure input-mutating fn. */
+type BoosterCopy = string | ((benchmark: 'CLB' | 'NCLC') => string);
+
 interface BoosterDef {
   id: string;
-  label: string;
-  description: string;
+  label: BoosterCopy;
+  description: BoosterCopy;
   /** Apply the booster to a copy of inputs (never mutates original). */
   apply: (inputs: CrsInputs) => CrsInputs;
-  /** Omit to preview the computed standalone gain. */
-  deltaLabel?: string;
 }
 
 const BOOSTERS: BoosterDef[] = [
@@ -56,15 +55,14 @@ const BOOSTERS: BoosterDef[] = [
   },
   {
     id: 'sibling',
-    label: 'Sibling in Canada (+15)',
-    description: 'Models having a sibling who is a Canadian citizen or permanent resident (15 adaptability points).',
+    label: 'Sibling in Canada',
+    description: 'A qualifying sibling in Canada can add up to 15 CRS points, subject to the 600-point cap on additional points.',
     apply: (inputs) => ({ ...inputs, hasSiblingInCanada: true }),
-    deltaLabel: '+15',
   },
   {
     id: 'clbBand',
-    label: '+1 CLB band (first language)',
-    description: 'Models raising your first-language CLB by one band across all four abilities (capped at CLB 12).',
+    label: benchmark => `+1 ${benchmark} level (first language)`,
+    description: benchmark => `Raises each of your four first-language skills by one ${benchmark} level, up to ${benchmark} 12.`,
     apply: (inputs) => ({
       ...inputs,
       firstLanguage: {
@@ -74,7 +72,6 @@ const BOOSTERS: BoosterDef[] = [
         writing: Math.min(12, (inputs.firstLanguage.writing ?? 1) + 1),
       },
     }),
-    deltaLabel: '+1 band (est.)',
   },
 ] as const;
 
@@ -123,6 +120,8 @@ export function WhatIfBooster({ inputs, pending = false }: WhatIfBoosterProps) {
     setActiveBoosterIds(new Set());
   }, []);
 
+  const benchmark = inputs.firstLanguageName === 'french' ? 'NCLC' : 'CLB';
+  const copy = (value: BoosterCopy) => typeof value === 'string' ? value : value(benchmark);
   const isActive = (id: string) => activeBoosterIds.has(id);
 
   return (
@@ -187,17 +186,17 @@ export function WhatIfBooster({ inputs, pending = false }: WhatIfBoosterProps) {
               <div className="flex-1">
                 <div className="flex items-center justify-between mb-1.5">
                   <span className="text-xs font-bold text-foreground">
-                    {def.label}
+                    {copy(def.label)}
                   </span>
                   <span className="text-[10px] font-bold">
                     {active ? 'ON' : 'OFF'}
                   </span>
                 </div>
                 <p className="text-[10px] text-zinc-500 dark:text-zinc-400 leading-relaxed mb-2">
-                  {def.description}
+                  {copy(def.description)}
                 </p>
                 <span className={`text-xs font-semibold block ${active ? 'text-blue-700 dark:text-blue-300' : 'text-zinc-600 dark:text-zinc-300'}`}>
-                  {active ? gain : `Try: ${def.deltaLabel ?? gain}`}
+                  {active ? gain : `Try: ${gain}`} (alone)
                 </span>
               </div>
               {active && (
