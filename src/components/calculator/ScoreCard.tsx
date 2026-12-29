@@ -40,7 +40,7 @@ import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 // ---------------------------------------------------------------------------
 
 /** Rule-set last-reviewed date (kept in sync with calculator lib modules). */
-export const RULE_SET_LAST_REVIEWED = '2026-12-07';
+export const RULE_SET_LAST_REVIEWED = DEFAULT_CONFIG.lastReviewed;
 
 /** Non-legal disclaimer shown alongside results. */
 export const DISCLAIMER =

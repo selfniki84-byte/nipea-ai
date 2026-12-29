@@ -42,7 +42,7 @@ export const records: Update[] = [
     effective: '2026-11-17',
     published: '2026-12-14',
     modified: '2026-12-14',
-    verified: '2026-12-14',
+    verified: '2026-12-28',
     review: '2027-01-14',
     answer: 'University professors and lecturers can now count certain non-wage compensation from Canadian entities. Research assistants whose work falls under NOC 41201 can no longer use that experience for the researchers category, even if they earned a salary.',
     changes: [
@@ -87,8 +87,8 @@ export const records: Update[] = [
     effective: '2026-03-31',
     published: '2026-12-14',
     modified: '2026-12-14',
-    verified: '2026-12-14',
-    review: '2026-12-21',
+    verified: '2026-12-28',
+    review: '2027-01-04',
     answer: 'No. Neither the Child Care pilot nor the Home Support pilot is accepting new applications in either stream. If you already applied, Immigration, Refugees and Citizenship Canada (IRCC) continues to process existing applications.',
     changes: [
       'IRCC announced a pause in intake on 19 December 2025. New processing instructions took effect on 31 March 2026. Those dates describe different events. The March instructions did not open a new application window.',

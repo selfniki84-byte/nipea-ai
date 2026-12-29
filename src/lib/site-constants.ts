@@ -13,7 +13,7 @@
 export const GUIDE_DISCLAIMER =
   'Not legal or immigration advice — verify official rules on Canada.ca before any immigration decision.';
 
-/** Rule-set last-reviewed date, kept in sync with the calculator lib modules. */
+/** General guidance review. The calculator and individual guides have separate review dates. */
 export const RULE_SET_LAST_REVIEWED = '2026-12-03';
 
 /** Official IRCC hub used for all verification reminders. */

@@ -20,6 +20,7 @@ import type {
   SpouseFactors,
 } from '@/lib/calculator/types';
 
+import { DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
 import { educationLabels, wageBands } from '@/lib/calculator/types';
 import { Button, Card, Input, Select } from '@/components/ui';
 import { useLayoutEffect, useEffect, useId, useRef, useState } from 'react';
@@ -30,7 +31,7 @@ import type { FormEvent, ReactNode } from 'react';
 // ---------------------------------------------------------------------------
 
 /** Rule-set last-reviewed date for the CRS calculator. */
-export const RULE_SET_LAST_REVIEWED = '2026-12-07';
+export const RULE_SET_LAST_REVIEWED = DEFAULT_CONFIG.lastReviewed;
 
 /** Disclaimer shown with the form (AdSense-safe: kept away from inputs/buttons). */
 export const DISCLAIMER =
