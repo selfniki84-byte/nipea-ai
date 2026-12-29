@@ -454,3 +454,91 @@ it('uses the selected first-language benchmark and reports French results in NCL
     expect(text).not.toMatch(/French (?:shows |\()?CLB|Francophone CLB/);
   }
 });
+
+it('projects 382 in both selection orders for a French-first PGWP graduate at NCLC 6', () => {
+  const inputs: CrsInputs = {
+    ...pgwpGraduate,
+    firstLanguageName: 'french',
+    firstLanguage: { speaking: 6, listening: 6, reading: 6, writing: 6 },
+  };
+  const original = structuredClone(inputs);
+  act(() => root.render(createElement(WhatIfBooster, { inputs })));
+  const french = calculatorButton('French NCLC 7+');
+  const level = calculatorButton('+1 NCLC');
+  act(() => french.click());
+  act(() => level.click());
+  const frenchFirst = projection()[0];
+  act(() => french.click());
+  expect(projection()[0]).toBe('382');
+  act(() => french.click());
+  expect([frenchFirst, projection()[0]]).toEqual(['382', '382']);
+  act(() => calculatorButton('Clear all boosters').click());
+  expect(projection()).toEqual([String(computeCrs(original, DEFAULT_CONFIG).total), '±0']);
+  expect(inputs).toEqual(original);
+});
+
+const mixed = { speaking: 4, listening: 6, reading: 8, writing: 12 };
+const seven = { speaking: 7, listening: 7, reading: 7, writing: 7 };
+const eight = { speaking: 8, listening: 8, reading: 8, writing: 8 };
+const twelve = { speaking: 12, listening: 12, reading: 12, writing: 12 };
+
+it.each([
+  { language: 'french', levels: mixed, expected: { ...mixed, speaking: 7, listening: 7, reading: 9 } },
+  { language: 'french', levels: seven, expected: eight },
+  { language: 'french', levels: twelve, expected: twelve },
+  { language: 'english', levels: mixed, expected: { ...mixed, speaking: 7, listening: 7 } },
+] as const)('combines both language boosters with $language first and French at $levels', ({ language, levels, expected }) => {
+  const frenchFirst = language === 'french';
+  const inputs = structuredClone({
+    ...pgwpGraduate,
+    firstLanguageName: language,
+    firstLanguage: frenchFirst ? levels : seven,
+    secondLanguage: frenchFirst ? pgwpGraduate.secondLanguage : levels,
+  });
+  const original = structuredClone(inputs);
+  const boosted = {
+    ...original,
+    firstLanguage: frenchFirst ? expected : eight,
+    secondLanguage: frenchFirst ? original.secondLanguage : expected,
+    frenchLanguageBonus: true,
+  };
+  act(() => root.render(createElement(WhatIfBooster, { inputs })));
+  const labels = ['French NCLC 7+', frenchFirst ? '+1 NCLC' : '+1 CLB'];
+  for (const order of [labels, [...labels].reverse()]) {
+    for (const label of order) act(() => calculatorButton(label).click());
+    expect(projection()[0]).toBe(String(computeCrs(boosted, DEFAULT_CONFIG).total));
+    act(() => calculatorButton('Clear all boosters').click());
+  }
+  expect(inputs).toEqual(original);
+});
+
+it('keeps the submitted French profile and URL intact across all four boosters', () => {
+  visit('?age=27&edu=two-year&study=short&canExp=1&firstLang=french&flSpeaking=6&flListening=6&flReading=6&flWriting=6');
+  const url = window.location.href;
+  const score = () => container.querySelector('#crs-total-heading + p')!.textContent;
+  const original = score();
+  const labels = ['Sibling in Canada', 'French NCLC 7+', 'Add Express Entry nomination', '+1 NCLC'];
+  for (const order of [labels, [...labels].reverse()]) {
+    for (const label of order) act(() => calculatorButton(label).click());
+    const capped = projection();
+    expect(capped[0]).toBe('942');
+    act(() => calculatorButton('Sibling in Canada').click());
+    expect(projection()).toEqual(capped);
+    act(() => calculatorButton('Add Express Entry nomination').click());
+    expect(projection()[0]).toBe('382');
+    expect(score()).toBe(original);
+    expect(window.location.href).toBe(url);
+    act(() => calculatorButton('Clear all boosters').click());
+    expect(projection()).toEqual([original, '±0']);
+    expect(window.location.href).toBe(url);
+  }
+});
+
+it('explains the same sibling qualifications and cap in the form and booster', () => {
+  visit('');
+  const hint = container.querySelector('#hasSiblingInCanada-hint')!.textContent;
+  expect(hint).toContain('Your sibling or a sibling of your accompanying spouse or common-law partner');
+  expect(hint).toContain('18 or older, live in Canada and be a Canadian citizen or permanent resident');
+  expect(hint).toContain('600-point cap on additional points');
+  expect(calculatorButton('Sibling in Canada').textContent).toContain(hint);
+});

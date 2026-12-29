@@ -14,6 +14,8 @@
 
 'use client';
 
+import { siblingHint } from './sibling';
+
 import type { CrsInputs } from '@/lib/calculator/types';
 import { computeCrs, DEFAULT_CONFIG } from '@/lib/calculator/crs-engine';
 
@@ -32,6 +34,9 @@ interface BoosterDef {
   /** Apply the booster to a copy of inputs (never mutates original). */
   apply: (inputs: CrsInputs) => CrsInputs;
 }
+
+// Improve the original first-language levels before enforcing the French minimum.
+const APPLICATION_ORDER = ['clbBand', 'french', 'pnp', 'sibling'] as const;
 
 const BOOSTERS: BoosterDef[] = [
   {
@@ -56,7 +61,7 @@ const BOOSTERS: BoosterDef[] = [
   {
     id: 'sibling',
     label: 'Sibling in Canada',
-    description: 'A qualifying sibling in Canada can add up to 15 CRS points, subject to the 600-point cap on additional points.',
+    description: siblingHint,
     apply: (inputs) => ({ ...inputs, hasSiblingInCanada: true }),
   },
   {
@@ -98,7 +103,8 @@ export function WhatIfBooster({ inputs, pending = false }: WhatIfBoosterProps) {
   // Compute boosted score by applying all active boosters to a copy of inputs.
   const boostedResult = useMemo(() => {
     let boosted = { ...inputs };
-    for (const id of activeBoosterIds) {
+    for (const id of APPLICATION_ORDER) {
+      if (!activeBoosterIds.has(id)) continue;
       const def = BOOSTERS.find((b) => b.id === id);
       if (def) boosted = def.apply(boosted);
     }

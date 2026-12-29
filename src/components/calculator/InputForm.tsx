@@ -12,6 +12,8 @@
 
 'use client';
 
+import { siblingHint } from './sibling';
+
 import type {
   CrsInputs,
   LanguageAbility,
@@ -700,10 +702,10 @@ export function InputForm({ initialInputs, onSubmit, onDirtyChange }: InputFormP
         />
         <ToggleInput
           id="hasSiblingInCanada"
-          label="I have a sibling in Canada who is a citizen or permanent resident"
+          label="Qualifying sibling in Canada"
           checked={inputs.hasSiblingInCanada}
           onChange={(value) => setField('hasSiblingInCanada', value)}
-          hint="A qualifying sibling can add up to 15 CRS points within the 600-point cap on additional points."
+          hint={siblingHint}
         />
       </Section>
 
