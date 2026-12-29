@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { PublisherEmail } from '@/components/layout/PublisherEmail';
 import { PublisherArticle } from '@/components/layout/PublisherArticle';
 import { pageMetadata } from '@/lib/page-metadata';
 
@@ -11,9 +12,9 @@ export const metadata = pageMetadata(
 export default function Privacy() {
   return (
     <PublisherArticle
-      updated={{ date: '2026-12-19', label: '19 December 2026' }}
+      updated={{ date: '2026-12-21', label: '21 December 2026' }}
       title="Privacy & cookies"
-      intro="JHD Enterprise Ltd operates MapleEntry in the United Kingdom. Your browser calculates your score. When you calculate, the address bar also changes to include personal profile details, even if you never share the link."
+      intro="Your browser calculates your score. When you calculate, the address bar also changes to include personal profile details, even if you never share the link."
       sections={[
         {
           id: 'calculator',
@@ -116,13 +117,30 @@ export default function Privacy() {
         },
         {
           id: 'enquiries',
-          title: 'Privacy enquiries and changes',
-          body: <p>
-            MapleEntry currently has no public channel for privacy enquiries. Avoid sending
-            profile links or immigration documents to unverified addresses. If our data practices
-            change, we will update this notice and its review date. See our{' '}
-            <Link href="/terms">terms of use</Link> for the limits of the calculator.
-          </p>,
+          title: 'Privacy requests and complaints',
+          body: <>
+            <p>
+              JHD Enterprise Ltd operates MapleEntry in the United Kingdom.
+              Email <PublisherEmail /> to ask about your personal information
+              or raise a complaint. Describe the issue and when it happened. Do not send a calculator
+              link, identity documents or immigration records.
+            </p>
+            <p>
+              If you email us, we use your address and message to handle your enquiry. Depending
+              on your circumstances, you can ask to access, correct, erase or restrict the use of
+              your information, object to its use or request a portable copy.
+            </p>
+            <p>
+              If you are unhappy with our response, you can raise your concern with the UK{' '}
+              <a href="https://ico.org.uk/for-the-public/how-to-make-a-data-protection-complaint/">
+                Information Commissioner’s Office
+              </a>. You can also contact your local data protection authority where applicable.
+            </p>
+            <p>
+              If our data practices change, we will update this notice and its review date. See our{' '}
+              <Link href="/terms">terms of use</Link> for the limits of the calculator.
+            </p>
+          </>,
         },
       ]}
     />

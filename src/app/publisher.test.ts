@@ -40,11 +40,15 @@ it.each(Object.entries(pages))('%s has a readable outline and working section li
 
 it.each(Object.entries({ ...pages, footer: SiteFooter }))('%s links to published destinations only', (_, Page) => {
   const doc = render(Page);
-  expect(doc.body.textContent).not.toMatch(/\S+@\S+/);
+  const email = 'connect@mapleentry.com';
+  const expected = Page === About || Page === Privacy ? [email] : [];
+  expect(Array.from(doc.querySelectorAll('a[href^="mailto:"]'), a => a.textContent)).toEqual(expected);
+  expect(doc.body.textContent.replace(expected[0] ?? '', '')).not.toContain('@');
   expect(doc.querySelector('form, iframe, script, img, a[href^="tel:"], a[href^="/contact"]')).toBeNull();
   for (const link of doc.links) {
     const href = link.getAttribute('href')!;
     if (href.startsWith('/')) expect(routes).toContain(link.pathname);
+    else if (href.startsWith('mailto:')) expect(href).toBe('mailto:' + email);
     else expect(href).toMatch(/^(https:\/\/|#.)/);
   }
 });
@@ -97,19 +101,45 @@ it('keeps the Terms measure independent of the loaded zero glyph', () => {
 });
 
 it('identifies the operator on publisher pages and explains the live host', () => {
-  for (const Page of [About, Terms, Privacy]) {
-    expect(render(Page).body.textContent).toContain('JHD Enterprise Ltd');
+  for (const Page of [Terms, Privacy]) {
+    const doc = render(Page);
+    expect(doc.body.textContent.match(/JHD Enterprise (?:Ltd|Limited)/g)).toHaveLength(1);
+    expect(doc.querySelector('article header')?.textContent).not.toContain('JHD Enterprise');
   }
+  expect(render(Privacy).body.textContent).toMatch(/JHD Enterprise Ltd.*United Kingdom/);
+  const publisher = render(Terms).querySelector('h2#publisher')?.parentElement?.textContent;
+  expect(publisher).toContain('JHD Enterprise Limited, registered in England and Wales');
+  expect(publisher).toContain('company number 15091925');
+  expect(publisher).toMatch(/Registered office: .+B90 2DD/);
+  for (const Page of [SiteFooter, About, Privacy, Editorial, Methodology]) {
+    expect(render(Page).body.textContent).not.toMatch(/Registered office|15091925|B90 2DD/);
+  }
+  const about = render(About).body.textContent;
+  expect(about).not.toContain('JHD Enterprise');
+  expect(about).toContain('We do not give legal or immigration advice');
+  expect(about).toContain('cannot guarantee eligibility');
   const privacy = render(Privacy);
   expect(privacy.body.textContent).toContain('Cloudflare Pages');
-  expect(privacy.querySelector('time')?.dateTime).toBe('2026-12-19');
-  expect(render(About).querySelector('time')?.dateTime).toBe('2026-12-19');
+  expect(privacy.querySelector('time')?.dateTime).toBe('2026-12-21');
+  expect(render(About).querySelector('time')?.dateTime).toBe('2026-12-21');
   expect(render(SiteFooter).body.textContent).not.toContain('JHD Enterprise');
 });
 
-it.each([About, Privacy])('dates the publisher revision separately from rule reviews', Page => {
+it.each([About, Privacy, Terms])('dates the publisher revision separately from rule reviews', Page => {
   const doc = render(Page);
-  expect(doc.querySelector('article header p')?.textContent).toBe('MapleEntry · Updated 19 December 2026');
-  expect(doc.querySelector('article time')?.getAttribute('datetime')).toBe('2026-12-19');
-  expect(doc.body.textContent).toMatch(/JHD Enterprise Ltd.*United Kingdom/);
+  expect(doc.querySelector('article header p')?.textContent).toBe('MapleEntry · Updated 21 December 2026');
+  expect(doc.querySelector('article time')?.getAttribute('datetime')).toBe('2026-12-21');
+});
+
+it('directs corrections and privacy requests to the publisher without attaching profiles', () => {
+  for (const Page of [SiteFooter, Editorial, Terms]) {
+    expect(render(Page).querySelector('a[href="/about#contact"]')).toBeTruthy();
+  }
+  expect(render(About).querySelector('h2#contact[tabindex="-1"]')).toBeTruthy();
+  const notice = render(Privacy).body.textContent;
+  expect(notice).not.toContain('no public channel');
+  expect(notice).toContain('Information Commissioner');
+  for (const Page of [About, Privacy]) {
+    expect(render(Page).body.textContent).toContain('Do not send');
+  }
 });

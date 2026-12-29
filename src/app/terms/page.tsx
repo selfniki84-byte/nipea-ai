@@ -12,9 +12,9 @@ export const metadata = pageMetadata(
 export default function Terms() {
   return (
     <PublisherArticle
-      updated={{ date: '2026-12-19', label: '19 December 2026' }}
+      updated={{ date: '2026-12-21', label: '21 December 2026' }}
       title="Terms of use"
-      intro="JHD Enterprise Ltd publishes MapleEntry. Use the site to explore Canadian immigration pathways, compare sample profiles and prepare questions about your own circumstances."
+      intro="MapleEntry provides general information about Canadian immigration. You can use our guides and calculator to compare pathways and explore sample profiles."
       sections={[
         {
           id: 'use',
@@ -87,6 +87,16 @@ export default function Terms() {
             so readers can check for updates. For republication beyond what the law or a licence
             permits, obtain permission from the rights holder. Linked government material and
             other third-party works have their own reuse terms.
+          </p>,
+        },
+        {
+          id: 'publisher',
+          title: 'Publisher',
+          body: <p>
+            MapleEntry is published by JHD Enterprise Limited, registered in England and Wales
+            under company number 15091925.<br />
+            Registered office: 41 Gilliver Road, Shirley, Solihull, England, B90 2DD.<br />
+            <Link href="/about#contact">Contact MapleEntry by email</Link>.
           </p>,
         },
       ]}

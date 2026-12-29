@@ -34,6 +34,7 @@ const groups = [
     title: 'MapleEntry',
     items: [
       { href: '/about', label: 'About' },
+      { href: '/about#contact', label: 'Contact' },
       { href: '/editorial-policy', label: 'Editorial policy' },
       { href: '/methodology', label: 'Calculator methodology' },
     ],
