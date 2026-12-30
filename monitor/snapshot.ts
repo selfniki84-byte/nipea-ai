@@ -28,7 +28,7 @@ export function bcScore(value: unknown) {
   return range;
 }
 
-function timestamp(value: unknown) {
+export function timestamp(value: unknown) {
   check(typeof value === 'string', 'Missing timestamp');
   let iso = value.trim();
   const english = /^(January|February|March|April|May|June|July|August|September|October|November|December) (\d{1,2}), (\d{4}) (?:at )?(\d{1,2}:\d\d:\d\d) UTC$/.exec(iso);
