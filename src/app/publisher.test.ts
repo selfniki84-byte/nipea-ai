@@ -91,6 +91,9 @@ it('links directly to the focusable terms disclaimer without advertising a conta
 it('explains profile sharing and the limits of resetting the URL', () => {
   const notice = render(Privacy).body.textContent;
   expect(notice).toContain('Anyone with the link');
+  expect(notice).toContain('Copy profile link');
+  expect(notice).toContain('Refreshing can lose');
+  expect(notice).not.toContain('replaces the current browser history entry');
   expect(notice).toContain('Reset score');
   expect(notice).toContain('access logs');
   expect(notice).toContain('send profile details to Cloudflare');
@@ -120,15 +123,16 @@ it('identifies the operator on publisher pages and explains the live host', () =
   expect(about).toContain('cannot guarantee eligibility');
   const privacy = render(Privacy);
   expect(privacy.body.textContent).toContain('Cloudflare Pages');
-  expect(privacy.querySelector('time')?.dateTime).toBe('2026-12-21');
+  expect(privacy.querySelector('time')?.dateTime).toBe('2026-12-30');
   expect(render(About).querySelector('time')?.dateTime).toBe('2026-12-21');
   expect(render(SiteFooter).body.textContent).not.toContain('JHD Enterprise');
 });
 
 it.each([About, Privacy, Terms])('dates the publisher revision separately from rule reviews', Page => {
   const doc = render(Page);
-  expect(doc.querySelector('article header p')?.textContent).toBe('MapleEntry · Updated 21 December 2026');
-  expect(doc.querySelector('article time')?.getAttribute('datetime')).toBe('2026-12-21');
+  const day = Page === Privacy ? '30' : '21';
+  expect(doc.querySelector('article header p')?.textContent).toBe('MapleEntry · Updated ' + day + ' December 2026');
+  expect(doc.querySelector('article time')?.getAttribute('datetime')).toBe('2026-12-' + day);
 });
 
 it('directs corrections and privacy requests to the publisher without attaching profiles', () => {

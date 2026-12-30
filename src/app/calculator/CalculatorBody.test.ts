@@ -53,10 +53,23 @@ it.each(['age=32', 'study=long', 'firstLang=french', 'offerBand=2', 'experienceB
   },
 );
 
-it('hides the example for submitted and shared defaults until reset', () => {
+async function copyQuery() {
+  const writeText = vi.fn().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  const before = location.href;
+  await act(async () => calculatorButton('Copy profile link').click());
+  expect(location.href).toBe(before);
+  expect(writeText).toHaveBeenCalledOnce();
+  const url = new URL(writeText.mock.calls[0][0]);
+  expect(url.origin + url.pathname).toBe(location.origin + '/calculator');
+  return url.search;
+}
+
+it('hides the example for submitted and shared defaults until reset', async () => {
   visit('');
   act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
-  const shared = window.location.search;
+  expect(location.search).toBe('');
+  const shared = await copyQuery();
   expect(new URLSearchParams(shared).has('age')).toBe(true);
   expect(container.textContent).not.toContain(example);
 
@@ -73,11 +86,12 @@ it.each([
   ['Skilled Worker Abroad', '320'],
   ['Francophone NCLC 7+', '322'],
   ['PNP +600', '963'],
-])('reproduces %s from its shared URL', (label, total) => {
+])('reproduces %s from its shared URL', async (label, total) => {
   visit('');
   const button = [...container.querySelectorAll('button')].find(item => item.textContent === label)!;
   act(() => button.click());
-  const shared = window.location.search;
+  expect(location.search).toBe('');
+  const shared = await copyQuery();
   expect(shared).toContain('age=');
   act(() => root.unmount());
   root = createRoot(container);
@@ -174,7 +188,7 @@ it.each<[number, Partial<CrsInputs>, string]>([
   expect(inputs).toEqual(original);
 });
 
-it('restores tiers and ignores the hidden offer after submission and reload', () => {
+it('restores tiers and ignores the hidden offer after submission and reload', async () => {
   visit('?canExp=2&experienceBand=1.5&jobOffer=1&offerBand=2');
   const total = () => Number(container.querySelector('#crs-total-heading + p')!.textContent);
   const initial = total();
@@ -184,7 +198,8 @@ it('restores tiers and ignores the hidden offer after submission and reload', ()
   expect(container.querySelector('#offerBand')).toBeNull();
   act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
   expect(total()).toBe(initial - 7);
-  const query = window.location.search;
+  expect(location.search).toBe('');
+  const query = await copyQuery();
   act(() => root.unmount());
   root = createRoot(container);
   visit(query);
@@ -221,7 +236,7 @@ it('keeps print and copy tied to the restored offer until Calculate', () => {
   expect(copyButton().disabled).toBe(true);
   copyButton().click();
   expect(writeText).not.toHaveBeenCalled();
-  expect(window.location.search).toBe(tierProfile);
+  expect(window.location.search).toBe('');
   expect(container.textContent).toContain('Projection from previous score');
   expect(container.querySelector('[role=status]')?.textContent).toContain('uncalculated');
   expect(container.querySelector('.print-profile')?.textContent).toContain('Offer tier 2×');
@@ -359,13 +374,13 @@ it('expires only the latest copy and ignores late completion after reset', async
   }
 });
 
-it('clears edits on repeated presets, same-query Calculate and history restoration', () => {
+it('clears edits on repeated presets, recalculation and history restoration', async () => {
   visit('');
   const preset = () => act(() => {
     [...container.querySelectorAll('button')].find(button => button.textContent === 'PGWP Graduate')!.click();
   });
   preset();
-  const query = location.search;
+  const query = await copyQuery();
   click('#hasProvincialNomination');
   expect(copyButton().disabled).toBe(true);
   expect(container.textContent).not.toContain('synced to the URL');
@@ -373,7 +388,7 @@ it('clears edits on repeated presets, same-query Calculate and history restorati
   expect(copyButton().disabled).toBe(false);
   expect(score()).toBe('357');
   click('button[type=submit]');
-  expect(location.search).toBe(query);
+  expect(location.search).toBe('');
   edit('age','40');
   visit(tierProfile);
   expect(copyButton().disabled).toBe(false);
@@ -541,4 +556,51 @@ it('explains the same sibling qualifications and cap in the form and booster', (
   expect(hint).toContain('18 or older, live in Canada and be a Canadian citizen or permanent resident');
   expect(hint).toContain('600-point cap on additional points');
   expect(calculatorButton('Sibling in Canada').textContent).toContain(hint);
+});
+
+it('never routes a profile or writes the clipboard during normal use', () => {
+  const writeText = vi.fn();
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  visit('');
+  const replace = vi.spyOn(history, 'replaceState');
+  const push = vi.spyOn(history, 'pushState');
+  try {
+    edit('age', '37');
+    click('button[type=submit]');
+    act(() => calculatorButton('PGWP Graduate').click());
+    act(() => calculatorButton('Reset score').click());
+    expect([replace.mock.calls, push.mock.calls, writeText.mock.calls]).toEqual([[], [], []]);
+    expect(localStorage.length + sessionStorage.length).toBe(0);
+    expect(container.textContent).toContain(example);
+  } finally {
+    replace.mockRestore();
+    push.mockRestore();
+  }
+});
+
+it('warns before sharing, excludes tracking and ignores stale copy responses', async () => {
+  let reject!: (error: Error) => void;
+  const writeText = vi.fn().mockReturnValueOnce(new Promise<void>((_, fail) => { reject = fail; }))
+    .mockResolvedValueOnce(undefined).mockRejectedValueOnce(new Error('blocked'));
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+  visit('?age=37&utm_source=other');
+  const button = () => calculatorButton('Copy profile link');
+  const warning = container.querySelector('#profile-link-warning')!.textContent;
+  expect(button().getAttribute('aria-describedby')).toBe('profile-link-warning');
+  for (const word of ['Anyone', 'history', 'preview', 'Cloudflare']) expect(warning).toContain(word);
+  await act(async () => button().click());
+  await act(async () => button().click());
+  expect(writeText.mock.calls[0][0]).not.toContain('utm_source');
+  await act(async () => reject(new Error('late')));
+  expect(container.textContent).toContain('Profile link copied');
+  edit('age', '38');
+  expect(location.search).toBe('');
+  expect(button().disabled).toBe(true);
+  expect(container.textContent).not.toContain('Profile link copied');
+  click('button[type=submit]');
+  await act(async () => button().click());
+  expect(container.textContent).toContain('Could not copy');
+  expect(location.search).toBe('');
+  expect(writeText.mock.calls[2][0]).toContain('age=38');
+  expect(container.innerHTML).not.toContain('age=38');
 });

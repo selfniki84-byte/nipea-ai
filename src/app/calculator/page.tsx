@@ -8,7 +8,7 @@
  * link target exists in the initial streamed HTML (loading state) and in the
  * hydrated DOM, with exactly one `main-content` ID at all times (F-05).
  *
- * Stateless URL query parameter synchronization. Safe parsing/clamping ensures
+ * Optional profile links. Safe parsing/clamping ensures
  * malformed or missing query params never crash or cause hydration mismatch.
  *
  * Displays the non-legal disclaimer and calculator rule-review badge clearly.
@@ -92,8 +92,8 @@ export default function CalculatorPage() {
           </p>
           <h3 className="text-me-card-title text-me-fg">Can I share the calculator without my answers?</h3>
           <p>
-            Send the plain address mapleentry.com/calculator. Calculating puts profile details in the
-            address bar. Anyone with that longer link can see those details.
+            Send the plain address mapleentry.com/calculator. Calculating leaves profile details out of the address.
+            Choose Copy profile link only if you want someone to see your answers.
             {' '}<Link className="text-me-primary underline" href="/privacy#links">Read about sharing and browser history</Link>.
           </p>
         </section>

@@ -67,7 +67,18 @@ it('scores the reviewed CRS offer independently from FSW arranged employment', (
   expect(evaluateExpressEntryEligibility(legacy).flags.programs).toMatchObject({ fsw: false, fswPoints: 60 });
 });
 
-it('renders, shares, reopens and clears the separate FSW confirmation', () => {
+async function copyProfile(container: HTMLElement) {
+  const writeText = vi.fn<(value: string) => Promise<void>>().mockResolvedValue(undefined);
+  vi.stubGlobal('navigator', Object.assign(Object.create(navigator), { clipboard: { writeText } }));
+  const button = [...container.querySelectorAll('button')].find(item => item.textContent === 'Copy profile link')!;
+  expect(location.search).toBe('');
+  await act(async () => button.click());
+  expect(location.search).toBe('');
+  expect(writeText).toHaveBeenCalledOnce();
+  return writeText.mock.calls[0][0];
+}
+
+it('renders, shares, reopens and clears the separate FSW confirmation', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const originalUrl = window.location.href;
   const container = document.createElement('div');
@@ -89,7 +100,7 @@ it('renders, shares, reopens and clears the separate FSW confirmation', () => {
 
     act(() => confirmation().click());
     submit();
-    const sharedUrl = window.location.href;
+    const sharedUrl = await copyProfile(container);
     expect(new URL(sharedUrl).searchParams.get('fswArrangedEmployment')).toBe('1');
 
     act(() => root.unmount());
@@ -104,7 +115,7 @@ it('renders, shares, reopens and clears the separate FSW confirmation', () => {
 
     act(() => confirmation().click());
     submit();
-    expect(new URL(window.location.href).searchParams.has('fswArrangedEmployment')).toBe(false);
+    expect(new URL(await copyProfile(container)).searchParams.has('fswArrangedEmployment')).toBe(false);
     expect(container.textContent).toContain('60 points counted. Below the 67-point threshold');
     expect(container.textContent).not.toContain('The FSW points estimate reaches the threshold');
 
@@ -123,7 +134,7 @@ it('renders, shares, reopens and clears the separate FSW confirmation', () => {
   }
 });
 
-it('keeps a hidden spouse draft through calculation and URL synchronization', () => {
+it('keeps a hidden spouse draft through calculation and deliberate link sharing', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
   const originalUrl = window.location.href;
   const container = document.createElement('div');
@@ -139,10 +150,10 @@ it('keeps a hidden spouse draft through calculation and URL synchronization', ()
     input.value = value;
     input.dispatchEvent(new Event('change', { bubbles: true }));
   });
-  const submit = () => {
+  const submit = async () => {
     act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
     render();
-    return new URLSearchParams(window.location.search);
+    return new URL(await copyProfile(container)).searchParams;
   };
   const spousePoints = () => [...container.querySelectorAll('span')]
     .find((span) => span.textContent === 'Spouse / Common-law')?.nextElementSibling?.textContent;
@@ -165,8 +176,8 @@ it('keeps a hidden spouse draft through calculation and URL synchronization', ()
     chooseStatus('single');
     act(() => field<HTMLInputElement>('hasValidJobOffer').click());
 
-    const single = submit();
-    const singleUrl = window.location.href;
+    const single = await submit();
+    const singleUrl = location.origin + '/calculator?' + single;
     expect(single.get('marital')).toBe('single');
     expect([...single.keys()].some((key) => key.startsWith('spouse'))).toBe(false);
     expect(spousePoints()).toBe('0');
@@ -177,13 +188,13 @@ it('keeps a hidden spouse draft through calculation and URL synchronization', ()
 
     chooseStatus('spouse-common-law');
     expectSpouse('masters', '10');
-    const accompanied = submit();
+    const accompanied = await submit();
     expect(accompanied.get('spouseEdu')).toBe('masters');
     expect(accompanied.get('spouseLangSpeaking')).toBe('10');
     expect(spousePoints()).toBe('15');
 
     chooseStatus('single');
-    const lastSingle = submit().toString();
+    const lastSingle = (await submit()).toString();
     window.history.replaceState(null, '', '/calculator?marital=spouse-common-law&spouseEdu=bachelors&spouseLangSpeaking=8');
     render();
     expectSpouse('bachelors', '8');
@@ -204,7 +215,7 @@ it('keeps a hidden spouse draft through calculation and URL synchronization', ()
 
     select('spouse-educationLevel', 'masters');
     chooseStatus('single');
-    submit();
+    await submit();
     const preset = [...container.querySelectorAll('button')].find((button) => button.textContent === 'Skilled Worker Abroad')!;
     act(() => preset.click());
     render();
@@ -348,7 +359,10 @@ it.each([
 
     act(() => container.querySelector<HTMLButtonElement>('button[type="submit"]')!.click());
     render();
-    const sharedUrl = window.location.href;
+    expect(location.search).toBe('');
+    const share = [...container.querySelectorAll('button')].find(item => item.textContent === 'Copy profile link')!;
+    await act(async () => share.click());
+    const sharedUrl = writeText.mock.lastCall![0];
     const params = new URL(sharedUrl).searchParams;
     expect([...params].filter(([key]) => key.startsWith('fl')).map(([key, value]) => `${key}=${value}`))
       .toEqual(supplied);
