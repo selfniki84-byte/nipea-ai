@@ -1,4 +1,4 @@
-# Calculator engineering review (M05.2-A)
+# Calculator engineering review
 
 ## Where answers go
 
@@ -12,7 +12,9 @@
   can include results, eligibility, country guidance and next steps. Copy
   includes the privacy warning. Print, clipboard managers, file metadata,
   browser-added headers and saved PDFs need separate handling by the reader.
-- Calculate and presets replace the current URL using Next navigation.
+- Calculate and presets use in-memory state. Only Copy profile link builds
+  the profile query. It writes to the clipboard without navigating. An edit,
+  calculation, preset or reset clears a loaded query using replaceState.
   Existing links remain readable. The query contains age, edu, eduYears,
   firstLang, fl and sl benchmarks (Speaking, Listening, Reading, Writing),
   canExp, forExp, cert, jobOffer, optional fswArrangedEmployment, offerBand,
@@ -36,6 +38,17 @@
 
 ## Release checks and provider boundary
 
+Before release the publisher must confirm the proposed lawful bases and
+balancing assessment, actual enquiry retention and deletion practice,
+provider roles, transfers and safeguards, and remaining hosting log unknowns.
+Review the privacy notice against those answers. Keep public indexing held.
+
+In a clean calculator session, inspect requests during edits, calculations,
+presets, partner toggles, print, clipboard use and reset. Fail on profile data
+in any request target, header or body. Reopen a copied link separately and
+check the expected initial query, score parity, stale address removal, and
+clipboard failure or delay. Repeat in physical Safari.
+
 Run the production build locally with a synthetic preset. Compare a clean
 load, submit, preset, direct reload, navigation from the footer and Back,
 then repeat via an internal link. Inspect request targets, headers including
@@ -58,12 +71,12 @@ and queued events. Disable automatic page views, SPA tracking, history
 instrumentation, enhanced measurement, full URL collection and replay.
 Test consent grant, withdrawal, Back/Forward cache and new tabs with network
 capture. Check provider defaults and hosting log redaction independently.
-Future options include explicit opt-in link creation, fragment-based
+Future options include fragment-based
 restoration or expiring references with a reviewed storage model. Each
 requires migration planning for existing links. This review is technical
 and gives no legal certification.
 
-## Local Chromium evidence
+## Historical Chromium evidence before explicit sharing
 
 Compared production builds from PR #37 (b67b545) and this change with
 synthetic profiles. The PGWP direct-load observation captured 15 secondary

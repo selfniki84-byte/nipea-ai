@@ -12,9 +12,9 @@ export const metadata = pageMetadata(
 export default function Privacy() {
   return (
     <PublisherArticle
-      updated={{ date: '2026-12-21', label: '21 December 2026' }}
+      updated={{ date: '2026-12-30', label: '30 December 2026' }}
       title="Privacy & cookies"
-      intro="Your browser calculates your score. When you calculate, the address bar also changes to include personal profile details, even if you never share the link."
+      intro="Your browser calculates your score. Calculating and trying samples keep your answers in this tab. A profile link contains personal details."
       sections={[
         {
           id: 'calculator',
@@ -36,7 +36,8 @@ export default function Privacy() {
           title: 'Sharing a profile',
           body: <>
             <p>
-              Calculating or choosing a sample profile replaces the current browser history entry.
+              Choose <strong>Copy profile link</strong> to put a link to your calculated answers on the
+              clipboard. This leaves the address bar unchanged. Refreshing can lose unsaved answers.
               The text after the question mark in the address can include age, education, language
               levels, work experience, job offers, nomination status, family ties and partner details.
               <strong> Anyone with the link can reopen those answers.</strong>
@@ -47,7 +48,7 @@ export default function Privacy() {
               may also open a link to generate a preview.
             </p>
             <p>
-              <strong>Reset score</strong> removes the profile from the current address. It cannot
+              <strong>Reset score</strong> clears the current answers. Editing a shared profile or resetting removes the query from the current address. It cannot
               erase earlier copies in browser history, synced devices, bookmarks, messages or logs.
               On a shared device, close the tab and clear relevant history and downloads.
             </p>
@@ -68,15 +69,16 @@ export default function Privacy() {
           title: 'Hosting and access logs',
           body: <>
             <p>
-              Cloudflare Pages hosts mapleentry.com. Opening or reloading a calculator link sends
-              the path and query, including the profile details, to Cloudflare. Choosing a sample or calculating
-              can also send profile details to Cloudflare when your browser requests site files.
+              Cloudflare Pages hosts mapleentry.com. Opening, previewing or reloading a shared link can
+              send profile details to Cloudflare as part of the requested address. This includes older links.
+              Editing the address afterwards cannot undo that request.
               A redirect from www.mapleentry.com can preserve those details. Keeping a page out
               of search does not restrict access or erase logs. MapleEntry asks browsers to omit the referring
               address when requesting other pages or files, including on this site.
             </p>
             <p>
-              To deliver and protect the site, the host may process your IP address, browser
+              We rely on our legitimate interests in delivering the pages you request and
+              protecting the service against abuse. The host may process your IP address, browser
               information, request time, requested address and referrer. These details may appear
               in access logs. We have not verified which fields the host keeps, how long it keeps
               them or whether it sets additional cookies. Read{' '}
@@ -126,7 +128,11 @@ export default function Privacy() {
               link, identity documents or immigration records.
             </p>
             <p>
-              If you email us, we use your address and message to handle your enquiry. Depending
+              We use your email address and message to answer enquiries, in our legitimate interest
+              in responding to readers. Our email routing and mailbox providers process these messages.
+              We keep correspondence for as long as needed to resolve the enquiry and follow up on
+              disputes or meet legal obligations. We handle statutory data rights requests to comply
+              with our legal obligations. Depending
               on your circumstances, you can ask to access, correct, erase or restrict the use of
               your information, object to its use or request a portable copy.
             </p>

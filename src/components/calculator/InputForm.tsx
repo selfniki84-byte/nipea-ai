@@ -711,7 +711,7 @@ export function InputForm({ initialInputs, onSubmit, onDirtyChange }: InputFormP
 
       <div className="space-y-me-compact print:hidden">
         <p className="text-me-secondary text-me-fg-muted">
-          Calculations run in your browser. Calculating updates the URL with your profile so you can share it.
+          Calculations run in your browser. Your answers stay in this tab unless you share them. Refreshing can clear your results.
         </p>
         <Button type="submit" className="w-full sm:w-auto">Calculate CRS Score</Button>
       </div>
