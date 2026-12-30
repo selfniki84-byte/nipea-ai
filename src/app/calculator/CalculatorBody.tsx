@@ -98,7 +98,7 @@ const QUICK_PRESETS: { label: string; inputs: Partial<CrsInputs> }[] = [
     },
   },
   {
-    label: 'Francophone CLB 7+',
+    label: 'Francophone NCLC 7+',
     inputs: {
       age: 30,
       educationLevel: 'two-year',
@@ -619,8 +619,8 @@ function PrintProfile({ inputs, example }: { inputs: CrsInputs; example: boolean
       <h2 className="font-bold">{example ? 'Default example only' : 'Last calculated result'}</h2>
       <p>Age {inputs.age} · {spouse ? 'With spouse or partner' : 'Single'} · Education {educationLabels[inputs.educationLevel]}
         {' '}· Years of education {inputs.yearsOfEducation} · Canadian study {inputs.canadianStudy}</p>
-      <p>Speaking/listening/reading/writing (CLB or NCLC) · {inputs.firstLanguageName === "french" ? "French" : "English"} {language(inputs.firstLanguage)}
-        {' '}· Second language {language(inputs.secondLanguage)}</p>
+      <p>Speaking/listening/reading/writing · {inputs.firstLanguageName === "french" ? "French (NCLC)" : "English (CLB)"} {language(inputs.firstLanguage)}
+        {' '}· {inputs.firstLanguageName === "french" ? "English (CLB)" : "French (NCLC)"} {language(inputs.secondLanguage)}</p>
       {!!inputs.defaultFirstLanguageAbilities?.length && <p>Default first-language values for {inputs.defaultFirstLanguageAbilities.join(', ')}</p>}
       <p>Canadian work {inputs.canadianWorkExperienceYears} years · Experience tier {tier(inputs.experienceBand)}
         {' '}· Foreign work {inputs.foreignWorkExperienceYears} years</p>

@@ -177,6 +177,9 @@ function reportStep(step: NextStep, nominated: boolean): NextStep {
     return { ...step, title: 'Check your first-language results',
       description: 'FSW requires CLB or NCLC 7 in every ability. Compare estimates before deciding whether to retest. The score change depends on your other results.' };
   }
+  if (step.category === 'language' && step.title === 'Leverage strong French proficiency for Francophone bonus / streams') {
+    return { ...step, description: step.description.replace('CLB/NCLC', 'NCLC') };
+  }
   if (step.category === 'documents') {
     switch (step.title) {
       case 'Obtain an Educational Credential Assessment (ECA)':
@@ -265,7 +268,7 @@ function buildScoreChecklistText(data: ScoreChecklistData): string {
   if (languageWarning) notes.push(`Language warning: ${languageWarning}`);
   if (data.flags.pathways.francophoneBonus) {
     notes.push(
-      'Francophone bonus context: Strong French (CLB/NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca.',
+      'Francophone bonus context: Strong French (NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca.',
     );
   }
   if (data.flags.edgeCases.age47Plus) {
@@ -572,7 +575,7 @@ export function ScoreCard({
             {flags.pathways.francophoneBonus && (
               <Note
                 title="Francophone bonus context"
-                body="Strong French (CLB/NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca."
+                body="Strong French (NCLC 7+ across all four abilities) may qualify for CRS French-language bonus points (up to 50) and Francophone-targeted draws/streams. Verify on Canada.ca."
                 variant="info"
               />
             )}

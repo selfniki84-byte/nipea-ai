@@ -12,6 +12,8 @@
 
 'use client';
 
+import { siblingHint } from './sibling';
+
 import type {
   CrsInputs,
   LanguageAbility,
@@ -174,21 +176,22 @@ function validateForm(inputs: CrsInputs): FormErrors {
   }
 
   // ---- Language abilities (CLB bounds + NaN handling) ----
-  const validateLanguage = (ability: LanguageAbility): Record<string, FieldError> => {
+  const validateLanguage = (ability: LanguageAbility, benchmark: string): Record<string, FieldError> => {
     const langErrors: Record<string, FieldError> = {};
     for (const skill of LANGUAGE_ABILITIES) {
       const value = safeNumber(ability[skill]);
       if (!Number.isFinite(value)) {
-        langErrors[skill] = 'Please enter a valid CLB level.';
+        langErrors[skill] = `Please enter a valid ${benchmark} level.`;
       } else if (value < CLB_MIN || value > CLB_MAX) {
-        langErrors[skill] = `CLB must be between ${CLB_MIN} and ${CLB_MAX}.`;
+        langErrors[skill] = `${benchmark} must be between ${CLB_MIN} and ${CLB_MAX}.`;
       }
     }
     return langErrors;
   };
 
-  const firstLangErrors = validateLanguage(inputs.firstLanguage);
-  const secondLangErrors = validateLanguage(inputs.secondLanguage);
+  const frenchFirst = inputs.firstLanguageName === 'french';
+  const firstLangErrors = validateLanguage(inputs.firstLanguage, frenchFirst ? 'NCLC' : 'CLB');
+  const secondLangErrors = validateLanguage(inputs.secondLanguage, frenchFirst ? 'CLB' : 'NCLC');
   if (Object.keys(firstLangErrors).length > 0) errors.firstLanguage = firstLangErrors;
   if (Object.keys(secondLangErrors).length > 0) errors.secondLanguage = secondLangErrors;
 
@@ -699,10 +702,10 @@ export function InputForm({ initialInputs, onSubmit, onDirtyChange }: InputFormP
         />
         <ToggleInput
           id="hasSiblingInCanada"
-          label="I have a sibling in Canada who is a citizen or permanent resident"
+          label="Qualifying sibling in Canada"
           checked={inputs.hasSiblingInCanada}
           onChange={(value) => setField('hasSiblingInCanada', value)}
-          hint="A qualifying sibling adds 15 CRS points."
+          hint={siblingHint}
         />
       </Section>
 
