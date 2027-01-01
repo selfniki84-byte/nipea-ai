@@ -3,10 +3,13 @@
 import { createHash } from 'node:crypto';
 import { createServer } from 'node:http';
 import { readFileSync } from 'node:fs';
+import { setTimeout as sleep } from 'node:timers/promises';
 import { compareSources } from '../pilot.ts';
 import { sources } from '../sources.ts';
 
 const hour = 3600000;
+const writeSpacing = 1100;
+class StorageThrottle extends Error {}
 const endpoints = [sources.feed.url, 'https://www.canada.ca/content/dam/ircc/documents/json/ee_rounds_4_en.json'];
 const journal = 'shadow.json';
 const storage = 'https://storage.googleapis.com';
@@ -36,9 +39,17 @@ export async function saveJournal(bucket, data, generation, request) {
     journal + '&ifGenerationMatch=' + generation;
   const body = JSON.stringify(data);
   requireValid(Buffer.byteLength(body) < 4000000);
-  return revision(await json(await request(url, {
+  const response = await request(url, {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
-  })));
+  });
+  if (response.status === 429) {
+    const seconds = response.headers.get('retry-after') ?? '1';
+    await response.body?.cancel();
+    // Retry only a short, explicit throttle. Never replay a conflict or an
+    // ambiguous write, or shorten a longer / date-based Retry-After.
+    if (/^[0-3]$/.test(seconds)) throw new StorageThrottle(seconds);
+  }
+  return revision(await json(response));
 }
 
 export async function ping(url, request = fetch) {
@@ -126,7 +137,25 @@ export async function run(config, name, scheduledTime, io) {
       r.scheduled % hour === 23 * 60000 && (!i || rows[i-1].scheduled < r.scheduled) &&
       validRow(r, job, i === rows.length - 1)) &&
     (!data.retryAfter || Number.isSafeInteger(data.retryAfter)));
-  const commit = async () => Object.assign(state, await io.save(data, state.generation));
+  // Cloud Storage permits one write per second to the same object name.
+  // Use its generation time on restart and local acknowledgement thereafter.
+  let nextWrite = state.time + writeSpacing;
+  let retried = false;
+  async function commit() {
+    const wait = nextWrite - io.now();
+    requireValid(wait <= 6000);
+    if (wait > 0) await io.sleep(wait);
+    requireValid(io.now() >= nextWrite);
+    try {
+      Object.assign(state, await io.save(data, state.generation));
+    } catch (error) {
+      if (retried || !(error instanceof StorageThrottle)) throw error;
+      retried = true;
+      await io.sleep(Math.max(writeSpacing, Number(error.message) * 1000));
+      Object.assign(state, await io.save(data, state.generation));
+    }
+    nextWrite = Math.max(state.time, io.now()) + writeSpacing;
+  }
   let row = data.rows.at(-1);
   // The generation time belongs to the comparison write if the process
   // crashed before persisting its receipt. Recover before any other write.
@@ -179,9 +208,9 @@ export async function run(config, name, scheduledTime, io) {
 }
 
 async function invoke(req) {
-  const { SHADOW_JOB: job, SHADOW_START, SHADOW_BUCKET: bucket, SHADOW_MODE } = process.env;
+  const { SHADOW_JOB: job, SHADOW_START, SHADOW_BUCKET: bucket } = process.env;
   const start = Date.parse(SHADOW_START);
-  requireValid(SHADOW_MODE === 'trial' && /^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket ?? '') &&
+  requireValid(/^[a-z0-9][a-z0-9-]{1,61}[a-z0-9]$/.test(bucket ?? '') &&
     /^[a-zA-Z0-9_-]{1,100}$/.test(job ?? ''));
   const secret = readFileSync('/secrets/healthchecks/url', 'utf8').trim();
   const token = await json(await fetch(metadata, { headers: { 'Metadata-Flavor': 'Google' },
@@ -190,19 +219,27 @@ async function invoke(req) {
   const request = (url, options = {}) => fetch(url, { ...options, redirect: 'error',
     headers: { ...options.headers, Authorization: 'Bearer ' + token.access_token }, signal: AbortSignal.timeout(8000) });
   await run({ job, start }, req.headers['x-cloudscheduler-jobname'], req.headers['x-cloudscheduler-scheduletime'], {
-    now: Date.now, request: fetch, load: () => loadJournal(bucket, request),
+    now: Date.now, sleep, request: fetch, load: () => loadJournal(bucket, request),
     save: (data, gen) => saveJournal(bucket, data, gen, request), signal: () => ping(secret),
   });
 }
 
-if (import.meta.main) {
-  createServer(async (req, res) => {
+export function shadowServer(mode, poll = invoke) {
+  return createServer(async (req, res) => {
     let status = 404;
-    if (req.method === 'GET' && req.url === '/healthz') status = 204;
+    if (req.method === 'GET' && req.url === '/health') status = 204;
     if (req.method === 'POST' && req.url === '/poll') {
-      try { await invoke(req); status = 204; }
+      if (mode === 'disabled') {
+        res.writeHead(409, { 'Cache-Control': 'no-store', 'Content-Type': 'text/plain' }).end('polling-disabled');
+        return;
+      }
+      try { requireValid(mode === 'trial'); await poll(req); status = 204; }
       catch { status = 503; }
     }
     res.writeHead(status, { 'Cache-Control': 'no-store' }).end();
-  }).listen(Number(process.env.PORT || 8080), '0.0.0.0');
+  });
+}
+
+if (import.meta.main) {
+  shadowServer(process.env.SHADOW_MODE).listen(Number(process.env.PORT || 8080), '0.0.0.0');
 }

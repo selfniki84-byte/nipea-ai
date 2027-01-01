@@ -19,8 +19,9 @@ before retrying. Never delete or repurpose an existing service to retry.
 The script stages six tracked files, creates a dedicated runtime identity without
 granting project roles and deploys a private, disabled service in London with
 0–1 instances, 1 CPU, 512 MiB, concurrency 1 and a 120-second timeout.
-Expect anonymous GET /healthz to return 401 or 403, authenticated GET /healthz
-204 and authenticated POST /poll 503 while disabled. Those are container checks
+Expect anonymous GET /health to return 401 or 403, authenticated GET /health
+204 and authenticated POST /poll 409 with the exact body `polling-disabled`.
+An HTTP 503 means failure and must stop staging. These are container checks
 only. Verify the effective IAM policy, inherited invokers and revision settings.
 Keep the service disabled if any check is inconclusive. Do not expose it publicly.
 
@@ -53,7 +54,10 @@ Keep the service disabled if any check is inconclusive. Do not expose it publicl
   and cost checks are verified. Only the explicit value trial enables polling.
   This service records review items. It does not send editorial notifications,
   produce the daily digest or check site availability. Configure these separately.
-- Each successful result is stored before its delivery claim. A retry can recover
+- Writes to shadow.json are spaced by at least 1.1 seconds. One short HTTP
+  429 throttle per invocation can retry the same conditional write after a wait.
+  A conflict, an ambiguous write or a longer delay stops the invocation.
+  Each successful result is stored before its delivery claim. A retry can recover
   the storage generation time if the second write failed. Delivery is at least
   once. A crash after a ping can yield a repeated signal. Reconcile externally
   received pings, alerts and actual acknowledgements against the journal before

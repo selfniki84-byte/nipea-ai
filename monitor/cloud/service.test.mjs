@@ -30,6 +30,7 @@ function scenario() {
     data: { version: 1, job, start, rows: [] }, pair: sample() };
   const io = {
     now: () => s.now,
+    sleep: async ms => { s.now += ms; },
     load: async () => ({ data: structuredClone(s.data), generation: s.generation, time: s.time }),
     save: async (data, generation) => {
       assert.equal(generation, s.generation);
@@ -233,4 +234,85 @@ test('a retry with a stale Last-Modified cannot replace the prior observation', 
   s.now += hour;
   await assert.rejects(execute(start + hour));
   assert.equal(s.pings, 1);
+});
+
+test('one write per second even after a recent seed and a fast comparison', async () => {
+  const { s, io, execute } = scenario();
+  s.time = s.now - 10;
+  const writes = [s.time];
+  const save = io.save;
+  io.save = async (data, generation) => {
+    assert.ok(s.now - writes.at(-1) >= 1000, 'writes too close together');
+    const result = await save(data, generation);
+    writes.push(result.time);
+    return result;
+  };
+  await execute();
+  await execute();
+  assert.equal(writes.length, 5);
+  assert.equal(s.pings, 1);
+  assert.ok(s.data.rows[0].heartbeat);
+});
+
+test('a delayed journal claim rechecks the delivery deadline', async () => {
+  const { s, io, execute } = scenario();
+  io.sleep = async ms => { s.now += ms + (s.data.rows.length ? 1800000 : 0); };
+  await assert.rejects(execute());
+  assert.equal(s.pings, 0);
+});
+
+test('one brief receipt throttle retries the same generation without another ping', async () => {
+  const { s, io, execute } = scenario();
+  const save = io.save;
+  const attempts = [];
+  io.save = async (data, gen) => {
+    if (data.rows[0]?.heartbeat) {
+      attempts.push([gen, s.now]);
+      if (attempts.length === 1) {
+        return saveJournal('test-bucket', data, String(gen), async () =>
+          new Response('', { status: 429, headers: { 'retry-after': '2' } }));
+      }
+    }
+    return save(data, gen);
+  };
+  await execute();
+  await execute();
+  assert.equal(attempts.length, 2);
+  assert.equal(attempts[0][0], attempts[1][0]);
+  assert.ok(attempts[1][1] - attempts[0][1] >= 2000);
+  assert.equal(s.pings, 1);
+  assert.ok(s.data.rows[0].heartbeat);
+});
+
+test('long storage backoff and generation conflicts do not trigger local retries', async () => {
+  for (const status of [429, 412]) {
+    const { s, io, execute } = scenario();
+    let attempts = 0;
+    io.save = (data, gen) => saveJournal('test-bucket', data, String(gen), async () => {
+      attempts++;
+      return new Response('', { status, headers: { 'retry-after': '120' } });
+    });
+    await assert.rejects(execute());
+    assert.deepEqual([attempts, s.calls, s.pings], [1, 0, 0]);
+  }
+});
+
+test('only disabled mode can return the staging marker, even if trial invocation fails', async () => {
+  const { shadowServer } = await import('./service.mjs');
+  for (const mode of ['disabled', 'trial', 'invalid']) {
+    let calls = 0;
+    const server = shadowServer(mode, async () => { calls++; throw Error('missing job'); });
+    await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+    try {
+      const url = 'http://127.0.0.1:' + server.address().port;
+      assert.equal((await fetch(url + '/health')).status, 204);
+      assert.equal((await fetch(url + '/healthz')).status, 404);
+      const res = await fetch(url + '/poll', { method: 'POST' });
+      assert.equal(res.status, mode === 'disabled' ? 409 : 503);
+      assert.equal(await res.text(), mode === 'disabled' ? 'polling-disabled' : '');
+      assert.equal(calls, mode === 'trial' ? 1 : 0);
+    } finally {
+      await new Promise(resolve => server.close(resolve));
+    }
+  }
 });

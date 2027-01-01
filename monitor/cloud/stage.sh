@@ -36,15 +36,18 @@ url="$(gcp run services describe "$service" --region="$region" --format='value(s
 # Never echo the token or store it on disk. Keep it out of command arguments.
 private_code() {
   gcloud auth print-identity-token | awk '{print "Authorization: Bearer " $0}' |
-    curl --max-time 40 -sS -H @- -o /dev/null -w '%{http_code}' -X "$1" "$url/$2"
+    curl --max-time 40 -sS -H @- -o "$stage/probe-body" -w '%{http_code}' -X "$1" "$url/$2"
 }
-anonymous="$(curl --max-time 40 -sS -o /dev/null -w '%{http_code}' "$url/healthz")"
+anonymous="$(curl --max-time 40 -sS -o /dev/null -w '%{http_code}' "$url/health")"
 echo "Anonymous health $anonymous"
 [[ "$anonymous" == 401 || "$anonymous" == 403 ]] || exit 1
-health="$(private_code GET healthz)"
+health="$(private_code GET health)"
 echo "Authenticated health $health"
 [[ "$health" == 204 ]] || exit 1
 poll="$(private_code POST poll)"
 echo "Disabled poll $poll"
-[[ "$poll" == 503 ]] || exit 1
+if [[ "$poll" != 409 ]] || ! printf %s polling-disabled | cmp -s - "$stage/probe-body"; then
+  echo 'Could not verify disabled polling. Stop and inspect the deployed revision.' >&2
+  exit 1
+fi
 echo 'Private staging passed. Polling disabled. No trial started.'
